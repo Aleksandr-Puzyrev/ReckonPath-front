@@ -4,11 +4,13 @@ import { useEffect, useState } from "react";
 import { BackHandler } from "react-native";
 import { useTranslation } from "react-i18next";
 
-import { arenaKeys } from "@entities/arena";
+import { applyFinishedStanding, arenaKeys } from "@entities/arena";
 import { arenaMapKeys } from "@entities/arena-map";
+import { leaderboardKeys } from "@entities/leaderboard";
 import { matchKeys, useMatchDetailsQuery, useMatchStore } from "@entities/match";
-import { walletKeys } from "@entities/wallet";
+import { refreshWallet } from "@entities/wallet";
 import { useInterstitial } from "@features/show-interstitial";
+import { IS_LEGACY_ADVERTISING_ENABLED } from "@shared/config";
 import { haptic } from "@shared/haptics";
 import { useFindMatch } from "@widgets/find-match";
 
@@ -28,14 +30,30 @@ export const useArenaResult = (onToast: (text: string) => void) => {
   const [zoomed, setZoomed] = useState<ZoomedMap>(null);
   const [isPromotionClosed, setIsPromotionClosed] = useState(false);
   const [isLeaving, setIsLeaving] = useState(false);
+  const finishedMatchId = match?.status === "done" && match.result != null ? match.id : null;
   const outcome = match?.result?.outcome;
+  const liveResult = stored?.friendly === true ? undefined : stored?.result;
 
   useEffect(() => {
-    void queryClient.invalidateQueries({ queryKey: arenaKeys.all });
+    if (stored === null || liveResult === undefined) return;
+    void queryClient.cancelQueries({ queryKey: arenaKeys.all });
+    applyFinishedStanding(queryClient, {
+      id: stored.id,
+      serverTime: stored.serverTime,
+      trophies: liveResult.trophyNow,
+      league: liveResult.league,
+      next: liveResult.next,
+    });
+  }, [liveResult, queryClient, stored]);
+
+  useEffect(() => {
+    if (finishedMatchId === null) return;
+    void queryClient.invalidateQueries({ queryKey: arenaKeys.all, refetchType: "all" });
+    void queryClient.invalidateQueries({ queryKey: leaderboardKeys.all });
     void queryClient.invalidateQueries({ queryKey: arenaMapKeys.all });
     void queryClient.invalidateQueries({ queryKey: matchKeys.history() });
-    void queryClient.invalidateQueries({ queryKey: walletKeys.all });
-  }, [queryClient]);
+    void refreshWallet(queryClient);
+  }, [finishedMatchId, queryClient]);
 
   useEffect(() => {
     if (outcome === "win") haptic("success");
@@ -46,8 +64,10 @@ export const useArenaResult = (onToast: (text: string) => void) => {
   const leaveWith = async (next: () => void) => {
     if (isLeaving) return;
     setIsLeaving(true);
-    interstitial.finishLevel();
-    await interstitial.showIfDue();
+    if (IS_LEGACY_ADVERTISING_ENABLED) {
+      interstitial.finishLevel();
+      await interstitial.showIfDue();
+    }
     useMatchStore.getState().reset();
     next();
   };

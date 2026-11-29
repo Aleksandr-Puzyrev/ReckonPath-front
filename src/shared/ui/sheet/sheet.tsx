@@ -5,9 +5,10 @@ import {
   BottomSheetView,
 } from "@gorhom/bottom-sheet";
 import type { BottomSheetBackdropProps } from "@gorhom/bottom-sheet";
-import type { ReactNode } from "react";
+import type { PropsWithChildren, ReactNode } from "react";
 import { useEffect, useEffectEvent, useRef } from "react";
-import { BackHandler } from "react-native";
+import { BackHandler, Platform } from "react-native";
+import { FullWindowOverlay } from "react-native-screens";
 
 import { styles } from "./sheet-styles";
 
@@ -16,10 +17,15 @@ interface ISheet {
   onDismiss: () => void;
   isDismissible?: boolean;
   isScrollable?: boolean;
+  isFullWindow?: boolean;
   children: ReactNode;
 }
 
 const HIDDEN_INDEX = -1;
+
+const FullWindowSheetContainer = ({ children }: PropsWithChildren) => (
+  <FullWindowOverlay unstable_accessibilityContainerViewIsModal>{children}</FullWindowOverlay>
+);
 
 // A long sheet with fields scrolls and rises above the keyboard; short sheets keep their default behaviour (длинный лист с полями прокручивается и поднимается над клавиатурой; короткие листы ведут себя как раньше).
 const SCROLLABLE_KEYBOARD = {
@@ -33,6 +39,7 @@ const Sheet = ({
   onDismiss,
   isDismissible = true,
   isScrollable = false,
+  isFullWindow = false,
   children,
 }: ISheet) => {
   const ref = useRef<BottomSheetModal>(null);
@@ -92,6 +99,9 @@ const Sheet = ({
   return (
     <BottomSheetModal
       ref={ref}
+      containerComponent={
+        isFullWindow && Platform.OS === "ios" ? FullWindowSheetContainer : undefined
+      }
       onDismiss={handleDismiss}
       enablePanDownToClose={isDismissible}
       backdropComponent={renderBackdrop}

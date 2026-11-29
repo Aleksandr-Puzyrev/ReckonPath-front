@@ -4,7 +4,7 @@ import { uuidv7 } from "uuidv7";
 import type { AdMessageKey } from "@entities/ad";
 import { dailyKeys } from "@entities/daily";
 import { streakKeys } from "@entities/streak";
-import { useWalletQuery, walletKeys } from "@entities/wallet";
+import { refreshWallet, useWalletQuery } from "@entities/wallet";
 import { errorMessageKey, isApiError, isInsufficientFunds } from "@shared/api";
 
 import { restoreStreakMutationOptions } from "../api/restore-streak-mutation";
@@ -31,7 +31,7 @@ export const useRestoreStreak = (
     ...restoreStreakMutationOptions(),
     onSuccess: (streak) => {
       queryClient.setQueryData(streakKeys.all, streak);
-      void queryClient.invalidateQueries({ queryKey: walletKeys.wallet() });
+      void refreshWallet(queryClient);
       void queryClient.invalidateQueries({ queryKey: dailyKeys.overview() });
       onRestored(streak.current);
     },

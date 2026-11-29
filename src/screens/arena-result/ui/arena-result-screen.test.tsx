@@ -1,10 +1,19 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react-native";
+import { http, HttpResponse } from "msw/http";
 import type { ReactNode } from "react";
 
+import { arenaKeys, arenaQueryOptions } from "@entities/arena";
 import { useMatchStore } from "@entities/match";
 import type { MatchView } from "@entities/match";
 import { i18n } from "@shared/i18n";
-import { doneMatchMock, mapMatchMock, mockServer } from "@shared/test-utils/api-mock";
+import {
+  arenaHomeMock,
+  doneMatchMock,
+  mapMatchMock,
+  mockServer,
+  mockUrl,
+} from "@shared/test-utils/api-mock";
 import { createQueryWrapper } from "@shared/test-utils/query-wrapper";
 
 import ArenaResultScreen from "./arena-result-screen";
@@ -80,14 +89,15 @@ describe("ArenaResultScreen", () => {
     expect(screen.getByTestId("result-arena")).toHaveTextContent("Назад");
   });
 
-  test("counts a friendly match for the interstitial and goes back (decision 0062 #25)", async () => {
+  test("leaves a friendly match without counting it for ads", async () => {
     finished({ ...doneMatchMock(), friendly: true });
     await renderResult();
 
     await fireEvent.press(screen.getByTestId("result-arena"));
 
     await waitFor(() => expect(mockRouter.back).toHaveBeenCalled());
-    expect(mockInterstitial.finishLevel).toHaveBeenCalled();
+    expect(mockInterstitial.finishLevel).not.toHaveBeenCalled();
+    expect(mockInterstitial.showIfDue).not.toHaveBeenCalled();
   });
 
   test("names the new reasons of the backend", async () => {
@@ -157,14 +167,70 @@ describe("ArenaResultScreen", () => {
     mockParams.id = "match-done";
   });
 
-  test("counts the match for the interstitial and goes back to the arena", async () => {
+  test("refreshes the cached arena after the finished match arrives", async () => {
+    mockParams.id = "match-3";
+    const client = new QueryClient({
+      defaultOptions: { queries: { retry: false, gcTime: Infinity } },
+    });
+    const fetchArena = jest.fn(async () => ({ trophies: 2640 }));
+    await client.fetchQuery({ queryKey: arenaKeys.all, queryFn: fetchArena });
+    fetchArena.mockResolvedValue({ trophies: 2656 });
+
+    try {
+      await render(
+        <QueryClientProvider client={client}>
+          <ArenaResultScreen />
+        </QueryClientProvider>,
+      );
+
+      expect(await screen.findByText("Победа")).toBeOnTheScreen();
+      await waitFor(() => expect(client.getQueryData(arenaKeys.all)).toEqual({ trophies: 2656 }));
+      expect(fetchArena).toHaveBeenCalledTimes(2);
+    } finally {
+      mockParams.id = "match-done";
+    }
+  });
+
+  test("keeps the final trophies on return when the arena answers with an older snapshot", async () => {
+    const client = new QueryClient({
+      defaultOptions: { queries: { retry: false, gcTime: Infinity } },
+    });
+    const now = Date.now();
+    const done = doneMatchMock({}, now);
+    const previousArena = {
+      ...arenaHomeMock([], now - 1000),
+      match: { id: done.id, kind: done.kind, status: "play" },
+    };
+    const fetchArena = jest.fn(() => HttpResponse.json(previousArena));
+    mockServer.use(http.get(mockUrl("/arena"), fetchArena));
+    await client.fetchQuery(arenaQueryOptions());
+    finished(done);
+
+    await render(
+      <QueryClientProvider client={client}>
+        <ArenaResultScreen />
+      </QueryClientProvider>,
+    );
+    await fireEvent.press(screen.getByTestId("result-arena"));
+
+    await waitFor(() => expect(fetchArena).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(client.isFetching({ queryKey: arenaKeys.all })).toBe(0));
+    expect(mockRouter.back).toHaveBeenCalled();
+    expect(client.getQueryData(arenaQueryOptions().queryKey)).toMatchObject({
+      trophies: done.result?.trophyNow,
+      match: undefined,
+    });
+  });
+
+  test("goes back to the arena without counting the match for ads", async () => {
     finished(doneMatchMock());
     await renderResult();
 
     await fireEvent.press(screen.getByTestId("result-arena"));
 
     await waitFor(() => expect(mockRouter.back).toHaveBeenCalled());
-    expect(mockInterstitial.finishLevel).toHaveBeenCalled();
+    expect(mockInterstitial.finishLevel).not.toHaveBeenCalled();
+    expect(mockInterstitial.showIfDue).not.toHaveBeenCalled();
     expect(useMatchStore.getState().view).toBeNull();
   });
 });

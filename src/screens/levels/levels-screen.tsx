@@ -13,7 +13,7 @@ import {
 } from "@entities/level";
 import type { CampaignLevel, CampaignWorld } from "@entities/level";
 import { useIsOnline } from "@shared/api";
-import { HAS_BACKEND } from "@shared/config";
+import { HAS_BACKEND, IS_OFFLINE_CAMPAIGN_ENABLED } from "@shared/config";
 import { Screen } from "@shared/ui/screen";
 import { Text } from "@shared/ui/text";
 import { Toast } from "@shared/ui/toast";
@@ -51,6 +51,7 @@ const LevelsScreen = () => {
   const [isEarnOpen, setIsEarnOpen] = useState(false);
   const worlds = overview?.worlds ?? [];
   const items = buildListItems(worlds);
+  const hasOfflineCampaign = IS_OFFLINE_CAMPAIGN_ENABLED && HAS_BACKEND;
   const isUnavailable = overview === undefined && (isError || !isOnline);
 
   const play = ({ number }: CampaignLevel) => {
@@ -90,10 +91,10 @@ const LevelsScreen = () => {
               onEditor={() => router.push("/editor")}
               onPlayCode={() => router.push("/play")}
             />
-            {HAS_BACKEND && (
+            {hasOfflineCampaign && (
               <OfflineCampaignPanel isOffline={!isOnline || system.kind === "maintenance"} />
             )}
-            {isUnavailable && !HAS_BACKEND ? (
+            {isUnavailable && !hasOfflineCampaign ? (
               <Text variant="body.s" style={styles.offline} testID="campaign-offline">
                 {t("campaign.offline")}
               </Text>

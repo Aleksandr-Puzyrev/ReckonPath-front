@@ -121,6 +121,13 @@ describe("PlayScreen in the campaign", () => {
     expect(screen.getByText("Уровень не найден")).toBeOnTheScreen();
   });
 
+  test("rejects a direct offline campaign route while the mode is disabled", async () => {
+    mockParams.mode = "offline";
+    await renderScreen();
+
+    expect(screen.getByText("Уровень не найден")).toBeOnTheScreen();
+  });
+
   test("asks for the network when the game cannot be opened (decision 0060 #3)", async () => {
     mockServer.use(http.post(mockUrl("/campaign/levels/:number/play"), () => HttpResponse.error()));
     await renderScreen();
@@ -232,7 +239,32 @@ describe("PlayScreen in the campaign", () => {
     });
   });
 
-  test("counts a finished campaign level when its result sheet closes", async () => {
+  test("opens the win sheet when the screen mounts with an already won game", async () => {
+    const first = await renderScreen();
+    const overview = await apiClient.GET("/campaign");
+    const gameId = overview.data?.active?.gameId ?? "";
+    const tapResponse = await apiClient.POST("/campaign/games/{id}/tap", {
+      params: { path: { id: gameId } },
+      body: { row: 3, col: 3, seq: 0 },
+    });
+    await first.unmount();
+    mockServer.use(
+      http.post(mockUrl("/campaign/levels/:number/play"), () =>
+        HttpResponse.json(tapResponse.data?.game),
+      ),
+    );
+
+    await renderScreen();
+
+    expect(screen.getByText("Уровень 1 пройден")).toBeOnTheScreen();
+    await fireEvent.press(screen.getByText("Дальше"));
+    expect(mockRouter.replace).toHaveBeenCalledWith({
+      pathname: "/play/[mode]/[id]",
+      params: { mode: "campaign", id: "2" },
+    });
+  });
+
+  test("leaves a finished campaign level without counting it for ads", async () => {
     useInterstitialStore.getState().reset();
     await renderScreen();
     await tap(TARGET);
@@ -240,10 +272,10 @@ describe("PlayScreen in the campaign", () => {
 
     await act(async () => fireEvent.press(screen.getByText("Дальше")));
 
-    expect(useInterstitialStore.getState().finishedLevels).toBe(1);
+    expect(useInterstitialStore.getState().finishedLevels).toBe(0);
   });
 
-  test("shows an interstitial before restarting when its turn has come (ADS-06)", async () => {
+  test("restarts without an interstitial even when one is due", async () => {
     mockServer.use(
       http.get(mockUrl("/bootstrap"), () =>
         HttpResponse.json({ ...bootstrapMock(), config: { "ads.interstitial.minLevel": 1 } }),
@@ -261,8 +293,8 @@ describe("PlayScreen in the campaign", () => {
 
     await act(async () => fireEvent.press(screen.getByText("Ещё раз")));
 
-    expect(show).toHaveBeenCalled();
-    expect(useInterstitialStore.getState().finishedLevels).toBe(0);
+    expect(show).not.toHaveBeenCalled();
+    expect(useInterstitialStore.getState().finishedLevels).toBe(2);
   });
 
   test("offers linking for the level once its win sheet closes", async () => {

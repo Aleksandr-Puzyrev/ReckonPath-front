@@ -42,7 +42,7 @@ const WinSheet = ({
   const best = result.bestMoves ?? moves;
 
   return (
-    <Sheet isOpen={isOpen} onDismiss={onExit} isDismissible={false}>
+    <Sheet isOpen={isOpen} onDismiss={onExit} isDismissible={false} isFullWindow>
       <Text variant="eyebrow" style={styles.eyebrow}>
         {t("result.win.eyebrow", { n: levelNumber })}
       </Text>

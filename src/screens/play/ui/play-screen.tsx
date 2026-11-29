@@ -7,7 +7,7 @@ import { RESUME_PARAM, useCampaignQuery } from "@entities/level";
 import { dailyUnlockOf, useDailyToday } from "@features/daily-today";
 import { isPackCurrent, useOfflineCampaign } from "@entities/offline-campaign";
 import { useIsOnline } from "@shared/api";
-import { HAS_BACKEND } from "@shared/config";
+import { HAS_BACKEND, IS_OFFLINE_CAMPAIGN_ENABLED } from "@shared/config";
 import { Screen } from "@shared/ui/screen";
 
 import { resolveDailyRoute } from "../model/resolve-play-level";
@@ -43,6 +43,7 @@ const PlayMode = ({ mode, id, isResuming }: IPlayMode) => {
   const { state: system } = useSystemState();
   const maintenance = system.kind === "maintenance";
   const [isOfflineCampaign] = useState(() => {
+    if (!IS_OFFLINE_CAMPAIGN_ENABLED) return false;
     const pack = useOfflineCampaign.getState().pack;
     return (
       mode === "offline" ||

@@ -38,8 +38,16 @@ export const useMeQuery = () => useQuery({ ...meQueryOptions(), enabled: useHasA
 
 export const useWalletQuery = () => useQuery({ ...walletQueryOptions(), enabled: useHasAccount() });
 
-// Every answer that changes a balance carries the new wallet, which replaces the cached one (каждый ответ, меняющий баланс, несёт новый кошелёк, и он заменяет сохранённый).
-export const applyWallet = (queryClient: QueryClient, wallet: Wallet) =>
-  queryClient.setQueryData(walletQueryOptions().queryKey, (current) =>
-    current === undefined ? current : wallet,
-  );
+export const refreshWallet = async (queryClient: QueryClient) => {
+  const filters = { queryKey: walletKeys.all };
+  await queryClient.cancelQueries(filters);
+  await queryClient.invalidateQueries(filters);
+};
+
+// A balance from a completed action takes precedence over a read started before it.
+export const applyWallet = (queryClient: QueryClient, wallet: Wallet) => {
+  const queryKey = walletKeys.wallet();
+  void queryClient.cancelQueries({ queryKey, exact: true });
+  queryClient.setQueryData(queryKey, wallet);
+  void queryClient.invalidateQueries({ queryKey: walletKeys.all, exact: true });
+};

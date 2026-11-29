@@ -13,7 +13,12 @@ import {
 } from "@entities/app-config";
 import { useAccountStore } from "@entities/session";
 import { useSettingsStore } from "@entities/settings";
-import { HAS_FCM, HAS_BACKEND } from "@shared/config";
+import {
+  HAS_FCM,
+  HAS_BACKEND,
+  IS_LEGACY_ADVERTISING_ENABLED,
+  IS_OFFLINE_CAMPAIGN_ENABLED,
+} from "@shared/config";
 import { isSystemLanguageSupported } from "@shared/i18n";
 
 import LinkOfferHost from "../account/link-offer-host";
@@ -44,7 +49,7 @@ const RootStack = () => {
 
   // The first launch starts the quiet first session of interstitials (первый запуск начинает тихую первую сессию без межстраничной рекламы).
   useEffect(() => {
-    useInterstitialStore.getState().markLaunched(launchedAt);
+    if (IS_LEGACY_ADVERTISING_ENABLED) useInterstitialStore.getState().markLaunched(launchedAt);
   }, [launchedAt]);
   const isBanned = useBanStore((ban) => ban.ban !== null);
   const hasLogin = useAccountStore((account) => account.hasLogin);
@@ -162,7 +167,9 @@ const RootStack = () => {
           onDismiss={useSystemNoticeStore.getState().dismissSoftUpdate}
         />
       ) : null}
-      {HAS_BACKEND && <OfflineCampaignHost canSync={isSignedIn && state.kind !== "maintenance"} />}
+      {IS_OFFLINE_CAMPAIGN_ENABLED && HAS_BACKEND && (
+        <OfflineCampaignHost canSync={isSignedIn && state.kind !== "maintenance"} />
+      )}
       <LinkOfferHost isSuspended={isSoftUpdateOpen} />
       {isSignedIn ? (
         <>

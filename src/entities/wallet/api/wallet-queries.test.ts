@@ -35,11 +35,34 @@ describe("applyWallet", () => {
     });
   });
 
-  test("does nothing before the balance has arrived", () => {
+  test("stores the server balance even before the first wallet query", () => {
     const queryClient = createClient();
 
     applyWallet(queryClient, { emeralds: 1, coins: 1 });
 
-    expect(queryClient.getQueryData(walletQueryOptions().queryKey)).toBeUndefined();
+    expect(queryClient.getQueryData(walletQueryOptions().queryKey)).toEqual({
+      emeralds: 1,
+      coins: 1,
+    });
+  });
+
+  test("keeps the balance from the mutation when an older wallet read finishes later", async () => {
+    const queryClient = createClient();
+    const { queryKey } = walletQueryOptions();
+    let finishRead: (wallet: { emeralds: number; coins: number }) => void = () => undefined;
+    const inFlight = queryClient.fetchQuery({
+      queryKey,
+      queryFn: () =>
+        new Promise<{ emeralds: number; coins: number }>((resolve) => {
+          finishRead = resolve;
+        }),
+    });
+    const settled = inFlight.catch(() => undefined);
+
+    applyWallet(queryClient, { emeralds: 1, coins: 10 });
+    finishRead({ emeralds: 1, coins: 0 });
+    await settled;
+
+    expect(queryClient.getQueryData(queryKey)).toEqual({ emeralds: 1, coins: 10 });
   });
 });

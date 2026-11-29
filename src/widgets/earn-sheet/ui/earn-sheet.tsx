@@ -5,6 +5,7 @@ import { useUnistyles } from "react-native-unistyles";
 import { AdEarnRow } from "@features/earn-for-ad";
 import type { AdMessageKey } from "@entities/ad";
 import { useWalletQuery } from "@entities/wallet";
+import { IS_LEGACY_ADVERTISING_ENABLED } from "@shared/config";
 import { formatNumber } from "@shared/lib";
 import { Button } from "@shared/ui/button";
 import { Sheet } from "@shared/ui/sheet";
@@ -77,7 +78,7 @@ const EarnSheet = ({
       <Text variant="body.s" style={styles.secondary}>
         {t("earn.where")}
       </Text>
-      <AdEarnRow onMessage={onMessage} />
+      {IS_LEGACY_ADVERTISING_ENABLED ? <AdEarnRow onMessage={onMessage} /> : null}
       <Button testID="earn-daily" label={t("earn.daily")} onPress={onDaily} />
       <Button label={t("common.close")} onPress={onClose} variant="ghost" />
     </Sheet>

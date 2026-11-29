@@ -4,7 +4,7 @@ import { uuidv7 } from "uuidv7";
 import type { AdMessageKey } from "@entities/ad";
 import { campaignGameKey, continueCampaignGameMutationOptions, freshGameOf } from "@entities/level";
 import type { CampaignGame } from "@entities/level";
-import { useWalletQuery, walletKeys } from "@entities/wallet";
+import { refreshWallet, useWalletQuery } from "@entities/wallet";
 import { errorMessageKey, isApiError, isInsufficientFunds } from "@shared/api";
 import { haptic } from "@shared/haptics";
 
@@ -32,7 +32,7 @@ export const useContinueCampaignGame = (
     networkMode: "always",
     onSuccess: (next) => {
       queryClient.setQueryData(campaignGameKey(next.id), next);
-      void queryClient.invalidateQueries({ queryKey: walletKeys.wallet() });
+      void refreshWallet(queryClient);
       haptic("success");
       onContinued();
     },

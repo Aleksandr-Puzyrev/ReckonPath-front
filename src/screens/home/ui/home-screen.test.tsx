@@ -102,7 +102,7 @@ describe("HomeScreen", () => {
     await fireEvent.press(screen.getByTestId("wallet-coins"));
 
     expect(screen.getByText("Где получить изумруды:")).toBeOnTheScreen();
-    expect(await screen.findByText("сегодня 0 / 5")).toBeOnTheScreen();
+    expect(screen.queryByTestId("earn-ad")).toBeNull();
   });
   test("offers the current level with its limit, world and elements (Part 4 §3.1)", async () => {
     useRulesStore.getState().skipTutorial();

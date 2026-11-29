@@ -20,7 +20,7 @@ import {
   useCampaignFlagsStore,
 } from "@entities/level";
 import { streakKeys } from "@entities/streak";
-import { applyWallet, walletKeys } from "@entities/wallet";
+import { applyWallet, refreshWallet } from "@entities/wallet";
 import { errorMessageKey, isApiError } from "@shared/api";
 import type { ErrorMessageKey } from "@shared/api";
 import { haptic } from "@shared/haptics";
@@ -52,7 +52,7 @@ export const useTapDailyCell = ({ onTapped, onError }: TapCallbacks) => {
     if (game.status !== "won") return;
     void queryClient.invalidateQueries({ queryKey: streakKeys.all });
     const wallet = game.result?.wallet;
-    if (wallet === undefined) void queryClient.invalidateQueries({ queryKey: walletKeys.wallet() });
+    if (wallet === undefined) void refreshWallet(queryClient);
     else applyWallet(queryClient, { emeralds: wallet.gems, coins: wallet.coins });
   };
 

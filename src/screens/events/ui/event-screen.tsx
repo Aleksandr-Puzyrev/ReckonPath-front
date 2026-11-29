@@ -17,7 +17,7 @@ import {
   usePlayEvent,
 } from "@entities/competition";
 import { itemKeys } from "@entities/item";
-import { useMeQuery, walletKeys } from "@entities/wallet";
+import { refreshWallet, useMeQuery } from "@entities/wallet";
 import { errorMessageKey, useIsOnline } from "@shared/api";
 import { formatDateTime, formatNumber } from "@shared/lib";
 import { Button } from "@shared/ui/button";
@@ -70,7 +70,7 @@ const EventDetail = ({ code }: { code: string }) => {
     claim.mutate(undefined, {
       onSuccess: async () => {
         await Promise.all([
-          client.invalidateQueries({ queryKey: walletKeys.all }),
+          refreshWallet(client),
           client.invalidateQueries({ queryKey: itemKeys.inventory() }),
         ]);
       },

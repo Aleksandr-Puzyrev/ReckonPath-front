@@ -11,6 +11,8 @@ import {
 } from "@entities/daily";
 import type { DailyGame } from "@entities/daily";
 import { gameInError } from "@entities/level";
+import { streakKeys } from "@entities/streak";
+import { refreshWallet } from "@entities/wallet";
 import { errorMessageKey, isApiError } from "@shared/api";
 import type { ErrorMessageKey } from "@shared/api";
 
@@ -42,6 +44,8 @@ export const useDailyLoader = () => {
       if (won === null) return;
       queryClient.setQueryData(dailyGameKey(won.id), won);
       void invalidateDailyProgress(queryClient);
+      void queryClient.invalidateQueries({ queryKey: streakKeys.all });
+      void refreshWallet(queryClient);
     },
   });
   const won = gameInError<DailyGame>(play.error, "daily_done");

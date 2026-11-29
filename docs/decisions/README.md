@@ -77,6 +77,9 @@ Agents record every answer to a clarifying question here (see the `clarify-task`
 | 0069 | [`0069-offline-campaign.md`](0069-offline-campaign.md) | Automatic encrypted campaign packs, offline play without continue, and server-verified synchronization. |
 | 0070 | [`0070-equipped-solo-effects.md`](0070-equipped-solo-effects.md) | Equipped Lottie effects in online and offline campaign and daily challenges. |
 | 0071 | [`0071-ios-push-provider.md`](0071-ios-push-provider.md) | FCM for iOS push delivery. |
+| 0072 | [`0072-offline-campaign-disabled.md`](0072-offline-campaign-disabled.md) | Temporarily disable offline campaign while retaining its implementation and saved data. |
+| 0073 | [`0073-advertising-transition.md`](0073-advertising-transition.md) | Disable legacy advertising and agree on four server-verified rewarded placements. |
+| 0074 | [`0074-launch-achievements.md`](0074-launch-achievements.md) | Approve 18 launch achievements, XP rewards, and publication order. |
 
 ## Template
 

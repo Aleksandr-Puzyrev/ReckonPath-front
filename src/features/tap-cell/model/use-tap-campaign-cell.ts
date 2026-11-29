@@ -6,6 +6,7 @@ import type { GameEvent, Idx } from "@reckon-path/engine";
 
 import {
   campaignGameKey,
+  campaignGameQueryOptions,
   serverTapEvents,
   cellIdxOf,
   freshGameOf,
@@ -15,7 +16,7 @@ import {
   useCampaignFlagsStore,
 } from "@entities/level";
 import type { CampaignGame } from "@entities/level";
-import { applyWallet } from "@entities/wallet";
+import { applyWallet, refreshWallet } from "@entities/wallet";
 import { errorMessageKey, isApiError } from "@shared/api";
 import type { ErrorMessageKey } from "@shared/api";
 import { haptic } from "@shared/haptics";
@@ -41,6 +42,26 @@ export const useTapCampaignCell = ({ onTapped, onError }: TapCallbacks) => {
   const replaceGame = (game: CampaignGame) =>
     queryClient.setQueryData(campaignGameKey(game.id), game);
 
+  const settleFinished = (game: CampaignGame) => {
+    if (game.status === "play") return;
+    void invalidateCampaignProgress(queryClient);
+    if (game.status !== "won") return;
+
+    const wallet = game.result?.wallet;
+    if (wallet === undefined) void refreshWallet(queryClient);
+    else applyWallet(queryClient, { emeralds: wallet.gems, coins: wallet.coins });
+  };
+
+  const refetchGame = async (id: string) => {
+    try {
+      settleFinished(
+        await queryClient.fetchQuery({ ...campaignGameQueryOptions(id), staleTime: 0 }),
+      );
+    } catch (error) {
+      onError(errorMessageKey(error));
+    }
+  };
+
   const { mutate, isPending } = useMutation({
     ...tapCampaignGameMutationOptions(),
     networkMode: "always",
@@ -52,16 +73,14 @@ export const useTapCampaignCell = ({ onTapped, onError }: TapCallbacks) => {
       const events = serverTapEvents(cell, game, view);
       haptic(...hapticsForEvents(events));
       useCampaignFlagsStore.getState().remove(game.id, cell);
-      const wallet = game.result?.wallet;
-      if (wallet !== undefined)
-        applyWallet(queryClient, { emeralds: wallet.gems, coins: wallet.coins });
-      if (game.status !== "play") void invalidateCampaignProgress(queryClient);
+      settleFinished(game);
       onTapped(cell, events, game);
     },
     onError: (error, request) => {
       const fresh = freshGameOf<CampaignGame>(error);
       if (fresh !== null) {
         replaceGame(fresh);
+        settleFinished(fresh);
         return;
       }
       if (!isApiError(error)) {
@@ -69,7 +88,7 @@ export const useTapCampaignCell = ({ onTapped, onError }: TapCallbacks) => {
         return;
       }
       if (error.code === "game_over") {
-        void queryClient.invalidateQueries({ queryKey: campaignGameKey(request.id) });
+        void refetchGame(request.id);
         return;
       }
       if (error.code === null || !SILENT_CODES.has(error.code)) onError(errorMessageKey(error));

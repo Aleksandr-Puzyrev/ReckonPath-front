@@ -1,6 +1,7 @@
 export {
   applyWallet,
   meQueryOptions,
+  refreshWallet,
   useMeQuery,
   useWalletQuery,
   walletKeys,

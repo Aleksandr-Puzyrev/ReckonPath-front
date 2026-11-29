@@ -1,4 +1,10 @@
-export { applySeason, arenaKeys, arenaQueryOptions, useArenaQuery } from "./api/arena-queries";
+export {
+  applyFinishedStanding,
+  applySeason,
+  arenaKeys,
+  arenaQueryOptions,
+  useArenaQuery,
+} from "./api/arena-queries";
 export {
   claimSeasonResultMutationOptions,
   claimTrackStepMutationOptions,

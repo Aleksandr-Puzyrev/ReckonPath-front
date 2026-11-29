@@ -9,7 +9,7 @@ import {
   useClaimAchievement,
 } from "@entities/competition";
 import { itemKeys } from "@entities/item";
-import { walletKeys } from "@entities/wallet";
+import { refreshWallet } from "@entities/wallet";
 import { errorMessageKey, useIsOnline } from "@shared/api";
 import type { components } from "@shared/api";
 import { formatNumber } from "@shared/lib";
@@ -38,7 +38,7 @@ const AchievementList = () => {
       onSuccess: async () => {
         await Promise.all([
           client.invalidateQueries({ queryKey: competitionKeys.achievements }),
-          client.invalidateQueries({ queryKey: walletKeys.all }),
+          refreshWallet(client),
           client.invalidateQueries({ queryKey: itemKeys.inventory() }),
         ]);
       },

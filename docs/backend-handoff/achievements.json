@@ -1,0 +1,254 @@
+[
+  {
+    "title": "Первые звёзды",
+    "description": "Набери 3 звезды в кампании.",
+    "badge": "",
+    "conditions": [
+      {
+        "metric": "level_stars",
+        "minimum": 3
+      }
+    ],
+    "reward": {
+      "xp": 10
+    }
+  },
+  {
+    "title": "Россыпь звёзд",
+    "description": "Набери 30 звёзд в кампании.",
+    "badge": "",
+    "conditions": [
+      {
+        "metric": "level_stars",
+        "minimum": 30
+      }
+    ],
+    "reward": {
+      "xp": 20
+    }
+  },
+  {
+    "title": "Звёздный путь",
+    "description": "Набери 75 звёзд в кампании.",
+    "badge": "",
+    "conditions": [
+      {
+        "metric": "level_stars",
+        "minimum": 75
+      }
+    ],
+    "reward": {
+      "xp": 30
+    }
+  },
+  {
+    "title": "Сто пятьдесят звёзд",
+    "description": "Набери 150 звёзд в кампании.",
+    "badge": "",
+    "conditions": [
+      {
+        "metric": "level_stars",
+        "minimum": 150
+      }
+    ],
+    "reward": {
+      "xp": 50
+    }
+  },
+  {
+    "title": "Звёздный максимум",
+    "description": "Набери 300 звёзд в кампании.",
+    "badge": "",
+    "conditions": [
+      {
+        "metric": "level_stars",
+        "minimum": 300
+      }
+    ],
+    "reward": {
+      "xp": 100
+    }
+  },
+  {
+    "title": "Первая победа на арене",
+    "description": "Выиграй один матч на арене.",
+    "badge": "",
+    "conditions": [
+      {
+        "metric": "arena_wins",
+        "minimum": 1
+      }
+    ],
+    "reward": {
+      "xp": 10
+    }
+  },
+  {
+    "title": "Десять побед на арене",
+    "description": "Выиграй 10 матчей на арене.",
+    "badge": "",
+    "conditions": [
+      {
+        "metric": "arena_wins",
+        "minimum": 10
+      }
+    ],
+    "reward": {
+      "xp": 20
+    }
+  },
+  {
+    "title": "Опытный соперник",
+    "description": "Выиграй 25 матчей на арене.",
+    "badge": "",
+    "conditions": [
+      {
+        "metric": "arena_wins",
+        "minimum": 25
+      }
+    ],
+    "reward": {
+      "xp": 30
+    }
+  },
+  {
+    "title": "Ветеран арены",
+    "description": "Выиграй 50 матчей на арене.",
+    "badge": "",
+    "conditions": [
+      {
+        "metric": "arena_wins",
+        "minimum": 50
+      }
+    ],
+    "reward": {
+      "xp": 50
+    }
+  },
+  {
+    "title": "Сотая победа",
+    "description": "Выиграй 100 матчей на арене.",
+    "badge": "",
+    "conditions": [
+      {
+        "metric": "arena_wins",
+        "minimum": 100
+      }
+    ],
+    "reward": {
+      "xp": 100
+    }
+  },
+  {
+    "title": "Первый пеленг дня",
+    "description": "Выиграй один ежедневный уровень.",
+    "badge": "",
+    "conditions": [
+      {
+        "metric": "daily_wins",
+        "minimum": 1
+      }
+    ],
+    "reward": {
+      "xp": 10
+    }
+  },
+  {
+    "title": "Семь побед в дейли",
+    "description": "Выиграй 7 ежедневных уровней.",
+    "badge": "",
+    "conditions": [
+      {
+        "metric": "daily_wins",
+        "minimum": 7
+      }
+    ],
+    "reward": {
+      "xp": 20
+    }
+  },
+  {
+    "title": "Тридцать побед в дейли",
+    "description": "Выиграй 30 ежедневных уровней.",
+    "badge": "",
+    "conditions": [
+      {
+        "metric": "daily_wins",
+        "minimum": 30
+      }
+    ],
+    "reward": {
+      "xp": 50
+    }
+  },
+  {
+    "title": "Сто побед в дейли",
+    "description": "Выиграй 100 ежедневных уровней.",
+    "badge": "",
+    "conditions": [
+      {
+        "metric": "daily_wins",
+        "minimum": 100
+      }
+    ],
+    "reward": {
+      "xp": 100
+    }
+  },
+  {
+    "title": "Первая карта события",
+    "description": "Выиграй одну карту события.",
+    "badge": "",
+    "conditions": [
+      {
+        "metric": "event_maps_won",
+        "minimum": 1
+      }
+    ],
+    "reward": {
+      "xp": 10
+    }
+  },
+  {
+    "title": "Пять карт событий",
+    "description": "Выиграй 5 разных карт событий.",
+    "badge": "",
+    "conditions": [
+      {
+        "metric": "event_maps_won",
+        "minimum": 5
+      }
+    ],
+    "reward": {
+      "xp": 20
+    }
+  },
+  {
+    "title": "Десять карт событий",
+    "description": "Выиграй 10 разных карт событий.",
+    "badge": "",
+    "conditions": [
+      {
+        "metric": "event_maps_won",
+        "minimum": 10
+      }
+    ],
+    "reward": {
+      "xp": 30
+    }
+  },
+  {
+    "title": "Знаток событий",
+    "description": "Выиграй 25 разных карт событий.",
+    "badge": "",
+    "conditions": [
+      {
+        "metric": "event_maps_won",
+        "minimum": 25
+      }
+    ],
+    "reward": {
+      "xp": 50
+    }
+  }
+]

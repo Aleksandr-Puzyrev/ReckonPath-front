@@ -21,6 +21,7 @@ import { offerLinkAfterLevel } from "@features/link-account";
 import { useInterstitial } from "@features/show-interstitial";
 import { hapticsForEvents, useTapCampaignCell } from "@features/tap-cell";
 import { errorMessageKey } from "@shared/api";
+import { IS_LEGACY_ADVERTISING_ENABLED } from "@shared/config";
 import { haptic } from "@shared/haptics";
 import { motion } from "@shared/theme";
 import type { ToastMessage } from "@shared/ui/toast";
@@ -43,8 +44,8 @@ interface CampaignPlayInput {
 const hasEvent = (events: readonly GameEvent[], type: GameEvent["type"]) =>
   events.some((event) => event.type === type);
 
-// «Продолжить» on Home already chose to resume, so only a lost game still shows its sheet («Продолжить» на главной уже выбрал продолжение, поэтому лист остаётся только у проигранной партии).
 const initialOverlayOf = (game: CampaignGame, isResuming: boolean): PlayOverlay => {
+  if (game.status === "won") return "win";
   if (game.status === "lost") return "lose";
   if (game.status === "abandoned") return "declined";
   return game.seq > 0 && !isResuming ? "resume" : "none";
@@ -101,6 +102,7 @@ export const useCampaignPlay = ({ level, game, isResuming, onRestart }: Campaign
   // Leaving a result by any button may queue the link offer and show an interstitial first (уход с итога любой кнопкой может поставить в очередь предложение привязки и сначала показать межстраничную рекламу).
   const leaveResult = async () => {
     if (overlay === "win") offerLinkAfterLevel(level.number);
+    if (!IS_LEGACY_ADVERTISING_ENABLED) return;
     if (guides.isTutorialLevel || (view.status !== "won" && view.status !== "lost")) return;
     interstitial.finishLevel();
     await interstitial.showIfDue();

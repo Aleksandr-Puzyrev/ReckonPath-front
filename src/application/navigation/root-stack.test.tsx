@@ -92,13 +92,13 @@ describe("RootStack", () => {
     expect(screen.queryByText("home")).not.toBeOnTheScreen();
   });
 
-  test("remembers the first launch for the quiet first session", async () => {
+  test("does not track the first launch for disabled advertising", async () => {
     useInterstitialStore.getState().reset();
 
     await renderApp();
 
     expect(await screen.findByText("home")).toBeOnTheScreen();
-    expect(useInterstitialStore.getState().firstLaunchAt).not.toBeNull();
+    expect(useInterstitialStore.getState().firstLaunchAt).toBeNull();
   });
 
   test("opens the app on the current version", async () => {

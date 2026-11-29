@@ -13,7 +13,7 @@ import {
   useOfflineCampaign,
 } from "@entities/offline-campaign";
 import { useAccountStore } from "@entities/session";
-import { applyWallet, meQueryOptions, walletKeys } from "@entities/wallet";
+import { applyWallet, meQueryOptions } from "@entities/wallet";
 import { isApiError, useIsOnline } from "@shared/api";
 import { HAS_BACKEND } from "@shared/config";
 
@@ -81,10 +81,7 @@ const OfflineCampaignHost = ({ canSync }: { canSync: boolean }) => {
           state.setSyncBlocked(false);
           state.confirm(result.results);
           applyWallet(client, { coins: result.wallet.coins, emeralds: result.wallet.gems });
-          await Promise.all([
-            invalidateCampaignProgress(client),
-            client.invalidateQueries({ queryKey: walletKeys.all, exact: true }),
-          ]);
+          await invalidateCampaignProgress(client);
           return;
         }
         if (current !== undefined) state.advanceTo(current);

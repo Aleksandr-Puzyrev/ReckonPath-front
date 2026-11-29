@@ -19,7 +19,7 @@ const TutorialWinSheet = ({ isOpen, stars, onNext, onExit }: ITutorialWinSheet) 
   const { t } = useTranslation();
 
   return (
-    <Sheet isOpen={isOpen} onDismiss={onExit} isDismissible={false}>
+    <Sheet isOpen={isOpen} onDismiss={onExit} isDismissible={false} isFullWindow>
       <View style={styles.stars}>
         <StarRating
           stars={stars}

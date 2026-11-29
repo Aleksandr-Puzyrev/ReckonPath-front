@@ -51,13 +51,13 @@ describe("MaintenanceScreen", () => {
     expect(await screen.findByText("Обновляем сервер арены.")).toBeOnTheScreen();
   });
 
-  test("lets the player go offline", async () => {
+  test("hides offline play while offline campaign is disabled", async () => {
     serveMaintenanceError({ until });
     await renderScreen();
 
-    await fireEvent.press(await screen.findByRole("button", { name: "Играть офлайн" }));
+    await screen.findByText("Завершим примерно в 15:30");
 
-    expect(useSystemNoticeStore.getState().isMaintenanceDismissed).toBe(true);
+    expect(screen.queryByRole("button", { name: "Играть офлайн" })).toBeNull();
   });
 
   test("checks again and says when the works are still going on", async () => {

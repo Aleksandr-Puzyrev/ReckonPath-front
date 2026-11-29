@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { adKeys, useAdLimitsQuery, watchRewardedAd } from "@entities/ad";
 import type { AdMessageKey } from "@entities/ad";
-import { applyWallet, walletKeys } from "@entities/wallet";
+import { applyWallet, refreshWallet } from "@entities/wallet";
 import { errorMessageKey, isApiError, useIsOnline } from "@shared/api";
 
 const LATE_RECHECK_MS = 60_000;
@@ -27,7 +27,7 @@ export const useEarnForAd = (onMessage: (messageKey: AdMessageKey) => void) => {
         onMessage("ads.rewardLater");
         // A late SSV still credits on the server; one more look a minute later picks it up (поздний SSV всё равно начислит на сервере; ещё один взгляд через минуту его подхватит).
         setTimeout(() => {
-          void queryClient.invalidateQueries({ queryKey: walletKeys.all });
+          void refreshWallet(queryClient);
           void refreshCounters();
         }, LATE_RECHECK_MS);
         return;

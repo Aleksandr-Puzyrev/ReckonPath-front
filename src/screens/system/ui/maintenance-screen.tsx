@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { ActivityIndicator } from "react-native";
 import { useUnistyles } from "react-native-unistyles";
 
+import { IS_OFFLINE_CAMPAIGN_ENABLED } from "@shared/config";
 import { Button } from "@shared/ui/button";
 import { Toast } from "@shared/ui/toast";
 
@@ -24,12 +25,14 @@ const MaintenanceScreen = () => {
         title={t("system.maintenance.title")}
         body={screen.body}
       >
-        <Button
-          label={t("system.maintenance.cta")}
-          onPress={screen.handlePlayOffline}
-          variant="primary"
-          size="l"
-        />
+        {IS_OFFLINE_CAMPAIGN_ENABLED ? (
+          <Button
+            label={t("system.maintenance.cta")}
+            onPress={screen.handlePlayOffline}
+            variant="primary"
+            size="l"
+          />
+        ) : null}
         <Button
           label={t(screen.isChecking ? "system.maintenance.checking" : "system.maintenance.retry")}
           onPress={screen.handleCheck}

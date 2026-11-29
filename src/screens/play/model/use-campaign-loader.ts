@@ -4,6 +4,7 @@ import { uuidv7 } from "uuidv7";
 
 import {
   campaignGameKey,
+  invalidateCampaignProgress,
   playCampaignLevelMutationOptions,
   useCampaignGameQuery,
   useCampaignLevelQuery,
@@ -11,6 +12,7 @@ import {
 } from "@entities/level";
 import type { CampaignGame, CampaignLevelDetail, CampaignOverview } from "@entities/level";
 import { TUTORIAL_KEYS } from "@entities/rules";
+import { refreshWallet } from "@entities/wallet";
 import { useSeenGuides } from "@features/mark-guides-seen";
 import { errorMessageKey, isApiError } from "@shared/api";
 import type { ErrorMessageKey } from "@shared/api";
@@ -40,7 +42,13 @@ export const useCampaignLoader = (number: number) => {
   const play = useMutation({
     ...playCampaignLevelMutationOptions(),
     networkMode: "always",
-    onSuccess: (started) => queryClient.setQueryData(campaignGameKey(started.id), started),
+    onSuccess: (started) => {
+      queryClient.setQueryData(campaignGameKey(started.id), started);
+      if (started.status === "won") {
+        void invalidateCampaignProgress(queryClient);
+        void refreshWallet(queryClient);
+      }
+    },
   });
   const gameId = play.data?.id ?? null;
   const game = useCampaignGameQuery(gameId);
