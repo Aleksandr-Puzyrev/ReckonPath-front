@@ -1354,11 +1354,9 @@
   "oauth": {
     "confirm": "Confirm",
     "provider": {
-      "vkid": "VK ID",
       "yandex": "Yandex ID"
     },
     "signIn": {
-      "vkid": "Sign in with VK ID",
       "yandex": "Sign in with Yandex ID"
     },
     "link": "Link {{provider}}",

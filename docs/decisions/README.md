@@ -80,6 +80,9 @@ Agents record every answer to a clarifying question here (see the `clarify-task`
 | 0072 | [`0072-offline-campaign-disabled.md`](0072-offline-campaign-disabled.md) | Temporarily disable offline campaign while retaining its implementation and saved data. |
 | 0073 | [`0073-advertising-transition.md`](0073-advertising-transition.md) | Disable legacy advertising and agree on four server-verified rewarded placements. |
 | 0074 | [`0074-launch-achievements.md`](0074-launch-achievements.md) | Approve 18 launch achievements, XP rewards, and publication order. |
+| 0075 | [`0075-new-year-launch-content.md`](0075-new-year-launch-content.md) | Approve the New Year daily maps, showroom offers, and tournaments. |
+| 0076 | [`0076-backend-questions-round-2.md`](0076-backend-questions-round-2.md) | AppLovin MAX with Yandex Advertising Network, decorative badges sold as in the spec, 300 offline coins a day, no captcha at launch. |
+| 0077 | [`0077-remove-vk-id.md`](0077-remove-vk-id.md) | VK ID removed from the client; Yandex ID is the only OAuth provider; linked VK identities are hidden. |
 
 ## Template
 

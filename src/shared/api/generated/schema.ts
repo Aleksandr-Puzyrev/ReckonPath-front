@@ -2041,12 +2041,11 @@ export interface components {
       nextDayAt: string;
     };
     /** @enum {string} */
-    OAuthProvider: "vkid" | "yandex";
+    OAuthProvider: "yandex";
     OAuthCode: {
       code: string;
       codeVerifier: string;
       redirectUri?: string;
-      vkDeviceId?: string;
       state?: string;
     };
     OAuthPassword: {
@@ -6388,7 +6387,7 @@ export const errorCodeValues: ReadonlyArray<
 ];
 export const oAuthProviderValues: ReadonlyArray<
   FlattenedDeepRequired<components>["schemas"]["OAuthProvider"]
-> = ["vkid", "yandex"];
+> = ["yandex"];
 export const meLocaleValues: ReadonlyArray<
   FlattenedDeepRequired<components>["schemas"]["Me"]["locale"]
 > = ["ru", "en"];

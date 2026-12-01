@@ -43,7 +43,7 @@
 1. **Сборка:** `eas.json` (профили dev / preview / prod, ТЗ Часть 8 §12.1), `app.config.ts`, настоящий bundle id вместо `com.anonymous.ReckonPath` (0004 #12), OTA (`expo-updates`), CI.
 2. **Наблюдаемость:** Sentry (5 TODO в коде), аналитика (событий нет; TODO `tutorial_step`, `arena_onboarding_step`).
 3. **Реклама:** реальные SDK Yandex и AdMob, модуль `modules/yandex-ads`, выбор сети (TODO в `shared/ads/current-ads-provider.ts`), согласие UMP, «Настройки рекламы» в настройках.
-4. **Вход через VK ID и Яндекс ID** (0053 е): нужны client id и redirect URI в `.env`.
+4. **Вход через Яндекс ID** (0053 е; VK ID убран — 0077): нужны client id и redirect URI в `.env`.
 5. **Защита:** модуль `modules/app-integrity` — App Attest / Play Integrity (0014 #6, 0020 #7).
 6. **Звук и анимации:** звук и музыка (`expo-audio`, ассеты; ползунки в настройках сейчас ничего не меняют), Lottie / Rive — вкладка «Эффекты», анимированные аватары (0013, 0020 #4).
 7. **Ссылки и шаринг:** Universal Links / App Links и переход в стор (нужен домен, 0044 #9), ссылки на вызов, событие, товар; шаринг результата дейли картинкой.
@@ -104,7 +104,7 @@
 
 ### Итерация 4 — этап 6, по мере появления ключей
 
-Порядок по зависимостям: сборка (`eas.json`, `app.config.ts`, bundle id) → Sentry и аналитика → реклама (Yandex, AdMob, UMP) → VK ID и Яндекс ID → App Integrity → звук и анимации → ссылки и шаринг → Maestro E2E. Без сборки на EAS и bundle id остальные пункты на устройствах не проверить, поэтому она первая.
+Порядок по зависимостям: сборка (`eas.json`, `app.config.ts`, bundle id) → Sentry и аналитика → реклама (Yandex, AdMob, UMP) → Яндекс ID → App Integrity → звук и анимации → ссылки и шаринг → Maestro E2E. Без сборки на EAS и bundle id остальные пункты на устройствах не проверить, поэтому она первая.
 
 ### Параллельно — перенос с моков на бэкенд
 

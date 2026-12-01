@@ -17,17 +17,17 @@ jest.mock("expo-auth-session", () => ({
 describe("requestOAuthCode", () => {
   beforeEach(() => mockPrompt.mockReset());
 
-  test("returns the authorization code, verifier, and VK device identifier", async () => {
+  test("returns the authorization code, verifier, and state", async () => {
     mockPrompt.mockResolvedValue({
       type: "success",
-      params: { code: "provider-code", state: "request-state", device_id: "vk-device" },
+      params: { code: "provider-code", state: "request-state" },
     });
 
-    expect(await requestOAuthCode("vkid")).toMatchObject({
+    expect(await requestOAuthCode("yandex")).toEqual({
       code: "provider-code",
       codeVerifier: "verifier-from-request",
+      redirectUri: "reckonpath://oauth/yandex",
       state: "request-state",
-      vkDeviceId: "vk-device",
     });
   });
 
@@ -43,6 +43,6 @@ describe("requestOAuthCode", () => {
   test("does not exchange a code on cancellation", async () => {
     mockPrompt.mockResolvedValue({ type: "cancel" });
 
-    await expect(requestOAuthCode("vkid")).resolves.toBeNull();
+    await expect(requestOAuthCode("yandex")).resolves.toBeNull();
   });
 });

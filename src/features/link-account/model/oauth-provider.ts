@@ -7,15 +7,10 @@ import { HAS_BACKEND } from "@shared/config";
 type Provider = components["schemas"]["OAuthProvider"];
 type Code = components["schemas"]["OAuthCode"];
 
-export const OAUTH_PROVIDERS = ["vkid", "yandex"] as const;
+export const OAUTH_PROVIDERS = ["yandex"] as const;
 export type OAuthProvider = Provider;
 
 const settings = {
-  vkid: {
-    clientId: process.env.EXPO_PUBLIC_VKID_CLIENT_ID ?? "",
-    redirectUri: process.env.EXPO_PUBLIC_VKID_REDIRECT_URI ?? "reckonpath://oauth/vk",
-    authorizationEndpoint: "https://id.vk.com/authorize",
-  },
   yandex: {
     clientId: process.env.EXPO_PUBLIC_YANDEX_CLIENT_ID ?? "",
     redirectUri: process.env.EXPO_PUBLIC_YANDEX_REDIRECT_URI ?? "reckonpath://oauth/yandex",
@@ -53,8 +48,7 @@ export const requestOAuthCode = async (provider: Provider): Promise<Code | null>
     result.type !== "success" ||
     !result.params.code ||
     !request.codeVerifier ||
-    result.params.state !== request.state ||
-    (provider === "vkid" && !result.params.device_id)
+    result.params.state !== request.state
   ) {
     throw new ApiError(401, "oauth_rejected");
   }
@@ -63,6 +57,5 @@ export const requestOAuthCode = async (provider: Provider): Promise<Code | null>
     codeVerifier: request.codeVerifier,
     redirectUri,
     state: result.params.state,
-    ...(provider === "vkid" ? { vkDeviceId: result.params.device_id } : {}),
   };
 };

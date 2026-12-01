@@ -6,8 +6,8 @@ Date: 2026-10-30. Asked by: clarify-task (plan level) after task 4 (0052). Answe
 | --- | --- | --- | --- |
 | 1 | Screens with no design (password change, e-mail change, password recovery, devices, consents) | Built from existing parts (form header of 1.3/1.4, fields, buttons, settings rows of 25.x) inside the settings «Аккаунт» group; texts are approved at the start of each task. | 0046 #4 |
 | 2 | Libraries | `expo-auth-session` and `expo-crypto` approved for VK ID and Yandex ID (OAuth with PKCE). Captcha is postponed until the backend turns it on (`react-native-webview` would be needed). | rule 06, 0046 #5 |
-| 3 | VK ID and Yandex ID keys | Client ids and redirect URIs go to the environment (`.env`), filled in by the developer later; redirect scheme `reckonpath://oauth/vk`, `reckonpath://oauth/yandex`. | 0044 |
-| 4 | Yandex button | «Войти с Яндекс ID» under the VK ID button of 1.3/1.4, the same style. | design 1.3, 1.4 |
+| 3 | VK ID and Yandex ID keys | Client ids and redirect URIs go to the environment (`.env`), filled in by the developer later; redirect scheme `reckonpath://oauth/vk`, `reckonpath://oauth/yandex`. **VK ID superseded by 0077.** | 0044 |
+| 4 | Yandex button | «Войти с Яндекс ID» under the VK ID button of 1.3/1.4, the same style. **Superseded by 0077: Yandex ID is the only provider button.** | design 1.3, 1.4 |
 | 5 | Order | a) password recovery; b) password and e-mail change; c) devices and «sign out everywhere»; d) consents (re-accept on a new version, marketing switch); e) documents; f) VK ID and Yandex ID (sign-in, sign-up, link, unlink). | — |
 | 6 | Push tokens | Not in this block; they come with the push task of stage 5. | 0048 #5 |
 | 7 | Documents | Opened in the in-app browser (`expo-web-browser`), no in-app PDF viewer. | — |

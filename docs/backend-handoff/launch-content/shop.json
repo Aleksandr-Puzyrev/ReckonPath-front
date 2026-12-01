@@ -1,0 +1,1392 @@
+[
+  {
+    "key": "sandstone",
+    "tab": "boards",
+    "kind": "board",
+    "title_ru": "Песчаник",
+    "title_en": "Sandstone",
+    "desc_ru": "Тёплое поле цвета песчаных уступов.",
+    "desc_en": "A warm board in the tones of sandstone cliffs.",
+    "price": 350,
+    "currency": "coins",
+    "rarity": "common",
+    "published": false,
+    "position": 10,
+    "render": "colors",
+    "style": {
+      "bg": [
+        "#85694D",
+        "#584A3F"
+      ],
+      "cell": [
+        "#B68B5D"
+      ],
+      "open": [
+        "#EBDBCA"
+      ],
+      "number": [
+        "#111A26"
+      ]
+    },
+    "dark_style": {
+      "bg": [
+        "#323032",
+        "#1E222C"
+      ],
+      "cell": [
+        "#6A5644"
+      ],
+      "open": [
+        "#463E39"
+      ],
+      "number": [
+        "#F4FAFF"
+      ]
+    }
+  },
+  {
+    "key": "sea-glass",
+    "tab": "boards",
+    "kind": "board",
+    "title_ru": "Морское стекло",
+    "title_en": "Sea Glass",
+    "desc_ru": "Аквамариновые клетки с матовой подложкой.",
+    "desc_en": "Aquamarine tiles with a matte backdrop.",
+    "price": 500,
+    "currency": "coins",
+    "rarity": "common",
+    "published": false,
+    "position": 20,
+    "render": "colors",
+    "style": {
+      "bg": [
+        "#2D7575",
+        "#225157"
+      ],
+      "cell": [
+        "#399C95"
+      ],
+      "open": [
+        "#BDE1DE"
+      ],
+      "number": [
+        "#111A26"
+      ]
+    },
+    "dark_style": {
+      "bg": [
+        "#19333E",
+        "#142331"
+      ],
+      "cell": [
+        "#266063"
+      ],
+      "open": [
+        "#1E434B"
+      ],
+      "number": [
+        "#F4FAFF"
+      ]
+    }
+  },
+  {
+    "key": "topographic-map",
+    "tab": "boards",
+    "kind": "board",
+    "title_ru": "Топографическая карта",
+    "title_en": "Topographic Map",
+    "desc_ru": "Оливковое поле в цветах походной карты.",
+    "desc_en": "An olive board in the colors of a hiking map.",
+    "price": 700,
+    "currency": "coins",
+    "rarity": "rare",
+    "published": false,
+    "position": 30,
+    "render": "colors",
+    "style": {
+      "bg": [
+        "#536944",
+        "#394A39"
+      ],
+      "cell": [
+        "#6F8A50"
+      ],
+      "open": [
+        "#D1DBC5"
+      ],
+      "number": [
+        "#111A26"
+      ]
+    },
+    "dark_style": {
+      "bg": [
+        "#243030",
+        "#18222B"
+      ],
+      "cell": [
+        "#44563E"
+      ],
+      "open": [
+        "#2F3D34"
+      ],
+      "number": [
+        "#F4FAFF"
+      ]
+    }
+  },
+  {
+    "key": "terracotta",
+    "tab": "boards",
+    "kind": "board",
+    "title_ru": "Терракота",
+    "title_en": "Terracotta",
+    "desc_ru": "Глиняные оттенки с тёплыми открытыми клетками.",
+    "desc_en": "Clay tones with warm revealed tiles.",
+    "price": 850,
+    "currency": "coins",
+    "rarity": "rare",
+    "published": false,
+    "position": 40,
+    "render": "colors",
+    "style": {
+      "bg": [
+        "#7F4F47",
+        "#543A3B"
+      ],
+      "cell": [
+        "#AD6554"
+      ],
+      "open": [
+        "#E8CDC6"
+      ],
+      "number": [
+        "#111A26"
+      ]
+    },
+    "dark_style": {
+      "bg": [
+        "#302830",
+        "#1E1F2B"
+      ],
+      "cell": [
+        "#664240"
+      ],
+      "open": [
+        "#433136"
+      ],
+      "number": [
+        "#F4FAFF"
+      ]
+    }
+  },
+  {
+    "key": "twilight-reef",
+    "tab": "boards",
+    "kind": "board",
+    "title_ru": "Сумеречный риф",
+    "title_en": "Twilight Reef",
+    "desc_ru": "Фиолетовое поле, вдохновлённое рифом на закате.",
+    "desc_en": "A violet board inspired by a reef at dusk.",
+    "price": 120,
+    "currency": "gems",
+    "rarity": "epic",
+    "published": false,
+    "position": 50,
+    "render": "colors",
+    "style": {
+      "bg": [
+        "#49407E",
+        "#33315D"
+      ],
+      "cell": [
+        "#6151A2"
+      ],
+      "open": [
+        "#CCC6E3"
+      ],
+      "number": [
+        "#111A26"
+      ]
+    },
+    "dark_style": {
+      "bg": [
+        "#212440",
+        "#171D32"
+      ],
+      "cell": [
+        "#3C376A"
+      ],
+      "open": [
+        "#2A2B4F"
+      ],
+      "number": [
+        "#F4FAFF"
+      ]
+    }
+  },
+  {
+    "key": "obsidian-horizon",
+    "tab": "boards",
+    "kind": "board",
+    "title_ru": "Обсидиановый горизонт",
+    "title_en": "Obsidian Horizon",
+    "desc_ru": "Графитовое поле с холодным стальным оттенком.",
+    "desc_en": "A graphite board with a cool steel tint.",
+    "price": 200,
+    "currency": "gems",
+    "rarity": "legendary",
+    "published": false,
+    "position": 60,
+    "render": "colors",
+    "style": {
+      "bg": [
+        "#384960",
+        "#28364A"
+      ],
+      "cell": [
+        "#485E77"
+      ],
+      "open": [
+        "#C2CAD3"
+      ],
+      "number": [
+        "#111A26"
+      ]
+    },
+    "dark_style": {
+      "bg": [
+        "#1C2638",
+        "#151E2E"
+      ],
+      "cell": [
+        "#2E3E52"
+      ],
+      "open": [
+        "#222F41"
+      ],
+      "number": [
+        "#F4FAFF"
+      ]
+    }
+  },
+  {
+    "key": "copper-grille",
+    "tab": "elements",
+    "kind": "fence",
+    "title_ru": "Медная решётка",
+    "title_en": "Copper Grille",
+    "desc_ru": "Медная планка с тёплым бликом по краю.",
+    "desc_en": "A copper rail with a warm gleam.",
+    "price": 180,
+    "currency": "coins",
+    "rarity": "common",
+    "published": false,
+    "position": 70,
+    "render": "colors",
+    "style": {
+      "bar": [
+        "#AF6741"
+      ],
+      "glow": [
+        "#CEA28B"
+      ]
+    },
+    "dark_style": {
+      "bar": [
+        "#B97B5A"
+      ],
+      "glow": [
+        "#CEA28B"
+      ]
+    }
+  },
+  {
+    "key": "turquoise-flow",
+    "tab": "elements",
+    "kind": "stream",
+    "title_ru": "Бирюзовый поток",
+    "title_en": "Turquoise Flow",
+    "desc_ru": "Бирюзовая вода со светлыми бликами.",
+    "desc_en": "Turquoise water with pale highlights.",
+    "price": 240,
+    "currency": "coins",
+    "rarity": "common",
+    "published": false,
+    "position": 80,
+    "render": "colors",
+    "style": {
+      "water": [
+        "#11909D"
+      ],
+      "shine": [
+        "#6DBBC3"
+      ]
+    },
+    "dark_style": {
+      "water": [
+        "#309FAA"
+      ],
+      "shine": [
+        "#6DBBC3"
+      ]
+    }
+  },
+  {
+    "key": "wooden-deck",
+    "tab": "elements",
+    "kind": "bridge",
+    "title_ru": "Деревянный настил",
+    "title_en": "Wooden Deck",
+    "desc_ru": "Деревянный настил с охристыми перилами.",
+    "desc_en": "A timber crossing with ochre rails.",
+    "price": 240,
+    "currency": "coins",
+    "rarity": "common",
+    "published": false,
+    "position": 90,
+    "render": "colors",
+    "style": {
+      "wood": [
+        "#9D6844"
+      ],
+      "rail": [
+        "#C3A38C"
+      ]
+    },
+    "dark_style": {
+      "wood": [
+        "#AA7C5D"
+      ],
+      "rail": [
+        "#C3A38C"
+      ]
+    }
+  },
+  {
+    "key": "basalt",
+    "tab": "elements",
+    "kind": "rock",
+    "title_ru": "Базальт",
+    "title_en": "Basalt",
+    "desc_ru": "Скала цвета тёмной вулканической породы.",
+    "desc_en": "A rock in dark volcanic tones.",
+    "price": 220,
+    "currency": "coins",
+    "rarity": "common",
+    "published": false,
+    "position": 100,
+    "render": "colors",
+    "style": {
+      "cell": [
+        "#555C65"
+      ]
+    },
+    "dark_style": {
+      "cell": [
+        "#6C727A"
+      ]
+    }
+  },
+  {
+    "key": "amber-tile",
+    "tab": "elements",
+    "kind": "heavy",
+    "title_ru": "Янтарная плитка",
+    "title_en": "Amber Tile",
+    "desc_ru": "Янтарное оформление клетки с двойной стоимостью.",
+    "desc_en": "An amber finish for the double-cost tile.",
+    "price": 280,
+    "currency": "coins",
+    "rarity": "rare",
+    "published": false,
+    "position": 110,
+    "render": "colors",
+    "style": {
+      "cell": [
+        "#BA7F25"
+      ]
+    },
+    "dark_style": {
+      "cell": [
+        "#C49042"
+      ]
+    }
+  },
+  {
+    "key": "red-flash",
+    "tab": "elements",
+    "kind": "bomb",
+    "title_ru": "Красная вспышка",
+    "title_en": "Red Flash",
+    "desc_ru": "Красный корпус и светлый отблеск открытой бомбы.",
+    "desc_en": "A red shell and bright glow for a revealed bomb.",
+    "price": 300,
+    "currency": "coins",
+    "rarity": "rare",
+    "published": false,
+    "position": 120,
+    "render": "colors",
+    "style": {
+      "body": [
+        "#CA4B4C"
+      ],
+      "glow": [
+        "#DF9191"
+      ]
+    },
+    "dark_style": {
+      "body": [
+        "#D16363"
+      ],
+      "glow": [
+        "#DF9191"
+      ]
+    }
+  },
+  {
+    "key": "orange-float",
+    "tab": "elements",
+    "kind": "buoy",
+    "title_ru": "Оранжевый поплавок",
+    "title_en": "Orange Float",
+    "desc_ru": "Оранжевый буй с контрастным светлым краем.",
+    "desc_en": "An orange buoy with a bright rim.",
+    "price": 180,
+    "currency": "coins",
+    "rarity": "common",
+    "published": false,
+    "position": 130,
+    "render": "colors",
+    "style": {
+      "body": [
+        "#F38937"
+      ],
+      "glow": [
+        "#F8B785"
+      ]
+    },
+    "dark_style": {
+      "body": [
+        "#F59952"
+      ],
+      "glow": [
+        "#F8B785"
+      ]
+    }
+  },
+  {
+    "key": "brass-beacon",
+    "tab": "elements",
+    "kind": "beacon",
+    "title_ru": "Латунный маяк",
+    "title_en": "Brass Beacon",
+    "desc_ru": "Латунный маяк с золотистым свечением.",
+    "desc_en": "A brass beacon with a golden glow.",
+    "price": 300,
+    "currency": "coins",
+    "rarity": "rare",
+    "published": false,
+    "position": 140,
+    "render": "colors",
+    "style": {
+      "body": [
+        "#A88749"
+      ],
+      "glow": [
+        "#CAB68F"
+      ]
+    },
+    "dark_style": {
+      "body": [
+        "#B39761"
+      ],
+      "glow": [
+        "#CAB68F"
+      ]
+    }
+  },
+  {
+    "key": "compass-mark",
+    "tab": "elements",
+    "kind": "marker",
+    "title_ru": "Компасная метка",
+    "title_en": "Compass Mark",
+    "desc_ru": "Зеленоватая метка для найденной цели.",
+    "desc_en": "A green-toned marker for a found target.",
+    "price": 350,
+    "currency": "coins",
+    "rarity": "rare",
+    "published": false,
+    "position": 150,
+    "render": "colors",
+    "style": {
+      "body": [
+        "#478B7B"
+      ],
+      "glow": [
+        "#8EB8AE"
+      ]
+    },
+    "dark_style": {
+      "body": [
+        "#5F9B8C"
+      ],
+      "glow": [
+        "#8EB8AE"
+      ]
+    }
+  },
+  {
+    "key": "trail-scout",
+    "tab": "profile",
+    "kind": "avatar",
+    "title_ru": "Следопыт",
+    "title_en": "Trail Scout",
+    "desc_ru": "Портрет следопыта в походном капюшоне.",
+    "desc_en": "A trail scout in an expedition hood.",
+    "price": 250,
+    "currency": "coins",
+    "rarity": "common",
+    "published": false,
+    "position": 160,
+    "render": "textures",
+    "files": {
+      "avatar": "assets/trail-scout.png"
+    },
+    "preview": "assets/trail-scout.png"
+  },
+  {
+    "key": "polar-owl",
+    "tab": "profile",
+    "kind": "avatar",
+    "title_ru": "Полярная сова",
+    "title_en": "Snowy Owl",
+    "desc_ru": "Белая сова с янтарными глазами.",
+    "desc_en": "A snowy owl with amber eyes.",
+    "price": 90,
+    "currency": "gems",
+    "rarity": "rare",
+    "published": false,
+    "position": 170,
+    "render": "textures",
+    "files": {
+      "avatar": "assets/polar-owl.png"
+    },
+    "preview": "assets/polar-owl.png"
+  },
+  {
+    "key": "copper-outline",
+    "tab": "profile",
+    "kind": "frame",
+    "title_ru": "Медный контур",
+    "title_en": "Copper Outline",
+    "desc_ru": "Круглая медная рамка с тёплыми акцентами.",
+    "desc_en": "A round copper frame with warm accents.",
+    "price": 400,
+    "currency": "coins",
+    "rarity": "common",
+    "published": false,
+    "position": 180,
+    "render": "textures",
+    "files": {
+      "frame": "assets/copper-outline.png"
+    },
+    "preview": "assets/copper-outline.png"
+  },
+  {
+    "key": "chrome",
+    "tab": "profile",
+    "kind": "frame",
+    "title_ru": "Хром",
+    "title_en": "Chrome",
+    "desc_ru": "Стальная рамка с серебристыми гранями.",
+    "desc_en": "A steel frame with silver facets.",
+    "price": 110,
+    "currency": "gems",
+    "rarity": "epic",
+    "published": false,
+    "position": 190,
+    "render": "textures",
+    "files": {
+      "frame": "assets/chrome.png"
+    },
+    "preview": "assets/chrome.png"
+  },
+  {
+    "key": "cartographer",
+    "tab": "profile",
+    "kind": "title",
+    "title_ru": "Картограф",
+    "title_en": "Cartographer",
+    "desc_ru": "Титул для тех, кто читает карту с первого взгляда.",
+    "desc_en": "A title for players who read a map at a glance.",
+    "price": 500,
+    "currency": "coins",
+    "rarity": "rare",
+    "published": false,
+    "position": 200,
+    "render": "colors",
+    "style": {
+      "bg": [
+        "#304E45"
+      ],
+      "text": [
+        "#F8FAFC"
+      ]
+    },
+    "dark_style": {
+      "bg": [
+        "#29423E"
+      ],
+      "text": [
+        "#F8FAFC"
+      ]
+    }
+  },
+  {
+    "key": "signal-hunter",
+    "tab": "profile",
+    "kind": "title",
+    "title_ru": "Ловец сигналов",
+    "title_en": "Signal Hunter",
+    "desc_ru": "Титул искателя самых дальних сигналов.",
+    "desc_en": "A title for seekers of the most distant signals.",
+    "price": 140,
+    "currency": "gems",
+    "rarity": "epic",
+    "published": false,
+    "position": 210,
+    "render": "colors",
+    "style": {
+      "bg": [
+        "#463C66"
+      ],
+      "text": [
+        "#F8FAFC"
+      ]
+    },
+    "dark_style": {
+      "bg": [
+        "#3B3458"
+      ],
+      "text": [
+        "#F8FAFC"
+      ]
+    }
+  },
+  {
+    "key": "water-ripples",
+    "tab": "effects",
+    "kind": "tap",
+    "title_ru": "Круги на воде",
+    "title_en": "Water Ripples",
+    "desc_ru": "От касания расходятся голубые круги.",
+    "desc_en": "Blue rings spread from the point of contact.",
+    "price": 350,
+    "currency": "coins",
+    "rarity": "common",
+    "published": false,
+    "position": 220,
+    "render": "lottie",
+    "files": {
+      "animation": "assets/water-ripples.lottie.json"
+    },
+    "loop": false
+  },
+  {
+    "key": "electric-pulse",
+    "tab": "effects",
+    "kind": "tap",
+    "title_ru": "Электроимпульс",
+    "title_en": "Electric Pulse",
+    "desc_ru": "Вокруг касания вспыхивают фиолетовые искры.",
+    "desc_en": "Violet sparks flash around the tap.",
+    "price": 90,
+    "currency": "gems",
+    "rarity": "rare",
+    "published": false,
+    "position": 230,
+    "render": "lottie",
+    "files": {
+      "animation": "assets/electric-pulse.lottie.json"
+    },
+    "loop": false
+  },
+  {
+    "key": "compass-ray",
+    "tab": "effects",
+    "kind": "reveal",
+    "title_ru": "Луч компаса",
+    "title_en": "Compass Ray",
+    "desc_ru": "Бирюзовые искры отмечают найденную цель.",
+    "desc_en": "Turquoise sparks mark a found target.",
+    "price": 500,
+    "currency": "coins",
+    "rarity": "rare",
+    "published": false,
+    "position": 240,
+    "render": "lottie",
+    "files": {
+      "animation": "assets/compass-ray.lottie.json"
+    },
+    "loop": false
+  },
+  {
+    "key": "prism",
+    "tab": "effects",
+    "kind": "reveal",
+    "title_ru": "Призма",
+    "title_en": "Prism",
+    "desc_ru": "Розовые грани расходятся от найденного сигнала.",
+    "desc_en": "Pink facets scatter from the revealed signal.",
+    "price": 130,
+    "currency": "gems",
+    "rarity": "epic",
+    "published": false,
+    "position": 250,
+    "render": "lottie",
+    "files": {
+      "animation": "assets/prism.lottie.json"
+    },
+    "loop": false
+  },
+  {
+    "key": "golden-sparks",
+    "tab": "effects",
+    "kind": "win",
+    "title_ru": "Золотые искры",
+    "title_en": "Golden Sparks",
+    "desc_ru": "Победу отмечает россыпь золотых искр.",
+    "desc_en": "Golden sparks scatter across the victory screen.",
+    "price": 700,
+    "currency": "coins",
+    "rarity": "rare",
+    "published": false,
+    "position": 260,
+    "render": "lottie",
+    "files": {
+      "animation": "assets/golden-sparks.lottie.json"
+    },
+    "loop": false
+  },
+  {
+    "key": "meteor-trail",
+    "tab": "effects",
+    "kind": "win",
+    "title_ru": "Метеорный след",
+    "title_en": "Meteor Trail",
+    "desc_ru": "После победы вспыхивает тёплый метеорный след.",
+    "desc_en": "A warm meteor burst marks the victory.",
+    "price": 180,
+    "currency": "gems",
+    "rarity": "legendary",
+    "published": false,
+    "position": 270,
+    "render": "lottie",
+    "files": {
+      "animation": "assets/meteor-trail.lottie.json"
+    },
+    "loop": false
+  },
+  {
+    "key": "frosted-glass",
+    "tab": "holiday",
+    "kind": "board",
+    "title_ru": "Морозное стекло",
+    "title_en": "Frosted Glass",
+    "desc_ru": "Голубое поле с оттенками зимнего стекла.",
+    "desc_en": "A blue board in the colors of frosted glass.",
+    "price": 70,
+    "currency": "gems",
+    "rarity": "rare",
+    "published": false,
+    "position": 280,
+    "starts_at": "2026-12-18T00:00:00Z",
+    "ends_at": "2027-01-11T00:00:00Z",
+    "render": "colors",
+    "style": {
+      "bg": [
+        "#507892",
+        "#375369"
+      ],
+      "cell": [
+        "#6AA0BF"
+      ],
+      "open": [
+        "#CFE3EE"
+      ],
+      "number": [
+        "#111A26"
+      ]
+    },
+    "dark_style": {
+      "bg": [
+        "#233446",
+        "#182434"
+      ],
+      "cell": [
+        "#41627A"
+      ],
+      "open": [
+        "#2D4459"
+      ],
+      "number": [
+        "#F4FAFF"
+      ]
+    }
+  },
+  {
+    "key": "tree-market",
+    "tab": "holiday",
+    "kind": "board",
+    "title_ru": "Ёлочный базар",
+    "title_en": "Fir Market",
+    "desc_ru": "Хвойная палитра с тёплыми светлыми клетками.",
+    "desc_en": "A fir-green palette with warmly lit tiles.",
+    "price": 100,
+    "currency": "gems",
+    "rarity": "epic",
+    "published": false,
+    "position": 290,
+    "starts_at": "2026-12-18T00:00:00Z",
+    "ends_at": "2027-01-11T00:00:00Z",
+    "render": "colors",
+    "style": {
+      "bg": [
+        "#31604B",
+        "#24443D"
+      ],
+      "cell": [
+        "#3F7E5A"
+      ],
+      "open": [
+        "#BFD6C8"
+      ],
+      "number": [
+        "#111A26"
+      ]
+    },
+    "dark_style": {
+      "bg": [
+        "#1A2D31",
+        "#14212B"
+      ],
+      "cell": [
+        "#2A5042"
+      ],
+      "open": [
+        "#1F3938"
+      ],
+      "number": [
+        "#F4FAFF"
+      ]
+    }
+  },
+  {
+    "key": "midnight-square",
+    "tab": "holiday",
+    "kind": "board",
+    "title_ru": "Полуночная площадь",
+    "title_en": "Midnight Square",
+    "desc_ru": "Синее поле в оттенках площади перед полуночью.",
+    "desc_en": "A blue board in the colors of a square before midnight.",
+    "price": 150,
+    "currency": "gems",
+    "rarity": "legendary",
+    "published": false,
+    "position": 300,
+    "starts_at": "2026-12-18T00:00:00Z",
+    "ends_at": "2027-01-11T00:00:00Z",
+    "render": "colors",
+    "style": {
+      "bg": [
+        "#34457D",
+        "#26345C"
+      ],
+      "cell": [
+        "#4357A0"
+      ],
+      "open": [
+        "#C0C8E2"
+      ],
+      "number": [
+        "#111A26"
+      ]
+    },
+    "dark_style": {
+      "bg": [
+        "#1A2540",
+        "#141E32"
+      ],
+      "cell": [
+        "#2C3A69"
+      ],
+      "open": [
+        "#202D4F"
+      ],
+      "number": [
+        "#F4FAFF"
+      ]
+    }
+  },
+  {
+    "key": "ice-rail",
+    "tab": "holiday",
+    "kind": "fence",
+    "title_ru": "Ледяные перила",
+    "title_en": "Ice Rail",
+    "desc_ru": "Светлая планка с холодным ледяным бликом.",
+    "desc_en": "A pale rail with an icy shine.",
+    "price": 25,
+    "currency": "gems",
+    "rarity": "rare",
+    "published": false,
+    "position": 310,
+    "starts_at": "2026-12-18T00:00:00Z",
+    "ends_at": "2027-01-11T00:00:00Z",
+    "render": "colors",
+    "style": {
+      "bar": [
+        "#8CD0E5"
+      ],
+      "glow": [
+        "#B9E2EF"
+      ]
+    },
+    "dark_style": {
+      "bar": [
+        "#9CD6E8"
+      ],
+      "glow": [
+        "#B9E2EF"
+      ]
+    }
+  },
+  {
+    "key": "thaw-water",
+    "tab": "holiday",
+    "kind": "stream",
+    "title_ru": "Талая вода",
+    "title_en": "Thaw Water",
+    "desc_ru": "Голубая вода с бликами тающего льда.",
+    "desc_en": "Blue water with the sheen of melting ice.",
+    "price": 30,
+    "currency": "gems",
+    "rarity": "rare",
+    "published": false,
+    "position": 320,
+    "starts_at": "2026-12-18T00:00:00Z",
+    "ends_at": "2027-01-11T00:00:00Z",
+    "render": "colors",
+    "style": {
+      "water": [
+        "#58C0DC"
+      ],
+      "shine": [
+        "#99D9E9"
+      ]
+    },
+    "dark_style": {
+      "water": [
+        "#6EC9E0"
+      ],
+      "shine": [
+        "#99D9E9"
+      ]
+    }
+  },
+  {
+    "key": "gingerbread-bridge",
+    "tab": "holiday",
+    "kind": "bridge",
+    "title_ru": "Пряничный мост",
+    "title_en": "Gingerbread Bridge",
+    "desc_ru": "Пряничные доски и светлые перила.",
+    "desc_en": "Gingerbread-toned planks with pale rails.",
+    "price": 40,
+    "currency": "gems",
+    "rarity": "rare",
+    "published": false,
+    "position": 330,
+    "starts_at": "2026-12-18T00:00:00Z",
+    "ends_at": "2027-01-11T00:00:00Z",
+    "render": "colors",
+    "style": {
+      "wood": [
+        "#B77245"
+      ],
+      "rail": [
+        "#D3A98D"
+      ]
+    },
+    "dark_style": {
+      "wood": [
+        "#C1855E"
+      ],
+      "rail": [
+        "#D3A98D"
+      ]
+    }
+  },
+  {
+    "key": "snowdrift",
+    "tab": "holiday",
+    "kind": "rock",
+    "title_ru": "Сугроб",
+    "title_en": "Snowdrift",
+    "desc_ru": "Холодный снежный оттенок для непроходимой клетки.",
+    "desc_en": "A cool snowy finish for an impassable tile.",
+    "price": 30,
+    "currency": "gems",
+    "rarity": "rare",
+    "published": false,
+    "position": 340,
+    "starts_at": "2026-12-18T00:00:00Z",
+    "ends_at": "2027-01-11T00:00:00Z",
+    "render": "colors",
+    "style": {
+      "cell": [
+        "#B5CAE0"
+      ]
+    },
+    "dark_style": {
+      "cell": [
+        "#BED1E4"
+      ]
+    }
+  },
+  {
+    "key": "gift-tile",
+    "tab": "holiday",
+    "kind": "heavy",
+    "title_ru": "Подарочная плитка",
+    "title_en": "Gift Tile",
+    "desc_ru": "Красная праздничная клетка ×2.",
+    "desc_en": "A red festive finish for the ×2 tile.",
+    "price": 45,
+    "currency": "gems",
+    "rarity": "epic",
+    "published": false,
+    "position": 350,
+    "starts_at": "2026-12-18T00:00:00Z",
+    "ends_at": "2027-01-11T00:00:00Z",
+    "render": "colors",
+    "style": {
+      "cell": [
+        "#BF465B"
+      ]
+    },
+    "dark_style": {
+      "cell": [
+        "#C85E71"
+      ]
+    }
+  },
+  {
+    "key": "north-star",
+    "tab": "holiday",
+    "kind": "marker",
+    "title_ru": "Северная звезда",
+    "title_en": "North Star",
+    "desc_ru": "Золотистая метка найденного сигнала.",
+    "desc_en": "A gold-toned marker for a found signal.",
+    "price": 50,
+    "currency": "gems",
+    "rarity": "epic",
+    "published": false,
+    "position": 360,
+    "starts_at": "2026-12-18T00:00:00Z",
+    "ends_at": "2027-01-11T00:00:00Z",
+    "render": "colors",
+    "style": {
+      "body": [
+        "#E7B652"
+      ],
+      "glow": [
+        "#F1D395"
+      ]
+    },
+    "dark_style": {
+      "body": [
+        "#EBC069"
+      ],
+      "glow": [
+        "#F1D395"
+      ]
+    }
+  },
+  {
+    "key": "bullfinch",
+    "tab": "holiday",
+    "kind": "avatar",
+    "title_ru": "Снегирь",
+    "title_en": "Bullfinch",
+    "desc_ru": "Красногрудый снегирь на зимней ветке.",
+    "desc_en": "A red-breasted bullfinch on a winter branch.",
+    "price": 45,
+    "currency": "gems",
+    "rarity": "rare",
+    "published": false,
+    "position": 370,
+    "starts_at": "2026-12-18T00:00:00Z",
+    "ends_at": "2027-01-11T00:00:00Z",
+    "render": "textures",
+    "files": {
+      "avatar": "assets/bullfinch.png"
+    },
+    "preview": "assets/bullfinch.png"
+  },
+  {
+    "key": "fir-wreath",
+    "tab": "holiday",
+    "kind": "frame",
+    "title_ru": "Хвойный венок",
+    "title_en": "Fir Wreath",
+    "desc_ru": "Зелёный венок с ягодами вокруг аватара.",
+    "desc_en": "A green wreath with berries around the avatar.",
+    "price": 65,
+    "currency": "gems",
+    "rarity": "epic",
+    "published": false,
+    "position": 380,
+    "starts_at": "2026-12-18T00:00:00Z",
+    "ends_at": "2027-01-11T00:00:00Z",
+    "render": "textures",
+    "files": {
+      "frame": "assets/fir-wreath.png"
+    },
+    "preview": "assets/fir-wreath.png"
+  },
+  {
+    "key": "midnight-keeper",
+    "tab": "holiday",
+    "kind": "title",
+    "title_ru": "Хранитель полуночи",
+    "title_en": "Midnight Keeper",
+    "desc_ru": "Праздничный титул для встречи нового года.",
+    "desc_en": "A festive title for seeing in the new year.",
+    "price": 85,
+    "currency": "gems",
+    "rarity": "epic",
+    "published": false,
+    "position": 390,
+    "starts_at": "2026-12-18T00:00:00Z",
+    "ends_at": "2027-01-11T00:00:00Z",
+    "render": "colors",
+    "style": {
+      "bg": [
+        "#383C64"
+      ],
+      "text": [
+        "#F8FAFC"
+      ]
+    },
+    "dark_style": {
+      "bg": [
+        "#303457"
+      ],
+      "text": [
+        "#F8FAFC"
+      ]
+    }
+  },
+  {
+    "key": "snowflake",
+    "tab": "holiday",
+    "kind": "tap",
+    "title_ru": "Снежинка",
+    "title_en": "Snowflake",
+    "desc_ru": "От касания разлетаются маленькие снежинки.",
+    "desc_en": "Small snowflakes scatter from the tap.",
+    "price": 35,
+    "currency": "gems",
+    "rarity": "rare",
+    "published": false,
+    "position": 400,
+    "starts_at": "2026-12-18T00:00:00Z",
+    "ends_at": "2027-01-11T00:00:00Z",
+    "render": "lottie",
+    "files": {
+      "animation": "assets/snowflake.lottie.json"
+    },
+    "loop": false
+  },
+  {
+    "key": "sparkler",
+    "tab": "holiday",
+    "kind": "reveal",
+    "title_ru": "Бенгальский огонь",
+    "title_en": "Sparkler",
+    "desc_ru": "Вокруг найденной цели вспыхивают тёплые искры.",
+    "desc_en": "Warm sparks light up around the found target.",
+    "price": 65,
+    "currency": "gems",
+    "rarity": "epic",
+    "published": false,
+    "position": 410,
+    "starts_at": "2026-12-18T00:00:00Z",
+    "ends_at": "2027-01-11T00:00:00Z",
+    "render": "lottie",
+    "files": {
+      "animation": "assets/sparkler.lottie.json"
+    },
+    "loop": false
+  },
+  {
+    "key": "midnight-fireworks",
+    "tab": "holiday",
+    "kind": "win",
+    "title_ru": "Залп курантов",
+    "title_en": "Midnight Fireworks",
+    "desc_ru": "Праздничный салют отмечает победу.",
+    "desc_en": "A festive firework burst celebrates victory.",
+    "price": 95,
+    "currency": "gems",
+    "rarity": "legendary",
+    "published": false,
+    "position": 420,
+    "starts_at": "2026-12-18T00:00:00Z",
+    "ends_at": "2027-01-11T00:00:00Z",
+    "render": "lottie",
+    "files": {
+      "animation": "assets/midnight-fireworks.lottie.json"
+    },
+    "loop": false
+  },
+  {
+    "key": "polar-sky",
+    "tab": "exclusive",
+    "kind": "board",
+    "title_ru": "Полярное небо",
+    "title_en": "Polar Sky",
+    "desc_ru": "Морозное поле с бирюзовым градиентом полярного неба.",
+    "desc_en": "A frosty board with an aurora-blue gradient.",
+    "price": 240,
+    "currency": "gems",
+    "rarity": "legendary",
+    "published": false,
+    "position": 430,
+    "starts_at": "2026-12-18T00:00:00Z",
+    "ends_at": "2027-01-11T00:00:00Z",
+    "render": "colors",
+    "style": {
+      "bg": [
+        "#285967",
+        "#1F404F"
+      ],
+      "cell": [
+        "#327482"
+      ],
+      "open": [
+        "#BAD2D7"
+      ],
+      "number": [
+        "#111A26"
+      ]
+    },
+    "dark_style": {
+      "bg": [
+        "#172B3A",
+        "#13202F"
+      ],
+      "cell": [
+        "#224A58"
+      ],
+      "open": [
+        "#1B3645"
+      ],
+      "number": [
+        "#F4FAFF"
+      ]
+    }
+  },
+  {
+    "key": "crystal-crown",
+    "tab": "exclusive",
+    "kind": "frame",
+    "title_ru": "Хрустальная корона",
+    "title_en": "Crystal Crown",
+    "desc_ru": "Хрустальная рамка с короной над аватаром.",
+    "desc_en": "A crystal frame with a crown above the avatar.",
+    "price": 150,
+    "currency": "gems",
+    "rarity": "legendary",
+    "published": false,
+    "position": 440,
+    "starts_at": "2026-12-18T00:00:00Z",
+    "ends_at": "2027-01-11T00:00:00Z",
+    "render": "textures",
+    "files": {
+      "frame": "assets/crystal-crown.png"
+    },
+    "preview": "assets/crystal-crown.png"
+  },
+  {
+    "key": "northern-lights",
+    "tab": "exclusive",
+    "kind": "win",
+    "title_ru": "Северное сияние",
+    "title_en": "Northern Lights",
+    "desc_ru": "Зелёные полярные огни рассыпаются после победы.",
+    "desc_en": "Green aurora lights scatter after victory.",
+    "price": 200,
+    "currency": "gems",
+    "rarity": "legendary",
+    "published": false,
+    "position": 450,
+    "starts_at": "2026-12-18T00:00:00Z",
+    "ends_at": "2027-01-11T00:00:00Z",
+    "render": "lottie",
+    "files": {
+      "animation": "assets/northern-lights.lottie.json"
+    },
+    "loop": false
+  },
+  {
+    "key": "first-snow-bundle",
+    "tab": "bundles",
+    "kind": "bundle",
+    "title_ru": "Первый снег",
+    "title_en": "First Snow",
+    "desc_ru": "Ледяное поле, перила и снежинки при касании.",
+    "desc_en": "A frosted board, icy rails, and snowflake taps.",
+    "price": 100,
+    "full_price": 130,
+    "currency": "gems",
+    "rarity": "rare",
+    "part_keys": [
+      "frosted-glass",
+      "ice-rail",
+      "snowflake"
+    ],
+    "published": false,
+    "featured": false,
+    "position": 460,
+    "starts_at": "2026-12-18T00:00:00Z",
+    "ends_at": "2027-01-11T00:00:00Z"
+  },
+  {
+    "key": "midnight-bundle",
+    "tab": "bundles",
+    "kind": "bundle",
+    "title_ru": "Полночь",
+    "title_en": "Midnight",
+    "desc_ru": "Полуночное поле, звёздная метка, хвойная рамка и салют победы.",
+    "desc_en": "A midnight board, star marker, fir wreath, and victory fireworks.",
+    "price": 270,
+    "full_price": 360,
+    "currency": "gems",
+    "rarity": "legendary",
+    "part_keys": [
+      "midnight-square",
+      "north-star",
+      "midnight-fireworks",
+      "fir-wreath"
+    ],
+    "published": false,
+    "featured": true,
+    "position": 470,
+    "starts_at": "2026-12-18T00:00:00Z",
+    "ends_at": "2027-01-11T00:00:00Z"
+  }
+]

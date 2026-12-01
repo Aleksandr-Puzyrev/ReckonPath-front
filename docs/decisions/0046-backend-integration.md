@@ -8,7 +8,7 @@ Date: 2026-10-25. Asked by: `check-backend` audit of `../reckon-path-backend` @ 
 | 2 | Campaign architecture | Both offline and online play are required. Offline is not ready on the backend; the required backend work is listed in `docs/backend-discrepancies.md` «Offline campaign: what the backend must provide». | Part 8 §1.3, Part 1 §9.3, 0016, 0018 |
 | 3 | Source of truth for campaign content | Most likely `packages/content`; the developer confirms with the backend developer. | Part 6 §8.3 |
 | 4 | Screens the backend flows need but the design lacks (e.g. the registration email code) | They are added to the client. Each one goes through `clarify-task` (layout from the design system, texts approved by the developer). | 0019 |
-| 5 | Backend features no source describes: VK ID and Yandex ID sign-in and linking, versioned consents, captcha, device list with remote sign-out, PDF documents, daily cap on offline coins | All are part of the product and are added to the client. Each is its own task through `clarify-task`; a new SDK still needs library approval (rule 06). Supersedes the «VK ID not planned» point of 0025. | 0019 #21, 0025 |
+| 5 | Backend features no source describes: VK ID and Yandex ID sign-in and linking, versioned consents, captcha, device list with remote sign-out, PDF documents, daily cap on offline coins | All are part of the product and are added to the client. Each is its own task through `clarify-task`; a new SDK still needs library approval (rule 06). Supersedes the «VK ID not planned» point of 0025. **VK ID superseded by 0077.** | 0019 #21, 0025 |
 
 ## Consequences
 

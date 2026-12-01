@@ -1435,11 +1435,9 @@
   "oauth": {
     "confirm": "Подтвердить",
     "provider": {
-      "vkid": "VK ID",
       "yandex": "Яндекс ID"
     },
     "signIn": {
-      "vkid": "Войти с VK ID",
       "yandex": "Войти с Яндекс ID"
     },
     "link": "Привязать {{provider}}",

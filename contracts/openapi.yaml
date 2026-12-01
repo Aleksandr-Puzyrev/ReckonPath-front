@@ -2119,7 +2119,7 @@ components:
 
     OAuthProvider:
       type: string
-      enum: [vkid, yandex]
+      enum: [yandex]
 
     OAuthCode:
       type: object
@@ -2128,7 +2128,6 @@ components:
         code: { type: string }
         codeVerifier: { type: string }
         redirectUri: { type: string }
-        vkDeviceId: { type: string }
         state: { type: string }
 
     OAuthPassword:
