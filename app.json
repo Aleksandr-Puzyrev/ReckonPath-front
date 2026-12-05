@@ -10,7 +10,7 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/expo.icon",
-      "bundleIdentifier": "com.anonymous.ReckonPath",
+      "bundleIdentifier": "com.reckonpath.app",
       "infoPlist": {
         "CFBundleAllowMixedLocalizations": true
       }
@@ -23,7 +23,7 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.anonymous.ReckonPath"
+      "package": "com.reckonpath.app"
     },
     "plugins": [
       "expo-router",

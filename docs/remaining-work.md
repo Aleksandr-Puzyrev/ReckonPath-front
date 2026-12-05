@@ -40,7 +40,7 @@
 
 Нужны ключи, аккаунты, домен или ассеты.
 
-1. **Сборка:** `eas.json` (профили dev / preview / prod, ТЗ Часть 8 §12.1), `app.config.ts`, настоящий bundle id вместо `com.anonymous.ReckonPath` (0004 #12), OTA (`expo-updates`), CI.
+1. **Сборка:** `eas.json` (профили dev / preview / prod, ТЗ Часть 8 §12.1), `app.config.ts`, OTA (`expo-updates`), CI.
 2. **Наблюдаемость:** Sentry (5 TODO в коде), аналитика (событий нет; TODO `tutorial_step`, `arena_onboarding_step`).
 3. **Реклама:** реальные SDK Yandex и AdMob, модуль `modules/yandex-ads`, выбор сети (TODO в `shared/ads/current-ads-provider.ts`), согласие UMP, «Настройки рекламы» в настройках.
 4. **Вход через Яндекс ID** (0053 е; VK ID убран — 0077): нужны client id и redirect URI в `.env`.

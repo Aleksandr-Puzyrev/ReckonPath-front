@@ -90,8 +90,8 @@
   },
   "scripts": {
     "start": "expo start --dev-client",
-    "android": "expo run:android",
-    "ios": "expo run:ios",
+    "android": "APP_VARIANT=development expo run:android",
+    "ios": "APP_VARIANT=development expo run:ios",
     "lint": "expo lint .",
     "typecheck": "tsc --noEmit",
     "test": "jest --passWithNoTests --coverage",

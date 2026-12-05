@@ -13,7 +13,23 @@ const withIosFirebase = (config: ExportedConfig): ExportedConfig => {
   return { ...next, mods: { ...next.mods, android: android ?? {} } };
 };
 
-const configureApp = ({ config }: ConfigContext) => {
+const VARIANT_SUFFIXES: Record<string, string> = {
+  development: ".dev",
+  preview: ".preview",
+};
+
+const withVariantIdentifiers = (config: ConfigContext["config"]): ConfigContext["config"] => {
+  const suffix = VARIANT_SUFFIXES[process.env.APP_VARIANT ?? ""];
+  if (!suffix) return config;
+  return {
+    ...config,
+    ios: { ...config.ios, bundleIdentifier: `${config.ios?.bundleIdentifier}${suffix}` },
+    android: { ...config.android, package: `${config.android?.package}${suffix}` },
+  };
+};
+
+const configureApp = ({ config: baseConfig }: ConfigContext) => {
+  const config = withVariantIdentifiers(baseConfig);
   const androidGoogleServicesFile = process.env.RECKON_ANDROID_GOOGLE_SERVICES_FILE?.trim();
   const iosGoogleServicesFile = process.env.RECKON_IOS_GOOGLE_SERVICES_FILE?.trim();
   if (!androidGoogleServicesFile && !iosGoogleServicesFile) return config;
