@@ -12,7 +12,7 @@ import { Screen } from "@shared/ui/screen";
 import { Text } from "@shared/ui/text";
 import { Toast } from "@shared/ui/toast";
 import type { ToastMessage } from "@shared/ui/toast";
-import { AchievementList } from "@widgets/achievements";
+import { AchievementPreview } from "@widgets/achievements";
 import { BoardTryout } from "@widgets/board";
 import { CollectionGrid, SlotSheet } from "@widgets/collection";
 import { EarnSheet } from "@widgets/earn-sheet";
@@ -96,7 +96,9 @@ const ProfileScreen = () => {
             />
           </>
         )}
-        {!profile.isGuest && competitionAvailable && <AchievementList />}
+        {!profile.isGuest && competitionAvailable && (
+          <AchievementPreview onOpenAll={() => router.push("/profile/achievements")} />
+        )}
         <Button
           testID="profile-settings"
           label={t("settings.title")}

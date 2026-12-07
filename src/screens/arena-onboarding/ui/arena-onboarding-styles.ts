@@ -4,7 +4,7 @@ export const styles = StyleSheet.create((theme, rt) => ({
   screen: {
     justifyContent: "center",
     paddingTop: rt.insets.top,
-    paddingBottom: rt.insets.bottom,
+    paddingBottom: rt.insets.bottom + theme.space[7],
     paddingHorizontal: theme.space[5],
   },
   card: {

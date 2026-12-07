@@ -22,7 +22,7 @@ export const styles = StyleSheet.create((theme, runtime) => ({
     flexGrow: 1,
     gap: theme.space[4],
     paddingHorizontal: theme.space[4],
-    paddingBottom: runtime.insets.bottom + theme.space[6],
+    paddingBottom: runtime.insets.bottom + theme.space[7],
   },
   message: {
     textAlign: "center",

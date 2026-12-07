@@ -6,6 +6,7 @@ import { mockServer, mockUrl } from "@shared/test-utils/api-mock";
 import { createQueryWrapper } from "@shared/test-utils/query-wrapper";
 
 import AchievementList from "./achievement-list";
+import AchievementPreview from "./achievement-preview";
 
 jest.mock("@shared/config", () => ({
   ...jest.requireActual("@shared/config"),
@@ -16,6 +17,15 @@ jest.mock("@shared/config", () => ({
 describe("profile achievements", () => {
   beforeAll(() => i18n.changeLanguage("en"));
   afterEach(() => mockServer.reset());
+
+  test("opens the full list from the profile preview", async () => {
+    const openAll = jest.fn();
+    await render(<AchievementPreview onOpenAll={openAll} />, { wrapper: createQueryWrapper() });
+
+    await fireEvent.press(screen.getByRole("button", { name: "Achievements" }));
+
+    expect(openAll).toHaveBeenCalledTimes(1);
+  });
 
   test("shows progress and refreshes eligibility after claiming a reward", async () => {
     let claimed = false;

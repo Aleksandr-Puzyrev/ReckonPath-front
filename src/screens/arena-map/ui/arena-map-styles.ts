@@ -29,6 +29,7 @@ export const styles = StyleSheet.create((theme, runtime) => ({
     alignItems: "center",
     paddingLeft: theme.sizes.arena.coordinates,
   },
+  tutorialScreen: { paddingTop: runtime.insets.top },
   tutorialHeader: {
     alignItems: "center",
     gap: theme.space[1],
@@ -71,5 +72,6 @@ export const styles = StyleSheet.create((theme, runtime) => ({
     alignItems: "center",
     justifyContent: "center",
     padding: theme.space[5],
+    paddingBottom: runtime.insets.bottom + theme.space[7],
   },
 }));

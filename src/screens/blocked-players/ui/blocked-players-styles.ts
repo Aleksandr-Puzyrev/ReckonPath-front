@@ -21,7 +21,7 @@ export const styles = StyleSheet.create((theme, runtime) => ({
   content: {
     gap: theme.space[3],
     paddingHorizontal: theme.space[4],
-    paddingBottom: runtime.insets.bottom + theme.space[6],
+    paddingBottom: runtime.insets.bottom + theme.space[7],
   },
   message: {
     textAlign: "center",

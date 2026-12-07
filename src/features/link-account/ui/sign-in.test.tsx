@@ -42,6 +42,13 @@ describe("SignIn", () => {
     secureStore.__reset();
   });
 
+  test("uses the email and password labels as placeholders", async () => {
+    await renderSignIn(callbacks());
+
+    expect(screen.getByPlaceholderText("E-mail")).toHaveAccessibleName("E-mail");
+    expect(screen.getByPlaceholderText("Пароль")).toHaveAccessibleName("Пароль");
+  });
+
   test("shows the field errors on an empty submit", async () => {
     await renderSignIn(callbacks());
 

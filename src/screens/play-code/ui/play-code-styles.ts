@@ -4,7 +4,7 @@ export const styles = StyleSheet.create((theme, runtime) => ({
   screen: {
     gap: theme.space[4],
     paddingTop: runtime.insets.top + theme.space[3],
-    paddingBottom: runtime.insets.bottom + theme.space[4],
+    paddingBottom: runtime.insets.bottom + theme.space[7],
     paddingHorizontal: theme.space[5],
   },
   top: {

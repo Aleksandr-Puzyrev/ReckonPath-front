@@ -91,6 +91,7 @@ const SignUp = ({ onBack, onCodeSent, onSignIn, onSignedIn, onError }: ISignUp) 
           <TextField
             testID="sign-up-email"
             label={t("account.signUp.email")}
+            placeholder={t("account.signUp.email")}
             keyboardType="email-address"
             autoComplete="email"
             value={field.value}
@@ -107,6 +108,7 @@ const SignUp = ({ onBack, onCodeSent, onSignIn, onSignedIn, onError }: ISignUp) 
           <TextField
             testID="sign-up-password"
             label={t("account.password")}
+            placeholder={t("account.password")}
             autoComplete="new-password"
             secureToggle={secureToggle}
             hint={<PasswordStrengthBar password={field.value} />}

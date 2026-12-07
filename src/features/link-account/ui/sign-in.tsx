@@ -66,6 +66,7 @@ const SignIn = ({
           <TextField
             testID="sign-in-email"
             label={t("account.signUp.email")}
+            placeholder={t("account.signUp.email")}
             keyboardType="email-address"
             autoComplete="email"
             value={field.value}
@@ -82,7 +83,7 @@ const SignIn = ({
           <TextField
             testID="sign-in-password"
             label={t("account.password")}
-            placeholder={t("account.signIn.passwordPlaceholder")}
+            placeholder={t("account.password")}
             autoComplete="current-password"
             secureToggle={{ show: t("account.showPassword"), hide: t("account.hidePassword") }}
             value={field.value}

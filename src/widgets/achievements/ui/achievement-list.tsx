@@ -1,6 +1,6 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { ActivityIndicator, View } from "react-native";
+import { View } from "react-native";
 
 import {
   CompetitionReward,
@@ -46,11 +46,14 @@ const AchievementList = () => {
 
   return (
     <View style={styles.list}>
-      <Text variant="eyebrow" accessibilityRole="header">
-        {t("competition.achievements")}
-      </Text>
       {!isOnline && <Text variant="body.s">{t("competition.offline")}</Text>}
-      {query.isLoading && <ActivityIndicator accessibilityLabel={t("competition.loading")} />}
+      {query.isLoading && (
+        <View style={styles.grid} accessible accessibilityLabel={t("competition.loading")}>
+          {[0, 1, 2, 3].map((card) => (
+            <View key={card} style={[styles.card, styles.skeleton]} />
+          ))}
+        </View>
+      )}
       {query.isError && (
         <>
           <Text variant="body.s">{t(errorMessageKey(query.error))}</Text>
@@ -62,44 +65,51 @@ const AchievementList = () => {
         </>
       )}
       {query.data?.length === 0 && <Text variant="body.s">{t("competition.noAchievements")}</Text>}
-      {query.data?.map((achievement) => (
-        <View key={achievement.id} style={styles.card}>
-          <Text variant="title.s">{achievement.title}</Text>
-          {achievement.description !== "" && (
-            <Text variant="body.s">{achievement.description}</Text>
-          )}
-          {achievement.conditions.map(({ metric, minimum }, index) => (
-            <Text key={index} variant="body.s">
-              {t("competition.progress", {
-                condition: t(`competition.metrics.${metric}`),
-                current: formatNumber(
-                  achievement.progress[progressKeys[metric]] ?? 0,
-                  i18n.language,
-                ),
-                minimum: formatNumber(minimum, i18n.language),
-              })}
-            </Text>
-          ))}
-          <CompetitionReward reward={achievement.reward} />
-          {claim.isError && claim.variables === achievement.id && (
-            <Text variant="body.s" accessibilityLiveRegion="polite">
-              {t(errorMessageKey(claim.error))}
-            </Text>
-          )}
-          {achievement.claimed ? (
-            <Text variant="body.s">{t("competition.claimed")}</Text>
-          ) : achievement.eligible ? (
-            <Button
-              label={t("season.claim")}
-              variant="primary"
-              isDisabled={!isOnline || claim.isPending}
-              onPress={() => handleClaim(achievement.id)}
-            />
-          ) : (
-            <Text variant="body.s">{t("competition.locked")}</Text>
-          )}
-        </View>
-      ))}
+      <View style={styles.grid}>
+        {query.data?.map((achievement) => (
+          <View
+            key={achievement.id}
+            style={[styles.card, achievement.eligible && !achievement.claimed && styles.eligible]}
+          >
+            <Text variant="title.s">{achievement.title}</Text>
+            {achievement.description !== "" && (
+              <Text variant="body.s">{achievement.description}</Text>
+            )}
+            {achievement.conditions.map(({ metric, minimum }, index) => (
+              <Text key={index} variant="body.s">
+                {t("competition.progress", {
+                  condition: t(`competition.metrics.${metric}`),
+                  current: formatNumber(
+                    achievement.progress[progressKeys[metric]] ?? 0,
+                    i18n.language,
+                  ),
+                  minimum: formatNumber(minimum, i18n.language),
+                })}
+              </Text>
+            ))}
+            <View style={styles.reward}>
+              <CompetitionReward reward={achievement.reward} />
+            </View>
+            {claim.isError && claim.variables === achievement.id && (
+              <Text variant="body.s" accessibilityLiveRegion="polite">
+                {t(errorMessageKey(claim.error))}
+              </Text>
+            )}
+            {achievement.claimed ? (
+              <Text variant="body.s">{t("competition.claimed")}</Text>
+            ) : achievement.eligible ? (
+              <Button
+                label={t("season.claim")}
+                variant="primary"
+                isDisabled={!isOnline || claim.isPending}
+                onPress={() => handleClaim(achievement.id)}
+              />
+            ) : (
+              <Text variant="body.s">{t("competition.locked")}</Text>
+            )}
+          </View>
+        ))}
+      </View>
     </View>
   );
 };

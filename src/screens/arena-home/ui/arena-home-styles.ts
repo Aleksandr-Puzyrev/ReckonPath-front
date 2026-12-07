@@ -12,7 +12,8 @@ export const styles = StyleSheet.create((theme, runtime) => ({
     gap: theme.space[5],
     paddingHorizontal: theme.space[5],
     paddingTop: theme.space[4],
-    paddingBottom: theme.sizes.tabBar.height + theme.sizes.tabBar.inset + runtime.insets.bottom,
+    paddingBottom:
+      theme.sizes.tabBar.height + theme.sizes.tabBar.inset + runtime.insets.bottom + theme.space[7],
   },
   offline: {
     textAlign: "center",

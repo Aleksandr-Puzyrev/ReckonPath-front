@@ -8,7 +8,7 @@ export const styles = StyleSheet.create((theme, runtime) => ({
   content: {
     gap: theme.space[4],
     paddingTop: runtime.insets.top + theme.space[5],
-    paddingBottom: runtime.insets.bottom + theme.space[6],
+    paddingBottom: runtime.insets.bottom + theme.space[7],
     paddingHorizontal: theme.space[4],
   },
   hero: {

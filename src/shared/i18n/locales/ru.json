@@ -739,7 +739,6 @@
     "signIn": {
       "eyebrow": "С возвращением",
       "title": "Вход",
-      "passwordPlaceholder": "минимум 6 символов",
       "submit": "Войти",
       "submitting": "Входим…",
       "noAccount": "Нет аккаунта?"
@@ -1388,6 +1387,7 @@
     "offline": "Ты не в сети. Подключись к интернету, чтобы продолжить.",
     "unavailable": "Сейчас раздел недоступен.",
     "achievements": "Достижения",
+    "allAchievements": "Все",
     "noAchievements": "Пока нет достижений.",
     "progress": "{{condition}}: {{current}} / {{minimum}}",
     "coins": "Монеты: {{value}}",

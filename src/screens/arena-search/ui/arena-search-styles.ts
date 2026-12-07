@@ -10,7 +10,7 @@ export const styles = StyleSheet.create((theme, runtime) => ({
     justifyContent: "center",
     gap: theme.space[4],
     paddingTop: runtime.insets.top,
-    paddingBottom: runtime.insets.bottom + theme.space[5],
+    paddingBottom: runtime.insets.bottom + theme.space[7],
     paddingHorizontal: theme.space[5],
   },
   secondary: {

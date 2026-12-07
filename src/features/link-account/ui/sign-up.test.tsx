@@ -38,6 +38,13 @@ describe("SignUp", () => {
     useAccountStore.getState().reset();
   });
 
+  test("uses the email and password labels as placeholders", async () => {
+    await renderSignUp(callbacks());
+
+    expect(screen.getByPlaceholderText("E-mail")).toHaveAccessibleName("E-mail");
+    expect(screen.getByPlaceholderText("Пароль")).toHaveAccessibleName("Пароль");
+  });
+
   test("shows every field error on an empty submit", async () => {
     await renderSignUp(callbacks());
 

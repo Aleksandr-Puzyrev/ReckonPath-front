@@ -26,7 +26,7 @@ export const styles = StyleSheet.create((theme, runtime) => ({
   },
   content: {
     paddingHorizontal: theme.space[4],
-    paddingBottom: runtime.insets.bottom + theme.space[6],
+    paddingBottom: runtime.insets.bottom + theme.space[7],
   },
   item: {
     paddingBottom: theme.space[3],

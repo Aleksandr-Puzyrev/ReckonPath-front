@@ -692,7 +692,6 @@
     "signIn": {
       "eyebrow": "Welcome back",
       "title": "Sign in",
-      "passwordPlaceholder": "at least 6 characters",
       "submit": "Sign in",
       "submitting": "Signing in…",
       "noAccount": "No account?"
@@ -1307,6 +1306,7 @@
     "offline": "You’re offline. Connect to the internet to continue.",
     "unavailable": "This section is currently unavailable.",
     "achievements": "Achievements",
+    "allAchievements": "All",
     "noAchievements": "No achievements yet.",
     "progress": "{{condition}}: {{current}} / {{minimum}}",
     "coins": "{{value}} coins",

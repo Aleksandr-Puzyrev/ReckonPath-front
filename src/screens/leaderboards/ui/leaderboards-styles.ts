@@ -40,7 +40,7 @@ export const styles = StyleSheet.create((theme, runtime) => ({
   },
   content: {
     paddingHorizontal: theme.space[4],
-    paddingBottom: runtime.insets.bottom + theme.space[6],
+    paddingBottom: runtime.insets.bottom + theme.space[7],
   },
   item: {
     paddingBottom: theme.space[2],
@@ -48,7 +48,7 @@ export const styles = StyleSheet.create((theme, runtime) => ({
   pinned: {
     paddingHorizontal: theme.space[4],
     paddingTop: theme.space[2],
-    paddingBottom: runtime.insets.bottom + theme.space[4],
+    paddingBottom: runtime.insets.bottom + theme.space[7],
   },
   status: {
     gap: theme.space[4],

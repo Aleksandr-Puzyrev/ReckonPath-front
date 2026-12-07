@@ -2,7 +2,7 @@ import { StyleSheet } from "react-native-unistyles";
 
 export const styles = StyleSheet.create((theme, runtime) => ({
   screen: { paddingTop: runtime.insets.top, paddingBottom: runtime.insets.bottom },
-  content: { padding: theme.space[4], gap: theme.space[4] },
+  content: { padding: theme.space[4], paddingBottom: theme.space[7], gap: theme.space[4] },
   header: {
     flexDirection: "row",
     alignItems: "center",

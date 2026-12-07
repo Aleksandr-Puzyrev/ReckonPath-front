@@ -84,6 +84,7 @@ Agents record every answer to a clarifying question here (see the `clarify-task`
 | 0076 | [`0076-backend-questions-round-2.md`](0076-backend-questions-round-2.md) | AppLovin MAX with Yandex Advertising Network, decorative badges sold as in the spec, 300 offline coins a day, no captcha at launch. |
 | 0077 | [`0077-remove-vk-id.md`](0077-remove-vk-id.md) | VK ID removed from the client; Yandex ID is the only OAuth provider; linked VK identities are hidden. |
 | 0078 | [`0078-app-identifiers.md`](0078-app-identifiers.md) | `com.reckonpath.app` with `.dev` / `.preview` suffixes by `APP_VARIANT`. |
+| 0079 | [`0079-screen-spacing-and-achievements.md`](0079-screen-spacing-and-achievements.md) | Bottom spacing, first-map editor safe area, and a separate achievements screen. |
 
 ## Template
 

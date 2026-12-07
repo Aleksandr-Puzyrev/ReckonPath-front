@@ -11,7 +11,8 @@ export const styles = StyleSheet.create((theme, runtime) => ({
     gap: theme.space[4],
     paddingHorizontal: theme.space[5],
     paddingTop: theme.space[2],
-    paddingBottom: runtime.insets.bottom + theme.sizes.tabBar.height + theme.space[6],
+    paddingBottom:
+      runtime.insets.bottom + theme.sizes.tabBar.height + theme.sizes.tabBar.inset + theme.space[7],
   },
   offline: {
     padding: theme.space[3],
