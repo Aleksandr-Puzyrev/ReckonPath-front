@@ -56,6 +56,7 @@ const NicknameForm = ({ me, onChanged, onShortOfEmeralds, onError }: INicknameFo
         label={t("nick.save")}
         size="l"
         isDisabled={!form.canSave}
+        isLoading={form.isSaving}
         onPress={() => void form.save()}
       />
     </View>

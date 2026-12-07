@@ -9,8 +9,9 @@ export {
   useCustomLevelQuery,
   useCustomLevelsQuery,
 } from "./api/custom-level-queries";
-export { checkCustomLevel } from "./model/check-custom-level";
-export type { CustomStatus } from "./model/check-custom-level";
+export { customProblemOf } from "./model/check-custom-level";
+export type { CustomProblemStatus, CustomStatus } from "./model/check-custom-level";
+export { cachedCustomNorm, computeCustomNorm, customNormKeyOf } from "./model/custom-norm";
 export {
   defaultMoveLimit,
   draftOfLevel,

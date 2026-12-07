@@ -9,11 +9,21 @@ interface IEditorFooter {
   isValid: boolean;
   isOnline: boolean;
   canSave: boolean;
+  isChecking: boolean;
+  isSaving: boolean;
   onCheck: () => void;
   onSave: () => void;
 }
 
-const EditorFooter = ({ isValid, isOnline, canSave, onCheck, onSave }: IEditorFooter) => {
+const EditorFooter = ({
+  isValid,
+  isOnline,
+  canSave,
+  isChecking,
+  isSaving,
+  onCheck,
+  onSave,
+}: IEditorFooter) => {
   const { t } = useTranslation();
 
   return (
@@ -23,6 +33,7 @@ const EditorFooter = ({ isValid, isOnline, canSave, onCheck, onSave }: IEditorFo
         label={t("map.check")}
         variant="secondary"
         isDisabled={!isValid}
+        isLoading={isChecking}
         onPress={onCheck}
       />
       <View style={styles.footerMain}>
@@ -30,6 +41,7 @@ const EditorFooter = ({ isValid, isOnline, canSave, onCheck, onSave }: IEditorFo
           testID="editor-save-big"
           label={isValid ? t("map.saveMap") : t("map.saveDraft")}
           isDisabled={!canSave}
+          isLoading={isSaving}
           caption={isOnline ? undefined : t("arena.needInternet")}
           onPress={onSave}
         />

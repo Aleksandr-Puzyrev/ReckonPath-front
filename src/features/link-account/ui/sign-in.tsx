@@ -107,6 +107,7 @@ const SignIn = ({
         variant="primary"
         size="l"
         isDisabled={signIn.isPending}
+        isLoading={signIn.isPending}
       />
       <OAuthSignIn onSignedIn={onSignedIn} onError={onError} isDisabled={signIn.isPending} />
       <FormFooter

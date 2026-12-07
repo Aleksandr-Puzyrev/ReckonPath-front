@@ -44,6 +44,7 @@ const ChallengeBanner = ({ isHidden, onToast }: IChallengeBanner) => {
           label={t("friends.challenge.decline")}
           size="s"
           isDisabled={banner.isPending}
+          isLoading={banner.isDeclining}
           onPress={banner.handleDecline}
         />
         <Button
@@ -52,6 +53,7 @@ const ChallengeBanner = ({ isHidden, onToast }: IChallengeBanner) => {
           variant="primary"
           size="s"
           isDisabled={banner.isPending}
+          isLoading={banner.isAccepting}
           onPress={banner.handleAccept}
         />
       </View>

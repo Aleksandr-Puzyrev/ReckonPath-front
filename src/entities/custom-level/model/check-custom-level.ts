@@ -1,6 +1,4 @@
 import {
-  computeNorm,
-  createBoard,
   defaultEditorCapsOf,
   findDryBridges,
   MAX_MOVE_LIMIT,
@@ -22,7 +20,9 @@ export type CustomStatus =
   | { kind: "bridge"; cells: readonly Cell[] }
   | { kind: "invalid"; cells: readonly Cell[] };
 
-const statusOf = (error: ValidationError, draft: CustomDraft): CustomStatus => {
+export type CustomProblemStatus = Exclude<CustomStatus, { kind: "valid" }>;
+
+const statusOf = (error: ValidationError, draft: CustomDraft): CustomProblemStatus => {
   if (error.code === "NOT_CONNECTED") return { kind: "isolated", cells: error.cells };
   if (error.code === "TARGET_COUNT") {
     const { expected } = error;
@@ -41,8 +41,10 @@ const statusOf = (error: ValidationError, draft: CustomDraft): CustomStatus => {
   return { kind: "invalid", cells: "cells" in error ? error.cells : [] };
 };
 
-// The bot estimate is the solver's norm of the level (оценка бота — норма решателя для уровня).
-export const checkCustomLevel = (draft: CustomDraft, savedId: string | null): CustomStatus => {
+export const customProblemOf = (
+  draft: CustomDraft,
+  savedId: string | null,
+): CustomProblemStatus | null => {
   const level = levelOfDraft(draft, savedId, null);
   const [error] = validateLevel(level, { kind: "custom" });
   if (error !== undefined) return statusOf(error, draft);
@@ -53,7 +55,5 @@ export const checkCustomLevel = (draft: CustomDraft, savedId: string | null): Cu
   const overCap = overEditorCap(map, defaultEditorCapsOf(map.rows, map.cols));
   if (overCap !== null) return { kind: "limit", max: overCap.max, cells: [] };
   const dry = findDryBridges(map);
-  if (dry.length > 0) return { kind: "bridge", cells: dry };
-  const { board, rules } = createBoard(level);
-  return { kind: "valid", norm: Math.round(computeNorm(board, rules, level.id).norm) };
+  return dry.length > 0 ? { kind: "bridge", cells: dry } : null;
 };

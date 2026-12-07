@@ -247,6 +247,7 @@ export const useMapEditor = (
     isOnline,
     isSaving: saving.isPending || drawing.isPending,
     isRandomPending: random.isPending,
+    isChecking: check.isPending,
     handleToolSelect: setTool,
     handleStrokeStart: () => {
       check.stop();

@@ -8,8 +8,8 @@ import type { Idx } from "@reckon-path/engine";
 import { useSaveCustomLevel } from "@features/manage-custom-level";
 import { addFence, toggleFence } from "@entities/arena-map";
 import {
-  checkCustomLevel,
   customLimitsOf,
+  customProblemOf,
   customStatusOfProblem,
   defaultMoveLimit,
   draftOfLevel,
@@ -29,6 +29,8 @@ import { useBoardFx } from "@widgets/board";
 import { applyCellEdit } from "./apply-edit";
 import type { LevelEditResult, LevelRefusal } from "./apply-edit";
 import type { LevelEditorTool } from "./editor-tool";
+import type { LevelEditorStatus } from "./level-status-text";
+import { useCustomCheck } from "./use-custom-check";
 import { useRestoredLevelCheck } from "./use-restored-level-check";
 
 export type LevelEditorDialog = "unsaved" | "share" | null;
@@ -92,6 +94,20 @@ export const useLevelEditor = (routeId: string, onToast: (text: string) => void)
     router.back();
   };
 
+  const sessionSavedId =
+    session === null || session.levelId === NEW_LEVEL_ID ? null : session.levelId;
+  // A drag keeps the status of the map it started from; a server problem holds until the draft changes (протяжка держит статус карты, с которой началась; проблема сервера держится, пока черновик не изменится).
+  const checkedDraft =
+    session === null ? null : { ...session.draft, map: strokeBase ?? session.draft.map };
+  const problem =
+    session === null || checkedDraft === null
+      ? null
+      : serverProblem?.draft === session.draft
+        ? customStatusOfProblem(serverProblem.problem, session.draft.map)
+        : customProblemOf(checkedDraft, sessionSavedId);
+  const bot = useCustomCheck(problem === null ? checkedDraft : null, sessionSavedId);
+  const { norm } = bot;
+
   const saving = useSaveCustomLevel({
     onSaved: (savedId, savedDraft) => {
       useLevelEditorStore.getState().markSaved(savedId, savedDraft);
@@ -116,13 +132,10 @@ export const useLevelEditor = (routeId: string, onToast: (text: string) => void)
 
   const { draft } = session;
   const { map } = draft;
-  const savedId = session.levelId === NEW_LEVEL_ID ? null : session.levelId;
-  // The norm runs a solver, so a drag keeps the status of the map it started from; a server problem holds until the draft changes (норма запускает решатель, поэтому протяжка держит статус карты, с которой началась; проблема сервера держится, пока черновик не изменится).
-  const status =
-    serverProblem?.draft === draft
-      ? customStatusOfProblem(serverProblem.problem, map)
-      : checkCustomLevel(strokeBase === null ? draft : { ...draft, map: strokeBase }, savedId);
-  const norm = status.kind === "valid" ? status.norm : null;
+  const savedId = sessionSavedId;
+  const status: LevelEditorStatus =
+    problem ?? (norm === null ? { kind: "unchecked" } : { kind: "valid", norm });
+  const isPlayable = problem === null;
   const moveLimit = draft.params.moveLimit ?? (norm === null ? null : defaultMoveLimit(norm));
   const errorCells = "cells" in status ? status.cells.map((cell) => toIdx(map.cols, cell)) : [];
 
@@ -163,10 +176,13 @@ export const useLevelEditor = (routeId: string, onToast: (text: string) => void)
     dialog,
     canUndo: session.past.length > 0,
     canRedo: session.future.length > 0,
-    canSave: isOnline && status.kind === "valid" && !saving.isPending,
-    canTryout: status.kind === "valid",
+    canSave: isOnline && isPlayable && !saving.isPending,
+    isSaving: saving.isPending,
+    canTryout: isPlayable,
+    canCheck: isPlayable && norm === null && !bot.isChecking,
+    isChecking: bot.isChecking,
     // Part 4 §11.2: sharing opens once the level is checked, that is saved as it is now (Часть 4 §11.2: «Поделиться» доступно после проверки, то есть когда уровень сохранён в текущем виде).
-    canShare: savedId !== null && !isDraftDirty(session) && status.kind === "valid",
+    canShare: savedId !== null && !isDraftDirty(session) && isPlayable,
     shareLevel: levelOfDraft(draft, savedId, norm),
     gesture: tool === "fence" ? ("edge" as const) : ("cell" as const),
     handleToolSelect: setTool,
@@ -196,6 +212,7 @@ export const useLevelEditor = (routeId: string, onToast: (text: string) => void)
     handleMoveLimit: (limit: number) =>
       useLevelEditorStore.getState().setParams({ moveLimit: limit }),
     handleSave: () => saving.save(savedId, draft, norm),
+    handleCheck: bot.check,
     handleTryout: () => router.push("/editor/tryout"),
     handleBack: () => {
       if (isDraftDirty(session)) setDialog("unsaved");

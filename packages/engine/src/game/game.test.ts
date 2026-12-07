@@ -1,5 +1,6 @@
 import * as fc from "fast-check";
 
+import { allPairs } from "../distance/distance";
 import { createBoard } from "../level/create-board";
 import type { GameState } from "../model/types";
 import { makeLevel } from "../test-utils/make-level";
@@ -33,6 +34,19 @@ const tapSequence = fc.array(fc.integer({ min: 0, max: 24 }), { maxLength: 30 })
 
 const playAll = (state: GameState, taps: number[]) =>
   taps.reduce((current, idx) => applyTap(current, idx).state, state);
+
+describe("initGame", () => {
+  test("reuses precomputed distances of the same terrain", () => {
+    const level = makeLevel({ beacons: [[2, 2]] });
+    const { board, rules } = createBoard(level);
+    const dist = allPairs(board);
+
+    const game = initGame(board, rules, { dist });
+
+    expect(game.dist).toBe(dist);
+    expect(snapshotOf(game)).toEqual(snapshotOf(initGame(board, rules)));
+  });
+});
 
 describe("applyTap", () => {
   test("never mutates the input state", () => {

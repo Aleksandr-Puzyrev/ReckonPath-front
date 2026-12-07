@@ -80,6 +80,7 @@ const EmailCode = ({ email, resendAfter, onBack, onConfirmed, onError }: IEmailC
         variant="primary"
         size="l"
         isDisabled={emailCode.isPending}
+        isLoading={emailCode.isSubmitting}
       />
       <Button
         testID="email-code-resend"
@@ -92,6 +93,7 @@ const EmailCode = ({ email, resendAfter, onBack, onConfirmed, onError }: IEmailC
         variant="ghost"
         size="l"
         isDisabled={!canResend || emailCode.isPending}
+        isLoading={emailCode.isResending}
       />
     </View>
   );

@@ -58,6 +58,7 @@ const DevicesScreen = () => {
                 device={device}
                 isFirst={index === 0}
                 isDisabled={screen.isBusy || !screen.isOnline}
+                isRemoving={screen.removingId === device.id}
                 onRemove={screen.handleRemove}
               />
             ))
@@ -69,6 +70,7 @@ const DevicesScreen = () => {
           variant="danger"
           size="l"
           isDisabled={screen.isBusy || !screen.isOnline}
+          isLoading={screen.isSigningOutAll}
           onPress={screen.handleSignOutAll}
         />
       </ScrollView>

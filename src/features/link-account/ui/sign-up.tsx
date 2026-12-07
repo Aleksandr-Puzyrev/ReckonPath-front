@@ -166,6 +166,7 @@ const SignUp = ({ onBack, onCodeSent, onSignIn, onSignedIn, onError }: ISignUp) 
         variant="primary"
         size="l"
         isDisabled={signUp.isPending}
+        isLoading={signUp.isPending}
       />
       {onSignedIn && (
         <OAuthSignIn

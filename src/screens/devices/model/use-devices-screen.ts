@@ -38,6 +38,8 @@ export const useDevicesScreen = (onToast: (text: string) => void) => {
     isPending: devices.isPending,
     isOnline,
     isBusy: remove.isPending || signOut.isPending,
+    isSigningOutAll: signOut.isPending,
+    removingId: remove.isPending ? remove.variables : null,
     isConfirmOpen,
     handleRetry: () => void devices.refetch(),
     handleRemove: (id: string) => remove.mutate(id),

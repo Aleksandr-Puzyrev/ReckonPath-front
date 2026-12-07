@@ -78,7 +78,7 @@ const DeviceNotificationGroup = () => {
               label={label}
               Icon={Icon}
               iconColor={theme.colors.accent.cyan}
-              isFirst={index === 0}
+              isFirst={!HAS_FCM && index === 0}
               accessory={
                 <Toggle
                   testID={`device-notification-${channel}`}

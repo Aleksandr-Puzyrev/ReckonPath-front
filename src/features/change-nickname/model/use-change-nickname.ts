@@ -111,6 +111,7 @@ export const useChangeNickname = (
     ),
     canSave:
       isChanged && error === undefined && !unavailable && note.kind !== "cooldown" && !isPending,
+    isSaving: isPending,
     save: handleSubmit(({ nickname: next }) => mutate(next)),
   };
 };

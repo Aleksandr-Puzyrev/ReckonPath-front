@@ -113,6 +113,7 @@ const OAuthIdentities = ({ me }: IOAuthIdentities) => {
             isDisabled={
               !isOnline || mutation.isPending || (me.hasPassword === true && password === "")
             }
+            isLoading={mutation.isPending}
           />
           <Button label={t("common.cancel")} onPress={close} isDisabled={mutation.isPending} />
         </Dialog>

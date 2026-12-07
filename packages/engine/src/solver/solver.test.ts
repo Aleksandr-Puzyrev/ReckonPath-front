@@ -10,7 +10,7 @@ import { mulberry32, rngFromKey } from "../random/random";
 import { arbitraryBoard } from "../test-utils/arbitrary-board";
 import { makeLevel } from "../test-utils/make-level";
 
-import { computeNorm, solveOnce } from "./norm";
+import { computeNorm, computeNormSteps, NORM_RUNS, solveOnce } from "./norm";
 import { bombProbabilities, chooseMove, createSolver, observeTap } from "./solver";
 import type { SolverState } from "./solver";
 
@@ -251,6 +251,20 @@ describe("solver runs", () => {
       solveOnce(board, game.rules, "u-test", run),
     ).reduce((sum, moves) => sum + moves, 0);
     expect(computeNorm(board, game.rules, "u-test").normSum).toBe(independent);
+  });
+
+  test("yields within the runs and returns the same norm", () => {
+    const { board, game } = setup({});
+    const steps = computeNormSteps(board, game.rules, "u-test");
+    let yields = 0;
+    let step = steps.next();
+    while (step.done !== true) {
+      yields += 1;
+      step = steps.next();
+    }
+
+    expect(yields).toBeGreaterThan(NORM_RUNS);
+    expect(step.value).toEqual(computeNorm(board, game.rules, "u-test"));
   });
 
   test("need at least one tap per target", () => {

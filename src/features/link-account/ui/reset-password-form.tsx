@@ -87,6 +87,7 @@ const ResetPasswordForm = ({ email, resendAfter, onReset, onError }: IResetPassw
         variant="primary"
         size="l"
         isDisabled={reset.isPending}
+        isLoading={reset.isSubmitting}
       />
       <Button
         testID="forgot-resend"
@@ -99,6 +100,7 @@ const ResetPasswordForm = ({ email, resendAfter, onReset, onError }: IResetPassw
         variant="ghost"
         size="l"
         isDisabled={!canResend || reset.isPending}
+        isLoading={reset.isResending}
       />
     </>
   );

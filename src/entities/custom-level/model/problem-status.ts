@@ -1,4 +1,4 @@
-import type { CustomStatus } from "./check-custom-level";
+import type { CustomProblemStatus } from "./check-custom-level";
 import type { CustomMap } from "./custom-level-type";
 import type { LevelProblem } from "./level-problem";
 
@@ -7,7 +7,10 @@ const LIMIT_CODES: readonly string[] = ["caps", "rocks_limit", "beacons_limit", 
 const pointOf = ([row = 0, col = 0]: readonly number[]): [number, number] => [row, col];
 
 // The server's problem codes get the editor's own texts, as in the arena editor (коды проблем сервера получают собственные тексты редактора, как в редакторе арены).
-export const customStatusOfProblem = (problem: LevelProblem, map: CustomMap): CustomStatus => {
+export const customStatusOfProblem = (
+  problem: LevelProblem,
+  map: CustomMap,
+): CustomProblemStatus => {
   const { code, min, max } = problem;
   const cells = (problem.cells ?? []).map(pointOf);
   if (code === "cut") return { kind: "isolated", cells };

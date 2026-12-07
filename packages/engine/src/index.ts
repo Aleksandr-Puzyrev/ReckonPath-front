@@ -65,6 +65,7 @@ export {
   moveLimitOf,
   stars,
 } from "./game/game";
+export { allPairs } from "./distance/distance";
 export { directionOf, heatOf, heatThresholds, probeValue } from "./probe/probe";
 export { validateLevel } from "./validator/validate-level";
 export type {
@@ -80,7 +81,7 @@ export { xpFor, xpToNext } from "./formulas/rewards";
 export type { XpSource } from "./formulas/rewards";
 export { createSolver, observeTap, chooseMove, scoreCells } from "./solver/solver";
 export type { CellScore, SolverState } from "./solver/solver";
-export { computeNorm, validateLevelNorm } from "./solver/norm";
+export { computeNorm, computeNormSteps, validateLevelNorm } from "./solver/norm";
 export type { Norm, NormValidationError } from "./solver/norm";
 export { DEFAULT_DAILY_EPOCH, dailyTier, generateDaily, isWeekend } from "./daily/generate-daily";
 export type { DailyLevel } from "./daily/generate-daily";

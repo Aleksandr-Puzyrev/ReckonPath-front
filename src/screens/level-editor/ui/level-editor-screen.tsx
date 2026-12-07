@@ -66,6 +66,7 @@ const LevelEditorScreen = () => {
           canUndo={editor.canUndo}
           canRedo={editor.canRedo}
           canSave={editor.canSave}
+          isSaving={editor.isSaving}
           onBack={editor.handleBack}
           onUndo={editor.handleUndo}
           onRedo={editor.handleRedo}
@@ -104,7 +105,15 @@ const LevelEditorScreen = () => {
         </View>
         <StatusLine
           text={levelStatusTextOf(editor.status, t)}
-          isValid={editor.status.kind === "valid"}
+          isValid={editor.status.kind === "valid" || editor.status.kind === "unchecked"}
+        />
+        <Button
+          testID="editor-check"
+          label={t("map.check")}
+          variant="secondary"
+          isDisabled={!editor.canCheck}
+          isLoading={editor.isChecking}
+          onPress={editor.handleCheck}
         />
         <LevelTools
           tool={editor.tool}

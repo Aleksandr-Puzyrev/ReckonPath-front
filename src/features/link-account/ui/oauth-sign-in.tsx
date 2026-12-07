@@ -34,6 +34,7 @@ const OAuthSignIn = ({ onSignedIn, onError, consents, isDisabled }: IOAuthSignIn
       key={provider}
       label={t(`oauth.signIn.${provider}`)}
       isDisabled={isDisabled || login.isPending || consents?.acceptTerms === false}
+      isLoading={login.isPending}
       onPress={() => login.mutate({ provider, ...(consents === undefined ? {} : { consents }) })}
     />
   ));

@@ -38,6 +38,7 @@ const CampaignContinueOptions = ({ game, ...callbacks }: ICampaignContinueOption
             icon={<EmeraldIcon width={iconSize} height={iconSize} />}
             isLabelDanger={!gems.canAfford}
             isDisabled={gems.isPending}
+            isLoading={gems.isPending}
             onPress={gems.handlePress}
           />
         </View>

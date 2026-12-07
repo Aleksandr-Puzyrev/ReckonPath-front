@@ -2,6 +2,7 @@ import { DEFAULT_ENGINE_CONFIG, heatOf, initGame } from "@reckon-path/engine";
 import type { Board, Idx, LevelRules } from "@reckon-path/engine";
 
 import type { CellContent, CellVisual } from "./cell-visuals";
+import { terrainDistancesOf } from "./terrain-distances";
 
 export interface RemoteTap {
   cell: Idx;
@@ -23,7 +24,7 @@ export const remoteVisualsOf = (
   taps: readonly RemoteTap[],
   { flags, pendingCell, isDimmed }: RemoteOptions,
 ): CellVisual[] => {
-  const { heatD } = initGame(board, rules, { variant: "pvp" });
+  const { heatD } = initGame(board, rules, { variant: "pvp", dist: terrainDistancesOf(board) });
   const lastTarget = taps.findLastIndex(({ outcome }) => outcome === "target");
   const byCell = new Map(taps.map((tap, order) => [tap.cell, { tap, order }]));
   const lastCell = taps.at(-1)?.cell ?? null;

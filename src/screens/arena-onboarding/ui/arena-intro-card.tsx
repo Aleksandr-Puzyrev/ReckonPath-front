@@ -56,6 +56,7 @@ const ArenaIntroCard = ({ card, index, format, isStarting, onNext, onSkip }: IAr
         variant="primary"
         size="l"
         isDisabled={isStarting}
+        isLoading={isStarting}
         onPress={onNext}
       />
       <Pressable

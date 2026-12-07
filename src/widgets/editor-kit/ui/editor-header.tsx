@@ -17,6 +17,7 @@ interface IEditorHeader {
   canUndo: boolean;
   canRedo: boolean;
   canSave: boolean;
+  isSaving: boolean;
   onBack: () => void;
   onRename?: () => void;
   onUndo: () => void;
@@ -29,6 +30,7 @@ const EditorHeader = ({
   canUndo,
   canRedo,
   canSave,
+  isSaving,
   onBack,
   onRename,
   onUndo,
@@ -86,6 +88,7 @@ const EditorHeader = ({
         size="s"
         variant="secondary"
         isDisabled={!canSave}
+        isLoading={isSaving}
         onPress={onSave}
       />
     </View>

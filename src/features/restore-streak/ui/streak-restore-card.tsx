@@ -66,6 +66,7 @@ const StreakRestoreCard = ({
         icon={<EmeraldIcon width={iconSize} height={iconSize} />}
         isLabelDanger={!restore.canAfford}
         isDisabled={restore.isPending}
+        isLoading={restore.isPending}
         onPress={restore.handleRestore}
       />
     </View>

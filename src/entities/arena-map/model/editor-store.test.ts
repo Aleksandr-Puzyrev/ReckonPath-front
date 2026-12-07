@@ -1,3 +1,5 @@
+import { keyValueStorage } from "@shared/storage";
+
 import type { PvpMap } from "./arena-map-type";
 import { HISTORY_STEPS, isSessionDirty, useEditorStore } from "./editor-store";
 import { emptyMap } from "./map-edit";
@@ -85,6 +87,20 @@ describe("useEditorStore", () => {
 
     expect(isSessionDirty(session())).toBe(false);
     expect(session().mapId).toBe("map_9");
+  });
+
+  test("saves a drag once it ends, not on every cell", () => {
+    openNew();
+    const store = useEditorStore.getState();
+    store.beginStroke();
+    const before = keyValueStorage.getItem("editor");
+
+    store.strokeTo(withTarget(1));
+    store.strokeTo(withTarget(2));
+
+    expect(keyValueStorage.getItem("editor")).toBe(before);
+    store.endStroke();
+    expect(keyValueStorage.getItem("editor")).toContain('"targets":[[0,2]]');
   });
 
   test("restores a valid persisted draft and drops a broken one", async () => {

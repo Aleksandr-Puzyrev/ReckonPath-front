@@ -59,6 +59,7 @@ const SupportForm = ({ topic, title, onSent, onError }: ISupportForm) => {
         variant="primary"
         size="l"
         isDisabled={!formState.isValid || support.isPending}
+        isLoading={support.isPending}
         onPress={handleSubmit(({ message }) => support.submit(message))}
       />
     </View>

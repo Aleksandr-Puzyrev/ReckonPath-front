@@ -75,6 +75,7 @@ const ChangeEmailForm = ({ onSent, onError }: IChangeEmailForm) => {
         variant="primary"
         size="l"
         isDisabled={change.isPending}
+        isLoading={change.isPending}
       />
     </>
   );

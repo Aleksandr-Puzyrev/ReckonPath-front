@@ -68,6 +68,7 @@ const ArenaMapScreen = () => {
           canUndo={session.past.length > 0}
           canRedo={session.future.length > 0}
           canSave={canSave}
+          isSaving={editor.isSaving}
           onBack={editor.handleBack}
           onRename={editor.handleRenameOpen}
           onUndo={editor.handleUndo}
@@ -121,6 +122,8 @@ const ArenaMapScreen = () => {
           isValid={editor.status.kind === "valid"}
           isOnline={editor.isOnline}
           canSave={canSave}
+          isChecking={editor.isChecking}
+          isSaving={editor.isSaving}
           onCheck={editor.handleCheck}
           onSave={editor.handleSave}
         />

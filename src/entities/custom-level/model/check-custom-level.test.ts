@@ -1,4 +1,4 @@
-import { checkCustomLevel } from "./check-custom-level";
+import { customProblemOf } from "./check-custom-level";
 import { emptyDraft } from "./custom-level-of";
 import type { CustomMap } from "./custom-level-type";
 
@@ -7,26 +7,23 @@ const draftWith = (map: Partial<CustomMap>) => {
   return { ...draft, map: { ...draft.map, ...map } };
 };
 
-describe("checkCustomLevel", () => {
+describe("customProblemOf", () => {
   test("asks for a target on an empty level", () => {
-    expect(checkCustomLevel(draftWith({}), null)).toEqual({ kind: "targets", count: 1 });
+    expect(customProblemOf(draftWith({}), null)).toEqual({ kind: "targets", count: 1 });
   });
 
-  test("gives the bot estimate of a valid level", () => {
-    const status = checkCustomLevel(draftWith({ targets: [[4, 4]] }), null);
-
-    expect(status.kind).toBe("valid");
-    expect(status.kind === "valid" ? status.norm : 0).toBeGreaterThan(0);
+  test("finds no problem in a valid level", () => {
+    expect(customProblemOf(draftWith({ targets: [[4, 4]] }), null)).toBeNull();
   });
 
   test("points at a beacon placed on a target (Part 6 validator)", () => {
-    const status = checkCustomLevel(draftWith({ targets: [[2, 2]], beacons: [[2, 2]] }), null);
+    const status = customProblemOf(draftWith({ targets: [[2, 2]], beacons: [[2, 2]] }), null);
 
     expect(status).toEqual({ kind: "invalid", cells: [[2, 2]] });
   });
 
   test("keeps the bomb limit of Part 1 §2.5", () => {
-    const status = checkCustomLevel(
+    const status = customProblemOf(
       draftWith({
         targets: [[4, 4]],
         bombs: [
@@ -47,7 +44,7 @@ describe("checkCustomLevel", () => {
       index % 5,
     ]);
 
-    expect(checkCustomLevel(draftWith({ targets: [[4, 4]], streams }), null)).toEqual({
+    expect(customProblemOf(draftWith({ targets: [[4, 4]], streams }), null)).toEqual({
       kind: "limit",
       max: 12,
       cells: [],
@@ -60,16 +57,16 @@ describe("checkCustomLevel", () => {
       index % 5,
     ]);
 
-    const status = checkCustomLevel(
+    const status = customProblemOf(
       draftWith({ targets: [[4, 4]], streams, bridges: [[0, 1]] }),
       null,
     );
 
-    expect(status.kind).toBe("valid");
+    expect(status).toBeNull();
   });
 
   test("wants water next to a bridge (decision 0063 #4)", () => {
-    const status = checkCustomLevel(
+    const status = customProblemOf(
       draftWith({ targets: [[4, 4]], streams: [[2, 2]], bridges: [[2, 2]] }),
       null,
     );
@@ -78,7 +75,7 @@ describe("checkCustomLevel", () => {
   });
 
   test("keeps the beacon limit", () => {
-    const status = checkCustomLevel(
+    const status = customProblemOf(
       draftWith({
         targets: [[4, 4]],
         beacons: [
@@ -98,7 +95,7 @@ describe("checkCustomLevel", () => {
     const draft = draftWith({ targets: [[4, 4]] });
 
     expect(
-      checkCustomLevel({ ...draft, params: { ...draft.params, moveLimit: 100 } }, null),
+      customProblemOf({ ...draft, params: { ...draft.params, moveLimit: 100 } }, null),
     ).toEqual({ kind: "limit", max: 99, cells: [] });
   });
 });

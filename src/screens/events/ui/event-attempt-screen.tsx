@@ -156,6 +156,7 @@ const EventBoard = ({ attempt, code, isOnline, resync }: IEventBoard) => {
               <Button
                 label={t("common.retry")}
                 isDisabled={!isOnline || tap.isPending}
+                isLoading={tap.isPending}
                 onPress={() => void retry()}
               />
             )}

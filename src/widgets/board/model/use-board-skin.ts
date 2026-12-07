@@ -1,4 +1,5 @@
 import { useQueries } from "@tanstack/react-query";
+import type { UseQueryResult } from "@tanstack/react-query";
 import { useUnistyles } from "react-native-unistyles";
 
 import { BOARD_SLOTS, skinQueryOptions, useInventoryQuery } from "@entities/item";
@@ -12,6 +13,9 @@ export interface BoardLook {
   theme: BoardTheme;
   skin?: SkinData;
 }
+
+// A stable combine keeps the packages array the same until a skin arrives, so the board scene is not rebuilt on every render (стабильный combine сохраняет массив пакетов, пока не придёт скин, поэтому сцена поля не перестраивается на каждом рендере).
+const dataOf = <T>(results: UseQueryResult<T>[]) => results.map(({ data }) => data);
 
 const useEquippedSkins = () => {
   const { data: inventory } = useInventoryQuery();
@@ -29,8 +33,8 @@ export const useBoardSkin = (look?: BoardLook) => {
     look === undefined ? equipped : [{ skinUrl: look.packageUrl ?? "", skin: look.skin }];
   const theme = look?.theme ?? (rt.themeName === "light" ? "light" : "dark");
   const urls = sources.flatMap(({ skinUrl }) => (skinUrl === "" ? [] : [skinUrl]));
-  const skins = useQueries({ queries: urls.map(skinQueryOptions) });
-  const packages = new Map(urls.map((url, index) => [url, skins[index]?.data]));
+  const skins = useQueries({ queries: urls.map(skinQueryOptions), combine: dataOf });
+  const packages = new Map(urls.map((url, index) => [url, skins[index]]));
 
   return boardSkinFor(
     theme,

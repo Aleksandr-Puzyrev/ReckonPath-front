@@ -66,6 +66,7 @@ const ConfirmEmailForm = ({ request, resendAfter, onConfirmed, onError }: IConfi
         variant="primary"
         size="l"
         isDisabled={confirm.isPending}
+        isLoading={confirm.isSubmitting}
       />
       <Button
         testID="change-email-resend"
@@ -78,6 +79,7 @@ const ConfirmEmailForm = ({ request, resendAfter, onConfirmed, onError }: IConfi
         variant="ghost"
         size="l"
         isDisabled={!canResend || confirm.isPending}
+        isLoading={confirm.isResending}
       />
     </>
   );

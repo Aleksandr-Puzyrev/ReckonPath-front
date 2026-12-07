@@ -64,4 +64,18 @@ describe("dijkstra", () => {
       { numRuns: 50 },
     );
   });
+
+  test("allPairs matches a single-source run from every cell", () => {
+    fc.assert(
+      fc.property(arbitraryBoard(), (board) => {
+        const size = cellCount(board);
+        const dist = allPairs(board);
+        for (let source = 0; source < size; source += 1) {
+          expect(dist.subarray(source * size, source * size + size)).toEqual(
+            dijkstra(board, source),
+          );
+        }
+      }),
+    );
+  });
 });

@@ -18,4 +18,17 @@ describe("Segmented", () => {
 
     expect(onChange).toHaveBeenCalledWith("light");
   });
+
+  test("lets a hyphenated label wrap after the hyphen", async () => {
+    await render(
+      <Segmented
+        options={[{ value: "hotcold", label: "Горячо-холодно" }]}
+        value="hotcold"
+        onChange={jest.fn()}
+      />,
+    );
+
+    expect(screen.getByText("Горячо-\u200Bхолодно")).toBeOnTheScreen();
+    expect(screen.getByRole("radio", { name: "Горячо-холодно" })).toBeOnTheScreen();
+  });
 });

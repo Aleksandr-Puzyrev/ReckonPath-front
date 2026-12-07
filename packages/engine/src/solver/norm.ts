@@ -7,7 +7,8 @@ import type { Board, GameState, Idx, LevelRules } from "../model/types";
 import { rngFromKey } from "../random/random";
 import type { ValidationContext } from "../validator/validate-level";
 
-import { chooseMove, createSolver, observeTap, scoreCells } from "./solver";
+import { chooseMove, createSolver, observeTap, scoreCellsSteps } from "./solver";
+import { drainSteps } from "./steps";
 import type { CellScore, SolverState } from "./solver";
 
 export const NORM_RUNS = 32;
@@ -25,19 +26,18 @@ interface Step {
   children: Map<Idx, Step>;
 }
 
-const createStep = (game: GameState, solver: SolverState): Step => ({
-  game,
-  solver,
-  scores: game.status === "playing" ? scoreCells(solver) : [],
-  children: new Map(),
-});
+// The steps yield inside the solver's cell scoring, so a caller can spread a run over frames (шаги отдают управление внутри оценки клеток решателем, чтобы вызывающий мог растянуть прогон на кадры).
+function* createStepSteps(game: GameState, solver: SolverState): Generator<void, Step, void> {
+  const scores = game.status === "playing" ? yield* scoreCellsSteps(solver) : [];
+  return { game, solver, scores, children: new Map() };
+}
 
-const createRootStep = (board: Board, rules: LevelRules, levelId: string, penalty: number) => {
+function* createRootStepSteps(board: Board, rules: LevelRules, levelId: string, penalty: number) {
   const game = initGame(board, { ...rules, moveLimit: null });
-  return createStep(game, createSolver(game, { levelId, penalty }));
-};
+  return yield* createStepSteps(game, createSolver(game, { levelId, penalty }));
+}
 
-const nextStep = (step: Step, cell: Idx): Step => {
+function* nextStepSteps(step: Step, cell: Idx): Generator<void, Step, void> {
   const cached = step.children.get(cell);
   if (cached !== undefined) return cached;
 
@@ -45,23 +45,26 @@ const nextStep = (step: Step, cell: Idx): Step => {
   if (result.events.some(({ type }) => type === "blocked" || type === "alreadyRevealed")) {
     throw new Error(`The solver tapped an unavailable cell ${cell}`);
   }
-  const next = createStep(result.state, observeTap(step.solver, cell, result.events, result.state));
+  const next = yield* createStepSteps(
+    result.state,
+    observeTap(step.solver, cell, result.events, result.state),
+  );
   step.children.set(cell, next);
   return next;
-};
+}
 
-const playRun = (root: Step, levelId: string, run: number) => {
+function* playRunSteps(root: Step, levelId: string, run: number): Generator<void, number, void> {
   const rng = rngFromKey(`${levelId}#${run}`);
   const maxTaps = cellCount(root.game.board);
   let step = root;
 
   for (let tap = 0; tap < maxTaps && step.game.status === "playing"; tap += 1) {
-    step = nextStep(step, chooseMove(step.solver, rng, { scores: step.scores }));
+    step = yield* nextStepSteps(step, chooseMove(step.solver, rng, { scores: step.scores }));
   }
 
   if (step.game.status !== "won") throw new Error("The solver did not finish the level");
   return step.game.movesUsed;
-};
+}
 
 export const solveOnce = (
   board: Board,
@@ -69,11 +72,27 @@ export const solveOnce = (
   levelId: string,
   run: number,
   penalty = LEVEL_SOLVER_BOMB_PENALTY,
-) => playRun(createRootStep(board, rules, levelId, penalty), levelId, run);
+) =>
+  drainSteps(
+    playRunSteps(drainSteps(createRootStepSteps(board, rules, levelId, penalty)), levelId, run),
+  );
 
 export interface Norm {
   normSum: number;
   norm: number;
+}
+
+export function* computeNormSteps(
+  board: Board,
+  rules: LevelRules,
+  levelId: string,
+  penalty = LEVEL_SOLVER_BOMB_PENALTY,
+): Generator<void, Norm, void> {
+  const root = yield* createRootStepSteps(board, rules, levelId, penalty);
+  let normSum = 0;
+  for (let run = 0; run < NORM_RUNS; run += 1) normSum += yield* playRunSteps(root, levelId, run);
+
+  return { normSum, norm: normSum / NORM_RUNS };
 }
 
 export const computeNorm = (
@@ -81,13 +100,7 @@ export const computeNorm = (
   rules: LevelRules,
   levelId: string,
   penalty = LEVEL_SOLVER_BOMB_PENALTY,
-): Norm => {
-  const root = createRootStep(board, rules, levelId, penalty);
-  let normSum = 0;
-  for (let run = 0; run < NORM_RUNS; run += 1) normSum += playRun(root, levelId, run);
-
-  return { normSum, norm: normSum / NORM_RUNS };
-};
+): Norm => drainSteps(computeNormSteps(board, rules, levelId, penalty));
 
 // Integer forms of ceil(factor · norm) with norm = normSum / 32 (целочисленные формы ceil(множитель · норма)).
 export const ceilNorm = ({ normSum }: Norm, tenths: number) =>

@@ -58,5 +58,7 @@ export const usePasswordReset = ({
     resend: () => resend.mutate(email),
     resendInMs: countdown.resendInMs,
     isPending: reset.isPending || resend.isPending,
+    isSubmitting: reset.isPending,
+    isResending: resend.isPending,
   };
 };

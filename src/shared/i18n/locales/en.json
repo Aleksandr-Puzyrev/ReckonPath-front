@@ -832,7 +832,6 @@
     },
     "equip": "Equip",
     "equippedAction": "Equipped",
-    "buying": "Buying…",
     "needInternet": "Internet required",
     "ended": {
       "title": "Offer has ended",
@@ -1380,8 +1379,7 @@
     "rejected_other": "The server rejected {{count}} offline attempts."
   },
   "deviceNotifications": {
-    "enablePush": "Enable push delivery",
-    "disablePush": "Disable push delivery",
+    "delivery": "Push delivery",
     "systemDisabled": "Push notifications are disabled in system settings.",
     "openSettings": "Open system settings",
     "testPush": "Send test notification",

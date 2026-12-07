@@ -50,5 +50,7 @@ export const useConfirmEmail = ({
     resend: () => resend.mutate(request),
     resendInMs: countdown.resendInMs,
     isPending: confirm.isPending || resend.isPending,
+    isSubmitting: confirm.isPending,
+    isResending: resend.isPending,
   };
 };

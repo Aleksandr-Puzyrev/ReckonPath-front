@@ -26,7 +26,7 @@ const TutorialEditor = ({ editor, canSave }: ITutorialEditor) => {
   ];
 
   return (
-    <Screen style={styles.screen}>
+    <Screen style={styles.tutorialScreen}>
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.tutorialHeader}>
           <Text variant="title.m" accessibilityRole="header">
@@ -76,6 +76,7 @@ const TutorialEditor = ({ editor, canSave }: ITutorialEditor) => {
           variant="primary"
           size="l"
           isDisabled={!canSave || editor.status.kind !== "valid"}
+          isLoading={editor.isSaving}
           onPress={editor.handleSave}
         />
       </ScrollView>

@@ -10,6 +10,7 @@ import type {
 import { pick, rngFromKey } from "../random/random";
 import type { Rng } from "../random/random";
 
+import { drainSteps } from "./steps";
 import {
   binomial,
   forEachTuple,
@@ -363,7 +364,8 @@ export interface CellScore {
 }
 
 // Hot loop over hypotheses × cells: flat typed arrays and inlined probes keep it fast on phones (горячий цикл по гипотезам × клеткам: плоские типизированные массивы и встроенный пеленг держат его быстрым на телефонах).
-export const scoreCells = (state: SolverState): CellScore[] => {
+// Yields after every scored cell, so a caller can spread the scoring over frames (отдаёт управление после каждой оценённой клетки, чтобы вызывающий мог растянуть оценку на кадры).
+export function* scoreCellsSteps(state: SolverState): Generator<void, CellScore[], void> {
   const { view, hypotheses } = state;
   const total = hypotheses.length;
   const k = view.targetCount;
@@ -441,10 +443,13 @@ export const scoreCells = (state: SolverState): CellScore[] => {
       targetShare,
       score: entropy + targetShare - (bombs[cell] ?? 0) * view.penalty,
     });
+    yield;
   }
 
   return scores;
-};
+}
+
+export const scoreCells = (state: SolverState): CellScore[] => drainSteps(scoreCellsSteps(state));
 
 interface ChooseOptions {
   mistakeChance?: number;

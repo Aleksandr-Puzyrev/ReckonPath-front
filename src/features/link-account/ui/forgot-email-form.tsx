@@ -50,6 +50,7 @@ const ForgotEmailForm = ({ initialEmail, isPending, onSend }: IForgotEmailForm) 
         variant="primary"
         size="l"
         isDisabled={isPending}
+        isLoading={isPending}
       />
     </>
   );

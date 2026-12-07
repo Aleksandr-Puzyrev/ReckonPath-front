@@ -1,8 +1,8 @@
 import { z } from "zod";
 import { create } from "zustand";
-import { createJSONStorage, persist } from "zustand/middleware";
+import { persist } from "zustand/middleware";
 
-import { zustandStorage } from "@shared/storage";
+import { deferredJSONStorage } from "@shared/storage";
 
 import { NEW_LEVEL_ID } from "./custom-level-of";
 import type { CustomDraft, CustomMap, CustomParams } from "./custom-level-type";
@@ -168,7 +168,10 @@ export const useLevelEditorStore = create<LevelEditorState>()(
     {
       name: "level-editor",
       version: STORE_VERSION,
-      storage: createJSONStorage(() => zustandStorage),
+      // A drag is saved once it ends, not on every cell (протяжка сохраняется по её окончании, а не на каждой клетке).
+      storage: deferredJSONStorage(
+        (): boolean => useLevelEditorStore.getState().strokeBase !== null,
+      ),
       partialize: ({ session }) => ({ session }),
       migrate: (persisted, version) => {
         const session = sessionSchema

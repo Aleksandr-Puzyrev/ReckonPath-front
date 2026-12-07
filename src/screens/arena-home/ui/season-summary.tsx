@@ -54,6 +54,7 @@ const SeasonSummary = ({ result, nextSeason, onError }: ISeasonSummary) => {
           item={result.item}
           isClaimed={claim.isClaimed}
           isDisabled={!isOnline || claim.isPending}
+          isLoading={claim.isClaiming}
           onClaim={claim.claim}
         />
         <TrophyReset before={result.trophiesBefore} after={result.trophiesAfter} />
@@ -63,6 +64,7 @@ const SeasonSummary = ({ result, nextSeason, onError }: ISeasonSummary) => {
           variant="primary"
           size="l"
           isDisabled={!isOnline || claim.isPending}
+          isLoading={claim.isFinishing}
           onPress={claim.finish}
         />
       </ScrollView>

@@ -51,6 +51,7 @@ const ConsentsScreen = () => {
             variant="primary"
             size="l"
             isDisabled={isBusy || !consents.canAccept}
+            isLoading={consents.isPending}
           />
           <Button
             testID="consents-sign-out"
@@ -59,6 +60,7 @@ const ConsentsScreen = () => {
             variant="ghost"
             size="l"
             isDisabled={isBusy}
+            isLoading={signOut.isPending}
           />
         </View>
       </ScrollView>

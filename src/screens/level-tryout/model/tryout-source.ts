@@ -2,7 +2,9 @@ import { decodeLevel, encodeLevel } from "@reckon-path/engine";
 import type { LevelInput } from "@reckon-path/engine";
 
 import {
-  checkCustomLevel,
+  cachedCustomNorm,
+  customNormKeyOf,
+  customProblemOf,
   levelOfDraft,
   NEW_LEVEL_ID,
   useLevelEditorStore,
@@ -30,8 +32,9 @@ export const tryoutLevelOf = (code: string | undefined): TryoutLevel | null => {
   const { session } = useLevelEditorStore.getState();
   if (session === null) return null;
   const savedId = session.levelId === NEW_LEVEL_ID ? null : session.levelId;
-  const status = checkCustomLevel(session.draft, savedId);
-  if (status.kind !== "valid") return null;
-  const level = levelOfDraft(session.draft, savedId, status.norm);
+  if (customProblemOf(session.draft, savedId) !== null) return null;
+  // The tryout uses the bot estimate only if the author has checked the map (пробная игра берёт оценку бота, только если автор проверил карту).
+  const norm = cachedCustomNorm(customNormKeyOf(session.draft, savedId)) ?? null;
+  const level = levelOfDraft(session.draft, savedId, norm);
   return { level, isAuthor: true, challenge: null, levelCode: encodeLevel(level) };
 };

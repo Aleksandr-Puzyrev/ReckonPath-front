@@ -67,6 +67,7 @@ const PasswordConfirmForm = ({ onDeleted, onError }: IPasswordConfirmForm) => {
         variant="danger"
         size="l"
         isDisabled={!formState.isValid || account.isPending}
+        isLoading={account.isPending}
         onPress={handleSubmit(({ password }) => account.remove(password))}
       />
     </View>

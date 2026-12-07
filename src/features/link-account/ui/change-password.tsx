@@ -88,6 +88,7 @@ const ChangePassword = ({ onBack, onChanged, onError }: IChangePassword) => {
         variant="primary"
         size="l"
         isDisabled={change.isPending}
+        isLoading={change.isPending}
       />
     </View>
   );

@@ -19,10 +19,19 @@ interface ISeasonRewards {
   item: RewardItem | undefined;
   isClaimed: boolean;
   isDisabled: boolean;
+  isLoading: boolean;
   onClaim: () => void;
 }
 
-const SeasonRewards = ({ coins, gems, item, isClaimed, isDisabled, onClaim }: ISeasonRewards) => {
+const SeasonRewards = ({
+  coins,
+  gems,
+  item,
+  isClaimed,
+  isDisabled,
+  isLoading,
+  onClaim,
+}: ISeasonRewards) => {
   const { t, i18n } = useTranslation();
   const { theme } = useUnistyles();
   const iconSize = theme.sizes.icon.m;
@@ -63,6 +72,7 @@ const SeasonRewards = ({ coins, gems, item, isClaimed, isDisabled, onClaim }: IS
           variant="primary"
           size="l"
           isDisabled={isDisabled}
+          isLoading={isLoading}
           onPress={onClaim}
         />
       )}

@@ -52,5 +52,7 @@ export const useEmailCode = ({
     resend: () => resend.mutate(email),
     resendInMs: countdown.resendInMs,
     isPending: verify.isPending || resend.isPending,
+    isSubmitting: verify.isPending,
+    isResending: resend.isPending,
   };
 };

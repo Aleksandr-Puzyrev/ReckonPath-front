@@ -1,8 +1,8 @@
 import { z } from "zod";
 import { create } from "zustand";
-import { createJSONStorage, persist } from "zustand/middleware";
+import { persist } from "zustand/middleware";
 
-import { zustandStorage } from "@shared/storage";
+import { deferredJSONStorage } from "@shared/storage";
 
 import type { PvpMap } from "./arena-map-type";
 import { isMapEmpty } from "./map-edit";
@@ -132,7 +132,8 @@ export const useEditorStore = create<EditorState>()(
     {
       name: "editor",
       version: STORE_VERSION,
-      storage: createJSONStorage(() => zustandStorage),
+      // A drag is saved once it ends, not on every cell (протяжка сохраняется по её окончании, а не на каждой клетке).
+      storage: deferredJSONStorage((): boolean => useEditorStore.getState().strokeBase !== null),
       partialize: ({ session }) => ({ session }),
       migrate: (persisted) => ({
         session: sessionSchema

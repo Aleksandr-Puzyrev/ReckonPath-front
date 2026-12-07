@@ -24,6 +24,8 @@ import { compareHotCold, computeHeatD, directionOf, heatOf, probeValue } from ".
 interface InitOptions {
   variant?: GameVariant;
   heatConfig?: HeatConfig;
+  // Precomputed allPairs of this board's terrain, so callers can reuse it across boards with the same terrain (готовый allPairs рельефа этой доски, чтобы переиспользовать его между досками с тем же рельефом).
+  dist?: Int16Array;
 }
 
 type Marks = { beacon?: true; buoy?: true };
@@ -82,7 +84,7 @@ export const isStale = (state: GameState, reveal: Reveal) =>
   "epoch" in reveal && reveal.epoch < state.epoch;
 
 export const initGame = (board: Board, rules: LevelRules, options: InitOptions = {}): GameState => {
-  const dist = allPairs(board);
+  const dist = options.dist ?? allPairs(board);
   const initial: GameState = {
     board,
     rules,

@@ -62,6 +62,7 @@ const DeletionScreen = () => {
           variant="secondary"
           size="l"
           isDisabled={account.isPending}
+          isLoading={account.isPending}
           onPress={account.restore}
         />
       </View>

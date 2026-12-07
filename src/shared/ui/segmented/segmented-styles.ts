@@ -19,9 +19,11 @@ export const styles = StyleSheet.create((theme) => ({
     boxShadow: theme.elevation[1],
   },
   label: {
+    textAlign: "center",
     color: theme.colors.text.secondary,
   },
   selectedLabel: {
+    textAlign: "center",
     color: theme.colors.text.primary,
   },
 }));

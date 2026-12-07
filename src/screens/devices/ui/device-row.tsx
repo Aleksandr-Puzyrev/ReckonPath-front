@@ -12,6 +12,7 @@ interface IDeviceRow {
   device: Device;
   isFirst: boolean;
   isDisabled: boolean;
+  isRemoving: boolean;
   onRemove: (id: string) => void;
 }
 
@@ -19,7 +20,7 @@ interface IDeviceRow {
 const PLATFORM_NAMES: Record<string, string> = { ios: "iOS", android: "Android", web: "Web" };
 const NO_VERSION = "—";
 
-const DeviceRow = ({ device, isFirst, isDisabled, onRemove }: IDeviceRow) => {
+const DeviceRow = ({ device, isFirst, isDisabled, isRemoving, onRemove }: IDeviceRow) => {
   const { t, i18n } = useTranslation();
   const name = device.name ?? PLATFORM_NAMES[device.platform] ?? device.platform;
 
@@ -44,6 +45,7 @@ const DeviceRow = ({ device, isFirst, isDisabled, onRemove }: IDeviceRow) => {
           label={t("settings.account.signOut")}
           size="s"
           isDisabled={isDisabled}
+          isLoading={isRemoving}
           onPress={() => onRemove(device.id)}
         />
       )}

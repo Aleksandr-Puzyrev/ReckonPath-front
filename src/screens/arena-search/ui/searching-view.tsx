@@ -82,6 +82,7 @@ const SearchingView = ({
           label={t("common.cancel")}
           variant="ghost"
           isDisabled={isLeaving}
+          isLoading={isLeaving}
           onPress={onCancel}
         />
       </View>

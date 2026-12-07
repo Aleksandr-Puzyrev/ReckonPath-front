@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ScrollView, View } from "react-native";
 import { useUnistyles } from "react-native-unistyles";
@@ -35,6 +36,9 @@ const PrepareView = ({
   const { theme } = useUnistyles();
   const { me, rival, myMap } = view;
   const canChoose = !me.ready && !isPending;
+  // The match reports one pending request, so the view remembers which button sent it (матч сообщает об одном идущем запросе, поэтому экран помнит, какая кнопка его отправила).
+  const [pressed, setPressed] = useState<"saved" | "random" | "ready" | null>(null);
+  const isLoadingOf = (action: "saved" | "random" | "ready") => isPending && pressed === action;
 
   return (
     <ScrollView contentContainerStyle={styles.prepare} testID="prepare">
@@ -68,8 +72,11 @@ const PrepareView = ({
             variant="secondary"
             size="s"
             isDisabled={!canChoose || activeMapId === null}
+            isLoading={isLoadingOf("saved")}
             onPress={() => {
-              if (activeMapId !== null) onSaved(activeMapId);
+              if (activeMapId === null) return;
+              setPressed("saved");
+              onSaved(activeMapId);
             }}
           />
         </View>
@@ -80,7 +87,11 @@ const PrepareView = ({
             variant="secondary"
             size="s"
             isDisabled={!canChoose}
-            onPress={onRandom}
+            isLoading={isLoadingOf("random")}
+            onPress={() => {
+              setPressed("random");
+              onRandom();
+            }}
           />
         </View>
         <View style={styles.control}>
@@ -107,7 +118,11 @@ const PrepareView = ({
         label={me.ready ? t("prepare.waiting") : t("prepare.ready")}
         size="l"
         isDisabled={!canChoose}
-        onPress={onReady}
+        isLoading={isLoadingOf("ready")}
+        onPress={() => {
+          setPressed("ready");
+          onReady();
+        }}
       />
       <Button
         testID="prepare-surrender"

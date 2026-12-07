@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Pressable, View } from "react-native";
+import { ActivityIndicator, Pressable, View } from "react-native";
 import { useUnistyles } from "react-native-unistyles";
 
 import { Gradient } from "../gradient";
@@ -16,6 +16,7 @@ interface IButton {
   variant?: ButtonVariant;
   size?: ButtonSize;
   isDisabled?: boolean;
+  isLoading?: boolean;
   onDisabledPress?: () => void;
   isLabelDanger?: boolean;
   caption?: string;
@@ -33,6 +34,7 @@ const Button = ({
   variant = "secondary",
   size = "m",
   isDisabled = false,
+  isLoading = false,
   onDisabledPress,
   isLabelDanger = false,
   caption,
@@ -44,6 +46,12 @@ const Button = ({
   const { theme } = useUnistyles();
   styles.useVariants({ variant, size, isDisabled, isLabelDanger });
   const hasGradient = variant === "primary" && !isDisabled;
+  const spinnerColor = {
+    primary: theme.colors.text.onAccent,
+    secondary: theme.colors.text.primary,
+    ghost: theme.colors.accent.cyan,
+    danger: theme.colors.text.onAccent,
+  }[variant];
 
   return (
     <Pressable
@@ -51,14 +59,14 @@ const Button = ({
       accessibilityRole="button"
       accessibilityLabel={[accessibilityLabel ?? label, caption].filter(Boolean).join(", ")}
       accessibilityHint={accessibilityHint}
-      accessibilityState={{ disabled: isDisabled }}
+      accessibilityState={{ disabled: isDisabled, busy: isLoading }}
       // Pressable's own disabled would overwrite the announced state, so a button that explains itself leaves it unset (собственный disabled у Pressable перезаписал бы объявленное состояние, поэтому кнопка, объясняющая причину, его не задаёт).
-      disabled={onDisabledPress === undefined ? isDisabled : undefined}
+      disabled={isLoading || (onDisabledPress === undefined ? isDisabled : undefined)}
       onPress={isDisabled ? onDisabledPress : onPress}
       style={({ pressed }) => [styles.button, pressed && !isDisabled && styles.pressed]}
     >
       {hasGradient ? <Gradient name="primary" radius={theme.radius.l} /> : null}
-      <View style={styles.content}>
+      <View style={[styles.content, isLoading && styles.hidden]}>
         {icon}
         <View>
           <Text variant={TEXT_VARIANT[size]} style={styles.label}>
@@ -71,6 +79,7 @@ const Button = ({
           )}
         </View>
       </View>
+      {isLoading ? <ActivityIndicator color={spinnerColor} style={styles.spinner} /> : null}
     </Pressable>
   );
 };

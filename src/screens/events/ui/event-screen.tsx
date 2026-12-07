@@ -109,6 +109,7 @@ const EventDetail = ({ code }: { code: string }) => {
                 ) : (
                   <Button
                     label={t("competition.join")}
+                    isLoading={join.isPending}
                     variant="primary"
                     isDisabled={busy}
                     onPress={() => {
@@ -142,6 +143,7 @@ const EventDetail = ({ code }: { code: string }) => {
                   key={id}
                   label={t("competition.map", { value: format(index + 1) })}
                   isDisabled={busy || event.status !== "running"}
+                  isLoading={play.isPending && play.variables === id}
                   onPress={() => start(id)}
                 />
               ))}
@@ -166,6 +168,7 @@ const EventDetail = ({ code }: { code: string }) => {
                   canClaim && (
                     <Button
                       label={t("season.claim")}
+                      isLoading={claim.isPending}
                       variant="primary"
                       isDisabled={busy}
                       onPress={claimPrize}

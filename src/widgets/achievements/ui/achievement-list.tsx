@@ -102,6 +102,7 @@ const AchievementList = () => {
                 label={t("season.claim")}
                 variant="primary"
                 isDisabled={!isOnline || claim.isPending}
+                isLoading={claim.isPending && claim.variables === achievement.id}
                 onPress={() => handleClaim(achievement.id)}
               />
             ) : (

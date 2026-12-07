@@ -37,6 +37,7 @@ const NotificationHistoryScreen = () => {
               label={t("history.markRead")}
               accessibilityLabel={t("history.markTitleRead", { title: entry.title })}
               isDisabled={!isOnline || markRead.isPending}
+              isLoading={markRead.isPending && markRead.variables === entry.id}
               onPress={() => markRead.mutate(entry.id)}
             />
           )}
@@ -51,6 +52,7 @@ const NotificationHistoryScreen = () => {
         <Button
           label={t("competition.more")}
           isDisabled={!isOnline || query.isFetchingNextPage}
+          isLoading={query.isFetchingNextPage}
           onPress={() => void query.fetchNextPage()}
         />
       )}

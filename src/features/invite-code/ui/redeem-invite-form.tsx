@@ -42,6 +42,7 @@ const RedeemInviteForm = ({ isDisabled, onRedeemed, onError }: IRedeemInviteForm
         testID="invite-redeem"
         label={t("account.code.submit")}
         isDisabled={isDisabled || !form.canSubmit}
+        isLoading={form.isPending}
         onPress={() => void form.submit()}
       />
     </View>

@@ -85,6 +85,7 @@ Agents record every answer to a clarifying question here (see the `clarify-task`
 | 0077 | [`0077-remove-vk-id.md`](0077-remove-vk-id.md) | VK ID removed from the client; Yandex ID is the only OAuth provider; linked VK identities are hidden. |
 | 0078 | [`0078-app-identifiers.md`](0078-app-identifiers.md) | `com.reckonpath.app` with `.dev` / `.preview` suffixes by `APP_VARIANT`. |
 | 0079 | [`0079-screen-spacing-and-achievements.md`](0079-screen-spacing-and-achievements.md) | Bottom spacing, first-map editor safe area, and a separate achievements screen. |
+| 0080 | [`0080-editor-performance-and-button-loading.md`](0080-editor-performance-and-button-loading.md) | Deferred, sliced bot norm in the level editor; `Button` loading state on request buttons; centred segmented labels breaking at hyphens; push delivery as a switch row; performance review report. |
 
 ## Template
 

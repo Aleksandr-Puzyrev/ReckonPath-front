@@ -19,7 +19,12 @@ const RetryBar = ({ isPending, onRetry }: IRetryBar) => {
       <Text variant="body.s" style={styles.text}>
         {t("errors.NETWORK")}
       </Text>
-      <Button label={t("common.retry")} onPress={onRetry} isDisabled={isPending} />
+      <Button
+        label={t("common.retry")}
+        onPress={onRetry}
+        isDisabled={isPending}
+        isLoading={isPending}
+      />
     </View>
   );
 };

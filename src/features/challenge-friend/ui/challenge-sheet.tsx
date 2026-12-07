@@ -51,6 +51,7 @@ const ChallengeSheet = ({ friend, format, isSending, onSend, onClose }: IChallen
           variant="primary"
           size="l"
           isDisabled={isSending}
+          isLoading={isSending}
           onPress={onSend}
         />
       </View>

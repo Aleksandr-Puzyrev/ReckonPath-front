@@ -100,6 +100,13 @@ const saveOnServer = async () => {
 };
 
 const tap = (cell: number) => fireEvent.press(screen.getByTestId(`cell-${cell}`));
+
+const checkBot = async () => {
+  await fireEvent.press(screen.getByTestId("editor-check"));
+  await waitFor(() =>
+    expect(screen.getByTestId("editor-status")).toHaveTextContent(/Бот решает за ~\d+ ход/),
+  );
+};
 const choose = (tool: string) => fireEvent.press(screen.getByTestId(`tool-${tool}`));
 
 describe("LevelEditorScreen", () => {
@@ -124,19 +131,32 @@ describe("LevelEditorScreen", () => {
     expect(screen.getByTestId("editor-tryout")).toBeDisabled();
   });
 
-  test("gives the bot estimate and the + 50 % limit once a target is placed (Part 1 §7.4)", async () => {
+  test("lets a valid level be played and saved before the bot check (decision 0080 #9)", async () => {
     await renderEditor();
 
     await tap(24);
 
-    expect(screen.getByTestId("editor-status")).toHaveTextContent(/Бот решает за ~\d+ ход/);
-    expect(screen.getByText(/^бот решает за ~\d+$/)).toBeOnTheScreen();
+    expect(screen.getByTestId("editor-status")).toHaveTextContent("Карта в порядке");
+    expect(screen.queryByTestId("editor-limit")).toBeNull();
     expect(screen.getByTestId("editor-tryout")).toBeEnabled();
+    expect(screen.getByTestId("editor-save")).toBeEnabled();
+  });
+
+  test("gives the bot estimate and the + 50 % limit after «Проверить» (decision 0080 #8)", async () => {
+    await renderEditor();
+    await tap(24);
+
+    await checkBot();
+
+    expect(screen.getByText(/^бот решает за ~\d+$/)).toBeOnTheScreen();
+    expect(screen.getByTestId("editor-limit")).toBeOnTheScreen();
+    expect(screen.getByTestId("editor-check")).toBeDisabled();
   });
 
   test("warns when the limit is below the bot estimate (decision 0043 #4)", async () => {
     await renderEditor();
     await tap(24);
+    await checkBot();
 
     useLevelEditorStore.getState().setParams({ moveLimit: 1 });
 
@@ -231,7 +251,7 @@ describe("LevelEditorScreen", () => {
     );
     expect(screen.getByTestId("editor-save")).toBeDisabled();
     await tap(0);
-    expect(screen.getByTestId("editor-status")).toHaveTextContent(/Бот решает/);
+    expect(screen.getByTestId("editor-status")).toHaveTextContent("Карта в порядке");
   });
 
   test("saves a level deleted elsewhere as a new one (decision 0063 #8)", async () => {

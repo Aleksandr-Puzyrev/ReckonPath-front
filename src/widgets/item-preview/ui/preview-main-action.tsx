@@ -66,9 +66,6 @@ const PreviewMainAction = ({
       />
     );
   }
-  if (isPending) {
-    return <Button label={t("shop.buying")} onPress={ignorePress} size="l" isDisabled />;
-  }
   return (
     <Button
       testID="preview-buy"
@@ -84,6 +81,7 @@ const PreviewMainAction = ({
       size="l"
       isLabelDanger={isShort}
       isDisabled={!isOnline}
+      isLoading={isPending}
     />
   );
 };

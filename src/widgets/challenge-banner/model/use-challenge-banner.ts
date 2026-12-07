@@ -15,6 +15,7 @@ export const useChallengeBanner = (isHidden: boolean, onToast: (text: string) =>
   const challenges = useChallengesQuery(!isHidden);
   const answer = useAnswerChallenge(onToast);
   const [answeredId, setAnsweredId] = useState<string | null>(null);
+  const [isAccepting, setIsAccepting] = useState(false);
   const [shown, setShown] = useState<ShownChallenge | null>(null);
   const incoming = (challenges.data?.incoming ?? []).filter(({ id }) => id !== answeredId);
   const now = useServerClock(!isHidden && incoming.length > 0 ? SECOND_MS : null);
@@ -36,13 +37,17 @@ export const useChallengeBanner = (isHidden: boolean, onToast: (text: string) =>
     challenge,
     share: totalMs > 0 ? Math.min(1, Math.max(0, expiresAt - now) / totalMs) : 0,
     isPending: answer.isPending,
+    isAccepting: answer.isPending && isAccepting,
+    isDeclining: answer.isPending && !isAccepting,
     handleAccept: () => {
       if (challenge === null) return;
+      setIsAccepting(true);
       setAnsweredId(challenge.id);
       answer.accept(challenge, restore);
     },
     handleDecline: () => {
       if (challenge === null) return;
+      setIsAccepting(false);
       setAnsweredId(challenge.id);
       answer.decline(challenge, restore);
     },

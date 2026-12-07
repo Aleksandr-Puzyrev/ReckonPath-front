@@ -57,6 +57,13 @@ export const styles = StyleSheet.create((theme) => ({
       },
     },
   },
+  // The label stays laid out under the spinner so the button keeps its width (подпись остаётся в разметке под спиннером, чтобы кнопка сохранила ширину).
+  hidden: {
+    opacity: 0,
+  },
+  spinner: {
+    position: "absolute",
+  },
   caption: {
     textAlign: "center",
     color: theme.colors.text.secondary,
