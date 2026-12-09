@@ -56,7 +56,9 @@ const SeasonRewards = ({
         ) : null}
         {item === undefined ? null : (
           <View style={styles.reward}>
-            <Text variant="title.s">{item.title}</Text>
+            <Text variant="title.s" numberOfLines={1} adjustsFontSizeToFit>
+              {item.title}
+            </Text>
           </View>
         )}
       </View>

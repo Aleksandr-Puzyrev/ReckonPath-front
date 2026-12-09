@@ -17,6 +17,7 @@ import { ADD_FRIEND_PARAM, useFriendsQuery } from "@entities/friend";
 import { openPlayerProfile } from "@entities/player";
 import { useAccountStore } from "@entities/session";
 import { streakSummaryOf, useStreakQuery } from "@entities/streak";
+import { useMeQuery } from "@entities/wallet";
 import { useDailyToday } from "@features/daily-today";
 import { restoreOfferOf, useRestoreStreak } from "@features/restore-streak";
 import { errorMessageKey, isApiError, useIsOnline } from "@shared/api";
@@ -51,6 +52,7 @@ export const useDailyScreen = () => {
   const [scope, setScope] = useState<DailyLeaderboardScope>("all");
   const leaderboard = useDailyLeaderboardQuery(scope);
   const { data: friends } = useFriendsQuery();
+  const me = useMeQuery();
   const isOnline = useIsOnline();
   const hasLogin = useAccountStore((state) => state.hasLogin);
   const [restoredDays, setRestoredDays] = useState<number | null>(null);
@@ -100,6 +102,7 @@ export const useDailyScreen = () => {
     leaderboard: board,
     scope,
     hasFriends: friends?.counts.friends !== 0,
+    hasCountry: me.data?.country !== undefined,
     isOnline,
     hasWon: dayResultOf(day) !== null,
     restoreOffer,

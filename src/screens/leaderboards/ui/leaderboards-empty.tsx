@@ -12,6 +12,7 @@ interface ILeaderboardsEmpty {
   isNoFriends: boolean;
   isPending: boolean;
   isOnline: boolean;
+  nickname: string;
   error: Error | null;
   onRetry: () => void;
   onInvite: () => void;
@@ -22,13 +23,15 @@ const LeaderboardsEmpty = ({
   isNoFriends,
   isPending,
   isOnline,
+  nickname,
   error,
   onRetry,
   onInvite,
 }: ILeaderboardsEmpty) => {
   const { t } = useTranslation();
 
-  if (isNoFriends) return <LeaderboardsNoFriends isDisabled={!isOnline} onInvite={onInvite} />;
+  if (isNoFriends)
+    return <LeaderboardsNoFriends nickname={nickname} isDisabled={!isOnline} onInvite={onInvite} />;
   if (!hasData) {
     return (
       <LeaderboardsStatus

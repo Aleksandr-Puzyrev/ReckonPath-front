@@ -11,6 +11,7 @@ export type { Wallet } from "./api/wallet-queries";
 export {
   deleteMeMutationOptions,
   restoreMeMutationOptions,
+  updateCountryMutationOptions,
   updateLocaleMutationOptions,
   updateNicknameMutationOptions,
 } from "./api/me-mutations";

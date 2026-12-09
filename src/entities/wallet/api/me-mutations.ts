@@ -35,3 +35,10 @@ export const updateNicknameMutationOptions = () =>
     mutationFn: async (nickname: string) =>
       mapMe(readData(await apiClient.PATCH("/me", { body: { nickname } }))),
   });
+
+export const updateCountryMutationOptions = () =>
+  mutationOptions({
+    mutationKey: ["me", "country"],
+    mutationFn: async (country: string) =>
+      mapMe(readData(await apiClient.PATCH("/me", { body: { country } }))),
+  });

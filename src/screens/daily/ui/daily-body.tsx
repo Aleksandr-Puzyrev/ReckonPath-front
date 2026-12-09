@@ -63,6 +63,7 @@ const DailyBody = ({ daily }: IDailyBody) => {
           hasWon={daily.hasWon}
           scope={daily.scope}
           hasFriends={daily.hasFriends}
+          hasCountry={daily.hasCountry}
           isOnline={daily.isOnline}
           onScopeChange={daily.handleScopeChange}
           onAddFriends={daily.handleAddFriends}

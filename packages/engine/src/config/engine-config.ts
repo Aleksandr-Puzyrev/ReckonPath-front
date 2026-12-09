@@ -31,3 +31,4 @@ export const MAX_CELL_COORDINATE = MAX_BOARD_SIZE - 1;
 export const TITLE_MAX_LENGTH = 40;
 export const MAX_WORLD = 8;
 export const MAX_MOVE_LIMIT = 99;
+export const SEASON_RESET_FLOOR = 2000;

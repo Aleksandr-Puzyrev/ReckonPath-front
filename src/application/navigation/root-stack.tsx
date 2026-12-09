@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 
 import { SoftUpdateSheet } from "@screens/system";
 import { useLocaleSync } from "@features/change-language";
+import { useCountrySync } from "@features/sync-country";
 import { useIsConsentRequired } from "@features/manage-consents";
 import { useInterstitialStore } from "@entities/ad";
 import {
@@ -38,6 +39,7 @@ const RootStack = () => {
   useSystemSignalRefetch();
   useGuestCacheCleanup();
   useLocaleSync();
+  useCountrySync();
   const { state } = useSystemState();
   const isMaintenanceDismissed = useSystemNoticeStore((notices) => notices.isMaintenanceDismissed);
   const softUpdateDismissedAt = useSystemNoticeStore((notices) => notices.softUpdateDismissedAt);

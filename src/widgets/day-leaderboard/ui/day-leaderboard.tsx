@@ -17,6 +17,7 @@ interface IDayLeaderboard {
   hasWon: boolean;
   scope: DailyLeaderboardScope;
   hasFriends: boolean;
+  hasCountry: boolean;
   isOnline: boolean;
   onScopeChange: (scope: DailyLeaderboardScope) => void;
   onAddFriends: () => void;
@@ -34,6 +35,7 @@ const DayLeaderboard = ({
   hasWon,
   scope,
   hasFriends,
+  hasCountry,
   isOnline,
   onScopeChange,
   onAddFriends,
@@ -55,7 +57,9 @@ const DayLeaderboard = ({
             testID="leaderboard-scope"
             options={[
               { value: "all", label: t("daily.scope.all") },
-              { value: "country", label: t("daily.scope.country") },
+              ...(hasCountry
+                ? [{ value: "country" as const, label: t("daily.scope.country") }]
+                : []),
               { value: "friends", label: t("daily.scope.friends") },
             ]}
             value={scope}

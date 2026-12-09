@@ -34,6 +34,7 @@ type ConsentType = (typeof CONSENT_TYPES)[number];
 
 const patchSchema = z.object({
   locale: z.enum(["ru", "en"]).optional(),
+  country: z.string().optional(),
   nickname: z.string().optional(),
 });
 const NICKNAME_PATTERN = /^[A-Za-z0-9_]{3,16}$/;
@@ -49,6 +50,7 @@ const acceptedAtSignUp = (): Record<ConsentType, boolean> => ({
 });
 
 let locale: string | null = null;
+let country = "";
 let deletionScheduledAt: string | null = null;
 let consents = acceptedAtSignUp();
 let nickname = START_NICKNAME;
@@ -56,6 +58,7 @@ let nicknameChanges: string[] = [];
 
 export const resetMockMe = () => {
   locale = null;
+  country = "";
   nickname = START_NICKNAME;
   nicknameChanges = [];
   deletionScheduledAt = null;
@@ -97,6 +100,7 @@ const meOf = () => ({
   nickname,
   nicknameChange: nicknameChangeOf(),
   locale: locale ?? DEFAULT_LOCALE,
+  ...(country === "" ? {} : { country }),
   ...mockPlayerLevel(),
   flags:
     deletionScheduledAt === null
@@ -146,6 +150,7 @@ export const meHandlers = [
       if (rejection !== null) return rejection;
     }
     locale = body.data.locale ?? locale;
+    country = body.data.country ?? country;
     return HttpResponse.json(meOf());
   }),
   http.delete(mockUrl("/me"), async ({ request }) => {

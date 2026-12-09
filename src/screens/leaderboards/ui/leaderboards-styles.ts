@@ -28,10 +28,9 @@ export const styles = StyleSheet.create((theme, runtime) => ({
     alignItems: "center",
     gap: theme.space[3],
   },
-  scope: {
+  timer: {
     flex: 1,
-  },
-  secondary: {
+    textAlign: "right",
     color: theme.colors.text.secondary,
   },
   message: {
@@ -59,6 +58,24 @@ export const styles = StyleSheet.create((theme, runtime) => ({
     gap: theme.space[4],
     paddingTop: theme.space[9],
     paddingHorizontal: theme.space[5],
+  },
+  rings: {
+    width: theme.sizes.radar.size / 2,
+    height: theme.sizes.radar.size / 2,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: theme.radius.full,
+    borderWidth: 1,
+    borderColor: theme.colors.radar.ring,
+  },
+  ringInner: {
+    width: theme.sizes.radar.size / 3,
+    height: theme.sizes.radar.size / 3,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: theme.radius.full,
+    borderWidth: 1,
+    borderColor: theme.colors.radar.ring,
   },
   emptyTitle: {
     textAlign: "center",

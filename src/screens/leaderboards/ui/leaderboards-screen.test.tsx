@@ -4,6 +4,7 @@ import { http, HttpResponse } from "msw/http";
 
 import { ADD_FRIEND_PARAM } from "@entities/friend";
 import { useAccountStore } from "@entities/session";
+import { apiClient } from "@shared/api";
 import { i18n } from "@shared/i18n";
 import { formatNumber } from "@shared/lib";
 import { mockServer, mockUrl, setMockFriends } from "@shared/test-utils/api-mock";
@@ -20,6 +21,8 @@ jest.mock("expo-router", () => ({
 }));
 
 const HTTP_SERVER_ERROR = 500;
+// The countdown waits for the daily day to load, which is slow when the whole suite runs (отсчёт ждёт загрузки дня, а при прогоне всего набора это медленно).
+const DAILY_LOAD_MS = 5000;
 
 const renderLeaderboards = async () => {
   useAccountStore.getState().markSignedIn();
@@ -178,5 +181,45 @@ describe("LeaderboardsScreen (decision 0066)", () => {
 
     expect(screen.getAllByText("Нет сети")).toHaveLength(1);
     expect(screen.queryByTestId("leaderboards-skeleton")).toBeNull();
+  });
+
+  test("pins my row with my place (decision 0089 #4)", async () => {
+    await renderLeaderboards();
+    await screen.findByText("Nova");
+
+    await fireEvent.press(screen.getByTestId("leaderboards-period-season"));
+
+    expect(await screen.findByTestId("leaderboards-mine")).toHaveTextContent(/^#\d+/);
+  });
+
+  test("shows today's daily top on the daily tab (decision 0089 #1)", async () => {
+    const dailyQueries: string[] = [];
+    mockServer.use(
+      http.get(mockUrl("/daily/leaderboard"), ({ request }) => {
+        dailyQueries.push(new URL(request.url).search);
+      }),
+    );
+    await renderLeaderboards();
+    await screen.findByText("Nova");
+
+    await fireEvent.press(screen.getByTestId("leaderboards-period-daily"));
+
+    expect(
+      await screen.findByText(/^новый через /, {}, { timeout: DAILY_LOAD_MS }),
+    ).toBeOnTheScreen();
+    expect(screen.queryByTestId("leaderboards-timer")).toBeNull();
+    expect(dailyQueries).toEqual(["?scope=all"]);
+  });
+
+  test("offers the country scope only with a country in the profile (decision 0089 #2)", async () => {
+    await renderLeaderboards();
+    await screen.findByText("Nova");
+    expect(screen.queryByTestId("leaderboards-scope-country")).toBeNull();
+    await cleanup();
+
+    await apiClient.PATCH("/me", { body: { country: "RU" } });
+    await renderLeaderboards();
+
+    expect(await screen.findByTestId("leaderboards-scope-country")).toBeOnTheScreen();
   });
 });

@@ -678,6 +678,7 @@
     "all": "All leaderboards",
     "week": "Week",
     "season": "Season",
+    "daily": "Daily",
     "weekResets": "resets in {{d}}d {{h}}h",
     "weekResetsSoon": "resets in {{h}}h {{m}}m",
     "seasonLeft_one": "season: {{count}} day left",
@@ -1047,7 +1048,8 @@
     "wins_one": "{{count}} win",
     "wins_other": "{{count}} wins",
     "rewards": "Season rewards",
-    "reset": "Soft trophy reset"
+    "reset": "Soft trophy reset",
+    "resetRule": "above {{floor}} → {{floor}} + half the rest · RP reset"
   },
   "map": {
     "valid": "Map is valid",

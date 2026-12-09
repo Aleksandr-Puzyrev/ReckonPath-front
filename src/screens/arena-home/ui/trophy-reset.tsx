@@ -3,6 +3,8 @@ import { View } from "react-native";
 import Animated, { FadeInLeft, useReducedMotion } from "react-native-reanimated";
 import { useUnistyles } from "react-native-unistyles";
 
+import { SEASON_RESET_FLOOR } from "@reckon-path/engine";
+
 import { formatNumber } from "@shared/lib";
 import { Text } from "@shared/ui/text";
 
@@ -22,18 +24,18 @@ const TrophyReset = ({ before, after }: ITrophyReset) => {
   const format = (value: number) => formatNumber(value, i18n.language);
 
   return (
-    <View style={styles.card}>
+    <View style={[styles.card, styles.resetCard]}>
       <Text variant="eyebrow" style={styles.eyebrow}>
         {t("season.reset")}
       </Text>
       <View style={styles.reset} testID="summary-reset">
-        <Text variant="number.counter" style={styles.secondary}>
+        <Text variant="number.timer" style={styles.before}>
           {format(before)}
         </Text>
         <ChevronRightIcon
           width={theme.sizes.icon.m}
           height={theme.sizes.icon.m}
-          color={theme.colors.text.secondary}
+          color={theme.colors.accent.cyan}
         />
         <Animated.View
           entering={
@@ -42,9 +44,12 @@ const TrophyReset = ({ before, after }: ITrophyReset) => {
               : FadeInLeft.delay(theme.motion.duration.slow).duration(theme.motion.duration.slower)
           }
         >
-          <Text variant="number.counter">{format(after)}</Text>
+          <Text variant="number.timer">{format(after)}</Text>
         </Animated.View>
       </View>
+      <Text variant="caption" style={styles.secondary}>
+        {t("season.resetRule", { floor: format(SEASON_RESET_FLOOR) })}
+      </Text>
     </View>
   );
 };

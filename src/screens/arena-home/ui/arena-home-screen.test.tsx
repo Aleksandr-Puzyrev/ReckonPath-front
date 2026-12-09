@@ -117,6 +117,9 @@ describe("ArenaHomeScreen", () => {
 
     expect(await screen.findByText("Сезон 01 завершён")).toBeOnTheScreen();
     expect(screen.getByText("Пик: GOLD I")).toBeOnTheScreen();
+    expect(
+      screen.getByText("выше 2 000 → 2 000 + половина остатка · RP обнулены"),
+    ).toBeOnTheScreen();
     await fireEvent.press(screen.getByTestId("summary-claim"));
 
     expect(await screen.findByTestId("summary-claimed")).toBeOnTheScreen();

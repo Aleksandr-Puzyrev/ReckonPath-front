@@ -214,6 +214,9 @@ paths:
               type: object
               properties:
                 locale: { type: string, enum: [ru, en] }
+                country:
+                  type: string
+                  description: ISO 3166-1 alpha-2 from the device region; "" clears it (decision 0089)
                 nickname:
                   type: string
                   pattern: "^[A-Za-z0-9_]{3,16}$"
@@ -2270,6 +2273,11 @@ components:
         id: { type: string }
         nickname: { type: string }
         locale: { type: string, enum: [ru, en] }
+        country:
+          {
+            type: string,
+            description: ISO 3166-1 alpha-2 for the country leaderboards; absent when not set (decision 0089),
+          }
         level: { type: integer }
         xp: { type: integer, description: XP inside the current level }
         xpToNext: { type: integer }

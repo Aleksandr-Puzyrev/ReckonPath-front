@@ -31,6 +31,7 @@ export {
   MAX_ROCK_SHARE,
   MAX_TARGETS,
   MIN_BOARD_SIZE,
+  SEASON_RESET_FLOOR,
   TITLE_MAX_LENGTH,
 } from "./config/engine-config";
 export type { EngineConfig } from "./config/engine-config";

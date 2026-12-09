@@ -20,5 +20,8 @@ export const leaderboardQueryOptions = (period: LeaderboardPeriod, scope: Leader
     staleTime: LEADERBOARD_STALE_MS,
   });
 
-export const useLeaderboardQuery = (period: LeaderboardPeriod, scope: LeaderboardScope) =>
-  useQuery({ ...leaderboardQueryOptions(period, scope), enabled: useHasAccount() });
+export const useLeaderboardQuery = (
+  period: LeaderboardPeriod,
+  scope: LeaderboardScope,
+  isEnabled = true,
+) => useQuery({ ...leaderboardQueryOptions(period, scope), enabled: useHasAccount() && isEnabled });

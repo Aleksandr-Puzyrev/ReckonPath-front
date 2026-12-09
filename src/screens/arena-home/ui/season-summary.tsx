@@ -36,14 +36,19 @@ const SeasonSummary = ({ result, nextSeason, onError }: ISeasonSummary) => {
     <View style={styles.overlay} testID="season-summary" accessibilityViewIsModal>
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.hero}>
-          <Text variant="display.m" accessibilityRole="header" style={styles.center}>
+          <Text variant="eyebrow" accessibilityRole="header" style={styles.ended}>
             {t("season.ended", { n: seasonOf(result.number) })}
           </Text>
-          <LeagueEmblem
-            league={leagueToneOf(result.league.league)}
-            numeral={result.league.division}
-          />
-          <Text variant="title.m">{t("season.peak", { league: stepLabelOf(result.league) })}</Text>
+          <View style={styles.emblem}>
+            <LeagueEmblem
+              league={leagueToneOf(result.league.league)}
+              numeral={result.league.division}
+              size="hero"
+            />
+          </View>
+          <Text variant="display.m" style={styles.center}>
+            {t("season.peak", { league: stepLabelOf(result.league) })}
+          </Text>
           <Text variant="body.s" style={styles.secondary}>
             {standing.join(" · ")}
           </Text>

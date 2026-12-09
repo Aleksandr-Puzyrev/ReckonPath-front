@@ -2143,6 +2143,8 @@ export interface components {
       nickname: string;
       /** @enum {string} */
       locale: "ru" | "en";
+      /** @description ISO 3166-1 alpha-2 for the country leaderboards; absent when not set (decision 0089) */
+      country?: string;
       level: number;
       /** @description XP inside the current level */
       xp: number;
@@ -3632,6 +3634,8 @@ export interface operations {
         "application/json": {
           /** @enum {string} */
           locale?: "ru" | "en";
+          /** @description ISO 3166-1 alpha-2 from the device region; "" clears it (decision 0089) */
+          country?: string;
           /** @description The first change is free, then nicknameChange.price; nickname rules in decision 0059 */
           nickname?: string;
         };

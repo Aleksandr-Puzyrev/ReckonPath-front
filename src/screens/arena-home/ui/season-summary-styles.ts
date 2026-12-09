@@ -14,15 +14,22 @@ export const styles = StyleSheet.create((theme, runtime) => ({
   hero: {
     alignItems: "center",
     gap: theme.space[3],
-    padding: theme.space[6],
-    borderRadius: theme.radius.xxl,
-    backgroundColor: theme.colors.bg.surface,
-    boxShadow: theme.elevation[1],
+    paddingVertical: theme.space[5],
+  },
+  ended: {
+    textTransform: "uppercase",
+    color: theme.colors.accent.cyan,
+  },
+  emblem: {
+    borderRadius: theme.radius.full,
+    boxShadow: theme.glow.perfectWorld,
   },
   card: {
     gap: theme.space[3],
-    padding: theme.space[5],
-    borderRadius: theme.radius.xl,
+    padding: theme.space[4],
+    borderRadius: theme.radius.l,
+    borderWidth: 1,
+    borderColor: theme.colors.border.default,
     backgroundColor: theme.colors.bg.surface,
   },
   center: {
@@ -37,17 +44,25 @@ export const styles = StyleSheet.create((theme, runtime) => ({
   },
   rewards: {
     flexDirection: "row",
-    flexWrap: "wrap",
     gap: theme.space[2],
   },
   reward: {
+    flex: 1,
     flexDirection: "row",
     alignItems: "center",
+    justifyContent: "center",
     gap: theme.space[1],
-    paddingVertical: theme.space[2],
-    paddingHorizontal: theme.space[3],
+    minHeight: theme.sizes.button.l,
+    paddingHorizontal: theme.space[2],
     borderRadius: theme.radius.m,
     backgroundColor: theme.colors.bg.sunken,
+  },
+  resetCard: {
+    alignItems: "center",
+  },
+  before: {
+    color: theme.colors.text.secondary,
+    textDecorationLine: "line-through",
   },
   reset: {
     flexDirection: "row",

@@ -25,6 +25,7 @@ const renderBoard = (props: Partial<Props>) =>
       hasWon={false}
       scope="all"
       hasFriends
+      hasCountry
       isOnline
       onScopeChange={jest.fn()}
       onAddFriends={jest.fn()}
@@ -111,6 +112,12 @@ describe("DayLeaderboard", () => {
 
     expect(screen.getByText("0:41")).toBeOnTheScreen();
     expect(screen.getByText("в среднем 9")).toBeOnTheScreen();
+  });
+
+  test("hides the country tab while the profile has no country (decision 0089)", async () => {
+    await renderBoard({ hasCountry: false });
+
+    expect(screen.queryByTestId("leaderboard-scope-country")).toBeNull();
   });
 
   test("offers the country tab (decision 0087)", async () => {

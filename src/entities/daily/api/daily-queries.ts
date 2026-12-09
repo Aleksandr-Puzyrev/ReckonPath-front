@@ -90,8 +90,8 @@ export const useDailyQuery = () => useQuery({ ...dailyQueryOptions(), enabled: u
 export const useDailyHistoryQuery = () =>
   useQuery({ ...dailyHistoryQueryOptions(), enabled: useHasAccount() });
 
-export const useDailyLeaderboardQuery = (scope: DailyLeaderboardScope) =>
-  useQuery({ ...dailyLeaderboardQueryOptions(scope), enabled: useHasAccount() });
+export const useDailyLeaderboardQuery = (scope: DailyLeaderboardScope, isEnabled = true) =>
+  useQuery({ ...dailyLeaderboardQueryOptions(scope), enabled: useHasAccount() && isEnabled });
 
 export const useDailyGameQuery = (id: string | null) =>
   useQuery({ ...dailyGameQueryOptions(id ?? ""), enabled: id !== null });
