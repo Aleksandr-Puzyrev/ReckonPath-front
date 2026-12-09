@@ -108,7 +108,7 @@ describe("ArenaMapScreen", () => {
 
     expect(screen.getByText("Карта 1")).toBeOnTheScreen();
     expect(status()).toHaveTextContent("Нужно 1 цели");
-    expect(screen.getByText("Сохранить черновик")).toBeOnTheScreen();
+    expect(screen.getByText("СОХРАНИТЬ ЧЕРНОВИК")).toBeOnTheScreen();
   });
 
   test("places a target and counts it against the format", async () => {
@@ -326,7 +326,8 @@ describe("ArenaMapScreen", () => {
     expect(screen.getByTestId("editor-check")).toHaveTextContent(/^Бот решает… ход/);
     await act(async () => jest.advanceTimersByTimeAsync(5_000));
 
-    expect(screen.getByTestId("editor-check")).toHaveTextContent(/^Бот нашёл 1 цели за 1 ход/);
+    expect(screen.queryByTestId("editor-check")).toBeNull();
+    expect(screen.getByTestId("editor-status")).toHaveTextContent(/Бот решает за ~1 ход/);
     jest.useRealTimers();
   });
 

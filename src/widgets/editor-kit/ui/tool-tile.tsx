@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Pressable } from "react-native";
+import { Pressable, View } from "react-native";
 import Animated, {
   useAnimatedStyle,
   useReducedMotion,
@@ -13,6 +13,7 @@ import { useUnistyles } from "react-native-unistyles";
 import { Text } from "@shared/ui/text";
 
 import { styles } from "./editor-kit-styles";
+import ToolSwatch from "./tool-swatch";
 
 interface IToolTile {
   tool: string;
@@ -37,6 +38,8 @@ const ToolTile = ({
   flashKey,
   onPress,
 }: IToolTile) => {
+  // Measured case: after a live theme switch the compiler kept variant styles of the old theme, so labels went white on light tiles (замеренный случай: после смены темы на лету компилятор оставлял стили вариантов старой темы, и подписи становились белыми на светлых плитках).
+  "use no memo";
   const { t } = useTranslation();
   const { theme } = useUnistyles();
   const isReducedMotion = useReducedMotion();
@@ -70,16 +73,19 @@ const ToolTile = ({
       onPress={onPress}
       style={styles.tile}
     >
-      <Text variant="button.s" numberOfLines={1}>
-        {label}
-      </Text>
-      {counter === null ? null : (
-        <Animated.View style={counterStyle}>
-          <Text variant="caption" style={styles.counter}>
-            {counter}
-          </Text>
-        </Animated.View>
-      )}
+      <ToolSwatch tool={tool} />
+      <View style={styles.tileTexts}>
+        <Text variant="button.s" numberOfLines={1} adjustsFontSizeToFit style={styles.tileLabel}>
+          {label}
+        </Text>
+        {counter === null ? null : (
+          <Animated.View style={counterStyle}>
+            <Text variant="button.s" style={styles.counter}>
+              {counter}
+            </Text>
+          </Animated.View>
+        )}
+      </View>
     </Pressable>
   );
 };

@@ -12,12 +12,21 @@ export const styles = StyleSheet.create((theme) => ({
     justifyContent: "center",
   },
   status: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: theme.space[2],
     paddingVertical: theme.space[2],
     paddingHorizontal: theme.space[3],
     borderRadius: theme.radius.m,
-    backgroundColor: theme.colors.bg.sunken,
+    variants: {
+      isValid: {
+        true: { backgroundColor: theme.colors.statusTint.success },
+        false: { backgroundColor: theme.colors.statusTint.danger },
+      },
+    },
   },
   statusText: {
+    flex: 1,
     variants: {
       isValid: {
         true: { color: theme.colors.status.success },
@@ -26,19 +35,32 @@ export const styles = StyleSheet.create((theme) => ({
     },
   },
   tile: {
-    minHeight: theme.sizes.button.l,
+    flexDirection: "row",
     alignItems: "center",
-    justifyContent: "center",
-    gap: theme.space[1],
+    gap: theme.space[3],
+    minHeight: theme.sizes.button.l,
+    paddingHorizontal: theme.space[3],
     borderRadius: theme.radius.m,
     borderWidth: 1,
-    backgroundColor: theme.colors.bg.surface,
     variants: {
       isSelected: {
-        true: { borderColor: theme.colors.accent.cyan },
-        false: { borderColor: theme.colors.border.default },
+        true: { borderColor: theme.colors.accent.cyan, backgroundColor: theme.colors.versus.me },
+        false: {
+          borderColor: theme.colors.border.default,
+          backgroundColor: theme.colors.bg.surface,
+        },
       },
     },
+  },
+  tileTexts: {
+    flex: 1,
+  },
+  tileLabel: {
+    textTransform: "uppercase",
+  },
+  swatch: {
+    width: theme.sizes.editor.swatch,
+    height: theme.sizes.editor.swatch,
   },
   counter: {
     variants: {

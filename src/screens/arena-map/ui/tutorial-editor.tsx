@@ -1,16 +1,21 @@
 import { useTranslation } from "react-i18next";
 import { ScrollView, View } from "react-native";
+import { useUnistyles } from "react-native-unistyles";
 
 import { Button } from "@shared/ui/button";
 import { Screen } from "@shared/ui/screen";
 import { Text } from "@shared/ui/text";
 import { StatusLine, ToolTile } from "@widgets/editor-kit";
 
+import InfoIcon from "@assets/icons/play/info.svg";
+
 import { TUTORIAL_TOOLS } from "../model/editor-tutorial";
 import type { ReadyMapEditor } from "../model/use-map-editor";
 
 import { styles } from "./arena-map-styles";
 import EditorBoard from "./editor-board";
+import FormatChip from "./format-chip";
+import TutorialStep from "./tutorial-step";
 
 interface ITutorialEditor {
   editor: ReadyMapEditor;
@@ -19,49 +24,66 @@ interface ITutorialEditor {
 
 const TutorialEditor = ({ editor, canSave }: ITutorialEditor) => {
   const { t } = useTranslation();
+  const { theme } = useUnistyles();
   const { session, format, counts, limits } = editor;
   const steps = [
     { key: "targets", label: t("map.tutorial.stepTarget"), n: counts.targets, max: limits.targets },
     { key: "bombs", label: t("map.tutorial.stepBomb"), n: counts.bombs, max: limits.bombs },
   ];
 
+  const countOf = (tool: (typeof TUTORIAL_TOOLS)[number]) => {
+    if (tool === "erase") return null;
+    return tool === "target" ? counts.targets : counts.bombs;
+  };
+  const maxOf = (tool: (typeof TUTORIAL_TOOLS)[number]) => {
+    if (tool === "erase") return null;
+    return tool === "target" ? limits.targets : limits.bombs;
+  };
+
   return (
     <Screen style={styles.tutorialScreen}>
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.tutorialHeader}>
-          <Text variant="title.m" accessibilityRole="header">
+          <Text variant="title.m" accessibilityRole="header" style={styles.hint} numberOfLines={1}>
             {session.name}
           </Text>
-          <Text variant="caption" style={styles.secondary}>
-            {[`${format.rows}×${format.cols}`, editor.leagueLabel]
+          <FormatChip
+            label={[`${format.rows}×${format.cols}`, editor.leagueLabel]
               .filter((part) => part !== "")
               .join(" · ")}
-          </Text>
+          />
         </View>
         <View style={styles.tutorialSteps}>
           <Text variant="eyebrow" style={styles.link}>
             {t("map.tutorial.subtitle")}
           </Text>
           {steps.map((step) => (
-            <View key={step.key} style={styles.hintRow}>
-              <Text variant="body.s">{step.label}</Text>
-              <Text variant="button.s" style={styles.secondary}>{`${step.n}/${step.max}`}</Text>
-            </View>
+            <TutorialStep key={step.key} label={step.label} count={step.n} max={step.max} />
           ))}
         </View>
         <EditorBoard editor={editor} />
-        <StatusLine
-          text={editor.tutorialHintKey === null ? editor.statusText : t(editor.tutorialHintKey)}
-          isValid={editor.status.kind === "valid"}
-        />
+        {editor.tutorialHintKey === null ? (
+          <StatusLine text={editor.statusText} isValid={editor.status.kind === "valid"} />
+        ) : (
+          <View style={styles.tutorialHint} testID="editor-status" accessibilityLiveRegion="polite">
+            <InfoIcon
+              width={theme.sizes.icon.s}
+              height={theme.sizes.icon.s}
+              color={theme.colors.accent.cyan}
+            />
+            <Text variant="button.s" style={styles.hint}>
+              {t(editor.tutorialHintKey)}
+            </Text>
+          </View>
+        )}
         <View style={styles.palette}>
           {TUTORIAL_TOOLS.map((tool) => (
             <View key={tool} style={styles.tutorialTool}>
               <ToolTile
                 tool={tool}
                 label={t(`map.tools.${tool}`)}
-                count={tool === "target" ? counts.targets : counts.bombs}
-                max={tool === "target" ? limits.targets : limits.bombs}
+                count={countOf(tool)}
+                max={maxOf(tool)}
                 isSelected={editor.tool === tool}
                 isDisabled={false}
                 flashKey={editor.flash.tool === tool ? editor.flash.key : 0}
@@ -70,6 +92,7 @@ const TutorialEditor = ({ editor, canSave }: ITutorialEditor) => {
             </View>
           ))}
         </View>
+        <View style={styles.spacer} />
         <Button
           testID="tutorial-save"
           label={t("map.save").toLocaleUpperCase()}

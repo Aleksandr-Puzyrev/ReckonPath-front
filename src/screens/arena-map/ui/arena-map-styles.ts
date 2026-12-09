@@ -9,6 +9,7 @@ export const styles = StyleSheet.create((theme, runtime) => ({
     paddingHorizontal: theme.space[4],
   },
   content: {
+    flexGrow: 1,
     gap: theme.space[3],
     paddingHorizontal: theme.space[5],
     paddingBottom: theme.space[7] + runtime.insets.bottom,
@@ -19,7 +20,41 @@ export const styles = StyleSheet.create((theme, runtime) => ({
   hintRow: {
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "space-between",
+    gap: theme.space[3],
+  },
+  hint: {
+    flex: 1,
+  },
+  formatChip: {
+    paddingHorizontal: theme.space[3],
+    paddingVertical: theme.space[1],
+    borderRadius: theme.radius.s,
+    borderWidth: 1,
+    borderColor: theme.colors.border.default,
+    backgroundColor: theme.colors.bg.sunken,
+  },
+  formatText: {
+    textTransform: "uppercase",
+  },
+  checkChip: {
+    position: "absolute",
+    top: 0,
+    right: 0,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: theme.space[2],
+    paddingHorizontal: theme.space[4],
+    paddingVertical: theme.space[2],
+    borderRadius: theme.radius.full,
+    borderWidth: 1,
+    borderColor: theme.colors.accent.cyan,
+    backgroundColor: theme.colors.bg.base,
+  },
+  checkDot: {
+    width: theme.sizes.match.signalDot,
+    height: theme.sizes.match.signalDot,
+    borderRadius: theme.radius.full,
+    backgroundColor: theme.colors.accent.cyan,
   },
   link: {
     color: theme.colors.accent.cyan,
@@ -31,18 +66,54 @@ export const styles = StyleSheet.create((theme, runtime) => ({
   },
   tutorialScreen: { paddingTop: runtime.insets.top },
   tutorialHeader: {
+    flexDirection: "row",
     alignItems: "center",
-    gap: theme.space[1],
+    gap: theme.space[3],
+    minHeight: theme.sizes.topBar.height,
   },
   tutorialSteps: {
-    gap: theme.space[2],
+    gap: theme.space[3],
     padding: theme.space[4],
     borderRadius: theme.radius.l,
+    borderWidth: 1,
+    borderColor: theme.colors.border.default,
+    backgroundColor: theme.colors.bg.surface,
+  },
+  step: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: theme.space[3],
+  },
+  stepBox: {
+    width: theme.sizes.editor.swatch,
+    height: theme.sizes.editor.swatch,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: theme.radius.xs,
+    variants: {
+      isDone: {
+        true: { backgroundColor: theme.colors.status.success },
+        false: { backgroundColor: theme.colors.bg.sunken },
+      },
+    },
+  },
+  stepLabel: {
+    flex: 1,
+  },
+  tutorialHint: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: theme.space[3],
+    padding: theme.space[3],
+    borderRadius: theme.radius.m,
     backgroundColor: theme.colors.bg.surface,
   },
   tutorialTool: {
-    width: "50%",
+    width: "33.333%",
     padding: theme.space[1],
+  },
+  spacer: {
+    flexGrow: 1,
   },
   palette: {
     flexDirection: "row",

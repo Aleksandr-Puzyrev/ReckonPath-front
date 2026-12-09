@@ -11,6 +11,7 @@ import { Toast } from "@shared/ui/toast";
 import type { ToastMessage } from "@shared/ui/toast";
 import { EditorHeader, StatusLine } from "@widgets/editor-kit";
 
+import { checkedStatusOf } from "../model/checked-status";
 import { useMapEditor } from "../model/use-map-editor";
 
 import { styles } from "./arena-map-styles";
@@ -18,6 +19,7 @@ import EditorBoard from "./editor-board";
 import EditorDialogs from "./editor-dialogs";
 import EditorFooter from "./editor-footer";
 import EditorStatus from "./editor-status";
+import FormatChip from "./format-chip";
 import ToolPalette from "./tool-palette";
 import TutorialEditor from "./tutorial-editor";
 
@@ -80,14 +82,13 @@ const ArenaMapScreen = () => {
         {editor.prepareDeadline === null ? null : (
           <PrepareTimer deadline={editor.prepareDeadline} />
         )}
-        <Text variant="body.s" style={styles.secondary}>
-          {t("arena.maps.format", {
-            size: `${format.rows}×${format.cols}`,
-            league: editor.leagueLabel,
-          })}
-        </Text>
         <View style={styles.hintRow}>
-          <Text variant="caption" style={styles.secondary}>
+          <FormatChip
+            label={[`${format.rows}×${format.cols}`, editor.leagueLabel]
+              .filter((part) => part !== "")
+              .join(" · ")}
+          />
+          <Text variant="caption" style={[styles.secondary, styles.hint]} numberOfLines={1}>
             {t(`map.hints.${editor.tool}`)}
           </Text>
           <Text
@@ -100,15 +101,19 @@ const ArenaMapScreen = () => {
             {t("map.clear")}
           </Text>
         </View>
-        <EditorBoard editor={editor} />
-        <StatusLine text={editor.statusText} isValid={editor.status.kind === "valid"} />
-        {check.check === null ? null : (
-          <Text variant="body.s" style={styles.secondary} testID="editor-check">
-            {check.isDone
-              ? t("map.checked", { found: check.check.found, count: check.check.moves })
-              : t("map.checking", { n: check.taps.length })}
-          </Text>
-        )}
+        <View>
+          <EditorBoard editor={editor} />
+          {check.check === null || check.isDone ? null : (
+            <View style={styles.checkChip} testID="editor-check">
+              <View style={styles.checkDot} />
+              <Text variant="caption">{t("map.checking", { n: check.taps.length })}</Text>
+            </View>
+          )}
+        </View>
+        <StatusLine
+          text={checkedStatusOf(editor.status, check, format.targets, t) ?? editor.statusText}
+          isValid={editor.status.kind === "valid"}
+        />
         <ToolPalette
           tool={editor.tool}
           counts={editor.counts}

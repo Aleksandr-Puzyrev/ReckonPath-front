@@ -78,7 +78,7 @@ describe("TutorialEditor", () => {
     useEditorStore.getState().reset();
   });
 
-  test("opens the template with only the target and the bomb (decision 0037 #7)", async () => {
+  test("opens the template with the target, the bomb and the eraser (decision 0090 #7)", async () => {
     await renderTutorial();
 
     expect(screen.getByText("Твоя первая карта")).toBeOnTheScreen();
@@ -89,8 +89,21 @@ describe("TutorialEditor", () => {
     expect(useEditorStore.getState().session?.map.rocks).toHaveLength(2);
     expect(screen.getByTestId("tool-target")).toBeOnTheScreen();
     expect(screen.getByTestId("tool-bomb")).toBeOnTheScreen();
+    expect(screen.getByTestId("tool-erase")).toBeOnTheScreen();
     expect(screen.queryByTestId("tool-stream")).toBeNull();
     expect(screen.queryByTestId("editor-back")).toBeNull();
+  });
+
+  test("ticks the target step and erases the target again (decision 0090 #7)", async () => {
+    await renderTutorial();
+
+    await tap(PLAIN);
+    expect(screen.getByLabelText(/^Поставь 1 цель/)).toBeChecked();
+    await choose("erase");
+    await tap(PLAIN);
+
+    expect(useEditorStore.getState().session?.map.targets).toHaveLength(0);
+    expect(screen.getByLabelText(/^Поставь 1 цель/)).not.toBeChecked();
   });
 
   test("explains why a rock cannot hold a target", async () => {

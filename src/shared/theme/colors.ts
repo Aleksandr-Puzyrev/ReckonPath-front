@@ -91,6 +91,11 @@ export const lightColors = {
     opponent: "#F7DDE8",
     me: "#D3F1F3",
   },
+  // The editor status pill of design 14.1–14.2, decision 0090 (подложка строки проверки редактора из дизайна 14.1–14.2, решение 0090).
+  statusTint: {
+    success: "rgba(31,178,126,0.12)",
+    danger: "rgba(229,72,79,0.10)",
+  },
 };
 
 export type ThemeColors = typeof lightColors;
@@ -182,5 +187,9 @@ export const darkColors: ThemeColors = {
   versus: {
     opponent: "#3A1A35",
     me: "#0F3644",
+  },
+  statusTint: {
+    success: "rgba(62,212,155,0.12)",
+    danger: "rgba(255,109,114,0.14)",
   },
 };

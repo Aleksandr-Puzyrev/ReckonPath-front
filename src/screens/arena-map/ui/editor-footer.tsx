@@ -39,7 +39,8 @@ const EditorFooter = ({
       <View style={styles.footerMain}>
         <Button
           testID="editor-save-big"
-          label={isValid ? t("map.saveMap") : t("map.saveDraft")}
+          label={(isValid ? t("map.saveMap") : t("map.saveDraft")).toLocaleUpperCase()}
+          variant={isValid ? "primary" : "secondary"}
           isDisabled={!canSave}
           isLoading={isSaving}
           caption={isOnline ? undefined : t("arena.needInternet")}

@@ -35,7 +35,7 @@ export const tutorialMapOf = ({ rows, cols, caps }: MatchFormat): PvpMap => {
   };
 };
 
-export const TUTORIAL_TOOLS = ["target", "bomb"] as const satisfies readonly EditorTool[];
+export const TUTORIAL_TOOLS = ["target", "bomb", "erase"] as const satisfies readonly EditorTool[];
 
 export const TUTORIAL_BOMBS = 1;
 

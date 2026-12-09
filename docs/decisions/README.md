@@ -95,6 +95,7 @@ Agents record every answer to a clarifying question here (see the `clarify-task`
 | 0087 | [`0087-backend-design-fields.md`](0087-backend-design-fields.md) | Backend fields for the design adopted: event accent and standing, daily board preview, time, median, country tab, lost days, replay; arena neighbours; shop previews. |
 | 0088 | [`0088-arena-match-design-alignment.md`](0088-arena-match-design-alignment.md) | Arena search, VS, match, preparation, result and 32.x states restyled per the design; emotes wait for the backend (#12). |
 | 0089 | [`0089-leaderboards-design-alignment.md`](0089-leaderboards-design-alignment.md) | Leaderboards aligned with design 18.x: «Дейли» tab, «Страна» from the device region (hidden without a country), scope pills, top-3 cards, pinned row with rank, friends empty illustration, season summary restyle. |
+| 0090 | [`0090-arena-map-editor-design-alignment.md`](0090-arena-map-editor-design-alignment.md) | Arena map editor and editor tutorial aligned with design 14.x and 30.2: palette swatches, format chip, status pill, primary save, bot check chip, «Стереть» in the tutorial; the training match waits for the backend (#14). |
 
 ## Template
 

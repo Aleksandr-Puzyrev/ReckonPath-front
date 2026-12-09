@@ -61,6 +61,8 @@ export const sizes = {
   collection: { swatch: 34 },
   friends: { badge: 22, tabDot: 8, statusDot: 14, statusBorder: 3 },
   // The league emblem (Part 4 §8.1), map previews, season step and history avatar of design 13.1 / 13.6 / 32.4, decision 0031 (эмблема лиги (Часть 4 §8.1), превью карт, ступень трека и аватар истории из дизайна 13.1 / 13.6 / 32.4, решение 0031).
+  // The element swatch in the editor tool tiles, design 14.1, decision 0090 (образец элемента в плитках инструментов редактора, дизайн 14.1, решение 0090).
+  editor: { swatch: 22 },
   // The signal dots of the rival card, design 16.1, decision 0088 (точки сигналов в карточке соперника, дизайн 16.1, решение 0088).
   match: { signalDot: 8 },
   // The search radar of design 15.1: diameter, sweep width in degrees, blip size (радар поиска из дизайна 15.1: диаметр, ширина луча в градусах, размер точки).
