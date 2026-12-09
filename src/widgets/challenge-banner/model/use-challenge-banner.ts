@@ -35,6 +35,7 @@ export const useChallengeBanner = (isHidden: boolean, onToast: (text: string) =>
 
   return {
     challenge,
+    leftMs: Math.max(0, expiresAt - now),
     share: totalMs > 0 ? Math.min(1, Math.max(0, expiresAt - now) / totalMs) : 0,
     isPending: answer.isPending,
     isAccepting: answer.isPending && isAccepting,

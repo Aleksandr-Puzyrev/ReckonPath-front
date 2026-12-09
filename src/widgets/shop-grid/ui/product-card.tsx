@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, View } from "react-native";
 
@@ -12,10 +13,11 @@ import { styles } from "./product-card-styles";
 interface IProductCard {
   card: ShopOffer;
   now: number;
+  board: ReactNode;
   onPress: (card: ShopOffer) => void;
 }
 
-const ProductCard = ({ card, now, onPress }: IProductCard) => {
+const ProductCard = ({ card, now, board, onPress }: IProductCard) => {
   const { t } = useTranslation();
   const view = offerViewOf(card);
   styles.useVariants({ rarity: rarityLookOf(view.rarity) });
@@ -41,12 +43,16 @@ const ProductCard = ({ card, now, onPress }: IProductCard) => {
       style={({ pressed }) => [styles.card, pressed && styles.pressed]}
     >
       <View>
-        <OfferPreview
-          preview={view.preview}
-          profileTextures={view.profileTextures}
-          rarity={view.rarity}
-          slot={view.slot}
-        />
+        {board === null ? (
+          <OfferPreview
+            preview={view.preview}
+            profileTextures={view.profileTextures}
+            rarity={view.rarity}
+            slot={view.slot}
+          />
+        ) : (
+          <View style={styles.board}>{board}</View>
+        )}
         {timer === null ? null : (
           <View style={styles.timer}>
             <Text variant="caption" style={styles.timerText}>
@@ -61,8 +67,10 @@ const ProductCard = ({ card, now, onPress }: IProductCard) => {
       <Text variant="caption" style={styles.type} numberOfLines={1}>
         {typeLine}
       </Text>
-      <RarityTag rarity={rarityLookOf(view.rarity)} label={t(`shop.rarity.${view.rarity}`)} />
-      <ProductPrice price={view.price} mark={view.mark} />
+      <View style={styles.bottom}>
+        <RarityTag rarity={rarityLookOf(view.rarity)} label={t(`shop.rarity.${view.rarity}`)} />
+        <ProductPrice price={view.price} mark={view.mark} />
+      </View>
     </Pressable>
   );
 };

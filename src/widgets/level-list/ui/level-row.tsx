@@ -37,8 +37,10 @@ const LevelRow = ({ item, onPress }: ILevelRow) => {
   const { number, description, stars } = level;
   styles.useVariants({ state });
 
-  const title =
-    state === "locked" ? t("levels.lockedRow", { n: number, description }) : levelTitleOf(t, level);
+  const lockedLine = t("levels.lockedRow", { n: number, description });
+  const isLockedUntitled = state === "locked" && level.title === "";
+  const title = state === "locked" ? level.title || lockedLine : levelTitleOf(t, level);
+  const subtitle = state === "locked" ? lockedLine : description;
   const accessibilityLabel = {
     done: t("levels.a11y.done", { n: number, stars }),
     current: t("levels.a11y.current", { n: number }),
@@ -91,9 +93,9 @@ const LevelRow = ({ item, onPress }: ILevelRow) => {
           <Text variant="title.s" numberOfLines={1}>
             {title}
           </Text>
-          {state === "locked" ? null : (
+          {isLockedUntitled ? null : (
             <Text variant="caption" style={styles.description} numberOfLines={1}>
-              {description}
+              {subtitle}
             </Text>
           )}
         </View>

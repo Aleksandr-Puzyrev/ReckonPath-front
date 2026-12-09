@@ -2,10 +2,9 @@ import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 
-import { publicBoardElements } from "@entities/level";
+import { ElementChip, publicBoardElements } from "@entities/level";
 import type { CampaignLevel, CampaignWorld, PublicBoard } from "@entities/level";
 import { Button } from "@shared/ui/button";
-import { Chip } from "@shared/ui/chip";
 import { Sheet } from "@shared/ui/sheet";
 import { StarRating } from "@shared/ui/star-rating";
 import { Text } from "@shared/ui/text";
@@ -26,9 +25,12 @@ interface ILevelSheet {
 }
 
 const NO_LIMIT = 0;
+const SINGLE = 1;
 
 const LevelSheet = ({ sheet, board, preview, onPlay, onDismiss }: ILevelSheet) => {
-  const { t } = useTranslation();
+  // Measured case: the compiler reused the rows of a sheet built in the old theme, and Unistyles 3.3 does not restyle views re-mounted with cached props, so a theme switch left them stale (замеренный случай: компилятор переиспользовал строки листа, собранного в старой теме, а Unistyles 3.3 не перекрашивает заново смонтированные вью с закэшированными пропсами, и после смены темы они оставались старыми).
+  "use no memo";
+  const { t, i18n } = useTranslation();
 
   if (sheet === null)
     return (
@@ -40,10 +42,30 @@ const LevelSheet = ({ sheet, board, preview, onPlay, onDismiss }: ILevelSheet) =
   const hasLimit = board !== null && board.limit !== NO_LIMIT;
   const [three, two] = board?.stars ?? [];
   const facts = [
-    hasLimit ? t("levels.sheet.limit", { count: board.limit }) : null,
-    hasLimit && three !== undefined ? t("levels.sheet.three", { count: three }) : null,
-    hasLimit && two !== undefined ? t("levels.sheet.two", { count: two }) : null,
-    level.bestMoves === undefined ? null : t("levels.sheet.best", { count: level.bestMoves }),
+    hasLimit
+      ? {
+          key: "limit",
+          label: t("levels.sheet.limit"),
+          value: t("levels.sheet.moves", { count: board.limit }),
+        }
+      : null,
+    hasLimit && three !== undefined
+      ? {
+          key: "three",
+          label: t("levels.sheet.three"),
+          value: t("levels.sheet.upTo", { count: three }),
+        }
+      : null,
+    hasLimit && two !== undefined
+      ? { key: "two", label: t("levels.sheet.two"), value: t("levels.sheet.upTo", { count: two }) }
+      : null,
+    level.bestMoves === undefined
+      ? null
+      : {
+          key: "best",
+          label: t("levels.sheet.best"),
+          value: t("levels.sheet.moves", { count: level.bestMoves }),
+        },
   ].filter((fact) => fact !== null);
 
   return (
@@ -69,21 +91,34 @@ const LevelSheet = ({ sheet, board, preview, onPlay, onDismiss }: ILevelSheet) =
       <View style={styles.body}>
         {preview}
         <View style={styles.facts}>
-          {facts.map((fact) => (
-            <View key={fact} style={styles.fact}>
-              <Text variant="caption">{fact}</Text>
+          {facts.map(({ key, label, value }) => (
+            <View key={key} style={styles.fact}>
+              <Text variant="caption" style={styles.secondary}>
+                {label}
+              </Text>
+              <Text variant="caption" style={styles.value}>
+                {value}
+              </Text>
             </View>
           ))}
         </View>
       </View>
       <View style={styles.chips}>
         {(board === null ? [] : publicBoardElements(board)).map(({ element, count }) => (
-          <Chip key={element} label={t(`levels.element.${element}`, { count })} />
+          <ElementChip
+            key={element}
+            element={element}
+            label={
+              count > SINGLE
+                ? t(`levels.element.${element}`, { count })
+                : t(`home.element.${element}`)
+            }
+          />
         ))}
       </View>
       <Button
         testID="sheet-play"
-        label={t("home.play")}
+        label={t("home.play").toLocaleUpperCase(i18n.language)}
         variant="primary"
         size="l"
         onPress={() => onPlay(level)}

@@ -12,17 +12,26 @@ import { Text } from "@shared/ui/text";
 import FlameIcon from "@assets/icons/daily/flame.svg";
 
 import { styles } from "./daily-result-sheet-styles";
+import DailyResultStanding from "./daily-result-standing";
 
 interface IDailyResultSheet {
   isOpen: boolean;
   result: DailyGameResult;
   limit: number | null;
   place: DayPlace | null;
+  isPractice: boolean;
   onHome: () => void;
 }
 
-// Only a win reaches this sheet and the day cannot be played again (сюда попадает только победа, и день больше не сыграть).
-const DailyResultSheet = ({ isOpen, result, limit, place, onHome }: IDailyResultSheet) => {
+// Only a win reaches this sheet; a practice replay of a won day earns no place, streak or rewards (сюда попадает только победа; тренировочная переигровка выигранного дня не даёт места, серии и наград).
+const DailyResultSheet = ({
+  isOpen,
+  result,
+  limit,
+  place,
+  isPractice,
+  onHome,
+}: IDailyResultSheet) => {
   const { t } = useTranslation();
   const { theme } = useUnistyles();
   const iconSize = theme.sizes.icon.xl;
@@ -53,22 +62,16 @@ const DailyResultSheet = ({ isOpen, result, limit, place, onHome }: IDailyResult
           </Text>
         </View>
       </View>
-      {place === null ? (
-        <Text variant="body.s" style={styles.muted}>
-          {t("daily.result.counting")}
-        </Text>
-      ) : (
-        <Text variant="title.m" style={styles.place}>
-          {t("daily.place", { rank: place.rank, total: place.total })}
-        </Text>
-      )}
-      {result.streak === undefined ? null : (
+      <DailyResultStanding isPractice={isPractice} place={place} />
+      {isPractice || result.streak === undefined ? null : (
         <View style={styles.streak}>
           <FlameIcon width={iconSize} height={iconSize} color={theme.colors.feedback.warm} />
           <Text variant="title.s">{t("daily.result.streakToday", { count: result.streak })}</Text>
         </View>
       )}
-      <DailyRewardChips coins={result.coins} gems={result.streakGems ?? 0} xp={result.xp} />
+      {isPractice ? null : (
+        <DailyRewardChips coins={result.coins} gems={result.streakGems ?? 0} xp={result.xp} />
+      )}
       <Button label={t("daily.result.home")} onPress={onHome} size="l" />
     </Sheet>
   );

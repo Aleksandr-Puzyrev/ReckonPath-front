@@ -114,8 +114,9 @@ export const createArenaSocket = ({
       return;
     }
     const current = headers();
+    // Opened before the session has its first token (right after launch), the socket gets one instead of giving up for good (открытый до первого токена сессии — сразу после запуска — сокет получает его, а не сдаётся навсегда).
     if (current === null) {
-      isWanted = false;
+      void reconnectWithFreshToken();
       return;
     }
     const opened = transport(url, current, {

@@ -3,6 +3,7 @@ import { dayKeyAfter } from "@entities/daily";
 export interface CalendarDay {
   dayKey: string;
   isWon: boolean;
+  isLost: boolean;
   isToday: boolean;
 }
 
@@ -21,10 +22,16 @@ const mondayIndexOf = (dayKey: string) => {
 export const calendarWeeksOf = (
   todayKey: string,
   wonDays: ReadonlySet<string>,
+  lostDays: ReadonlySet<string> = new Set(),
 ): CalendarCell[][] => {
   const days = Array.from({ length: DAYS }, (_, index): CalendarDay => {
     const dayKey = dayKeyAfter(todayKey, index - (DAYS - 1));
-    return { dayKey, isWon: wonDays.has(dayKey), isToday: dayKey === todayKey };
+    return {
+      dayKey,
+      isWon: wonDays.has(dayKey),
+      isLost: !wonDays.has(dayKey) && lostDays.has(dayKey),
+      isToday: dayKey === todayKey,
+    };
   });
   const firstDay = days[0];
   const padding: CalendarCell[] = Array.from(

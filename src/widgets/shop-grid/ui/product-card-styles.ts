@@ -17,6 +17,21 @@ export const styles = StyleSheet.create((theme) => ({
       },
     },
   },
+  board: {
+    width: "100%",
+    aspectRatio: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: theme.radius.m,
+    backgroundColor: theme.colors.bg.sunken,
+  },
+  bottom: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    flexWrap: "wrap",
+    gap: theme.space[2],
+  },
   pressed: {
     transform: [{ scale: theme.motion.press.scale }],
   },

@@ -10,7 +10,13 @@ export const styles = StyleSheet.create((theme) => ({
     backgroundColor: theme.colors.bg.surface,
     boxShadow: theme.elevation[1],
   },
+  head: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: theme.space[5],
+  },
   details: {
+    flex: 1,
     gap: theme.space[2],
   },
   secondary: {

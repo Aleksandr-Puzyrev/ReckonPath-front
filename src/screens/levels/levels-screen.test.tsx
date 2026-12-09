@@ -89,10 +89,15 @@ describe("LevelsScreen", () => {
 
     expect(screen.getByText("Уровень 1")).toBeOnTheScreen();
     expect(screen.getByText("Мир 1 · Тихая бухта")).toBeOnTheScreen();
-    expect(await screen.findByText("Лимит — 6 ходов")).toBeOnTheScreen();
-    expect(screen.getByText("3★ — до 3 ходов")).toBeOnTheScreen();
-    expect(screen.getByText("2★ — до 4 ходов")).toBeOnTheScreen();
-    expect(screen.getByText("Лучший — 5 ходов")).toBeOnTheScreen();
+    expect(await screen.findByText("Лимит")).toBeOnTheScreen();
+    expect(screen.getByText("6 ходов")).toBeOnTheScreen();
+    expect(screen.getByText("3★")).toBeOnTheScreen();
+    expect(screen.getByText("до 3 ходов")).toBeOnTheScreen();
+    expect(screen.getByText("2★")).toBeOnTheScreen();
+    expect(screen.getByText("до 4 ходов")).toBeOnTheScreen();
+    expect(screen.getByText("Лучший")).toBeOnTheScreen();
+    expect(screen.getByText("5 ходов")).toBeOnTheScreen();
+    expect(screen.getByTestId("sheet-play")).toHaveTextContent("ИГРАТЬ");
 
     await fireEvent.press(screen.getByTestId("sheet-play"));
     expect(mockRouter.push).toHaveBeenCalledWith(playRoute("1"));
@@ -106,7 +111,7 @@ describe("LevelsScreen", () => {
     expect(screen.getByLabelText("Уровень 2, текущий")).toBeOnTheScreen();
     expect(screen.getByText("2 · Тест")).toBeOnTheScreen();
     expect(screen.getByText("4×4 · 1 бомба")).toBeOnTheScreen();
-    expect(screen.getByText("Уровень 3 · 4×4")).toBeOnTheScreen();
+    expect(screen.getByTestId("level-3")).toHaveTextContent("ТестУровень 3 · 4×4");
   });
 
   test("collapses a world that is not open yet", async () => {

@@ -415,7 +415,7 @@ paths:
         - name: scope
           in: query
           required: false
-          schema: { type: string, enum: [all, friends] }
+          schema: { type: string, enum: [all, country, friends] }
       responses:
         "200":
           description: Up to 50 places of the day and mine
@@ -435,6 +435,9 @@ paths:
               type: object
               properties:
                 restart: { type: boolean }
+                replay:
+                  type: boolean
+                  description: After a win — a practice game without rewards or rating
       responses:
         "200":
           description: The unfinished game of the day, or a new attempt
@@ -2390,6 +2393,7 @@ components:
           type: array
           items: { $ref: "#/components/schemas/CellView" }
         result: { $ref: "#/components/schemas/DailyGameResult" }
+        practice: { type: boolean, description: A replay after a win — no rewards or rating }
 
     DailyEntry:
       type: object
@@ -2403,6 +2407,7 @@ components:
         stars: { type: integer }
         moves: { type: integer }
         attempts: { type: integer }
+        timeMs: { type: integer, description: Duration of the counted attempt }
 
     DailyDay:
       type: object
@@ -2425,6 +2430,10 @@ components:
         status: { type: string, enum: [play, lost, won, abandoned] }
         attempts: { type: integer }
         nextDayAt: { type: string, format: date-time }
+        board: { $ref: "#/components/schemas/PublicBoard" }
+        medianMoves:
+          type: [number, "null"]
+          description: Median moves of the day's winners
 
     DailyRewards:
       type: object
@@ -2452,6 +2461,7 @@ components:
         stars: { type: integer }
         moves: { type: integer }
         attempts: { type: integer }
+        status: { type: string, enum: [won, lost] }
 
     DailyLeaderboard:
       type: object
@@ -2462,6 +2472,9 @@ components:
           type: array
           items: { $ref: "#/components/schemas/DailyEntry" }
         mine: { $ref: "#/components/schemas/DailyEntry" }
+        medianMoves:
+          type: [number, "null"]
+          description: Median moves of the day's winners
 
     StreakMilestone:
       type: object
@@ -2736,6 +2749,9 @@ components:
         status: { type: string, enum: [scheduled, running, finished] }
         startsAt: { type: string, format: date-time }
         endsAt: { type: string, format: date-time }
+        joined: { type: boolean }
+        rank: { type: integer, description: My place in the event, once I have a result }
+        accent: { type: string, description: "The event colour, #RRGGBB" }
 
     CompetitiveEvent:
       type: object
@@ -3837,6 +3853,10 @@ components:
           type: array
           items: { $ref: "#/components/schemas/LeaderboardRow" }
         me: { $ref: "#/components/schemas/LeaderboardRow" }
+        around:
+          type: array
+          description: The places just above and below mine
+          items: { $ref: "#/components/schemas/LeaderboardRow" }
 
     Invite:
       type: object

@@ -2,6 +2,7 @@ import { StyleSheet } from "react-native-unistyles";
 
 export const styles = StyleSheet.create((theme) => ({
   hero: {
+    boxShadow: theme.elevation.hero,
     padding: theme.space[5],
     borderRadius: theme.radius.xl,
     overflow: "hidden",
@@ -30,8 +31,14 @@ export const styles = StyleSheet.create((theme) => ({
     flex: 1,
     minWidth: 0,
     gap: theme.space[1],
+    paddingVertical: theme.space[3],
+    paddingHorizontal: theme.space[4],
+    borderRadius: theme.radius.m,
+    borderWidth: 1,
+    borderColor: theme.colors.onHero.border,
+    backgroundColor: theme.colors.onHero.chip,
   },
   dim: {
-    color: theme.colors.text.onAccent,
+    color: theme.colors.onHero.secondary,
   },
 }));

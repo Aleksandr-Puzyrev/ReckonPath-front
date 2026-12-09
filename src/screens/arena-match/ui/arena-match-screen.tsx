@@ -3,7 +3,7 @@ import { useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import { View } from "react-native";
 
-import { matchSession, useMatchEvents, useMatchStore } from "@entities/match";
+import { loadMatch, useMatchEvents, useMatchStore } from "@entities/match";
 import { Screen } from "@shared/ui/screen";
 import { Toast } from "@shared/ui/toast";
 import type { ToastMessage } from "@shared/ui/toast";
@@ -22,8 +22,8 @@ const ArenaMatchScreen = () => {
 
   // A match opened from the arena home or after a restart is read from the server (матч, открытый с главной арены или после перезапуска, читается с сервера).
   useEffect(() => {
-    if (isMissing) void matchSession.refresh();
-  }, [isMissing]);
+    if (isMissing) void loadMatch(id);
+  }, [isMissing, id]);
 
   return (
     <>

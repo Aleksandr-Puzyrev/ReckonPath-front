@@ -36,7 +36,8 @@
       "streak": "Streak",
       "trophies": "Trophies",
       "stars": "Stars",
-      "levels": "Levels"
+      "levels": "Levels",
+      "week": "Weekly"
     },
     "links": {
       "arena": "Arena · PvP",
@@ -50,7 +51,25 @@
       "next": "Next",
       "gotIt": "Got it",
       "step": "{{n}} / {{total}}"
-    }
+    },
+    "subtitle": "{{title}} · {{world}}",
+    "element": {
+      "streams": "stream",
+      "bridges": "bridge",
+      "heavy": "×2",
+      "rocks": "rock",
+      "fences": "fence",
+      "beacons": "beacon",
+      "bombs": "bomb",
+      "buoys": "buoy"
+    },
+    "targets_one": "{{count}} target",
+    "targets_other": "{{count}} targets",
+    "event": {
+      "live": "LIVE EVENT",
+      "left": "{{time}} left"
+    },
+    "challengeSub": "{{size}} · waiting {{time}}"
   },
   "play": {
     "hud": {
@@ -269,14 +288,14 @@
     },
     "sheet": {
       "title": "Level {{n}}",
-      "limit_one": "Limit {{count}} move",
-      "limit_other": "Limit {{count}} moves",
-      "three_one": "3★ ≤ {{count}} move",
-      "three_other": "3★ ≤ {{count}} moves",
-      "two_one": "2★ ≤ {{count}} move",
-      "two_other": "2★ ≤ {{count}} moves",
-      "best_one": "Best {{count}} move",
-      "best_other": "Best {{count}} moves"
+      "limit": "Limit",
+      "three": "3★",
+      "two": "2★",
+      "best": "Best",
+      "moves_one": "{{count}} move",
+      "moves_other": "{{count}} moves",
+      "upTo_one": "≤ {{count}} move",
+      "upTo_other": "≤ {{count}} moves"
     },
     "targets_one": "{{count}} signal",
     "targets_other": "{{count}} signals"
@@ -461,7 +480,8 @@
       "home": "Home",
       "movesOf": "{{used}} / {{limit}}",
       "streakToday_one": "Streak {{count}} day · +1",
-      "streakToday_other": "Streak {{count}} days · +1"
+      "streakToday_other": "Streak {{count}} days · +1",
+      "practice": "Replay — no reward and no leaderboard"
     },
     "you": "You",
     "rowLabel": "{{rank}}. {{name}}, {{moves}}",
@@ -473,9 +493,14 @@
     "network": "You need a connection to play the daily bearing",
     "scope": {
       "all": "All",
-      "friends": "Friends"
+      "friends": "Friends",
+      "country": "Country"
     },
-    "addFriends": "Add friends"
+    "addFriends": "Add friends",
+    "replay": "Play again (no reward)",
+    "median": "median {{moves}}",
+    "legendLost": "loss",
+    "limitLine": "limit {{moves}} · 3★ ≤ {{three}}"
   },
   "streak": {
     "days_one": "{{count}}-day streak",
@@ -529,13 +554,6 @@
     "saved": "Nickname changed"
   },
   "profile": {
-    "campaignStats": {
-      "title": "Campaign statistics",
-      "levels": "Levels completed",
-      "stars": "Stars",
-      "perfect": "Levels with 3 stars",
-      "coins": "Coins earned"
-    },
     "saveProgress": "Save your progress",
     "collection": "Collection",
     "moreInShop": "More in the showroom",
@@ -562,6 +580,21 @@
       "avatar": "Avatar",
       "frame": "Frame",
       "title": "Title"
+    },
+    "stats": {
+      "title": "Statistics",
+      "levels": "Levels",
+      "stars": "Stars",
+      "wins": "Wins",
+      "peak": "Peak trophies",
+      "streak": "Streak",
+      "defended": "Defences",
+      "none": "—"
+    },
+    "header": {
+      "titleLine": "Title “{{title}}”",
+      "trophies_one": "{{value}} trophy",
+      "trophies_other": "{{value}} trophies"
     }
   },
   "friends": {
@@ -654,7 +687,8 @@
     "noMeSeason": "Play a match this season to get on the board",
     "empty": "No one has played yet — be the first",
     "noFriends": "Friends and their trophies will show up here. Competing with friends is more fun.",
-    "rowLabel": "Place {{rank}}, {{name}}, {{trophies}}"
+    "rowLabel": "Place {{rank}}, {{name}}, {{trophies}}",
+    "gap": "…"
   },
   "report": {
     "action": "Report",
@@ -933,7 +967,10 @@
     "fight": "Fight",
     "async": "Vs a map",
     "needInternet": "Internet required",
-    "format": "{{size}} · {{count}} signals · {{sec}}s per turn",
+    "format_one": "{{size}} · {{count}} target · {{sec}} s per move",
+    "format_other": "{{size}} · {{count}} targets · {{sec}} s per move",
+    "leagueFormat_one": "League format: {{size}} · {{count}} target · {{sec}} s per move",
+    "leagueFormat_other": "League format: {{size}} · {{count}} targets · {{sec}} s per move",
     "myMap": "My map",
     "mapActive": "{{name}} · active",
     "mapDraft": "draft — map is invalid",

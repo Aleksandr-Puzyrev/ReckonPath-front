@@ -2226,6 +2226,8 @@ export interface components {
       epoch: number;
       cells: components["schemas"]["CellView"][];
       result?: components["schemas"]["DailyGameResult"];
+      /** @description A replay after a win — no rewards or rating */
+      practice?: boolean;
     };
     DailyEntry: {
       rank?: number;
@@ -2236,6 +2238,8 @@ export interface components {
       stars: number;
       moves: number;
       attempts: number;
+      /** @description Duration of the counted attempt */
+      timeMs?: number;
     };
     DailyDay: {
       /** Format: date */
@@ -2253,6 +2257,9 @@ export interface components {
       attempts?: number;
       /** Format: date-time */
       nextDayAt: string;
+      board?: components["schemas"]["PublicBoard"];
+      /** @description Median moves of the day's winners */
+      medianMoves?: number | null;
     };
     DailyRewards: {
       coins: number;
@@ -2272,12 +2279,16 @@ export interface components {
       stars: number;
       moves: number;
       attempts: number;
+      /** @enum {string} */
+      status?: "won" | "lost";
     };
     DailyLeaderboard: {
       /** Format: date */
       date: string;
       entries: components["schemas"]["DailyEntry"][];
       mine?: components["schemas"]["DailyEntry"];
+      /** @description Median moves of the day's winners */
+      medianMoves?: number | null;
     };
     StreakMilestone: {
       days: number;
@@ -2469,6 +2480,11 @@ export interface components {
       startsAt: string;
       /** Format: date-time */
       endsAt: string;
+      joined?: boolean;
+      /** @description My place in the event */
+      rank?: number;
+      /** @description The event colour, #RRGGBB */
+      accent?: string;
     };
     CompetitiveEvent: {
       id: string;
@@ -3232,6 +3248,8 @@ export interface components {
       endsAt: string;
       items: components["schemas"]["LeaderboardRow"][];
       me?: components["schemas"]["LeaderboardRow"];
+      /** @description The places just above and below mine */
+      around?: components["schemas"]["LeaderboardRow"][];
     };
     Invite: {
       code: string;
@@ -3871,7 +3889,7 @@ export interface operations {
     parameters: {
       query?: {
         date?: string;
-        scope?: "all" | "friends";
+        scope?: "all" | "country" | "friends";
       };
       header?: never;
       path?: never;
@@ -3902,6 +3920,8 @@ export interface operations {
       content: {
         "application/json": {
           restart?: boolean;
+          /** @description After a win — a practice game without rewards or rating */
+          replay?: boolean;
         };
       };
     };
@@ -6246,7 +6266,7 @@ export const pathsMePatchRequestBodyContentApplicationJsonLocaleValues: Readonly
 > = ["ru", "en"];
 export const pathsDailyLeaderboardGetParametersQueryScopeValues: ReadonlyArray<
   FlattenedDeepRequired<paths>["/daily/leaderboard"]["get"]["parameters"]["query"]["scope"]
-> = ["all", "friends"];
+> = ["all", "country", "friends"];
 export const pathsStreakRestorePostRequestBodyContentApplicationJsonMethodValues: ReadonlyArray<
   FlattenedDeepRequired<paths>["/streak/restore"]["post"]["requestBody"]["content"]["application/json"]["method"]
 > = ["gems"];
@@ -6403,6 +6423,9 @@ export const dailyGameStatusValues: ReadonlyArray<
 export const dailyDayStatusValues: ReadonlyArray<
   FlattenedDeepRequired<components>["schemas"]["DailyDay"]["status"]
 > = ["play", "lost", "won", "abandoned"];
+export const dailyHistoryDayStatusValues: ReadonlyArray<
+  FlattenedDeepRequired<components>["schemas"]["DailyHistoryDay"]["status"]
+> = ["won", "lost"];
 export const shopRarityValues: ReadonlyArray<
   FlattenedDeepRequired<components>["schemas"]["ShopRarity"]
 > = ["common", "rare", "epic", "legendary", "exclusive"];

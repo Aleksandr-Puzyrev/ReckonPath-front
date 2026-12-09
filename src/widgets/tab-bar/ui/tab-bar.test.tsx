@@ -57,6 +57,7 @@ describe("TabBar", () => {
   });
 
   test("shows the five tabs in spec order with localized labels", async () => {
+    setMockFriends({ requests: [] });
     const { props } = createProps(0);
     await render(<TabBar {...props} />, { wrapper: createQueryWrapper() });
 
@@ -65,6 +66,7 @@ describe("TabBar", () => {
   });
 
   test("keeps the spec order when the router lists routes in another order", async () => {
+    setMockFriends({ requests: [] });
     const { props } = createProps(0);
     // Expo Router orders routes on its own (Expo Router сортирует маршруты по-своему).
     const shuffled = ["index", "shop", "arena", "levels", "profile"].map((name) => ({

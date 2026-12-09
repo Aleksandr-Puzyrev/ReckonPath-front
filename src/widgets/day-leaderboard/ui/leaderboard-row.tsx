@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 
 import { PlayerLink } from "@entities/player";
+import { formatDuration } from "@shared/lib";
 import { RankBadge } from "@shared/ui/rank-badge";
 import { Text } from "@shared/ui/text";
 
@@ -11,6 +12,7 @@ interface ILeaderboardRow {
   rank: number | null;
   name: string;
   moves: number;
+  timeMs: number | null;
   isMine?: boolean;
   onPress?: () => void;
   testID?: string;
@@ -20,6 +22,7 @@ const LeaderboardRow = ({
   rank,
   name,
   moves,
+  timeMs,
   isMine = false,
   onPress,
   testID,
@@ -33,6 +36,11 @@ const LeaderboardRow = ({
       <Text variant="body.m" style={styles.name} numberOfLines={1}>
         {name}
       </Text>
+      {timeMs === null ? null : (
+        <Text variant="body.s" style={styles.time}>
+          {formatDuration(timeMs)}
+        </Text>
+      )}
       <Text variant="title.s">{t("daily.movesShort", { count: moves })}</Text>
     </>
   );

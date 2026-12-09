@@ -27,6 +27,7 @@ const renderSheet = (overrides: Partial<Parameters<typeof DailyResultSheet>[0]> 
       result={RESULT}
       limit={14}
       place={{ rank: 4, total: 1240 }}
+      isPractice={false}
       onHome={jest.fn()}
       {...overrides}
     />,
@@ -62,5 +63,13 @@ describe("DailyResultSheet", () => {
 
     expect(screen.getByText("На главную")).toBeOnTheScreen();
     expect(screen.queryByText(/Ещё раз/)).toBeNull();
+  });
+
+  test("shows a practice replay without a place, a streak or rewards (decision 0087)", async () => {
+    await renderSheet({ isPractice: true });
+
+    expect(screen.getByText("Переигровка — без награды и лидерборда")).toBeOnTheScreen();
+    expect(screen.queryByText("Место 4 из 1240")).toBeNull();
+    expect(screen.queryByText("+15 XP")).toBeNull();
   });
 });

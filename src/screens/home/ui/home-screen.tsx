@@ -1,4 +1,3 @@
-import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { ScrollView, View } from "react-native";
 import { useUnistyles } from "react-native-unistyles";
@@ -6,15 +5,16 @@ import { useUnistyles } from "react-native-unistyles";
 import { StreakRestoreCard } from "@features/restore-streak";
 import { useCompetitionAvailable } from "@entities/competition";
 import { campaignLevelId, levelOfPublicBoard } from "@entities/level";
-import { Button } from "@shared/ui/button";
 import { Screen } from "@shared/ui/screen";
 import { Text } from "@shared/ui/text";
 import { Toast } from "@shared/ui/toast";
 import { BoardPreview } from "@widgets/board";
+import { ChallengeCard, useAreChallengesShown } from "@widgets/challenge-banner";
 import { CurrentGame } from "@widgets/current-game";
 import { DailyCard } from "@widgets/daily-card";
 import { EarnSheet } from "@widgets/earn-sheet";
 import { QuickLinks, TodayStats } from "@widgets/home-summary";
+import { LiveEventBanner } from "@widgets/live-event";
 import { TopBar } from "@widgets/top-bar";
 
 import { useHomeScreen } from "../model/use-home-screen";
@@ -28,6 +28,7 @@ const HomeScreen = () => {
   const { theme } = useUnistyles();
   const home = useHomeScreen();
   const competitionAvailable = useCompetitionAvailable();
+  const areChallengesShown = useAreChallengesShown();
 
   return (
     <Screen style={styles.screen}>
@@ -60,16 +61,17 @@ const HomeScreen = () => {
             onError={home.handleRestoreError}
           />
         )}
-        {competitionAvailable && (
-          <Button label={t("competition.events")} onPress={() => router.push("/events")} />
-        )}
+        {competitionAvailable ? (
+          <LiveEventBanner onOpen={home.handleEvent} onAll={home.handleEvents} />
+        ) : null}
+        <ChallengeCard isHidden={!areChallengesShown} onToast={home.showToast} />
         {home.isLoading ? (
           <HomeSkeleton />
         ) : (
           <>
             <QuickLinks
               arena={home.arenaLink}
-              dropLeft={home.dropLeft}
+              drop={home.drop}
               onArena={home.handleArena}
               onShop={home.handleShop}
             />

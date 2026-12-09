@@ -25,7 +25,7 @@ export const styles = StyleSheet.create((theme) => ({
     backgroundColor: theme.colors.bg.surface,
     variants: {
       state: {
-        ready: { borderColor: theme.colors.accent.cyan },
+        ready: { borderColor: theme.colors.accent.cyan, boxShadow: theme.glow.primary },
         claimed: { borderColor: theme.colors.border.default },
         locked: { borderColor: theme.colors.border.default },
       },
@@ -37,7 +37,10 @@ export const styles = StyleSheet.create((theme) => ({
     borderRadius: theme.radius.m,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: theme.colors.bg.sunken,
+    overflow: "hidden",
+  },
+  amount: {
+    textAlign: "center",
   },
   secondary: {
     color: theme.colors.text.secondary,
@@ -48,14 +51,17 @@ export const styles = StyleSheet.create((theme) => ({
     alignItems: "center",
     justifyContent: "center",
     borderRadius: theme.radius.s,
-    backgroundColor: theme.colors.accent.cyan,
+    overflow: "hidden",
   },
   claimLabel: {
     color: theme.colors.text.onAccent,
   },
   status: {
+    alignSelf: "stretch",
     minHeight: theme.sizes.touchTarget,
     alignItems: "center",
     justifyContent: "center",
+    borderRadius: theme.radius.s,
+    backgroundColor: theme.colors.bg.sunken,
   },
 }));

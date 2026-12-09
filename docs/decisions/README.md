@@ -86,6 +86,13 @@ Agents record every answer to a clarifying question here (see the `clarify-task`
 | 0078 | [`0078-app-identifiers.md`](0078-app-identifiers.md) | `com.reckonpath.app` with `.dev` / `.preview` suffixes by `APP_VARIANT`. |
 | 0079 | [`0079-screen-spacing-and-achievements.md`](0079-screen-spacing-and-achievements.md) | Bottom spacing, first-map editor safe area, and a separate achievements screen. |
 | 0080 | [`0080-editor-performance-and-button-loading.md`](0080-editor-performance-and-button-loading.md) | Deferred, sliced bot norm in the level editor; `Button` loading state on request buttons; centred segmented labels breaking at hyphens; push delivery as a switch row; performance review report. |
+| 0081 | [`0081-home-screen-design-alignment.md`](0081-home-screen-design-alignment.md) | Home screen aligned with design 19.x: hero subtitle and chips, event banner, inline friend challenge, weekly rank tile, app-wide grid background. |
+| 0082 | [`0082-levels-screen-design-alignment.md`](0082-levels-screen-design-alignment.md) | Levels aligned with design 21.x: no top bar, titled locked rows, world header grid and display title, design current row, label/value level sheet. |
+| 0083 | [`0083-daily-screen-design-alignment.md`](0083-daily-screen-design-alignment.md) | Daily aligned with design 20.x: placeholder board in the today card, streak track, compact leaderboard switch with medals; backend gaps recorded. |
+| 0084 | [`0084-arena-home-design-alignment.md`](0084-arena-home-design-alignment.md) | Arena home aligned with design 13.x: hexagon league emblem, hero stat tiles, primary «В БОЙ», format line plurals, season track tiles, leaders card; backend `around` requirement. |
+| 0085 | [`0085-shop-design-alignment.md`](0085-shop-design-alignment.md) | Shop aligned with design 22.x: skinned mini boards on field and element cards, server previews for the rest, `hero.shop` gradient, one-row card bottom. |
+| 0086 | [`0086-profile-design-alignment.md`](0086-profile-design-alignment.md) | Profile aligned with design 23.x: wordmark and gear on top, gradient header, six statistics tiles, friends avatars, even collection grid; badges wait for the backend. |
+| 0087 | [`0087-backend-design-fields.md`](0087-backend-design-fields.md) | Backend fields for the design adopted: event accent and standing, daily board preview, time, median, country tab, lost days, replay; arena neighbours; shop previews. |
 
 ## Template
 

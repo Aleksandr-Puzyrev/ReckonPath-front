@@ -20,6 +20,7 @@ import DailyScreen from "./daily-screen";
 
 const mockRouter = { back: jest.fn(), replace: jest.fn(), push: jest.fn(), canGoBack: () => true };
 
+jest.mock("@widgets/board", () => ({ BoardPreview: () => null }));
 jest.mock("@shared/ui/sheet", () => ({
   Sheet: ({ isOpen, children }: { isOpen: boolean; children: ReactNode }) =>
     isOpen ? children : null,
@@ -115,15 +116,15 @@ describe("DailyScreen", () => {
     expect(await screen.findByText("Откроется после уровня 6")).toBeOnTheScreen();
   });
 
-  test("previews the day without a board before the start (decision 0061 #2)", async () => {
+  test("previews the day with a placeholder board and no rewards before the start (decision 0083 #1)", async () => {
     unlockDaily();
     serveDay({});
     await renderScreen();
 
     expect(await screen.findByText("Штиль")).toBeOnTheScreen();
     expect(screen.getByText("6×7")).toBeOnTheScreen();
-    expect(screen.getByText("+60")).toBeOnTheScreen();
-    expect(screen.getByText("Играть")).toBeOnTheScreen();
+    expect(screen.queryByText("+60")).toBeNull();
+    expect(screen.getByText("ИГРАТЬ")).toBeOnTheScreen();
     expect(screen.queryByTestId("board-area")).toBeNull();
   });
 
@@ -217,7 +218,7 @@ describe("DailyScreen", () => {
     await renderScreen();
 
     expect(await screen.findByText("Уровень дня ещё не готов — загляни позже")).toBeOnTheScreen();
-    expect(screen.queryByText("Играть")).toBeNull();
+    expect(screen.queryByText("ИГРАТЬ")).toBeNull();
   });
 
   test("needs the network to show the daily", async () => {
@@ -236,7 +237,7 @@ describe("DailyScreen", () => {
 
     expect(screen.getByText("Нужна сеть, чтобы играть пеленг дня")).toBeOnTheScreen();
     await act(async () => onlineManager.setOnline(true));
-    expect(await screen.findByText("Играть")).toBeOnTheScreen();
+    expect(await screen.findByText("ИГРАТЬ")).toBeOnTheScreen();
   });
 
   test("offers a retry when the daily cannot be loaded", async () => {
@@ -248,7 +249,7 @@ describe("DailyScreen", () => {
     mockServer.reset();
     unlockDaily();
     await fireEvent.press(screen.getByText("Повторить"));
-    expect(await screen.findByText("Играть")).toBeOnTheScreen();
+    expect(await screen.findByText("ИГРАТЬ")).toBeOnTheScreen();
   });
 
   test("moves to the new day at 00:00 UTC: yesterday's win gives way to today's start", async () => {
@@ -293,7 +294,7 @@ describe("DailyScreen", () => {
     serveStreak({ broken: undefined, restorable: false, current: 3 });
     await renderScreen();
 
-    await fireEvent.press(await screen.findByText("Играть"));
+    await fireEvent.press(await screen.findByText("ИГРАТЬ"));
 
     expect(mockRouter.push).toHaveBeenCalledWith({
       pathname: "/play/[mode]/[id]",

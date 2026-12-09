@@ -21,7 +21,7 @@ export const styles = StyleSheet.create((theme) => ({
         },
       },
       isMine: {
-        true: { borderColor: theme.colors.accent.cyan },
+        true: { borderColor: theme.colors.accent.cyan, backgroundColor: theme.colors.bg.sunken },
       },
     },
   },

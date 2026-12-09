@@ -8,7 +8,7 @@ export {
 } from "./api/item-queries";
 export { purchaseItemMutationOptions } from "./api/purchase-item-mutation";
 export { skinQueryOptions } from "./api/skin-queries";
-export { BOARD_SLOTS, isBoardSlot } from "./model/board-slots";
+export { BOARD_SLOTS, isBoardSlot, isShowcaseSlot } from "./model/board-slots";
 export { formatCardLeft, formatDropLeft } from "./model/format-offer-time";
 export { changedPriceOf } from "./model/backend-price";
 export { amountOf, currencyOf } from "./model/price-parts";

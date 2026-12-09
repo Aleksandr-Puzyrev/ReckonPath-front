@@ -18,7 +18,7 @@ export const styles = StyleSheet.create((theme) => ({
         },
       },
       isPerfect: {
-        true: { borderWidth: 2, borderColor: theme.colors.currency.coin },
+        true: { boxShadow: theme.glow.perfectWorld },
         false: {},
       },
     },
@@ -70,6 +70,7 @@ export const styles = StyleSheet.create((theme) => ({
     gap: theme.space[2],
   },
   starsText: {
+    fontVariant: ["tabular-nums"],
     variants: {
       isUnlocked: {
         true: { color: theme.colors.text.onAccent },

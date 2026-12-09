@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 
 import type { AdMessageKey } from "@entities/ad";
 import {
+  REPLAY_PARAM,
   dailyLevelId,
   dayResultOf,
   todayOf,
@@ -77,6 +78,11 @@ export const useDailyScreen = () => {
       pathname: "/play/[mode]/[id]",
       params: { mode: "daily", id: dailyLevelId(todayKey) },
     });
+  const startReplay = () =>
+    router.push({
+      pathname: "/play/[mode]/[id]",
+      params: { mode: "daily", id: dailyLevelId(todayKey), replay: REPLAY_PARAM },
+    });
 
   return {
     state: stateOf(day !== undefined, daily.fetchStatus === "paused", daily.error),
@@ -85,7 +91,12 @@ export const useDailyScreen = () => {
     day,
     rewards: daily.data?.rewards,
     streak: streakSummaryOf(streak),
-    wonDays: new Set((history.data?.days ?? []).map(({ date }) => date)),
+    wonDays: new Set(
+      (history.data?.days ?? []).filter(({ status }) => status !== "lost").map(({ date }) => date),
+    ),
+    lostDays: new Set(
+      (history.data?.days ?? []).filter(({ status }) => status === "lost").map(({ date }) => date),
+    ),
     leaderboard: board,
     scope,
     hasFriends: friends?.counts.friends !== 0,
@@ -104,6 +115,7 @@ export const useDailyScreen = () => {
       if (isRestoreFirst(streak)) setIsRestoreFirstOpen(true);
       else startPlay();
     },
+    handleReplay: startReplay,
     handleRestoreFirst: () => {
       setIsRestoreFirstOpen(false);
       restore.handleRestore();

@@ -30,7 +30,7 @@ const failureOf = (error: unknown): DailyLoad => {
 };
 
 // Opening the daily asks the server for the running game or a new attempt; a day already won answers daily_done with the won game (открытие дейли просит у сервера идущую партию или новую попытку; уже выигранный день отвечает daily_done с выигранной партией).
-export const useDailyLoader = () => {
+export const useDailyLoader = (isReplay: boolean) => {
   const queryClient = useQueryClient();
   const play = useMutation({
     ...playDailyMutationOptions(),
@@ -56,7 +56,7 @@ export const useDailyLoader = () => {
 
   const start = (isRestart: boolean) => {
     isRestartRef.current = isRestart;
-    play.mutate({ isRestart, idempotencyKey: uuidv7() });
+    play.mutate({ isRestart, isReplay, idempotencyKey: uuidv7() });
   };
 
   useEffect(() => {

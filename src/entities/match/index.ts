@@ -24,6 +24,7 @@ export { matchPhaseOf } from "./model/match-phase";
 export type { MatchPhase } from "./model/match-phase";
 export { useMatchStore } from "./model/match-store";
 export { matchSession, useMatchEvents } from "./model/use-match-events";
+export { loadMatch } from "./model/load-match";
 export { msLeft, useServerNow } from "./model/use-server-now";
 export { default as PrepareTimer } from "./ui/prepare-timer";
 export type {

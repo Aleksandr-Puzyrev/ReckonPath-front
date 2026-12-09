@@ -3,6 +3,7 @@ import { View } from "react-native";
 import { useUnistyles } from "react-native-unistyles";
 
 import { PREVIEW_LEVEL } from "@entities/level";
+import { Gradient } from "@shared/ui/gradient";
 import { Text } from "@shared/ui/text";
 import { BoardPreview } from "@widgets/board";
 
@@ -14,11 +15,12 @@ const ShopHero = () => {
 
   return (
     <View style={styles.hero}>
+      <Gradient name="heroShop" radius={theme.radius.xxl} />
       <View style={styles.texts}>
         <Text variant="eyebrow" style={styles.eyebrow}>
           {t("shop.eyebrow")}
         </Text>
-        <Text variant="display.m" accessibilityRole="header">
+        <Text variant="display.m" style={styles.title} accessibilityRole="header">
           {t("shop.title")}
         </Text>
         <Text variant="body.s" style={styles.subtitle}>

@@ -6,8 +6,9 @@ export const styles = StyleSheet.create((theme) => ({
     alignItems: "center",
     gap: theme.space[4],
     padding: theme.space[5],
-    borderRadius: theme.radius.xl,
-    backgroundColor: theme.colors.bg.surface,
+    borderRadius: theme.radius.xxl,
+    overflow: "hidden",
+    boxShadow: theme.elevation.hero,
   },
   texts: {
     flex: 1,
@@ -16,7 +17,10 @@ export const styles = StyleSheet.create((theme) => ({
   eyebrow: {
     color: theme.colors.accent.cyan,
   },
+  title: {
+    color: theme.colors.text.onAccent,
+  },
   subtitle: {
-    color: theme.colors.text.secondary,
+    color: theme.colors.onHero.secondary,
   },
 }));

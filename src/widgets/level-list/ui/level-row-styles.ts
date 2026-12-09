@@ -17,7 +17,11 @@ export const styles = StyleSheet.create((theme) => ({
     variants: {
       state: {
         done: {},
-        current: { borderColor: theme.colors.feedback.warm, boxShadow: theme.glow.hot },
+        current: {
+          borderColor: theme.colors.currentLevel.border,
+          backgroundColor: theme.colors.currentLevel.fill,
+          boxShadow: theme.glow.currentLevel,
+        },
         locked: { opacity: LOCKED_OPACITY },
       },
     },

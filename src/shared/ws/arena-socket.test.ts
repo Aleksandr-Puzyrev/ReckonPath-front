@@ -181,6 +181,45 @@ describe("createArenaSocket", () => {
     expect(opened).toHaveLength(1);
   });
 
+  test("waits for the session's first token instead of giving up when opened too early", async () => {
+    const { transport, opened } = createTransport();
+    let token: string | null = null;
+    const refreshToken = jest.fn(async () => {
+      token = "t1";
+      return token;
+    });
+    const socket = createArenaSocket({
+      transport,
+      url: "ws://api/v1/arena/ws",
+      headers: () => (token === null ? null : { Authorization: `Bearer ${token}` }),
+      isTokenExpired: () => false,
+      refreshToken,
+    });
+
+    socket.open();
+    await settle();
+
+    expect(refreshToken).toHaveBeenCalledTimes(1);
+    expect(opened).toHaveLength(1);
+  });
+
+  test("stops without a token when the refresh finds no session", async () => {
+    const { transport, opened } = createTransport();
+    const socket = createArenaSocket({
+      transport,
+      url: "ws://api/v1/arena/ws",
+      headers: () => null,
+      isTokenExpired: () => false,
+      refreshToken: jest.fn(async () => null),
+    });
+
+    socket.open();
+    await settle();
+    jest.advanceTimersByTime(10_000);
+
+    expect(opened).toHaveLength(0);
+  });
+
   test("stays closed after close", () => {
     const { socket, opened } = setup();
     socket.open();

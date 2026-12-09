@@ -5,15 +5,16 @@ import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 import { useUnistyles } from "react-native-unistyles";
 
-import { PREVIEW_LEVEL } from "@entities/level";
+import { SHOWCASE_LEVEL } from "@entities/level";
 import { formatClockTime } from "@shared/lib";
 import { Screen } from "@shared/ui/screen";
 import { Toast } from "@shared/ui/toast";
 import type { ToastMessage } from "@shared/ui/toast";
-import { BoardTryout } from "@widgets/board";
+import { BoardPreview, BoardTryout } from "@widgets/board";
 import { EarnSheet } from "@widgets/earn-sheet";
 import { ItemPreviewSheet } from "@widgets/item-preview";
-import { offerKeyOf } from "@entities/item";
+import { isShowcaseSlot, offerKeyOf, offerViewOf } from "@entities/item";
+import type { ShopOffer } from "@entities/item";
 import { ProductCard } from "@widgets/shop-grid";
 import { TopBar } from "@widgets/top-bar";
 
@@ -24,10 +25,25 @@ import { styles } from "./shop-screen-styles";
 import ShopStatus from "./shop-status";
 
 const COLUMNS = 2;
+const CARD_BOARD_SHARE = 0.32;
 
 const ShopScreen = () => {
   const { t, i18n } = useTranslation();
-  const { theme } = useUnistyles();
+  const { theme, rt } = useUnistyles();
+
+  // Field and visible element skins are drawn on the card; other items wait for the server image (скины поля и видимых элементов рисуются на карточке; остальные товары ждут картинку с сервера).
+  const cardBoardOf = (offer: ShopOffer) =>
+    offer.kind === "item" && isShowcaseSlot(offerViewOf(offer).slot) ? (
+      <BoardPreview
+        level={SHOWCASE_LEVEL}
+        size={rt.screen.width * CARD_BOARD_SHARE}
+        look={{
+          packageUrl: offer.item.skinUrl,
+          theme: rt.themeName === "light" ? "light" : "dark",
+          ...(offer.item.skin === undefined ? {} : { skin: offer.item.skin }),
+        }}
+      />
+    ) : null;
   const shop = useShopScreen();
   const [toast, setToast] = useState<ToastMessage | null>(null);
   const updatedAtText =
@@ -72,18 +88,21 @@ const ShopScreen = () => {
         }
         renderItem={({ item }) => (
           <View style={styles.cell}>
-            <ProductCard card={item} now={shop.now} onPress={shop.handleOfferPress} />
+            <ProductCard
+              card={item}
+              now={shop.now}
+              board={cardBoardOf(item)}
+              onPress={shop.handleOfferPress}
+            />
           </View>
         )}
       />
       <ItemPreviewSheet
         offer={shop.offer}
         items={shop.items}
-        renderBoard={(look) =>
-          PREVIEW_LEVEL === undefined ? null : (
-            <BoardTryout level={PREVIEW_LEVEL} size={theme.sizes.shop.previewVisual} look={look} />
-          )
-        }
+        renderBoard={(look) => (
+          <BoardTryout level={SHOWCASE_LEVEL} size={theme.sizes.shop.previewVisual} look={look} />
+        )}
         now={shop.now}
         isOnline={shop.isOnline}
         onClose={shop.handlePreviewClose}

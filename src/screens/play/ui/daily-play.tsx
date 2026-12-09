@@ -68,6 +68,7 @@ const DailyPlay = ({ game, place, onRestart }: IDailyPlay) => {
           result={game.result}
           limit={view.moveLimit}
           place={place}
+          isPractice={game.practice === true}
           onHome={play.handleHome}
         />
       )}

@@ -4,27 +4,37 @@ export const styles = StyleSheet.create((theme) => ({
   hero: {
     overflow: "hidden",
     gap: theme.space[4],
-    padding: theme.space[5],
-    borderRadius: theme.radius.xl,
+    padding: theme.space[6],
+    borderRadius: theme.radius.xxl,
+    boxShadow: theme.elevation.hero,
   },
   head: {
     flexDirection: "row",
-    alignItems: "flex-start",
+    alignItems: "center",
     justifyContent: "space-between",
     gap: theme.space[3],
   },
   texts: {
-    flex: 1,
     gap: theme.space[1],
   },
   eyebrow: {
-    color: theme.colors.accent.cyan,
+    color: theme.colors.onHero.secondary,
   },
   title: {
     color: theme.colors.text.onAccent,
   },
   subtitle: {
+    color: theme.colors.onHero.secondary,
+  },
+  onHero: {
     color: theme.colors.text.onAccent,
+  },
+  badge: {
+    minHeight: theme.space[8],
+    justifyContent: "center",
+    paddingHorizontal: theme.space[4],
+    borderRadius: theme.radius.s,
+    backgroundColor: theme.colors.onHero.chip,
   },
   chips: {
     flexDirection: "row",
@@ -34,10 +44,15 @@ export const styles = StyleSheet.create((theme) => ({
   preview: {
     alignSelf: "center",
   },
-  found: {
-    color: theme.colors.text.onAccent,
-  },
   actions: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: theme.space[4],
+  },
+  play: {
+    flex: 1,
+  },
+  doneActions: {
     gap: theme.space[2],
   },
   offline: {

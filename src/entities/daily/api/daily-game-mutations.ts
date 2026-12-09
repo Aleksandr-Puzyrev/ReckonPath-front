@@ -8,6 +8,7 @@ interface Action {
 
 interface PlayRequest extends Action {
   isRestart: boolean;
+  isReplay: boolean;
 }
 
 interface TapRequest extends Action {
@@ -25,7 +26,10 @@ export const playDailyMutationOptions = () =>
     mutationFn: async (request: PlayRequest) =>
       readData(
         await apiClient.POST("/daily/play", {
-          body: request.isRestart ? { restart: true } : {},
+          body: {
+            ...(request.isRestart ? { restart: true } : {}),
+            ...(request.isReplay ? { replay: true } : {}),
+          },
           headers: headersOf(request),
         }),
       ),

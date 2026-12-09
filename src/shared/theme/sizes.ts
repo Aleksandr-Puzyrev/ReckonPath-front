@@ -10,7 +10,7 @@ export const sizes = {
   avatar: { list: 32, match: 48, profile: 72, versus: 96 },
   // The design's row and tile, decision 0011 #3 (строка и плитка из дизайна, решение 0011 #3).
   levelRow: { height: 66, tile: 44 },
-  worldHeader: { height: 104, lockedHeight: 96 },
+  worldHeader: { height: 104, lockedHeight: 96, gridStep: 22 },
   chip: { height: 34 },
   floatingButton: { height: 44 },
   // The rule card's demo area from design 11.1, decision 0013 (область демо карточки из дизайна 11.1, решение 0013).
@@ -32,11 +32,20 @@ export const sizes = {
   // The splash emblem matches the native splash image width; the sonar ring grows to the ring size, design 1.1, decision 0042 (знак сплэша совпадает с шириной картинки системного сплэша; сонарное кольцо растёт до размера кольца, дизайн 1.1, решение 0042).
   splash: { emblem: 96, ring: 240, ringStroke: 1.5 },
   // The board preview of the Home hero, design 19.1, decision 0041 (превью поля в геро главной, дизайн 19.1, решение 0041).
-  home: { heroBoard: 200, skeletonTile: 96 },
+  home: { heroBoard: 200, skeletonTile: 96, elementDot: 10, emblem: 28, challengeRing: 2 },
+  // The grid step and the glow ellipse of the screen backdrop, design (all screens), decision 0081 (шаг сетки и эллипс свечения фона экрана, дизайн, решение 0081).
+  backdrop: { gridStep: 36, gridLine: 1, glowWidth: 0.9, glowHeight: 0.45, glowEnd: 0.7 },
   // The settings row tile and the volume slider of design 25.1, decision 0040 (плашка строки настроек и слайдер громкости из дизайна 25.1, решение 0040).
   settings: { iconTile: 30, iconTileRadius: 9, sliderTrack: 6, sliderThumb: 22 },
   // The daily screen's preview, streak track and calendar from design 20.1, decision 0017 (превью, шкала серии и календарь экрана дейли из дизайна 20.1, решение 0017).
-  daily: { preview: 120, milestone: 28, track: 6, calendarGap: 5, rankBadge: 26 },
+  daily: {
+    preview: 120,
+    milestone: 28,
+    milestoneColumn: 44,
+    track: 6,
+    calendarGap: 5,
+    rankBadge: 26,
+  },
   timerRing: { size: 56, stroke: 4 },
   toast: { minHeight: 44, offset: 12 },
   // The fields, consent box and progress bars (password strength, XP) of design 1.3 / 1.4, decision 0019 (поля, галочка согласия и полоски прогресса (надёжность пароля, опыт) из дизайна 1.3 / 1.4, решение 0019).
@@ -47,10 +56,15 @@ export const sizes = {
   shop: { heroBoard: 112, skeletonCardRatio: 0.7, previewVisual: 200 },
   // The link sheet's badge from design 26.1, decision 0019 (значок листа привязки из дизайна 26.1, решение 0019).
   linkBadge: { size: 96, radius: 30, icon: 44 },
+  // The collection tile swatch of design 23.1, decision 0086 (образец в плитке коллекции из дизайна 23.1, решение 0086).
+  collection: { swatch: 34 },
   friends: { badge: 22, tabDot: 8, statusDot: 14, statusBorder: 3 },
   // The league emblem (Part 4 §8.1), map previews, season step and history avatar of design 13.1 / 13.6 / 32.4, decision 0031 (эмблема лиги (Часть 4 §8.1), превью карт, ступень трека и аватар истории из дизайна 13.1 / 13.6 / 32.4, решение 0031).
   arena: {
     emblem: 64,
+    emblemHeight: 72,
+    emblemCore: 0.72,
+    asyncButton: 120,
     myMap: 86,
     switchMap: 64,
     detailsMap: 150,

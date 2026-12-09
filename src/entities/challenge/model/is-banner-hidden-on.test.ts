@@ -10,6 +10,11 @@ describe("isBannerHiddenOn", () => {
     expect(isBannerHiddenOn(["arena", "onboarding"])).toBe(true);
   });
 
+  test("hides the banner on Home, which shows its own challenge card (decision 0081 #7)", () => {
+    expect(isBannerHiddenOn(["(tabs)"])).toBe(true);
+    expect(isBannerHiddenOn(["(tabs)", "index"])).toBe(true);
+  });
+
   test("shows the banner on the tabs, the friends, the editor and the arena result", () => {
     expect(isBannerHiddenOn(["(tabs)", "arena"])).toBe(false);
     expect(isBannerHiddenOn(["friends"])).toBe(false);

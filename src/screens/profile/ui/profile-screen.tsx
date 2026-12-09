@@ -15,16 +15,16 @@ import type { ToastMessage } from "@shared/ui/toast";
 import { AchievementPreview } from "@widgets/achievements";
 import { BoardTryout } from "@widgets/board";
 import { CollectionGrid, SlotSheet } from "@widgets/collection";
-import { EarnSheet } from "@widgets/earn-sheet";
 import { ProfileFriendsRow } from "@widgets/profile-friends-row";
-import { TopBar } from "@widgets/top-bar";
+import { leagueLabelOf } from "@widgets/arena-hero";
 
 import { NICKNAME_CHANGED_NOTICE } from "../model/profile-notice";
 import { useProfileScreen } from "../model/use-profile-screen";
 
-import CampaignStats from "./campaign-stats";
 import ProfileHeader from "./profile-header";
+import ProfileStats from "./profile-stats";
 import ProfileStatus from "./profile-status";
+import ProfileTop from "./profile-top";
 import { styles } from "./profile-screen-styles";
 
 const ProfileScreen = () => {
@@ -41,7 +41,7 @@ const ProfileScreen = () => {
   return (
     <Screen style={styles.screen}>
       <View style={styles.top}>
-        <TopBar onWalletPress={profile.handleWalletPress} />
+        <ProfileTop onSettings={() => router.push("/settings")} />
       </View>
       <ScrollView contentContainerStyle={styles.content}>
         {profile.isGuest ? (
@@ -67,6 +67,19 @@ const ProfileScreen = () => {
             <ProfileHeader
               nickname={profile.me.nickname}
               progress={profile.me}
+              title={
+                profile.inventory.find(
+                  ({ itemId, slot }) => slot === "title" && itemId === profile.loadout.title,
+                )?.item.name
+              }
+              league={
+                profile.me.arena === undefined
+                  ? undefined
+                  : {
+                      label: leagueLabelOf(profile.me.arena.league, profile.me.arena.division),
+                      trophies: profile.me.arena.trophies,
+                    }
+              }
               avatar={
                 profile.inventory.find(
                   ({ itemId, slot }) => slot === "avatar" && itemId === profile.loadout.avatar,
@@ -79,13 +92,14 @@ const ProfileScreen = () => {
               }
               onNicknamePress={() => router.push("/profile/nickname")}
             />
-            {competitionAvailable && <CampaignStats />}
             {profile.friendCounts === undefined ? null : (
               <ProfileFriendsRow
                 counts={profile.friendCounts}
+                friends={profile.friendList}
                 onPress={() => router.push("/friends")}
               />
             )}
+            {competitionAvailable && <ProfileStats />}
             <Text variant="eyebrow" style={styles.section}>
               {t("profile.collection")}
             </Text>
@@ -131,16 +145,6 @@ const ProfileScreen = () => {
         }}
         onToast={showToast}
         onClose={profile.handleSlotClose}
-      />
-      <EarnSheet
-        isOpen={profile.isEarnOpen}
-        shortBy={null}
-        onDaily={() => {
-          profile.handleEarnClose();
-          router.push("/daily");
-        }}
-        onMessage={(messageKey) => showToast(t(messageKey))}
-        onClose={profile.handleEarnClose}
       />
       <Toast
         message={toast ?? noticeToast}

@@ -18,7 +18,7 @@ const TodayStats = ({ stats, note }: ITodayStats) => {
   return (
     <View style={styles.today}>
       <View style={styles.todayHead}>
-        <Text variant="eyebrow" style={styles.secondary} accessibilityRole="header">
+        <Text variant="eyebrow" accessibilityRole="header">
           {t("home.today")}
         </Text>
         {note === null ? null : (

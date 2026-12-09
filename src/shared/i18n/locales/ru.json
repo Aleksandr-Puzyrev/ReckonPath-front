@@ -40,7 +40,8 @@
       "streak": "Серия",
       "trophies": "Кубки",
       "stars": "Звёзды",
-      "levels": "Уровни"
+      "levels": "Уровни",
+      "week": "Неделя"
     },
     "links": {
       "arena": "Арена · PvP",
@@ -54,7 +55,27 @@
       "next": "Дальше",
       "gotIt": "Понятно",
       "step": "{{n}} / {{total}}"
-    }
+    },
+    "subtitle": "{{title}} · {{world}}",
+    "element": {
+      "streams": "ручей",
+      "bridges": "мост",
+      "heavy": "×2",
+      "rocks": "скала",
+      "fences": "забор",
+      "beacons": "маяк",
+      "bombs": "бомба",
+      "buoys": "буй"
+    },
+    "targets_one": "{{count}} цель",
+    "targets_few": "{{count}} цели",
+    "targets_many": "{{count}} целей",
+    "targets_other": "{{count}} цели",
+    "event": {
+      "live": "LIVE EVENT",
+      "left": "ещё {{time}}"
+    },
+    "challengeSub": "{{size}} · ждёт {{time}}"
   },
   "play": {
     "hud": {
@@ -293,22 +314,18 @@
     },
     "sheet": {
       "title": "Уровень {{n}}",
-      "limit_one": "Лимит — {{count}} ход",
-      "limit_few": "Лимит — {{count}} хода",
-      "limit_many": "Лимит — {{count}} ходов",
-      "limit_other": "Лимит — {{count}} хода",
-      "three_one": "3★ — до {{count}} хода",
-      "three_few": "3★ — до {{count}} ходов",
-      "three_many": "3★ — до {{count}} ходов",
-      "three_other": "3★ — до {{count}} ходов",
-      "two_one": "2★ — до {{count}} хода",
-      "two_few": "2★ — до {{count}} ходов",
-      "two_many": "2★ — до {{count}} ходов",
-      "two_other": "2★ — до {{count}} ходов",
-      "best_one": "Лучший — {{count}} ход",
-      "best_few": "Лучший — {{count}} хода",
-      "best_many": "Лучший — {{count}} ходов",
-      "best_other": "Лучший — {{count}} хода"
+      "limit": "Лимит",
+      "three": "3★",
+      "two": "2★",
+      "best": "Лучший",
+      "moves_one": "{{count}} ход",
+      "moves_few": "{{count}} хода",
+      "moves_many": "{{count}} ходов",
+      "moves_other": "{{count}} хода",
+      "upTo_one": "до {{count}} хода",
+      "upTo_few": "до {{count}} ходов",
+      "upTo_many": "до {{count}} ходов",
+      "upTo_other": "до {{count}} ходов"
     },
     "targets_one": "{{count}} цель",
     "targets_few": "{{count}} цели",
@@ -499,7 +516,8 @@
       "streakToday_one": "Серия {{count}} день · +1",
       "streakToday_few": "Серия {{count}} дня · +1",
       "streakToday_many": "Серия {{count}} дней · +1",
-      "streakToday_other": "Серия {{count}} дня · +1"
+      "streakToday_other": "Серия {{count}} дня · +1",
+      "practice": "Переигровка — без награды и лидерборда"
     },
     "you": "Ты",
     "rowLabel": "{{rank}}. {{name}}, {{moves}}",
@@ -511,9 +529,14 @@
     "network": "Нужна сеть, чтобы играть пеленг дня",
     "scope": {
       "all": "Все",
-      "friends": "Друзья"
+      "friends": "Друзья",
+      "country": "Страна"
     },
-    "addFriends": "Добавь друзей"
+    "addFriends": "Добавь друзей",
+    "replay": "Сыграть ещё (без награды)",
+    "median": "в среднем {{moves}}",
+    "legendLost": "поражение",
+    "limitLine": "лимит {{moves}} · 3★ до {{three}}"
   },
   "streak": {
     "days_one": "{{count}} день подряд",
@@ -575,13 +598,6 @@
     "saved": "Ник изменён"
   },
   "profile": {
-    "campaignStats": {
-      "title": "Статистика кампании",
-      "levels": "Уровни пройдены",
-      "stars": "Звёзды",
-      "perfect": "Уровни на 3 звезды",
-      "coins": "Монеты за уровни"
-    },
     "saveProgress": "Сохрани прогресс",
     "collection": "Коллекция",
     "moreInShop": "Ещё в витрине",
@@ -608,6 +624,23 @@
       "avatar": "Аватар",
       "frame": "Рамка",
       "title": "Титул"
+    },
+    "stats": {
+      "title": "Статистика",
+      "levels": "Уровни",
+      "stars": "Звёзды",
+      "wins": "Победы",
+      "peak": "Пик кубков",
+      "streak": "Серия",
+      "defended": "Защита",
+      "none": "—"
+    },
+    "header": {
+      "titleLine": "Титул «{{title}}»",
+      "trophies_one": "{{value}} кубок",
+      "trophies_few": "{{value}} кубка",
+      "trophies_many": "{{value}} кубков",
+      "trophies_other": "{{value}} кубка"
     }
   },
   "friends": {
@@ -701,7 +734,8 @@
     "noMeSeason": "Сыграй матч в этом сезоне, чтобы попасть в таблицу",
     "empty": "Пока никто не играл — стань первым",
     "noFriends": "Здесь появятся друзья и их кубки. Соревноваться со своими веселее.",
-    "rowLabel": "{{rank}} место, {{name}}, {{trophies}}"
+    "rowLabel": "{{rank}} место, {{name}}, {{trophies}}",
+    "gap": "…"
   },
   "report": {
     "action": "Пожаловаться",
@@ -988,7 +1022,14 @@
     "fight": "В бой",
     "async": "Против карты",
     "needInternet": "Нужен интернет",
-    "format": "{{size}} · {{count}} цели · {{sec}} с на ход",
+    "format_one": "{{size}} · {{count}} цель · {{sec}} с на ход",
+    "format_few": "{{size}} · {{count}} цели · {{sec}} с на ход",
+    "format_many": "{{size}} · {{count}} целей · {{sec}} с на ход",
+    "format_other": "{{size}} · {{count}} цели · {{sec}} с на ход",
+    "leagueFormat_one": "Формат лиги: {{size}} · {{count}} цель · {{sec}} с на ход",
+    "leagueFormat_few": "Формат лиги: {{size}} · {{count}} цели · {{sec}} с на ход",
+    "leagueFormat_many": "Формат лиги: {{size}} · {{count}} целей · {{sec}} с на ход",
+    "leagueFormat_other": "Формат лиги: {{size}} · {{count}} цели · {{sec}} с на ход",
     "myMap": "Моя карта",
     "mapActive": "{{name}} · активная",
     "mapDraft": "черновик — карта невалидна",

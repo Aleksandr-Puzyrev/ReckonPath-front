@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Pressable, View } from "react-native";
 import { useUnistyles } from "react-native-unistyles";
 
+import { FriendAvatar } from "@entities/friend";
 import type { FriendsList } from "@entities/friend";
 import { Text } from "@shared/ui/text";
 
@@ -11,10 +12,13 @@ import { styles } from "./profile-friends-row-styles";
 
 interface IProfileFriendsRow {
   counts: FriendsList["counts"];
+  friends: FriendsList["friends"];
   onPress: () => void;
 }
 
-const ProfileFriendsRow = ({ counts, onPress }: IProfileFriendsRow) => {
+const SHOWN_FRIENDS = 3;
+
+const ProfileFriendsRow = ({ counts, friends, onPress }: IProfileFriendsRow) => {
   const { t } = useTranslation();
   const { theme } = useUnistyles();
   const label = t("profile.friends", { count: counts.friends, online: counts.online });
@@ -33,6 +37,11 @@ const ProfileFriendsRow = ({ counts, onPress }: IProfileFriendsRow) => {
       <Text variant="title.s" style={styles.label} numberOfLines={1}>
         {label}
       </Text>
+      <View style={styles.avatars}>
+        {friends.slice(0, SHOWN_FRIENDS).map(({ id, name }) => (
+          <FriendAvatar key={id} name={name} size="list" />
+        ))}
+      </View>
       {hasRequests ? (
         <View style={styles.badge} testID="profile-friends-badge">
           <Text variant="caption" style={styles.badgeText}>

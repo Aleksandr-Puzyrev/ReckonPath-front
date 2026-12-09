@@ -61,6 +61,26 @@ export const lightColors = {
     epic: "#9150F0",
     legendary: "#F09A1E",
   },
+  // The text and chips on the hero gradients, design 19.1, decision 0081 (текст и чипы на градиентах геро, дизайн 19.1, решение 0081).
+  onHero: {
+    secondary: "rgba(255,255,255,0.78)",
+    chip: "rgba(255,255,255,0.12)",
+    grid: "rgba(255,255,255,0.05)",
+    border: "rgba(255,255,255,0.14)",
+  },
+  // The dark core of the hexagon league emblem, design 13.1, decision 0084 (тёмная середина шестиугольной эмблемы лиги, дизайн 13.1, решение 0084).
+  emblemCore: "rgba(0,0,0,0.6)",
+  // The current level row: the design's #FF7A5A mixed into the border (60 %) and the surface (10 %), design 21.1, decision 0082 (строка текущего уровня: #FF7A5A из дизайна, подмешанный в рамку (60 %) и поверхность (10 %), дизайн 21.1, решение 0082).
+  currentLevel: {
+    border: "#EEA493",
+    fill: "#FFF2EF",
+  },
+  // The app-wide grid and top glow behind every screen, design (all screens), decision 0081 (сетка и свечение сверху за всеми экранами, дизайн, решение 0081).
+  backdrop: {
+    grid: "rgba(16,37,52,0.035)",
+    glow: "rgba(15,184,192,0.12)",
+    fade: "rgba(15,184,192,0)",
+  },
 };
 
 export type ThemeColors = typeof lightColors;
@@ -127,5 +147,21 @@ export const darkColors: ThemeColors = {
     rare: "#4FA3FF",
     epic: "#B06BFF",
     legendary: "#FFB23E",
+  },
+  onHero: {
+    secondary: "rgba(255,255,255,0.78)",
+    chip: "rgba(255,255,255,0.12)",
+    grid: "rgba(255,255,255,0.05)",
+    border: "rgba(255,255,255,0.14)",
+  },
+  emblemCore: "rgba(0,0,0,0.6)",
+  currentLevel: {
+    border: "#A66155",
+    fill: "#252932",
+  },
+  backdrop: {
+    grid: "rgba(24,215,223,0.05)",
+    glow: "rgba(24,215,223,0.12)",
+    fade: "rgba(24,215,223,0)",
   },
 };

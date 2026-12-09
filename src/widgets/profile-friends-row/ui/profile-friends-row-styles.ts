@@ -19,6 +19,10 @@ export const styles = StyleSheet.create((theme) => ({
   label: {
     flex: 1,
   },
+  avatars: {
+    flexDirection: "row",
+    gap: theme.space[1],
+  },
   badge: {
     minWidth: theme.sizes.friends.badge,
     height: theme.sizes.friends.badge,

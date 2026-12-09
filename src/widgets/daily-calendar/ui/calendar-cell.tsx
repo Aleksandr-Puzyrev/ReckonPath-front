@@ -19,7 +19,8 @@ const DAY_OF_MONTH_START = 8;
 
 const variantOf = (cell: CalendarCellData) => {
   if (cell === null) return "padding";
-  return cell.isWon ? "won" : "none";
+  if (cell.isWon) return "won";
+  return cell.isLost ? "lost" : "none";
 };
 
 const CalendarCell = ({ cell, label, onPress }: ICalendarCell) => {

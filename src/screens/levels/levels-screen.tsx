@@ -1,7 +1,6 @@
 import { router } from "expo-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { View } from "react-native";
 import { useUnistyles } from "react-native-unistyles";
 
 import { useSystemState } from "@entities/app-config";
@@ -19,11 +18,9 @@ import { Text } from "@shared/ui/text";
 import { Toast } from "@shared/ui/toast";
 import type { ToastMessage } from "@shared/ui/toast";
 import { BoardPreview } from "@widgets/board";
-import { EarnSheet } from "@widgets/earn-sheet";
 import { LevelList, buildListItems } from "@widgets/level-list";
 import type { LevelItem } from "@widgets/level-list";
 import { LevelSheet } from "@widgets/level-sheet";
-import { TopBar } from "@widgets/top-bar";
 
 import LevelsHeader from "./levels-header";
 import { styles } from "./levels-screen-styles";
@@ -48,7 +45,6 @@ const LevelsScreen = () => {
   const [sheet, setSheet] = useState<SheetLevel | null>(null);
   const { data: detail } = useCampaignLevelQuery(sheet?.level.number ?? null);
   const [toast, setToast] = useState<ToastMessage | null>(null);
-  const [isEarnOpen, setIsEarnOpen] = useState(false);
   const worlds = overview?.worlds ?? [];
   const items = buildListItems(worlds);
   const hasOfflineCampaign = IS_OFFLINE_CAMPAIGN_ENABLED && HAS_BACKEND;
@@ -78,9 +74,6 @@ const LevelsScreen = () => {
 
   return (
     <Screen style={styles.screen}>
-      <View style={styles.top}>
-        <TopBar onWalletPress={() => setIsEarnOpen(true)} />
-      </View>
       <LevelList
         items={items}
         header={
@@ -117,16 +110,6 @@ const LevelsScreen = () => {
         }
         onPlay={play}
         onDismiss={() => setSheet(null)}
-      />
-      <EarnSheet
-        isOpen={isEarnOpen}
-        shortBy={null}
-        onDaily={() => {
-          setIsEarnOpen(false);
-          router.push("/daily");
-        }}
-        onMessage={(messageKey) => setToast({ id: Date.now(), text: t(messageKey) })}
-        onClose={() => setIsEarnOpen(false)}
       />
     </Screen>
   );

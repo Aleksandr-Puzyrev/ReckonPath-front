@@ -112,10 +112,9 @@ describe("HomeScreen", () => {
 
     const limit = MOCK_CAMPAIGN_LEVELS[3]?.level.moveLimit ?? 0;
     expect(await screen.findByText("Уровень 4")).toBeOnTheScreen();
-    expect(screen.getByText("Мир 1 · Тихая бухта")).toBeOnTheScreen();
-    expect(
-      await screen.findByText(i18n.t("home.moves", { count: limit }).toUpperCase()),
-    ).toBeOnTheScreen();
+    expect(screen.getByText(/Мир 1 · Тихая бухта$/)).toBeOnTheScreen();
+    expect(await screen.findByText(i18n.t("home.moves", { count: limit }))).toBeOnTheScreen();
+    expect(screen.getAllByText("SIGNAL HUNT")).toHaveLength(2);
     await fireEvent.press(screen.getByTestId("current-game-play"));
 
     expect(mockRouter.push).toHaveBeenCalledWith({
@@ -174,11 +173,32 @@ describe("HomeScreen", () => {
     passLevels(12);
     await renderHome();
 
-    expect(await screen.findByText("BRONZE III · 0")).toBeOnTheScreen();
+    expect(await screen.findByText("BRONZE III")).toBeOnTheScreen();
+    expect(screen.getByTestId("home-arena")).toHaveTextContent(/BRONZE III0$/);
     expect(screen.getByTestId("today-trophies")).toHaveTextContent("Кубки0");
     expect(screen.queryByTestId("today-stars")).toBeNull();
     await fireEvent.press(screen.getByTestId("home-arena"));
     expect(mockRouter.navigate).toHaveBeenCalledWith("/arena");
+  });
+
+  test("shows the weekly rank as the third Today tile (decision 0081 #3)", async () => {
+    useRulesStore.getState().skipTutorial();
+    useRulesStore.getState().markHomeTourSeen();
+    passLevels(12);
+    mockServer.use(
+      http.get(mockUrl("/arena/leaderboard"), () =>
+        HttpResponse.json({
+          period: "week",
+          scope: "all",
+          endsAt: new Date().toISOString(),
+          items: [],
+          me: { rank: 42, id: "me", name: "Me", value: 0 },
+        }),
+      ),
+    );
+    await renderHome();
+
+    expect(await screen.findByTestId("today-week")).toHaveTextContent("Неделя#42");
   });
 
   test("shows a guest only what the device knows (decision 0051 #2)", async () => {

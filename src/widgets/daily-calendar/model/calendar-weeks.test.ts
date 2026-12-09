@@ -18,10 +18,23 @@ describe("calendarWeeksOf", () => {
     expect(firstWeek?.[6]?.dayKey).toBe("2026-08-30");
   });
 
-  test("marks the won days only (decision 0061 #7)", () => {
+  test("marks the won days", () => {
     const weeks = calendarWeeksOf("2026-09-28", new Set(["2026-09-27"]));
 
     expect(weeks.flat().find((cell) => cell?.dayKey === "2026-09-27")?.isWon).toBe(true);
     expect(weeks.flat().find((cell) => cell?.dayKey === "2026-09-26")?.isWon).toBe(false);
+  });
+
+  test("marks the lost days, and a won day never as lost (decision 0087)", () => {
+    const weeks = calendarWeeksOf(
+      "2026-09-28",
+      new Set(["2026-09-27"]),
+      new Set(["2026-09-25", "2026-09-27"]),
+    );
+    const cellOf = (dayKey: string) => weeks.flat().find((cell) => cell?.dayKey === dayKey);
+
+    expect(cellOf("2026-09-25")?.isLost).toBe(true);
+    expect(cellOf("2026-09-27")).toMatchObject({ isWon: true, isLost: false });
+    expect(cellOf("2026-09-26")?.isLost).toBe(false);
   });
 });

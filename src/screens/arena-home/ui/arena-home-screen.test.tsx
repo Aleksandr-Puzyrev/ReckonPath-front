@@ -177,7 +177,7 @@ describe("ArenaHomeScreen", () => {
     await renderOpenArena();
 
     expect(screen.getAllByText("BRONZE III").length).toBeGreaterThan(0);
-    expect(screen.getByText("6×6 · 1 цели · 10 с на ход")).toBeOnTheScreen();
+    expect(screen.getByText("Формат лиги: 6×6 · 1 цель · 10 с на ход")).toBeOnTheScreen();
     expect(screen.getByText("120 / 200 → BRONZE II")).toBeOnTheScreen();
     expect(screen.getByText(/^02 · \d+д$/)).toBeOnTheScreen();
   });

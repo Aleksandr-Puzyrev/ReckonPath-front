@@ -42,10 +42,10 @@ const StreakCard = ({ streak }: IStreakCard) => {
           </Text>
         </View>
       </View>
-      <View style={styles.track}>
-        <View style={[styles.fill, { width: `${share * PERCENT}%` }]} />
-      </View>
       <View style={styles.milestones}>
+        <View style={styles.track}>
+          <View style={[styles.fill, { width: `${share * PERCENT}%` }]} />
+        </View>
         {streak.milestones.map((milestone, index) => (
           <MilestoneBadge
             key={milestone.days}

@@ -3,21 +3,16 @@ import { useState } from "react";
 import { Platform } from "react-native";
 import { FullWindowOverlay } from "react-native-screens";
 
-import { ChallengeBanner } from "@widgets/challenge-banner";
-import { useArenaAccess } from "@features/arena-access";
+import { ChallengeBanner, useAreChallengesShown } from "@widgets/challenge-banner";
 import { isBannerHiddenOn } from "@entities/challenge";
-import { useIsOnline } from "@shared/api";
-import { HAS_ARENA_SERVER } from "@shared/config";
 import { Toast } from "@shared/ui/toast";
 import type { ToastMessage } from "@shared/ui/toast";
 
 const ChallengeBannerHost = () => {
   const segments = useSegments();
-  const isOnline = useIsOnline();
-  const { isUnlocked, isBanned } = useArenaAccess();
+  const areChallengesShown = useAreChallengesShown();
   const [toast, setToast] = useState<ToastMessage | null>(null);
-  const isHidden =
-    !HAS_ARENA_SERVER || !isOnline || !isUnlocked || isBanned || isBannerHiddenOn(segments);
+  const isHidden = !areChallengesShown || isBannerHiddenOn(segments);
 
   const content = (
     <>

@@ -2,6 +2,7 @@ import { StyleSheet } from "react-native-unistyles";
 
 export const styles = StyleSheet.create((theme) => ({
   milestone: {
+    width: theme.sizes.daily.milestoneColumn,
     alignItems: "center",
     gap: theme.space[2],
   },

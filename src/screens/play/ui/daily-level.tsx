@@ -1,6 +1,7 @@
+import { useLocalSearchParams } from "expo-router";
 import { useTranslation } from "react-i18next";
 
-import { dayResultOf, useDailyQuery } from "@entities/daily";
+import { REPLAY_PARAM, dayResultOf, useDailyQuery } from "@entities/daily";
 import { useDailyToday } from "@features/daily-today";
 import { Screen } from "@shared/ui/screen";
 
@@ -15,7 +16,8 @@ import { styles } from "./play-screen-styles";
 const DailyLevel = () => {
   const { t } = useTranslation();
   const { todayKey } = useDailyToday();
-  const { load, restart, retry } = useDailyLoader();
+  const { replay } = useLocalSearchParams<{ replay?: string }>();
+  const { load, restart, retry } = useDailyLoader(replay === REPLAY_PARAM);
   const { data: daily } = useDailyQuery();
 
   if (load.kind === "loading") return <Screen style={styles.screen} testID="daily-loading" />;

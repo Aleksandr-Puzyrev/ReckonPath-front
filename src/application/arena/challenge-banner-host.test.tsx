@@ -19,7 +19,7 @@ import ArenaSocketHost from "./arena-socket-host";
 import ChallengeBannerHost from "./challenge-banner-host";
 
 const mockRouter = { push: jest.fn() };
-let mockSegments: string[] = ["(tabs)"];
+let mockSegments: string[] = ["(tabs)", "arena"];
 
 jest.mock("expo-router", () => ({
   get router() {
@@ -72,7 +72,7 @@ describe("ChallengeBannerHost (design 24.6, decision 0062 #23)", () => {
   beforeAll(() => i18n.changeLanguage("ru"));
 
   beforeEach(() => {
-    mockSegments = ["(tabs)"];
+    mockSegments = ["(tabs)", "arena"];
     mockRouter.push.mockClear();
   });
 
@@ -91,6 +91,15 @@ describe("ChallengeBannerHost (design 24.6, decision 0062 #23)", () => {
     expect(await screen.findByText("Kira вызывает на дуэль")).toBeOnTheScreen();
     expect(screen.getByText("6×6 · дружеский")).toBeOnTheScreen();
     expect(screen.queryByText("Milo вызывает на дуэль")).toBeNull();
+  });
+
+  test("stays away on Home, which shows the challenge as a card (decision 0081 #7)", async () => {
+    mockSegments = ["(tabs)"];
+    setMockChallenges([challengeFrom("mock-2", "challenge-in", 50)]);
+    await renderHosts();
+
+    await waitFor(() => expect(mockArenaSocket.isOpen).toBe(true));
+    expect(screen.queryByTestId("challenge-banner")).toBeNull();
   });
 
   test("appears when a challenge push comes and goes when it is cancelled", async () => {

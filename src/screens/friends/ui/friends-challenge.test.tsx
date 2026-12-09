@@ -129,7 +129,7 @@ describe("Friend challenge (decision 0062 round 2)", () => {
     expect(screen.getByText("Вызов · Kira")).toBeOnTheScreen();
     expect(screen.getByText("дружеский матч — кубки не меняются")).toBeOnTheScreen();
     expect(await screen.findByTestId("challenge-format")).toHaveTextContent(
-      "6×6 · 1 цели · 10 с на ход",
+      "6×6 · 1 цель · 10 с на ход",
     );
   });
 

@@ -21,7 +21,7 @@ const CampaignDoneHero = ({ total, belowThree, onCollect, onDaily }: ICampaignDo
 
   return (
     <View style={styles.hero} testID="campaign-done">
-      <Gradient name="heroHome" radius={theme.radius.xl} />
+      <Gradient name="heroHome" radius={theme.radius.xxl} />
       <View style={styles.texts}>
         <Text variant="eyebrow" style={styles.eyebrow}>
           {t("home.doneEyebrow")}
@@ -35,7 +35,7 @@ const CampaignDoneHero = ({ total, belowThree, onCollect, onDaily }: ICampaignDo
             : t("home.doneText", { total, count: belowThree })}
         </Text>
       </View>
-      <View style={styles.actions}>
+      <View style={styles.doneActions}>
         {belowThree === 0 ? null : (
           <Button
             testID="campaign-collect"

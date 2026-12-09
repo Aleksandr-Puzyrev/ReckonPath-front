@@ -13,18 +13,20 @@ import { styles } from "./daily-calendar-styles";
 interface IDailyCalendar {
   todayKey: string;
   wonDays: ReadonlySet<string>;
+  lostDays: ReadonlySet<string>;
   onOpenDay?: (date: string) => void;
 }
 
-const DailyCalendar = ({ todayKey, wonDays, onOpenDay }: IDailyCalendar) => {
+const DailyCalendar = ({ todayKey, wonDays, lostDays, onOpenDay }: IDailyCalendar) => {
   const { t, i18n } = useTranslation();
-  const weeks = calendarWeeksOf(todayKey, wonDays);
+  const weeks = calendarWeeksOf(todayKey, wonDays, lostDays);
   const weekdays = mondayFirstWeekdays(i18n.language);
 
   const labelOf = (cell: CalendarCellData) => {
     if (cell === null) return "";
     const date = formatDayMonth(cell.dayKey, i18n.language);
-    return cell.isWon ? `${date}, ${t("daily.won")}` : date;
+    if (cell.isWon) return `${date}, ${t("daily.won")}`;
+    return cell.isLost ? `${date}, ${t("daily.legendLost")}` : date;
   };
 
   return (
@@ -36,6 +38,12 @@ const DailyCalendar = ({ todayKey, wonDays, onOpenDay }: IDailyCalendar) => {
             <View style={styles.legendWon} />
             <Text variant="caption" style={styles.secondary}>
               {t("daily.won")}
+            </Text>
+          </View>
+          <View style={styles.legendItem}>
+            <View style={styles.legendLost} />
+            <Text variant="caption" style={styles.secondary}>
+              {t("daily.legendLost")}
             </Text>
           </View>
         </View>

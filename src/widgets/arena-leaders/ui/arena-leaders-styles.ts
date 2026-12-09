@@ -21,6 +21,10 @@ export const styles = StyleSheet.create((theme) => ({
     borderColor: theme.colors.border.default,
     backgroundColor: theme.colors.bg.surface,
   },
+  gap: {
+    paddingHorizontal: theme.space[4],
+    color: theme.colors.text.secondary,
+  },
   hint: {
     padding: theme.space[3],
     textAlign: "center",

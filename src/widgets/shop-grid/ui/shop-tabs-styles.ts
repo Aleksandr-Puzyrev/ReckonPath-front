@@ -2,11 +2,11 @@ import { StyleSheet } from "react-native-unistyles";
 
 export const styles = StyleSheet.create((theme) => ({
   row: {
-    gap: theme.space[3],
+    gap: theme.space[2],
   },
   tab: {
     minHeight: theme.sizes.touchTarget,
-    paddingHorizontal: theme.space[5],
+    paddingHorizontal: theme.space[4],
     justifyContent: "center",
     borderRadius: theme.radius.full,
     borderWidth: 1,

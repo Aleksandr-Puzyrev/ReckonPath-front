@@ -10,6 +10,7 @@ import { StreakCard } from "@widgets/streak-card";
 import type { useDailyScreen } from "../model/use-daily-screen";
 
 import DailyHistoryResult from "./daily-history-result";
+import DailyPreview from "./daily-preview";
 import DailyMessage from "./daily-message";
 import DailyStreakNotice from "./daily-streak-notice";
 
@@ -38,11 +39,17 @@ const DailyBody = ({ daily }: IDailyBody) => {
         restoredDays={daily.restoredDays}
         {...daily.restoreCallbacks}
       />
-      <DailyTodayCard day={day} rewards={rewards} onPlay={daily.handlePlay} />
+      <DailyTodayCard
+        day={day}
+        preview={<DailyPreview day={day} />}
+        onPlay={daily.handlePlay}
+        onReplay={daily.handleReplay}
+      />
       {daily.hasLogin ? <StreakCard streak={daily.streak} /> : null}
       <DailyCalendar
         todayKey={daily.todayKey}
         wonDays={daily.wonDays}
+        lostDays={daily.lostDays}
         {...(HAS_BACKEND && daily.hasLogin ? { onOpenDay: setSelectedDate } : {})}
       />
       {selectedDate !== null && (
@@ -52,6 +59,7 @@ const DailyBody = ({ daily }: IDailyBody) => {
         <DayLeaderboard
           entries={leaderboard.entries}
           mine={leaderboard.mine ?? null}
+          medianMoves={leaderboard.medianMoves ?? day.medianMoves ?? null}
           hasWon={daily.hasWon}
           scope={daily.scope}
           hasFriends={daily.hasFriends}

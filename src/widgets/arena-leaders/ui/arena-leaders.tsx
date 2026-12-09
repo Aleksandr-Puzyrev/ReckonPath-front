@@ -8,6 +8,8 @@ import { Button } from "@shared/ui/button";
 import { Segmented } from "@shared/ui/segmented";
 import { Text } from "@shared/ui/text";
 
+import { rowsBelowTop } from "../model/rows-below-top";
+
 import ArenaLeaderMine from "./arena-leader-mine";
 import ArenaLeaderRow from "./arena-leader-row";
 import ArenaLeadersStatus from "./arena-leaders-status";
@@ -29,6 +31,8 @@ const ArenaLeaders = ({ isOnline, onOpenAll, onOpenProfile }: IArenaLeaders) => 
   const me = board.data?.me;
   const top = board.data?.items.slice(0, TOP_SIZE) ?? [];
   const isMineInTop = me !== undefined && me.rank <= TOP_SIZE;
+  const below = rowsBelowTop(board.data?.around, me, TOP_SIZE);
+  const firstBelow = below[0];
 
   if (board.data === undefined && !isOnline) return null;
   return (
@@ -70,7 +74,22 @@ const ArenaLeaders = ({ isOnline, onOpenAll, onOpenProfile }: IArenaLeaders) => 
             onOpenProfile={onOpenProfile}
           />
         ))}
-        {top.length === 0 || isMineInTop ? null : (
+        {firstBelow !== undefined && firstBelow.rank > TOP_SIZE + 1 ? (
+          <Text variant="body.s" style={styles.gap} testID="leaders-gap">
+            {t("leaderboard.gap")}
+          </Text>
+        ) : null}
+        {below.map((row) => (
+          <ArenaLeaderRow
+            key={row.id}
+            row={row}
+            kind="plain"
+            isMine={row.id === me?.id}
+            hasAvatar={false}
+            onOpenProfile={onOpenProfile}
+          />
+        ))}
+        {top.length === 0 || isMineInTop || me !== undefined ? null : (
           <ArenaLeaderMine me={me} period={period} kind="plain" />
         )}
       </View>

@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 
 import type { DailyEntry, DailyLeaderboardScope } from "@entities/daily";
+import { formatNumber } from "@shared/lib";
 import { Segmented } from "@shared/ui/segmented";
 import { Text } from "@shared/ui/text";
 
@@ -12,6 +13,7 @@ import LeaderboardRow from "./leaderboard-row";
 interface IDayLeaderboard {
   entries: readonly DailyEntry[];
   mine: DailyEntry | null;
+  medianMoves: number | null;
   hasWon: boolean;
   scope: DailyLeaderboardScope;
   hasFriends: boolean;
@@ -28,6 +30,7 @@ const TOP_AFTER_WIN = 10;
 const DayLeaderboard = ({
   entries,
   mine,
+  medianMoves,
   hasWon,
   scope,
   hasFriends,
@@ -36,23 +39,30 @@ const DayLeaderboard = ({
   onAddFriends,
   onOpenProfile,
 }: IDayLeaderboard) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const rows = entries.slice(0, hasWon ? TOP_AFTER_WIN : TOP_BEFORE_WIN);
   const isMineShown = rows.some((entry) => entry.me === true);
   const isEmpty = scope === "friends" && !hasFriends;
 
   return (
     <View style={styles.card}>
-      <Text variant="eyebrow">{t("daily.leaderboard")}</Text>
-      <Segmented
-        testID="leaderboard-scope"
-        options={[
-          { value: "all", label: t("daily.scope.all") },
-          { value: "friends", label: t("daily.scope.friends") },
-        ]}
-        value={scope}
-        onChange={onScopeChange}
-      />
+      <View style={styles.head}>
+        <Text variant="eyebrow" style={styles.title}>
+          {t("daily.leaderboard")}
+        </Text>
+        <View style={styles.scope}>
+          <Segmented
+            testID="leaderboard-scope"
+            options={[
+              { value: "all", label: t("daily.scope.all") },
+              { value: "country", label: t("daily.scope.country") },
+              { value: "friends", label: t("daily.scope.friends") },
+            ]}
+            value={scope}
+            onChange={onScopeChange}
+          />
+        </View>
+      </View>
       {isEmpty ? <LeaderboardNoFriends isDisabled={!isOnline} onAddFriends={onAddFriends} /> : null}
       {isEmpty
         ? null
@@ -64,6 +74,7 @@ const DayLeaderboard = ({
                 rank={entry.rank ?? null}
                 name={entry.me === true ? t("daily.you") : (entry.name ?? "")}
                 moves={entry.moves}
+                timeMs={entry.timeMs ?? null}
                 isMine={entry.me === true}
                 testID={`leaderboard-row-${entry.id ?? entry.rank}`}
                 onPress={playerId === undefined ? undefined : () => onOpenProfile(playerId)}
@@ -71,13 +82,24 @@ const DayLeaderboard = ({
             );
           })}
       {isEmpty || mine === null || isMineShown ? null : (
-        <LeaderboardRow rank={mine.rank ?? null} name={t("daily.you")} moves={mine.moves} isMine />
+        <LeaderboardRow
+          rank={mine.rank ?? null}
+          name={t("daily.you")}
+          moves={mine.moves}
+          timeMs={mine.timeMs ?? null}
+          isMine
+        />
       )}
       {hasWon || isEmpty ? null : (
         <View style={styles.footer}>
           <Text variant="body.s" style={styles.secondary}>
             {t("daily.rankAfter")}
           </Text>
+          {medianMoves === null ? null : (
+            <Text variant="title.s">
+              {t("daily.median", { moves: formatNumber(Math.round(medianMoves), i18n.language) })}
+            </Text>
+          )}
         </View>
       )}
     </View>

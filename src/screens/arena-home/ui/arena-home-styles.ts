@@ -29,6 +29,9 @@ export const styles = StyleSheet.create((theme, runtime) => ({
   fightMain: {
     flex: 1,
   },
+  fightAsync: {
+    width: theme.sizes.arena.asyncButton,
+  },
   secondary: {
     textAlign: "center",
     color: theme.colors.text.secondary,

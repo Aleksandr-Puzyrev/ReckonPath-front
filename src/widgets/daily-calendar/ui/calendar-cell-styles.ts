@@ -10,6 +10,11 @@ export const styles = StyleSheet.create((theme) => ({
     variants: {
       result: {
         won: { backgroundColor: theme.colors.status.success },
+        lost: {
+          backgroundColor: theme.colors.bg.sunken,
+          borderWidth: 1.5,
+          borderColor: theme.colors.status.danger,
+        },
         none: { backgroundColor: theme.colors.bg.sunken },
         padding: { backgroundColor: "transparent" },
       },

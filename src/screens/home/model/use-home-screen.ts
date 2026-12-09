@@ -8,6 +8,7 @@ import { restoreOfferOf } from "@features/restore-streak";
 import type { AdMessageKey } from "@entities/ad";
 import { useServerMinute } from "@entities/app-config";
 import { formatDropLeft, useShopQuery } from "@entities/item";
+import { useLeaderboardQuery } from "@entities/leaderboard";
 import { RESUME_PARAM, useCampaignQuery } from "@entities/level";
 import type { CampaignOverview } from "@entities/level";
 import { TUTORIAL_KEYS } from "@entities/rules";
@@ -17,7 +18,7 @@ import { useAccountStore } from "@entities/session";
 import { useIsOnline } from "@shared/api";
 import { formatClockTime, formatNumber } from "@shared/lib";
 import type { ToastMessage } from "@shared/ui/toast";
-import { leagueLabelOf } from "@widgets/arena-hero";
+import { leagueLabelOf, leagueToneOf } from "@widgets/arena-hero";
 import type { ArenaLink, TodayStat } from "@widgets/home-summary";
 
 // Part 4 §2.2: the Home coach marks come on the first visit after level 3 (Часть 4 §2.2: коуч-марки главной появляются при первом входе после уровня 3).
@@ -34,6 +35,7 @@ export const useHomeScreen = () => {
   const hasLogin = useAccountStore((state) => state.hasLogin);
   const { data: streakData } = useStreakQuery();
   const { data: shop } = useShopQuery();
+  const { data: week } = useLeaderboardQuery("week", "all");
   const isOnline = useIsOnline();
   const now = useServerMinute();
   const [earnShortBy, setEarnShortBy] = useState<number | null>(null);
@@ -66,10 +68,14 @@ export const useHomeScreen = () => {
   const arenaLink: ArenaLink = isArenaOpen
     ? {
         isUnlocked: true,
-        status:
+        league:
           arena === undefined
-            ? ""
-            : `${leagueLabelOf(arena.league, arena.division)} · ${format(arena.trophies)}`,
+            ? null
+            : {
+                tone: leagueToneOf(arena.league),
+                label: leagueLabelOf(arena.league, arena.division),
+                trophies: format(arena.trophies),
+              },
       }
     : { isUnlocked: false, unlockLevel: arenaUnlock.unlockLevel };
 
@@ -88,6 +94,10 @@ export const useHomeScreen = () => {
     );
   } else if (arena !== undefined) {
     stats.push({ key: "trophies", label: t("home.stats.trophies"), value: format(arena.trophies) });
+    const rank = week?.me?.rank;
+    if (rank !== undefined) {
+      stats.push({ key: "week", label: t("home.stats.week"), value: `#${format(rank)}` });
+    }
   }
 
   return {
@@ -99,7 +109,10 @@ export const useHomeScreen = () => {
     isOnline,
     isLoading: me.data === undefined && me.isLoading,
     arenaLink,
-    dropLeft: dropMs > 0 ? formatDropLeft(t, dropMs) : null,
+    drop:
+      featured !== null && dropMs > 0
+        ? { title: featured.title, left: formatDropLeft(t, dropMs) }
+        : null,
     stats,
     cacheNote:
       isOnline || me.data === undefined
@@ -121,6 +134,8 @@ export const useHomeScreen = () => {
           : { mode: "campaign", id: String(levelNumber) },
       }),
     handleDaily: () => router.push("/daily"),
+    handleEvent: (code: string) => router.push({ pathname: "/events/[code]", params: { code } }),
+    handleEvents: () => router.push("/events"),
     handleArena: () => router.navigate("/arena"),
     handleShop: () => router.navigate("/shop"),
     handleRestored: (days: number) => {

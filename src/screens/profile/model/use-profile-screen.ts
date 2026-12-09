@@ -14,7 +14,6 @@ export const useProfileScreen = () => {
   const { data: friends } = useFriendsQuery();
   const isOnline = useIsOnline();
   const [slot, setSlot] = useState<CollectionSlot | null>(null);
-  const [isEarnOpen, setIsEarnOpen] = useState(false);
   useRefreshFriendsOnFocus();
 
   return {
@@ -23,14 +22,12 @@ export const useProfileScreen = () => {
     isPending: me.isPending,
     isOnline,
     friendCounts: friends?.counts,
+    friendList: friends?.friends ?? [],
     inventory: inventory?.items ?? [],
     loadout: inventory?.loadout ?? {},
     slot,
-    isEarnOpen,
     handleRetry: () => void me.refetch(),
     handleSlotPress: setSlot,
     handleSlotClose: () => setSlot(null),
-    handleWalletPress: () => setIsEarnOpen(true),
-    handleEarnClose: () => setIsEarnOpen(false),
   };
 };

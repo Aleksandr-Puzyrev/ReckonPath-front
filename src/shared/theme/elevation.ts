@@ -30,4 +30,7 @@ export const glow = {
   primary: [shadow(11, 23, "rgba(75,130,222,0.22)")],
   target: [shadow(0, 0, "rgba(255,204,85,0.18)", 6), shadow(18, 36, "rgba(255,143,76,0.30)")],
   hot: [shadow(0, 0, "rgba(255,104,93,0.13)", 5), shadow(12, 22, "rgba(255,104,93,0.23)")],
+  // The current level row and the 3★ world card of design 21.1, decision 0082 (строка текущего уровня и карточка мира на 3★ из дизайна 21.1, решение 0082).
+  currentLevel: [shadow(0, 22, "rgba(255,122,90,0.18)")],
+  perfectWorld: [shadow(0, 0, "#FFC84E", 2), shadow(0, 22, "rgba(255,200,78,0.35)")],
 } satisfies Record<string, Shadow>;

@@ -14,6 +14,10 @@ export const styles = StyleSheet.create((theme) => ({
       },
     },
   },
+  time: {
+    color: theme.colors.text.secondary,
+    fontVariant: ["tabular-nums"],
+  },
   name: {
     flex: 1,
     variants: {

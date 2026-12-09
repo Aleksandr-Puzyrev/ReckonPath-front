@@ -21,6 +21,7 @@ const renderBoard = (props: Partial<Props>) =>
     <DayLeaderboard
       entries={ENTRIES}
       mine={null}
+      medianMoves={null}
       hasWon={false}
       scope="all"
       hasFriends
@@ -100,5 +101,23 @@ describe("DayLeaderboard", () => {
     expect(screen.getByText("Добавь друзей")).toBeOnTheScreen();
     await fireEvent.press(screen.getByTestId("leaderboard-add-friends"));
     expect(onAddFriends).toHaveBeenCalled();
+  });
+
+  test("shows the time of each place and the day's median before the win (decision 0087)", async () => {
+    await renderBoard({
+      entries: [{ ...ENTRIES[0], rank: 1, timeMs: 41_000 }] as Props["entries"],
+      medianMoves: 9,
+    });
+
+    expect(screen.getByText("0:41")).toBeOnTheScreen();
+    expect(screen.getByText("в среднем 9")).toBeOnTheScreen();
+  });
+
+  test("offers the country tab (decision 0087)", async () => {
+    const onScopeChange = jest.fn();
+    await renderBoard({ onScopeChange });
+
+    await fireEvent.press(screen.getByTestId("leaderboard-scope-country"));
+    expect(onScopeChange).toHaveBeenCalledWith("country");
   });
 });

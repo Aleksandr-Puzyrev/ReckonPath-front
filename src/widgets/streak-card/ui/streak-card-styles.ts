@@ -19,6 +19,10 @@ export const styles = StyleSheet.create((theme) => ({
     color: theme.colors.text.secondary,
   },
   track: {
+    position: "absolute",
+    top: (theme.sizes.daily.milestone - theme.sizes.daily.track) / 2,
+    left: theme.sizes.daily.milestoneColumn / 2,
+    right: theme.sizes.daily.milestoneColumn / 2,
     height: theme.sizes.daily.track,
     borderRadius: theme.radius.full,
     backgroundColor: theme.colors.bg.sunken,

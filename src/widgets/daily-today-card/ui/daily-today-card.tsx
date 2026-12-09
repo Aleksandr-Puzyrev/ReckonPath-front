@@ -1,8 +1,10 @@
+import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 
-import { DailyRewardChips, dayResultOf } from "@entities/daily";
-import type { DailyDay, DailyRewards } from "@entities/daily";
+import { dayResultOf } from "@entities/daily";
+import { publicBoardElements } from "@entities/level";
+import type { DailyDay } from "@entities/daily";
 import { Button } from "@shared/ui/button";
 import { StarRating } from "@shared/ui/star-rating";
 import { Text } from "@shared/ui/text";
@@ -11,40 +13,66 @@ import { styles } from "./daily-today-card-styles";
 
 interface IDailyTodayCard {
   day: DailyDay;
-  rewards: DailyRewards;
+  preview: ReactNode;
   onPlay: () => void;
+  onReplay: () => void;
 }
 
-const MAX_STARS = 3;
+const NO_LIMIT = 0;
 
-// The server sends no board before the start, so the card shows what it knows: the title, the size and the rewards (сервер не присылает поле до старта, поэтому карточка показывает то, что известно: название, размер и награды).
-const DailyTodayCard = ({ day, rewards, onPlay }: IDailyTodayCard) => {
-  const { t } = useTranslation();
+const DailyTodayCard = ({ day, preview, onPlay, onReplay }: IDailyTodayCard) => {
+  const { t, i18n } = useTranslation();
   const result = dayResultOf(day);
   const [rows, cols] = day.size ?? [];
+  const { board } = day;
+  const sizeLine =
+    rows === undefined || cols === undefined
+      ? null
+      : [
+          t("levels.size", { rows, cols }),
+          board === undefined ? null : t("home.targets", { count: board.targets }),
+        ]
+          .filter(Boolean)
+          .join(" · ");
+  const elementsLine =
+    board === undefined
+      ? ""
+      : publicBoardElements(board)
+          .map(({ element, count }) => t(`levels.element.${element}`, { count }))
+          .join(", ");
+  const [three] = board?.stars ?? [];
+  const limitLine =
+    board === undefined || board.limit === NO_LIMIT || three === undefined
+      ? null
+      : t("daily.limitLine", { moves: t("levels.sheet.moves", { count: board.limit }), three });
 
   return (
     <View style={styles.card}>
-      <View style={styles.details}>
-        <Text variant="eyebrow" style={styles.secondary}>
-          {t("daily.today")}
-        </Text>
-        {day.title === undefined || day.title === "" ? null : (
-          <Text variant="title.s">{day.title}</Text>
-        )}
-        {rows === undefined || cols === undefined ? null : (
-          <Text variant="body.s" style={styles.secondary}>
-            {t("levels.size", { rows, cols })}
+      <View style={styles.head}>
+        {preview}
+        <View style={styles.details}>
+          <Text variant="eyebrow" style={styles.secondary}>
+            {t("daily.today")}
           </Text>
-        )}
+          {day.title === undefined || day.title === "" ? null : (
+            <Text variant="body.s" style={styles.secondary}>
+              {day.title}
+            </Text>
+          )}
+          {sizeLine === null ? null : <Text variant="title.s">{sizeLine}</Text>}
+          {elementsLine === "" ? null : (
+            <Text variant="body.s" style={styles.secondary}>
+              {elementsLine}
+            </Text>
+          )}
+          {limitLine === null ? null : (
+            <Text variant="body.s" style={styles.secondary}>
+              {limitLine}
+            </Text>
+          )}
+        </View>
       </View>
-      {result === null ? (
-        <DailyRewardChips
-          coins={rewards.coins + rewards.coinsPerStar * MAX_STARS}
-          gems={0}
-          xp={rewards.xp}
-        />
-      ) : (
+      {result === null ? null : (
         <View style={styles.played} testID="daily-won">
           <View style={styles.playedText}>
             <Text variant="title.s">
@@ -65,12 +93,22 @@ const DailyTodayCard = ({ day, rewards, onPlay }: IDailyTodayCard) => {
       {result === null ? (
         <Button
           testID="daily-play"
-          label={day.status === "play" ? t("home.continue") : t("home.play")}
+          label={t(day.status === "play" ? "home.continue" : "home.play").toLocaleUpperCase(
+            i18n.language,
+          )}
           onPress={onPlay}
           variant="primary"
           size="l"
         />
-      ) : null}
+      ) : (
+        <Button
+          testID="daily-replay"
+          label={t("daily.replay")}
+          onPress={onReplay}
+          variant="secondary"
+          size="m"
+        />
+      )}
     </View>
   );
 };
