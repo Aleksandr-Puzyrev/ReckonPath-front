@@ -2,9 +2,12 @@ import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 
 import type { PlayerView } from "@entities/match";
-import { formatNumber } from "@shared/lib";
+import { LeagueEmblem } from "@shared/ui/league-emblem";
 import { Text } from "@shared/ui/text";
-import { stepLabelOf } from "@widgets/arena-hero";
+import { leagueToneOf } from "@widgets/arena-hero";
+import { PlayerTile } from "@widgets/player-tile";
+
+import { playerLineOf } from "../model/player-line";
 
 import { styles } from "./versus-styles";
 
@@ -19,27 +22,32 @@ const VersusHalf = ({ side, player }: IVersusHalf) => {
 
   return (
     <View style={styles.half} testID={`versus-${side}`}>
-      <View style={styles.avatar}>
-        <Text variant="display.l" style={styles.avatarLetter}>
-          {player.name.slice(0, 1).toUpperCase()}
-        </Text>
-      </View>
-      <Text variant="title.l" numberOfLines={1}>
+      <PlayerTile name={player.name} look={player.look} side={side} size="versus" />
+      <Text variant="display.m" numberOfLines={1} adjustsFontSizeToFit style={styles.name}>
         {player.name}
       </Text>
       {player.bot === true ? (
-        <>
-          <Text variant="eyebrow" style={styles.botLabel}>
-            {t("vs.bot")}
-          </Text>
+        <View style={styles.botBlock}>
+          <View style={styles.botChip}>
+            <Text variant="caption" style={styles.botLabel}>
+              {t("vs.bot")}
+            </Text>
+          </View>
           <Text variant="caption" style={styles.secondary}>
             {t("match.botTrophies")}
           </Text>
-        </>
+        </View>
       ) : (
-        <Text variant="body.s" style={styles.secondary}>
-          {`${stepLabelOf(player.league)} · ${formatNumber(player.trophies, i18n.language)}`}
-        </Text>
+        <View style={styles.line}>
+          <LeagueEmblem
+            league={leagueToneOf(player.league.league)}
+            numeral={player.league.division}
+            size="s"
+          />
+          <Text variant="body.s" numberOfLines={1} style={styles.lineText}>
+            {playerLineOf(player, player.look.title?.title, i18n.language)}
+          </Text>
+        </View>
       )}
     </View>
   );

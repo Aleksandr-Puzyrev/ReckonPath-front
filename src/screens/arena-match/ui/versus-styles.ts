@@ -9,51 +9,69 @@ export const styles = StyleSheet.create((theme, runtime) => ({
   },
   versus: {
     flex: 1,
+    paddingBottom: runtime.insets.bottom + theme.space[5],
   },
   half: {
     flex: 1,
     alignItems: "center",
-    justifyContent: "center",
     gap: theme.space[2],
     paddingHorizontal: theme.space[5],
     variants: {
       side: {
-        opponent: { paddingTop: runtime.insets.top, backgroundColor: theme.colors.bg.sunken },
-        me: { paddingBottom: runtime.insets.bottom, backgroundColor: theme.colors.bg.surface },
+        opponent: { justifyContent: "flex-start", paddingTop: runtime.insets.top + theme.space[7] },
+        me: {
+          justifyContent: "flex-end",
+          flexDirection: "column-reverse",
+          paddingTop: theme.space[9],
+        },
       },
     },
   },
-  avatar: {
-    width: theme.sizes.avatar.versus,
-    height: theme.sizes.avatar.versus,
-    borderRadius: theme.radius.xl,
-    borderWidth: 3,
+  name: {
+    textAlign: "center",
+  },
+  line: {
+    flexDirection: "row",
     alignItems: "center",
-    justifyContent: "center",
-    variants: {
-      side: {
-        opponent: { borderColor: theme.colors.player.opponent },
-        me: { borderColor: theme.colors.player.me },
-      },
-    },
+    gap: theme.space[2],
   },
-  avatarLetter: {
-    variants: {
-      side: {
-        opponent: { color: theme.colors.player.opponent },
-        me: { color: theme.colors.player.me },
-      },
-    },
+  lineText: {
+    flexShrink: 1,
+  },
+  botBlock: {
+    alignItems: "center",
+    gap: theme.space[1],
+  },
+  botChip: {
+    paddingHorizontal: theme.space[3],
+    paddingVertical: theme.space[1],
+    borderRadius: theme.radius.full,
+    backgroundColor: theme.colors.bg.surface,
   },
   botLabel: {
-    color: theme.colors.player.opponent,
+    textTransform: "uppercase",
+    color: theme.colors.text.secondary,
   },
   vs: {
-    textAlign: "center",
-    paddingVertical: theme.space[2],
+    alignSelf: "center",
+    width: theme.sizes.avatar.versus,
+    height: theme.sizes.avatar.versus,
+    borderRadius: theme.radius.full,
+    borderWidth: 1,
+    borderColor: theme.colors.border.strong,
+    backgroundColor: theme.colors.bg.base,
+    alignItems: "center",
+    justifyContent: "center",
+    marginVertical: -theme.space[6],
+    zIndex: 1,
   },
   coin: {
-    textAlign: "center",
+    alignSelf: "center",
+    paddingHorizontal: theme.space[7],
     paddingVertical: theme.space[3],
+    borderRadius: theme.radius.full,
+    borderWidth: 1,
+    borderColor: theme.colors.border.default,
+    backgroundColor: theme.colors.bg.base,
   },
 }));

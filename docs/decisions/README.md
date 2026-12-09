@@ -93,6 +93,7 @@ Agents record every answer to a clarifying question here (see the `clarify-task`
 | 0085 | [`0085-shop-design-alignment.md`](0085-shop-design-alignment.md) | Shop aligned with design 22.x: skinned mini boards on field and element cards, server previews for the rest, `hero.shop` gradient, one-row card bottom. |
 | 0086 | [`0086-profile-design-alignment.md`](0086-profile-design-alignment.md) | Profile aligned with design 23.x: wordmark and gear on top, gradient header, six statistics tiles, friends avatars, even collection grid; badges wait for the backend. |
 | 0087 | [`0087-backend-design-fields.md`](0087-backend-design-fields.md) | Backend fields for the design adopted: event accent and standing, daily board preview, time, median, country tab, lost days, replay; arena neighbours; shop previews. |
+| 0088 | [`0088-arena-match-design-alignment.md`](0088-arena-match-design-alignment.md) | Arena search, VS, match, preparation, result and 32.x states restyled per the design; emotes wait for the backend (#12). |
 
 ## Template
 

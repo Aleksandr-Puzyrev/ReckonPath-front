@@ -22,6 +22,8 @@ interface IResultMaps {
   onZoom: (map: ZoomedMap) => void;
 }
 
+const CARD_BORDER = 1;
+
 const ResultMaps = ({
   myLevel,
   theirLevel,
@@ -35,6 +37,10 @@ const ResultMaps = ({
   const { theme } = useUnistyles();
   const { width } = useWindowDimensions();
   const zoomSize = width - theme.space[5] * 2;
+  // Two cards share the row; the map match shows one larger card (две карточки делят строку; матч против карты показывает одну, крупнее).
+  const cardInset = (theme.space[3] + CARD_BORDER) * 2;
+  const previewSize =
+    myLevel === null ? theme.sizes.arena.resultMap : (zoomSize - theme.space[3]) / 2 - cardInset;
 
   return (
     <>
@@ -47,7 +53,7 @@ const ResultMaps = ({
             onPress={() => onZoom("mine")}
             style={styles.map}
           >
-            <BoardMapPreview level={myLevel} taps={myTaps} size={theme.sizes.arena.detailsMap} />
+            <BoardMapPreview level={myLevel} taps={myTaps} size={previewSize} />
             <Text variant="caption" style={styles.secondary}>
               {t("result.pvp.myMap")}
             </Text>
@@ -60,11 +66,7 @@ const ResultMaps = ({
           onPress={() => onZoom("theirs")}
           style={styles.map}
         >
-          <BoardMapPreview
-            level={theirLevel}
-            taps={theirTaps}
-            size={theme.sizes.arena.detailsMap}
-          />
+          <BoardMapPreview level={theirLevel} taps={theirTaps} size={previewSize} />
           <Text variant="caption" style={styles.secondary}>
             {theirLabel}
           </Text>

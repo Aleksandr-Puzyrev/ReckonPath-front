@@ -25,7 +25,7 @@ const ResultActions = ({ arenaLabel, rival, onArena }: IResultActions) => {
   return (
     <View style={styles.actions}>
       <View style={styles.action}>
-        <Button testID="result-arena" label={arenaLabel} variant="ghost" onPress={onArena} />
+        <Button testID="result-arena" label={arenaLabel} variant="secondary" onPress={onArena} />
       </View>
       {rival.canAddFriend ? (
         <View style={styles.action}>

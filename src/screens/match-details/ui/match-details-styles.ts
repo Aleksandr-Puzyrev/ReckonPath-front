@@ -5,8 +5,50 @@ export const styles = StyleSheet.create((theme, runtime) => ({
     flex: 1,
   },
   top: {
-    paddingTop: runtime.insets.top,
-    paddingHorizontal: theme.space[5],
+    flexDirection: "row",
+    alignItems: "center",
+    gap: theme.space[3],
+    minHeight: theme.sizes.topBar.height,
+    marginTop: runtime.insets.top,
+    paddingHorizontal: theme.space[4],
+  },
+  flex: {
+    flex: 1,
+  },
+  side: {
+    width: theme.sizes.touchTarget,
+  },
+  title: {
+    flex: 1,
+    textAlign: "center",
+  },
+  titleLink: {
+    flex: 1,
+    alignItems: "center",
+  },
+  summary: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: theme.space[3],
+    padding: theme.space[4],
+    borderRadius: theme.radius.l,
+    borderWidth: 1,
+    borderColor: theme.colors.border.default,
+    backgroundColor: theme.colors.bg.surface,
+  },
+  summaryTexts: {
+    flex: 1,
+    gap: theme.space[1],
+  },
+  outcome: {
+    textTransform: "uppercase",
+    variants: {
+      outcome: {
+        win: { color: theme.colors.status.success },
+        loss: { color: theme.colors.status.danger },
+        draw: { color: theme.colors.status.warning },
+      },
+    },
   },
   content: {
     gap: theme.space[3],
@@ -16,18 +58,19 @@ export const styles = StyleSheet.create((theme, runtime) => ({
   secondary: {
     color: theme.colors.text.secondary,
   },
-  score: {
-    textAlign: "center",
-  },
   maps: {
     flexDirection: "row",
-    flexWrap: "wrap",
     justifyContent: "center",
-    gap: theme.space[4],
+    gap: theme.space[3],
   },
   map: {
     alignItems: "center",
     gap: theme.space[2],
+    padding: theme.space[3],
+    borderRadius: theme.radius.l,
+    borderWidth: 1,
+    borderColor: theme.colors.border.default,
+    backgroundColor: theme.colors.bg.surface,
   },
   message: {
     textAlign: "center",

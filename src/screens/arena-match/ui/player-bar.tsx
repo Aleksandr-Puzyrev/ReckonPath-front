@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { View } from "react-native";
 import { useUnistyles } from "react-native-unistyles";
 
@@ -9,12 +10,14 @@ import { styles } from "./arena-match-styles";
 interface IPlayerBar {
   side: "me" | "opponent";
   nickname: string;
-  status: string;
+  title: string;
+  status: ReactNode;
+  aside?: ReactNode;
   timerShare: number;
   isWarning: boolean;
 }
 
-const PlayerBar = ({ side, nickname, status, timerShare, isWarning }: IPlayerBar) => {
+const PlayerBar = ({ side, nickname, title, status, aside, timerShare, isWarning }: IPlayerBar) => {
   const { theme } = useUnistyles();
   const color = isWarning ? theme.colors.status.danger : theme.colors.player[side];
   styles.useVariants({ side });
@@ -29,15 +32,12 @@ const PlayerBar = ({ side, nickname, status, timerShare, isWarning }: IPlayerBar
         </View>
       </TimerRing>
       <View style={styles.barTexts}>
-        <View style={styles.barName}>
-          <Text variant="title.s" numberOfLines={1}>
-            {nickname}
-          </Text>
-        </View>
-        <Text variant="caption" style={styles.secondary}>
-          {status}
+        <Text variant="title.s" numberOfLines={1}>
+          {title}
         </Text>
+        {status}
       </View>
+      {aside}
     </View>
   );
 };

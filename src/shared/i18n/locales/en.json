@@ -206,16 +206,16 @@
         "cancelled": "Match cancelled, trophies unchanged"
       },
       "again": "Fight again",
-      "trophies_one": "{{delta}} trophy",
-      "trophies_other": "{{delta}} trophies",
       "rp": "+{{n}} RP",
       "xp": "+{{n}} XP",
       "amount": "+{{n}}",
       "myMap": "My map",
       "theirMap": "{{name}}’s map",
-      "promotion": "New division: {{league}} {{division}}",
       "friendly": "Friendly match — trophies unchanged",
-      "back": "Back"
+      "back": "Back",
+      "trophiesWord_one": "trophy",
+      "trophiesWord_other": "trophies",
+      "annulled": "Match annulled"
     }
   },
   "ads": {
@@ -1147,10 +1147,13 @@
   "search": {
     "title": "Finding an opponent…",
     "header": "Finding a rival",
-    "format": "{{size}} · {{league}} · {{count}} targets",
     "myMap": "Your map",
     "vsMap": "Play vs a map",
-    "toArena": "To arena"
+    "toArena": "To arena",
+    "line_one": "{{time}} · {{size}} · {{league}} · {{count}} target",
+    "line_other": "{{time}} · {{size}} · {{league}} · {{count}} targets",
+    "locked": "Signal locked",
+    "lockedNote": "No opponent in {{sec}} s — playing a practice opponent"
   },
   "vs": {
     "bot": "Practice opponent",
@@ -1193,10 +1196,15 @@
     "flag": "Flag",
     "menu": "Menu",
     "over": "Match over",
-    "trophies": "Trophies: {{delta}}"
+    "trophies": "Trophies: {{delta}}",
+    "you": "You",
+    "yourMap": "Your map"
   },
   "league": {
-    "next": "Continue"
+    "next": "Continue",
+    "newDivision": "New division",
+    "toNext_one": "{{trophies}} trophy. {{left}} to {{next}}.",
+    "toNext_other": "{{trophies}} trophies. {{left}} to {{next}}."
   },
   "async": {
     "author": "Map author",

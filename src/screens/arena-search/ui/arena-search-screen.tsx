@@ -27,9 +27,13 @@ const ArenaSearchScreen = () => {
   return (
     <Screen style={styles.screen}>
       <SearchingView
+        nickname={search.nickname}
         queue={search.queue}
         activeMap={search.activeMap}
         waitedMs={search.waitedMs}
+        botSeconds={search.botSeconds}
+        isLocked={search.isLocked}
+        isBotDue={search.isBotDue}
         canPlayMap={search.canPlayMap}
         isLeaving={search.isLeaving}
         onVsMap={search.handleVsMap}

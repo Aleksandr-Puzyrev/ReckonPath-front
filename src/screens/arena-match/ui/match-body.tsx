@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { BackHandler } from "react-native";
 
 import { useArenaQuery } from "@entities/arena";
-import { DRAW_MAP_ID } from "@entities/arena-map";
+import { arenaMapOf, DRAW_MAP_ID } from "@entities/arena-map";
 import { matchPhaseOf, useServerNow } from "@entities/match";
 import type { MatchView } from "@entities/match";
 import { Screen } from "@shared/ui/screen";
@@ -69,7 +69,8 @@ const MatchBody = ({ view, onToast }: IMatchBody) => {
       {phase === "prepare" ? (
         <PrepareView
           view={view}
-          activeMapId={arena.data?.activeMap?.id ?? null}
+          activeMap={arena.data?.activeMap === undefined ? null : arenaMapOf(arena.data.activeMap)}
+          totalSeconds={arena.data?.timing.prepareSeconds ?? 0}
           isPending={actions.isPreparing}
           onSaved={(mapId) => actions.chooseMap(view.id, { source: "saved", mapId })}
           onRandom={() => actions.chooseMap(view.id, { source: "random" })}

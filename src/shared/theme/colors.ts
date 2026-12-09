@@ -81,6 +81,16 @@ export const lightColors = {
     glow: "rgba(15,184,192,0.12)",
     fade: "rgba(15,184,192,0)",
   },
+  // The search radar and the VS halves of design 15.1–15.5, decision 0088 (радар поиска и половины VS из дизайна 15.1–15.5, решение 0088).
+  radar: {
+    ring: "rgba(15,184,192,0.35)",
+    sweep: "rgba(15,184,192,0.45)",
+    fade: "rgba(15,184,192,0)",
+  },
+  versus: {
+    opponent: "#F7DDE8",
+    me: "#D3F1F3",
+  },
 };
 
 export type ThemeColors = typeof lightColors;
@@ -163,5 +173,14 @@ export const darkColors: ThemeColors = {
     grid: "rgba(24,215,223,0.05)",
     glow: "rgba(24,215,223,0.12)",
     fade: "rgba(24,215,223,0)",
+  },
+  radar: {
+    ring: "rgba(24,215,223,0.3)",
+    sweep: "rgba(24,215,223,0.5)",
+    fade: "rgba(24,215,223,0)",
+  },
+  versus: {
+    opponent: "#3A1A35",
+    me: "#0F3644",
   },
 };

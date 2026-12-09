@@ -113,7 +113,8 @@ describe("ArenaMatchScreen", () => {
       await renderMatch({ ...view, rival: { ...view.rival, ready: true } });
 
       expect(screen.getByText("Подготовка к бою")).toBeOnTheScreen();
-      expect(screen.getByTestId("prepare-timer")).toHaveTextContent(/^(59|60) с на выбор карты$/);
+      expect(screen.getByTestId("prepare-timer")).toHaveTextContent(/^(59|60)$/);
+      expect(screen.getByLabelText(/^(59|60) с на выбор карты$/)).toBeOnTheScreen();
       expect(screen.getByTestId("prepare-map")).toBeOnTheScreen();
       expect(screen.getByText("Соперник готов")).toBeOnTheScreen();
       expect(screen.getByText("Соперник уже видел эту карту")).toBeOnTheScreen();

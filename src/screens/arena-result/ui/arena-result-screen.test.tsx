@@ -65,7 +65,8 @@ describe("ArenaResultScreen", () => {
 
     expect(screen.getByText("Победа")).toBeOnTheScreen();
     expect(screen.getByText("Все сигналы найдены за 9 ходов")).toBeOnTheScreen();
-    expect(screen.getByTestId("result-trophies")).toHaveTextContent("+16 кубков");
+    expect(screen.getByText("+16")).toBeOnTheScreen();
+    expect(screen.getByText("кубков")).toBeOnTheScreen();
     expect(screen.getByText("+10 RP")).toBeOnTheScreen();
     expect(screen.getByText("+10 XP")).toBeOnTheScreen();
     expect(screen.getByText("+40")).toBeOnTheScreen();
@@ -110,6 +111,22 @@ describe("ArenaResultScreen", () => {
     expect(screen.getByText("Три пропуска хода")).toBeOnTheScreen();
   });
 
+  test("shows an annulled match as its own state with a new fight", async () => {
+    const done = doneMatchMock();
+    if (done.result === undefined) throw new Error("No result");
+    finished({
+      ...done,
+      result: { ...done.result, outcome: "draw", reason: "cancelled", trophies: 0 },
+    });
+    await renderResult();
+
+    expect(screen.getByTestId("result-annulled")).toBeOnTheScreen();
+    expect(screen.getByText("Матч аннулирован")).toBeOnTheScreen();
+    expect(screen.getByText("Матч отменён, кубки не изменились")).toBeOnTheScreen();
+    expect(screen.getByTestId("result-again")).toBeOnTheScreen();
+    expect(screen.queryByTestId("result-trophies")).toBeNull();
+  });
+
   test("shows the new division as its own moment with the reward", async () => {
     const done = doneMatchMock();
     if (done.result === undefined) throw new Error("No result");
@@ -129,7 +146,8 @@ describe("ArenaResultScreen", () => {
     });
     await renderResult();
 
-    expect(screen.getByText("Новый дивизион: BRONZE II")).toBeOnTheScreen();
+    expect(screen.getByText("Новый дивизион")).toBeOnTheScreen();
+    expect(screen.getByText("BRONZE II")).toBeOnTheScreen();
     await fireEvent.press(screen.getByTestId("league-next"));
     expect(screen.queryByTestId("league-moment")).toBeNull();
   });

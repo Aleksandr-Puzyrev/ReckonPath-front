@@ -12,6 +12,7 @@ import {
   useMatchStore,
   useServerNow,
 } from "@entities/match";
+import { useMeQuery } from "@entities/wallet";
 import { errorMessageKey } from "@shared/api";
 import { haptic } from "@shared/haptics";
 import { useFindMatch } from "@widgets/find-match";
@@ -20,6 +21,7 @@ export const useArenaSearch = (onToast: (text: string) => void) => {
   const { t } = useTranslation();
   useMatchEvents();
   const arena = useArenaQuery();
+  const me = useMeQuery();
   const queue = useMatchStore((state) => state.queue);
   const matchId = useMatchStore((state) =>
     state.view !== null && state.view.status !== "done" ? state.view.id : null,
@@ -46,15 +48,22 @@ export const useArenaSearch = (onToast: (text: string) => void) => {
 
   const askForMatch = useEffectEvent(() => void matchSession.refresh());
 
+  // The server drops the queue before the match arrives, so a search without a queue has already found a rival (сервер убирает очередь раньше, чем приходит матч, поэтому поиск без очереди уже нашёл соперника).
+  const isLocked = isBotDue || (queue === null && !leave.isPending);
+
   // The bot comes by itself at botAt; a lost push is caught by reading the current match (бот приходит сам в botAt; потерянный пуш ловится чтением текущего матча).
   useEffect(() => {
-    if (isBotDue) askForMatch();
-  }, [isBotDue]);
+    if (isLocked) askForMatch();
+  }, [isLocked]);
 
   return {
+    nickname: me.data?.nickname ?? "",
     queue,
     activeMap: arena.data?.activeMap === undefined ? null : arenaMapOf(arena.data.activeMap),
     waitedMs: queue === null ? 0 : Math.max(0, now - Date.parse(queue.joinedAt)),
+    botSeconds: arena.data?.timing.botAfter ?? 0,
+    isLocked,
+    isBotDue,
     canPlayMap: queue !== null && now >= Date.parse(queue.mapOfferAt),
     isLeaving: leave.isPending,
     handleCancel: () => {

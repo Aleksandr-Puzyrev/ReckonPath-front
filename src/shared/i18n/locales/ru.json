@@ -218,18 +218,18 @@
         "cancelled": "Матч отменён, кубки не изменились"
       },
       "again": "Ещё бой",
-      "trophies_one": "{{delta}} кубок",
-      "trophies_few": "{{delta}} кубка",
-      "trophies_many": "{{delta}} кубков",
-      "trophies_other": "{{delta}} кубка",
       "rp": "+{{n}} RP",
       "xp": "+{{n}} XP",
       "amount": "+{{n}}",
       "myMap": "Моя карта",
       "theirMap": "Карта {{name}}",
-      "promotion": "Новый дивизион: {{league}} {{division}}",
       "friendly": "Дружеский матч — кубки не изменились",
-      "back": "Назад"
+      "back": "Назад",
+      "trophiesWord_one": "кубок",
+      "trophiesWord_few": "кубка",
+      "trophiesWord_many": "кубков",
+      "trophiesWord_other": "кубка",
+      "annulled": "Матч аннулирован"
     }
   },
   "ads": {
@@ -1220,10 +1220,15 @@
   "search": {
     "title": "Ищем соперника…",
     "header": "Поиск соперника",
-    "format": "{{size}} · {{league}} · {{count}} цели",
     "myMap": "Твоя карта",
     "vsMap": "Играть против карты",
-    "toArena": "На арену"
+    "toArena": "На арену",
+    "line_one": "{{time}} · {{size}} · {{league}} · {{count}} цель",
+    "line_few": "{{time}} · {{size}} · {{league}} · {{count}} цели",
+    "line_many": "{{time}} · {{size}} · {{league}} · {{count}} целей",
+    "line_other": "{{time}} · {{size}} · {{league}} · {{count}} цели",
+    "locked": "Сигнал захвачен",
+    "lockedNote": "Соперник не найден за {{sec}} с — играем с тренировочным"
   },
   "vs": {
     "bot": "Тренировочный соперник",
@@ -1266,10 +1271,17 @@
     "flag": "Флажок",
     "menu": "Меню",
     "over": "Матч окончен",
-    "trophies": "Кубки: {{delta}}"
+    "trophies": "Кубки: {{delta}}",
+    "you": "Ты",
+    "yourMap": "Твоя карта"
   },
   "league": {
-    "next": "Дальше"
+    "next": "Дальше",
+    "newDivision": "Новый дивизион",
+    "toNext_one": "{{trophies}} кубок. До {{next}} — {{left}}.",
+    "toNext_few": "{{trophies}} кубка. До {{next}} — {{left}}.",
+    "toNext_many": "{{trophies}} кубков. До {{next}} — {{left}}.",
+    "toNext_other": "{{trophies}} кубка. До {{next}} — {{left}}."
   },
   "async": {
     "author": "Автор карты",

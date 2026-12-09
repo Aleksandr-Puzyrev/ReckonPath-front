@@ -7,7 +7,8 @@ export const sizes = {
   topBar: { height: 56, blur: 14, emblem: 36 },
   // The spec sets radius 20 for the tab bar, not radius.xl (в ТЗ для таб-бара радиус 20, а не radius.xl).
   tabBar: { height: 64, inset: 10, radius: 20, blur: 18 },
-  avatar: { list: 32, match: 48, profile: 72, versus: 96 },
+  // tileRadius and tileBorder: the rounded avatar tile with a player-colour frame of design 15.4 / 16.1, decision 0088 (скруглённая плитка аватара с рамкой цвета игрока из дизайна 15.4 / 16.1, решение 0088).
+  avatar: { list: 32, match: 48, profile: 72, versus: 96, tileRadius: 0.3, tileBorder: 3 },
   // The design's row and tile, decision 0011 #3 (строка и плитка из дизайна, решение 0011 #3).
   levelRow: { height: 66, tile: 44 },
   worldHeader: { height: 104, lockedHeight: 96, gridStep: 22 },
@@ -60,14 +61,24 @@ export const sizes = {
   collection: { swatch: 34 },
   friends: { badge: 22, tabDot: 8, statusDot: 14, statusBorder: 3 },
   // The league emblem (Part 4 §8.1), map previews, season step and history avatar of design 13.1 / 13.6 / 32.4, decision 0031 (эмблема лиги (Часть 4 §8.1), превью карт, ступень трека и аватар истории из дизайна 13.1 / 13.6 / 32.4, решение 0031).
+  // The signal dots of the rival card, design 16.1, decision 0088 (точки сигналов в карточке соперника, дизайн 16.1, решение 0088).
+  match: { signalDot: 8 },
+  // The search radar of design 15.1: diameter, sweep width in degrees, blip size (радар поиска из дизайна 15.1: диаметр, ширина луча в градусах, размер точки).
+  radar: { size: 240, sweep: 70, blip: 8 },
   arena: {
     emblem: 64,
     emblemHeight: 72,
+    // The emblem in a player line, in the trophy card and in the promotion moment of design 15.4 / 17.1 / 17.5, decision 0088 (эмблема в строке игрока, в карточке кубков и в моменте повышения из дизайна 15.4 / 17.1 / 17.5, решение 0088).
+    emblemSmall: 22,
+    emblemCard: 44,
+    emblemHero: 140,
     emblemCore: 0.72,
     asyncButton: 120,
     myMap: 86,
     switchMap: 64,
     detailsMap: 150,
+    // The single map card of the map-match result, design 17.4, decision 0088 (одна карта в итоге матча против карты, дизайн 17.4, решение 0088).
+    resultMap: 200,
     trackStep: 88,
     trackIcon: 40,
     historyAvatar: 40,

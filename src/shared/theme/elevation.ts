@@ -32,5 +32,8 @@ export const glow = {
   hot: [shadow(0, 0, "rgba(255,104,93,0.13)", 5), shadow(12, 22, "rgba(255,104,93,0.23)")],
   // The current level row and the 3★ world card of design 21.1, decision 0082 (строка текущего уровня и карточка мира на 3★ из дизайна 21.1, решение 0082).
   currentLevel: [shadow(0, 22, "rgba(255,122,90,0.18)")],
+  // The player avatar tiles of design 15.4 / 16.1, decision 0088 (плитки аватаров игроков из дизайна 15.4 / 16.1, решение 0088).
+  playerMe: [shadow(0, 18, "rgba(24,215,223,0.35)")],
+  playerOpponent: [shadow(0, 18, "rgba(255,93,154,0.35)")],
   perfectWorld: [shadow(0, 0, "#FFC84E", 2), shadow(0, 22, "rgba(255,200,78,0.35)")],
 } satisfies Record<string, Shadow>;

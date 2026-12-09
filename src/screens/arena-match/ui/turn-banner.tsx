@@ -14,7 +14,7 @@ const TurnBanner = ({ text, isMine }: ITurnBanner) => {
 
   return (
     <View style={styles.banner} accessibilityLiveRegion="polite" testID="turn-banner">
-      <Text variant="eyebrow" style={styles.bannerText}>
+      <Text variant="button.s" style={styles.bannerText}>
         {text}
       </Text>
     </View>

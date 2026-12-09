@@ -14,11 +14,13 @@ import { resultReasonOf } from "../model/result-reason";
 import { useArenaResult } from "../model/use-arena-result";
 import { useResultRival } from "../model/use-result-rival";
 
+import AnnulledView from "./annulled-view";
 import { styles } from "./arena-result-styles";
 import LeagueMoment from "./league-moment";
 import ResultActions from "./result-actions";
 import ResultMaps from "./result-maps";
 import ResultStanding from "./result-standing";
+import ResultTitle from "./result-title";
 import RivalMenu from "./rival-menu";
 
 const TITLES = {
@@ -55,12 +57,23 @@ const ArenaResultScreen = () => {
   const isFriendly = match.friendly === true;
   const reason = resultReasonOf(match, t);
 
+  if (result.reason === "cancelled") {
+    return (
+      <Screen style={styles.screen}>
+        <AnnulledView
+          arenaLabel={isFriendly ? t("result.pvp.back") : t("search.toArena")}
+          canFightAgain={!isFriendly}
+          onAgain={view.handleAgain}
+          onArena={view.handleArena}
+        />
+      </Screen>
+    );
+  }
+
   return (
     <Screen style={styles.screen}>
       <ScrollView contentContainerStyle={styles.content}>
-        <Text variant="display.l" accessibilityRole="header" style={styles.centered}>
-          {t(TITLES[result.outcome])}
-        </Text>
+        <ResultTitle outcome={result.outcome} title={t(TITLES[result.outcome])} />
         {reason === null ? null : (
           <Text variant="body.m" style={[styles.secondary, styles.centered]}>
             {reason}
@@ -88,15 +101,22 @@ const ArenaResultScreen = () => {
             {t("result.pvp.friendly")}
           </Text>
         ) : (
-          <ResultStanding result={result} />
+          <ResultStanding result={result} note={isMap ? t("async.half") : null} />
         )}
-        {!isFriendly && (rival.bot === true || isMap) ? (
+        {!isFriendly && rival.bot === true ? (
           <Text variant="caption" style={[styles.secondary, styles.centered]}>
-            {isMap ? t("async.half") : t("match.botTrophies")}
+            {t("match.botTrophies")}
           </Text>
         ) : null}
+        <View style={styles.spacer} />
         {isFriendly ? null : (
-          <Button testID="result-again" label={t("result.pvp.again")} onPress={view.handleAgain} />
+          <Button
+            testID="result-again"
+            label={t("result.pvp.again")}
+            variant="primary"
+            size="l"
+            onPress={view.handleAgain}
+          />
         )}
         <ResultActions
           arenaLabel={isFriendly ? t("result.pvp.back") : t("search.toArena")}
@@ -105,7 +125,11 @@ const ArenaResultScreen = () => {
         />
       </ScrollView>
       {view.promotion === null ? null : (
-        <LeagueMoment promotion={view.promotion} onNext={view.handlePromotionClose} />
+        <LeagueMoment
+          promotion={view.promotion}
+          result={result}
+          onNext={view.handlePromotionClose}
+        />
       )}
       <RivalMenu rival={rivalActions} />
       <BlockPlayerDialog block={rivalActions.block} />

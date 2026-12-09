@@ -6,12 +6,32 @@ export const styles = StyleSheet.create((theme, runtime) => ({
   },
   view: {
     flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-    gap: theme.space[4],
     paddingTop: runtime.insets.top,
-    paddingBottom: runtime.insets.bottom + theme.space[7],
-    paddingHorizontal: theme.space[5],
+    paddingBottom: runtime.insets.bottom + theme.space[5],
+    paddingHorizontal: theme.space[4],
+  },
+  top: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: theme.space[3],
+    minHeight: theme.sizes.topBar.height,
+  },
+  header: {
+    flex: 1,
+    textAlign: "center",
+  },
+  side: {
+    width: theme.sizes.touchTarget,
+  },
+  body: {
+    flex: 1,
+    alignItems: "center",
+    gap: theme.space[5],
+    paddingTop: theme.space[4],
+  },
+  texts: {
+    alignSelf: "stretch",
+    gap: theme.space[1],
   },
   secondary: {
     color: theme.colors.text.secondary,
@@ -20,38 +40,16 @@ export const styles = StyleSheet.create((theme, runtime) => ({
     textAlign: "center",
   },
   actions: {
-    alignSelf: "stretch",
     gap: theme.space[2],
   },
   radar: {
-    width: theme.sizes.systemIllustration.size,
-    height: theme.sizes.systemIllustration.size,
+    width: theme.sizes.radar.size,
+    height: theme.sizes.radar.size,
     alignItems: "center",
     justifyContent: "center",
   },
-  radarRing: {
+  radarCanvas: {
     ...StyleSheet.absoluteFillObject,
-    borderRadius: theme.radius.full,
-    borderWidth: 2,
-    borderColor: theme.colors.accent.cyan,
-  },
-  radarInner: {
-    width: theme.sizes.systemIllustration.tile,
-    height: theme.sizes.systemIllustration.tile,
-    borderRadius: theme.radius.full,
-    borderWidth: 1,
-    borderColor: theme.colors.border.strong,
-  },
-  sweepHolder: {
-    ...StyleSheet.absoluteFillObject,
-  },
-  sweep: {
-    position: "absolute",
-    left: "50%",
-    top: 0,
-    width: 2,
-    height: "50%",
-    backgroundColor: theme.colors.accent.cyan,
   },
   mapCard: {
     alignSelf: "stretch",

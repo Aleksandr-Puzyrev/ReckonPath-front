@@ -14,19 +14,24 @@ interface IProfilePortrait {
   avatar?: ProfileTextures | undefined;
   frame?: ProfileTextures | undefined;
   radius: number;
+  size?: number;
 }
 
-const ProfilePortrait = ({ name, avatar, frame, radius }: IProfilePortrait) => {
-  const { rt } = useUnistyles();
+const ProfilePortrait = ({ name, avatar, frame, radius, size }: IProfilePortrait) => {
+  const { rt, theme: appTheme } = useUnistyles();
+  const side = size ?? appTheme.sizes.avatar.profile;
   const theme = rt.themeName === "light" ? "light" : "dark";
   const avatarUrl = avatar?.[theme];
   const frameUrl = frame?.[theme];
 
   return (
-    <View style={styles.root}>
+    <View style={{ width: side, height: side }}>
       <View style={[styles.avatar, { borderRadius: radius }]}>
         <Gradient name="primary" radius={radius} />
-        <Text variant="display.m" style={styles.letter}>
+        <Text
+          variant={side < appTheme.sizes.avatar.profile ? "title.m" : "display.m"}
+          style={styles.letter}
+        >
           {name.slice(0, 1).toUpperCase()}
         </Text>
         {avatarUrl !== undefined && (

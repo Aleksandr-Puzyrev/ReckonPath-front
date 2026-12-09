@@ -62,8 +62,7 @@ describe("ArenaSearchScreen", () => {
     await renderSearch(7);
 
     expect(screen.getByText("Ищем соперника…")).toBeOnTheScreen();
-    expect(screen.getByTestId("search-timer")).toHaveTextContent("0:07");
-    expect(screen.getByText("6×6 · BRONZE · 1 цели")).toBeOnTheScreen();
+    expect(screen.getByTestId("search-line")).toHaveTextContent("0:07 · 6×6 · BRONZE · 1 цель");
     expect(screen.queryByTestId("search-vs-map")).toBeNull();
   });
 
@@ -106,6 +105,43 @@ describe("ArenaSearchScreen", () => {
       pathname: "/arena/match/[id]",
       params: { id: "m-found" },
     });
+  });
+
+  test("shows the locked signal once the bot is due", async () => {
+    await renderSearch(21);
+
+    expect(screen.getByText("Сигнал захвачен")).toBeOnTheScreen();
+    expect(
+      await screen.findByText("Соперник не найден за 20 с — играем с тренировочным"),
+    ).toBeOnTheScreen();
+    expect(screen.queryByTestId("search-vs-map")).toBeNull();
+  });
+
+  test("keeps the locked signal when the queue is gone before the match arrives", async () => {
+    await renderSearch(5);
+
+    await act(async () => useMatchStore.getState().receiveQueue(null));
+
+    expect(screen.getByText("Сигнал захвачен")).toBeOnTheScreen();
+    expect(screen.queryByTestId("search-line")).toBeNull();
+  });
+
+  test("reads the current match when the queue is gone without a pushed match", async () => {
+    mockServer.use(
+      http.get(mockUrl("/arena/matches/current"), () =>
+        HttpResponse.json(matchViewMock({ id: "m-dropped" })),
+      ),
+    );
+    await renderSearch(5);
+
+    await act(async () => useMatchStore.getState().receiveQueue(null));
+
+    await waitFor(() =>
+      expect(mockRouter.replace).toHaveBeenCalledWith({
+        pathname: "/arena/match/[id]",
+        params: { id: "m-dropped" },
+      }),
+    );
   });
 
   test("reads the current match once the bot is due, in case the push was lost", async () => {
