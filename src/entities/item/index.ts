@@ -39,3 +39,5 @@ export { LottieView } from "./ui/lottie-view";
 export { equippedAnimationsOf } from "./model/equipped-animations";
 export type { EffectSlot } from "./model/equipped-animations";
 export type { ShopAnimationSource } from "./api/animation-query";
+export { boardSkinsOf } from "./model/board-skins-of";
+export type { BoardSkinSource } from "./model/board-skins-of";

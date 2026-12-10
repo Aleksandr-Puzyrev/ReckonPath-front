@@ -35,6 +35,9 @@ export const useBoardFx = () => {
     };
   };
   const tap = (cell: Idx) => listener.current?.(cell, ["fxClick"]);
+  // A server-judged board has no engine events, so a found target is announced directly (у поля, которое судит сервер, нет событий движка, поэтому найденная цель объявляется напрямую).
+  const reveal = (cell: Idx, isWin: boolean) =>
+    listener.current?.(cell, isWin ? ["fxReveal", "fxVictory"] : ["fxReveal"]);
   const { theme } = useUnistyles();
   const { animation, shake, spring } = theme.motion;
   const isReducedMotion = useReducedMotion();
@@ -89,6 +92,7 @@ export const useBoardFx = () => {
     pressedCell,
     play,
     tap,
+    reveal,
     subscribeEffects,
   };
 };

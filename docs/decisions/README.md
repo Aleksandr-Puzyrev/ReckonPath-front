@@ -96,6 +96,7 @@ Agents record every answer to a clarifying question here (see the `clarify-task`
 | 0088 | [`0088-arena-match-design-alignment.md`](0088-arena-match-design-alignment.md) | Arena search, VS, match, preparation, result and 32.x states restyled per the design; emotes wait for the backend (#12). |
 | 0089 | [`0089-leaderboards-design-alignment.md`](0089-leaderboards-design-alignment.md) | Leaderboards aligned with design 18.x: «Дейли» tab, «Страна» from the device region (hidden without a country), scope pills, top-3 cards, pinned row with rank, friends empty illustration, season summary restyle. |
 | 0090 | [`0090-arena-map-editor-design-alignment.md`](0090-arena-map-editor-design-alignment.md) | Arena map editor and editor tutorial aligned with design 14.x and 30.2: palette swatches, format chip, status pill, primary save, bot check chip, «Стереть» in the tutorial; the training match waits for the backend (#14). |
+| 0091 | [`0091-shop-items-in-arena.md`](0091-shop-items-in-arena.md) | Shop items in the arena: the rival's map in the rival's skins (or standard with «Чужие скины в PvP» off), my effects on my taps, targets and win, avatar and frame in the match cards, «Видно в матче» for every kind. |
 
 ## Template
 

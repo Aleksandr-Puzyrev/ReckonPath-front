@@ -3,7 +3,7 @@ import type { UseQueryResult } from "@tanstack/react-query";
 import { useUnistyles } from "react-native-unistyles";
 
 import { BOARD_SLOTS, skinQueryOptions, useInventoryQuery } from "@entities/item";
-import type { SkinData } from "@entities/item";
+import type { BoardSkinSource, SkinData } from "@entities/item";
 
 import { boardSkinFor } from "./board-skin";
 import type { BoardTheme } from "./board-skin";
@@ -26,11 +26,13 @@ const useEquippedSkins = () => {
   });
 };
 
-export const useBoardSkin = (look?: BoardLook) => {
+// Another player's board passes their skins instead of mine (поле другого игрока передаёт его скины вместо моих).
+export const useBoardSkin = (look?: BoardLook, ownerSkins?: readonly BoardSkinSource[]) => {
   const { rt } = useUnistyles();
   const equipped = useEquippedSkins();
+  const ownSkins = ownerSkins ?? equipped;
   const sources =
-    look === undefined ? equipped : [{ skinUrl: look.packageUrl ?? "", skin: look.skin }];
+    look === undefined ? ownSkins : [{ skinUrl: look.packageUrl ?? "", skin: look.skin }];
   const theme = look?.theme ?? (rt.themeName === "light" ? "light" : "dark");
   const urls = sources.flatMap(({ skinUrl }) => (skinUrl === "" ? [] : [skinUrl]));
   const skins = useQueries({ queries: urls.map(skinQueryOptions), combine: dataOf });

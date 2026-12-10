@@ -10,7 +10,7 @@ import type {
   ShopItemView,
   ShopTabId,
 } from "./item-type";
-import { isVisibleInMatch, slotOfKind } from "./kind-slots";
+import { slotOfKind } from "./kind-slots";
 import { shopAnimationOf } from "./shop-animation";
 import { shopSkinOf } from "./shop-skin";
 import { profileTexturesOf } from "./shop-texture";
@@ -54,7 +54,7 @@ export const shopItemOf = (view: ShopItemView): ShopItem | null => {
     availableTo: view.endsAt ?? null,
     owned: view.owned,
     equipped: view.equipped,
-    visibleInMatch: isVisibleInMatch(slot),
+    visibleInMatch: true,
   };
 };
 

@@ -52,6 +52,7 @@ const PlayView = ({ view, actions, onMenu }: IPlayView) => {
           <TimedPlayerBar
             side="opponent"
             nickname={rival.name}
+            look={rival.look}
             title={rival.bot === true ? rival.name : `${rival.name} · ${stepLabelOf(rival.league)}`}
             status={
               <>
@@ -102,6 +103,8 @@ const PlayView = ({ view, actions, onMenu }: IPlayView) => {
             flags={game.flags}
             pendingCell={game.pendingCell}
             isDimmed={game.isDimmed}
+            ownerSkins={game.ownerSkins}
+            hasEquippedEffects
             onCellPress={game.handleCellPress}
             onCellLongPress={game.handleCellLongPress}
           />
@@ -116,6 +119,7 @@ const PlayView = ({ view, actions, onMenu }: IPlayView) => {
         <TimedPlayerBar
           side="me"
           nickname={me.name}
+          look={me.look}
           title={`${t("match.you")} · ${stepLabelOf(me.league)}`}
           status={
             <Text variant="caption" style={styles.secondary}>

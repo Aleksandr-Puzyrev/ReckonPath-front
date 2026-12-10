@@ -5,6 +5,8 @@ import { useSharedValue } from "react-native-reanimated";
 import { createBoard } from "@reckon-path/engine";
 import type { Idx, LevelInput } from "@reckon-path/engine";
 
+import type { BoardSkinSource } from "@entities/item";
+
 import { computeBoardGeometry } from "../model/board-geometry";
 import type { CellVisual } from "../model/cell-visuals";
 import { remoteVisualsOf } from "../model/remote-visuals";
@@ -14,6 +16,7 @@ import { useCoordinatesSize } from "../model/use-coordinates-size";
 
 import BoardCanvas from "./board-canvas";
 import BoardCoordinates from "./board-coordinates";
+import EquippedBoardEffects from "./equipped-board-effects";
 import { styles } from "./board-styles";
 
 interface IBoardRemote {
@@ -24,6 +27,8 @@ interface IBoardRemote {
   flags: readonly Idx[];
   pendingCell: Idx | null;
   isDimmed: boolean;
+  ownerSkins: readonly BoardSkinSource[];
+  hasEquippedEffects: boolean;
   onCellPress: (idx: Idx) => void;
   onCellLongPress: (idx: Idx) => void;
 }
@@ -36,6 +41,8 @@ const BoardRemote = ({
   flags,
   pendingCell,
   isDimmed,
+  ownerSkins,
+  hasEquippedEffects,
   onCellPress,
   onCellLongPress,
 }: IBoardRemote) => {
@@ -62,9 +69,11 @@ const BoardRemote = ({
         geometry={geometry}
         visuals={visuals}
         fx={fx}
+        ownerSkins={ownerSkins}
         onCellPress={onCellPress}
         onCellLongPress={onCellLongPress}
       />
+      {hasEquippedEffects ? <EquippedBoardEffects geometry={geometry} fx={fx} /> : null}
     </View>
   );
 

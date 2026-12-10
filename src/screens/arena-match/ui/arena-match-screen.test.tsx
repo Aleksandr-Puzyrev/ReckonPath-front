@@ -45,8 +45,11 @@ jest.mock("@shared/ui/sheet", () => ({
   Sheet: ({ isOpen, children }: { isOpen: boolean; children: ReactNode }) =>
     isOpen ? children : null,
 }));
+const mockFx = { play: jest.fn(), tap: jest.fn(), reveal: jest.fn() };
+const mockRemote: { ownerSkins: unknown[] } = { ownerSkins: [] };
+
 jest.mock("@widgets/board", () => ({
-  useBoardFx: () => ({ play: jest.fn() }),
+  useBoardFx: () => mockFx,
   BoardMapPreview: ({ testID }: { testID?: string }) => {
     const { View } = jest.requireActual("react-native");
     return <View testID={testID} />;
@@ -54,11 +57,14 @@ jest.mock("@widgets/board", () => ({
   BoardRemote: ({
     onCellPress,
     onCellLongPress,
+    ownerSkins,
   }: {
     onCellPress: (idx: number) => void;
     onCellLongPress: (idx: number) => void;
+    ownerSkins: unknown[];
   }) => {
     const { Pressable } = jest.requireActual("react-native");
+    mockRemote.ownerSkins = ownerSkins;
     return (
       <Pressable
         testID="cell-7"
@@ -95,6 +101,7 @@ describe("ArenaMatchScreen", () => {
   beforeAll(() => i18n.changeLanguage("ru"));
 
   beforeEach(() => {
+    jest.clearAllMocks();
     mockRouter.replace.mockClear();
     mockRouter.push.mockClear();
     mockParams.id = "match-live";
@@ -190,6 +197,79 @@ describe("ArenaMatchScreen", () => {
 
     expect(screen.getByTestId("versus")).toBeOnTheScreen();
     expect(screen.getByText("Первым ходит: Kira")).toBeOnTheScreen();
+  });
+
+  describe("shop items (decision 0091)", () => {
+    const skin = {
+      key: "night",
+      tab: "boards",
+      kind: "board",
+      title: "Night",
+      description: "",
+      rarity: "rare",
+      currency: "coins",
+      price: 100,
+      owned: true,
+      equipped: true,
+    } as const;
+    const withSkins = () => {
+      const view = playingMatchMock({ seq: 5 });
+      return { ...view, rival: { ...view.rival, skins: { board: skin } } };
+    };
+
+    test("draws the rival's map in the rival's skins", async () => {
+      await renderMatch(withSkins());
+
+      expect(mockRemote.ownerSkins).toHaveLength(1);
+    });
+
+    test("draws the rival's map in the standard style with rival skins off", async () => {
+      useSettingsStore.setState({ isRivalSkinsOn: false });
+      await renderMatch(withSkins());
+
+      expect(mockRemote.ownerSkins).toEqual([]);
+    });
+
+    test("plays my tap effect on my move", async () => {
+      trackTaps();
+      await renderMatch(playingMatchMock({ seq: 5 }));
+
+      await fireEvent.press(screen.getByTestId("cell-7"));
+
+      expect(mockFx.tap).toHaveBeenCalledWith(7);
+    });
+
+    test("plays my reveal and victory effects on my winning target, none on the rival's", async () => {
+      await renderMatch(playingMatchMock({ seq: 5 }));
+      const at = new Date().toISOString();
+
+      await receive(
+        playingMatchMock({
+          seq: 6,
+          last: { turn: 3, by: "rival", cell: [0, 1], kind: "target", at },
+        }),
+      );
+      expect(mockFx.reveal).not.toHaveBeenCalled();
+      await receive(
+        playingMatchMock({
+          seq: 7,
+          last: { turn: 4, by: "me", cell: [1, 2], kind: "target", at },
+          result: {
+            outcome: "win",
+            reason: "targets",
+            trophies: 10,
+            trophyNow: 110,
+            league: { league: "bronze", title: "Bronze", division: "III", min: 0 },
+            coins: 0,
+            gems: 0,
+            xp: 0,
+            rp: 0,
+          },
+        }),
+      );
+
+      expect(mockFx.reveal).toHaveBeenCalledWith(8, true);
+    });
   });
 
   describe("turns", () => {

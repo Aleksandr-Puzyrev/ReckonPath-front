@@ -76,8 +76,8 @@ describe("shopItemOf", () => {
     expect(shopItemOf(view({ endsAt }))?.availableTo).toBe(endsAt);
   });
 
-  test("marks effects as not visible in a match (decision 0055 #4)", () => {
-    expect(shopItemOf(view({ kind: "win" }))?.visibleInMatch).toBe(false);
+  test("marks effects as visible in a match too (decision 0091 #4)", () => {
+    expect(shopItemOf(view({ kind: "win" }))?.visibleInMatch).toBe(true);
   });
 
   test("resolves the image against the API address", () => {

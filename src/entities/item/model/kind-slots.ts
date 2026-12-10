@@ -22,8 +22,6 @@ const SLOT_OF_KIND = {
   avatar: "avatar",
 } as const satisfies Record<ItemKind, Slot>;
 
-const EFFECT_SLOTS: ReadonlySet<Slot> = new Set(["fxClick", "fxReveal", "fxVictory"]);
-
 const isItemKind = (kind: string): kind is ItemKind => Object.hasOwn(SLOT_OF_KIND, kind);
 
 export const slotOfKind = (kind: string): Slot | null =>
@@ -34,6 +32,3 @@ export const kindOfSlot = (slot: Slot): ItemKind => {
   // Every slot is a value of SLOT_OF_KIND, so one kind always matches (каждый слот — значение SLOT_OF_KIND, поэтому тип всегда находится).
   return kinds.find((kind) => SLOT_OF_KIND[kind] === slot) as ItemKind;
 };
-
-// Effects are seen only by their owner (SHP-12) (эффекты видит только их владелец).
-export const isVisibleInMatch = (slot: Slot) => !EFFECT_SLOTS.has(slot);

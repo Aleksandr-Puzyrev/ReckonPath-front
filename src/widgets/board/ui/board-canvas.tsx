@@ -5,6 +5,8 @@ import type { SharedValue } from "react-native-reanimated";
 
 import type { Board, Idx } from "@reckon-path/engine";
 
+import type { BoardSkinSource } from "@entities/item";
+
 import type { BoardGeometry } from "../model/board-geometry";
 import { hitTest } from "../model/board-geometry";
 import { createBoardPaths } from "../model/board-paths";
@@ -35,6 +37,7 @@ interface IBoardCanvas {
   onCellLongPress?: (idx: Idx) => void;
   isInteractive?: boolean;
   look?: BoardLook;
+  ownerSkins?: readonly BoardSkinSource[];
 }
 
 const ignoreCell = () => undefined;
@@ -48,8 +51,9 @@ const BoardCanvas = ({
   onCellLongPress = ignoreCell,
   isInteractive = true,
   look,
+  ownerSkins,
 }: IBoardCanvas) => {
-  const skin = useBoardSkin(look);
+  const skin = useBoardSkin(look, ownerSkins);
   const textures = useBoardTextures(skin.textures);
   const numberFont = useFont(numberFontSource, geometry.fontSize);
   const labelFont = useFont(labelFontSource, geometry.fontSize * LABEL_FONT_SHARE);

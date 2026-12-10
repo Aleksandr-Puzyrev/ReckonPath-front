@@ -80,7 +80,7 @@ const ToolTile = ({
         </Text>
         {counter === null ? null : (
           <Animated.View style={counterStyle}>
-            <Text variant="button.s" style={styles.counter}>
+            <Text variant="button.s" numberOfLines={1} style={styles.counter}>
               {counter}
             </Text>
           </Animated.View>

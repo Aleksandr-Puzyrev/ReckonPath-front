@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 import { View } from "react-native";
 import { useUnistyles } from "react-native-unistyles";
 
+import { ProfilePortrait, profileTexturesOf } from "@entities/item";
+import type { PlayerView } from "@entities/match";
 import { Text } from "@shared/ui/text";
 import { TimerRing } from "@shared/ui/timer-ring";
 
@@ -10,6 +12,7 @@ import { styles } from "./arena-match-styles";
 interface IPlayerBar {
   side: "me" | "opponent";
   nickname: string;
+  look: PlayerView["look"];
   title: string;
   status: ReactNode;
   aside?: ReactNode;
@@ -17,18 +20,31 @@ interface IPlayerBar {
   isWarning: boolean;
 }
 
-const PlayerBar = ({ side, nickname, title, status, aside, timerShare, isWarning }: IPlayerBar) => {
+const PlayerBar = ({
+  side,
+  nickname,
+  look,
+  title,
+  status,
+  aside,
+  timerShare,
+  isWarning,
+}: IPlayerBar) => {
   const { theme } = useUnistyles();
+  const avatarSize = theme.sizes.avatar.match - theme.sizes.timerRing.stroke * 2;
   const color = isWarning ? theme.colors.status.danger : theme.colors.player[side];
-  styles.useVariants({ side });
 
   return (
     <View style={styles.bar} testID={`bar-${side}`}>
       <TimerRing share={timerShare} color={color}>
         <View style={styles.avatar}>
-          <Text variant="title.m" style={styles.avatarLetter}>
-            {nickname.slice(0, 1).toUpperCase()}
-          </Text>
+          <ProfilePortrait
+            name={nickname}
+            avatar={profileTexturesOf(look.avatar)}
+            frame={profileTexturesOf(look.frame)}
+            radius={avatarSize / 2}
+            size={avatarSize}
+          />
         </View>
       </TimerRing>
       <View style={styles.barTexts}>

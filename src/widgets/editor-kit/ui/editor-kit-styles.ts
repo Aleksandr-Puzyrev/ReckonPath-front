@@ -37,9 +37,9 @@ export const styles = StyleSheet.create((theme) => ({
   tile: {
     flexDirection: "row",
     alignItems: "center",
-    gap: theme.space[3],
+    gap: theme.space[2],
     minHeight: theme.sizes.button.l,
-    paddingHorizontal: theme.space[3],
+    paddingHorizontal: theme.space[2],
     borderRadius: theme.radius.m,
     borderWidth: 1,
     variants: {
@@ -54,6 +54,7 @@ export const styles = StyleSheet.create((theme) => ({
   },
   tileTexts: {
     flex: 1,
+    minWidth: 0,
   },
   tileLabel: {
     textTransform: "uppercase",

@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, render } from "@testing-library/react-native";
 import { View } from "react-native";
+import type * as ReactNative from "react-native";
 
 import { inventoryQueryOptions, shopAnimationOptions } from "@entities/item";
 import type { EffectSlot, Inventory } from "@entities/item";
@@ -11,6 +12,12 @@ import type { BoardFx } from "../model/use-board-fx";
 
 import EquippedBoardEffects from "./equipped-board-effects";
 
+// The test renders Lottie, so the native registry reports its view (тест рисует Lottie, поэтому нативный реестр сообщает о его вью).
+jest.mock("react-native", () => {
+  const native = jest.requireActual<typeof ReactNative>("react-native");
+  native.UIManager.hasViewManagerConfig = () => true;
+  return native;
+});
 jest.mock("lottie-react-native", () => ({
   __esModule: true,
   default: jest.fn(({ testID }: { testID: string }) => {

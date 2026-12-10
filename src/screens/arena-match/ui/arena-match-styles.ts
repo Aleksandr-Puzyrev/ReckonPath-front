@@ -70,17 +70,7 @@ export const styles = StyleSheet.create((theme, runtime) => ({
     width: theme.sizes.avatar.match - theme.sizes.timerRing.stroke * 2,
     height: theme.sizes.avatar.match - theme.sizes.timerRing.stroke * 2,
     borderRadius: theme.radius.full,
-    alignItems: "center",
-    justifyContent: "center",
-    variants: {
-      side: {
-        me: { backgroundColor: theme.colors.player.me },
-        opponent: { backgroundColor: theme.colors.player.opponent },
-      },
-    },
-  },
-  avatarLetter: {
-    color: theme.colors.text.onAccent,
+    overflow: "hidden",
   },
   barTexts: {
     flex: 1,
