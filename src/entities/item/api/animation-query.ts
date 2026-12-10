@@ -4,6 +4,8 @@ import { z } from "zod";
 import { fetchAssetJson } from "@shared/api";
 import { keyValueStorage } from "@shared/storage";
 
+import { lottieTypeFirst } from "../model/lottie-type-first";
+
 const inlineImage = /^data:image\/(?:png|jpe?g);base64,/;
 
 const assetSchema = z.looseObject({
@@ -32,7 +34,9 @@ const indexSchema = z.array(z.string()).max(CACHE_SIZE);
 
 const readCached = (url: string) => {
   try {
-    return sourceSchema.parse(JSON.parse(keyValueStorage.getItem(`${INDEX_KEY}:${url}`) ?? "null"));
+    return lottieTypeFirst(
+      sourceSchema.parse(JSON.parse(keyValueStorage.getItem(`${INDEX_KEY}:${url}`) ?? "null")),
+    );
   } catch {
     return undefined;
   }
@@ -57,7 +61,7 @@ export const shopAnimationOptions = (url: string) =>
     queryKey: ["shop-animation", url],
     initialData: () => readCached(url),
     queryFn: async () => {
-      const source = sourceSchema.parse(await fetchAssetJson(url));
+      const source = lottieTypeFirst(sourceSchema.parse(await fetchAssetJson(url)));
       cacheSource(url, source);
       return source;
     },

@@ -345,3 +345,9 @@ Not connected in the client: no route in `src/shared/api/backend-routes.ts`, no 
 | # | Where in the backend | What the backend does | What the sources say | How it should be | Client impact | Severity |
 | --- | --- | --- | --- | --- | --- | --- |
 | P1 | `internal/features/profile/service.go` `Get` / `ProfileResponse.Country` (`dto.go:23`) | `PATCH /me {country}` saves the country (`repository/users.go:69`), but `GET /me` and the `PATCH /me` answer never fill `country`: the profile always comes without it | Swagger `profile.ProfileResponse.country` «Страна для лидерборда»; decision 0089 #2 | `GET /me` and the `PATCH /me` answer return the saved `country` | The client hides «Страна» while the profile has no country (0089 #2), so the country tab never shows in the arena and daily leaderboards; the client also sends the region again on every launch | 🔴 |
+
+## Shop animation files (dev server, 2026-12-10)
+
+| # | Where in the backend | What the backend does | What the sources say | How it should be | Client impact | Severity |
+| --- | --- | --- | --- | --- | --- | --- |
+| A1 | `GET /shop/files/{hash}.json` | Lottie files come back with keys sorted alphabetically (`{"d","p","s","ty"}`), so the shape type is the last key | Lottie format: the Android parser reads `ty` first and skips the keys before it | Serve the uploaded file byte for byte, never re-marshalled through a map | Every effect with an ellipse crashed the Android app; the client now puts `ty` first before playing (0091), but the file should be served as uploaded | 🔴 |
