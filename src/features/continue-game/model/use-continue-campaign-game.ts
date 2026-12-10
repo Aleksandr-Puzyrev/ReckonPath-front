@@ -25,7 +25,8 @@ export const useContinueCampaignGame = (
   const queryClient = useQueryClient();
   const { data: wallet } = useWalletQuery();
   const price = game.result?.continueCost ?? 0;
-  const shortBy = Math.max(0, price - (wallet?.emeralds ?? 0));
+  const balance = wallet?.emeralds;
+  const shortBy = Math.max(0, price - (balance ?? 0));
 
   const { mutate, isPending } = useMutation({
     ...continueCampaignGameMutationOptions(),
@@ -51,12 +52,12 @@ export const useContinueCampaignGame = (
   });
 
   const handlePress = () => {
-    if (wallet !== undefined && shortBy > 0) {
+    if (balance !== undefined && shortBy > 0) {
       onShortOfEmeralds(shortBy);
       return;
     }
     mutate({ id: game.id, seq: game.seq, idempotencyKey: uuidv7() });
   };
 
-  return { price, canAfford: shortBy === 0, isPending, handlePress };
+  return { price, balance, shortBy, canAfford: shortBy === 0, isPending, handlePress };
 };

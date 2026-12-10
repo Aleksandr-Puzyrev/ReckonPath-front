@@ -1,6 +1,7 @@
 import { View } from "react-native";
 import { useUnistyles } from "react-native-unistyles";
 
+import { Gradient } from "@shared/ui/gradient";
 import { Text } from "@shared/ui/text";
 
 import StarIcon from "@assets/icons/play/star.svg";
@@ -25,7 +26,9 @@ const StarBar = ({ share, marks }: IStarBar) => {
   return (
     <View style={styles.bar} importantForAccessibility="no-hide-descendants">
       <View style={styles.track}>
-        <View style={[styles.fill, { width: `${share * PERCENT}%` }]} />
+        <View style={[styles.fill, { width: `${share * PERCENT}%` }]}>
+          <Gradient name="starBar" radius={theme.radius.xs} />
+        </View>
       </View>
       {MARKS.map(({ stars, key }) => {
         const share = marks[key];

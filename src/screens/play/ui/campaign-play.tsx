@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 
+import { useCampaignQuery } from "@entities/level";
 import type { CampaignGame, CampaignLevel } from "@entities/level";
 import { CampaignContinueOptions } from "@features/continue-game";
 import { Dialog } from "@shared/ui/dialog";
@@ -28,11 +29,20 @@ const CampaignPlay = ({ level, game, isResuming, onRestart }: ICampaignPlay) => 
   const play = useCampaignPlay({ level, game, isResuming, onRestart });
   const { view, guides, overlay, flags } = play;
   const { result } = game;
+  const { data: overview } = useCampaignQuery();
+  const world = overview?.worlds.find(({ levels }) =>
+    levels.some(({ number }) => number === level.number),
+  );
 
   return (
     <Screen style={styles.screen}>
       <PlayField
         title={t("home.level", { n: level.number })}
+        eyebrow={
+          world === undefined
+            ? undefined
+            : t("levels.world.sheetEyebrow", { n: world.number, name: world.title })
+        }
         view={view}
         flags={flags}
         fx={play.fx}

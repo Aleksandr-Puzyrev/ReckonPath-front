@@ -15,7 +15,7 @@ export const styles = StyleSheet.create((theme) => ({
   fill: {
     height: "100%",
     borderRadius: theme.radius.xs,
-    backgroundColor: theme.colors.accent.cyan,
+    overflow: "hidden",
   },
   mark: {
     position: "absolute",

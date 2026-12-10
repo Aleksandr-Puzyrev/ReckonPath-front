@@ -62,6 +62,8 @@ export const gradients = {
     },
   },
   // The item reward tile of the season track, from the epic rarity colours, decision 0084 (плитка награды-предмета сезонного трека из цветов эпической редкости, решение 0084).
+  // The star bar of design 5.1, decision 0092 (полоса звёзд из дизайна 5.1, решение 0092).
+  starBar: { colors: ["#18D7DF", "#FFC84E"], angle: 90 },
   rewardItem: { colors: ["#B06BFF", "#9150F0"], angle: 145 },
   // The element dots of the Home hero chips, design 19.1, decision 0081 (точки элементов в чипах геро главной, дизайн 19.1, решение 0081).
   elementTarget: { colors: ["#FFF0A7", "#FF6F61"], angle: 145 },

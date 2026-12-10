@@ -1,11 +1,17 @@
 import { StyleSheet } from "react-native-unistyles";
 
 export const styles = StyleSheet.create((theme) => ({
-  center: {
-    textAlign: "center",
+  heading: {
+    gap: theme.space[1],
   },
-  found: {
+  secondary: {
     color: theme.colors.text.secondary,
-    textAlign: "center",
+  },
+  links: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+  },
+  single: {
+    alignItems: "center",
   },
 }));

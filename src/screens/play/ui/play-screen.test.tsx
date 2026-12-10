@@ -136,12 +136,19 @@ describe("PlayScreen in the campaign", () => {
     expect(screen.getByText("Повторить")).toBeOnTheScreen();
   });
 
+  test("shows the world over the level title (decision 0092 #3)", async () => {
+    await renderScreen();
+
+    expect(await screen.findByText(/^Мир 1 · /)).toBeOnTheScreen();
+  });
+
   test("spends a move and shows the server's bearing of a tapped cell (LVL-01)", async () => {
     await renderScreen();
     expect(screen.getByText("4 / 4")).toBeOnTheScreen();
     await tap(0);
     expect(screen.getByText("3 / 4")).toBeOnTheScreen();
-    expect(screen.getByText(/^A1 → 6/)).toBeOnTheScreen();
+    expect(screen.getByText("A1 → 6")).toBeOnTheScreen();
+    expect(screen.getByText(/^Сигнал в 6 шагах · /)).toBeOnTheScreen();
   });
 
   test("sends nothing for an opened cell (LVL-02)", async () => {
@@ -213,6 +220,16 @@ describe("PlayScreen in the campaign", () => {
     expect(screen.getByText("Где получить изумруды:")).toBeOnTheScreen();
   });
 
+  test("tells how many ◆ are missing for the continue (decision 0093 #5)", async () => {
+    useAccountStore.getState().markSignedIn();
+    mockServer.use(http.get(mockUrl("/wallet"), () => HttpResponse.json({ gems: 8, coins: 0 })));
+    await renderScreen();
+    await loseByMoves();
+    await flushRequests();
+
+    expect(screen.getByText(/не хватает 7/)).toBeOnTheScreen();
+  });
+
   test("offers to restart or leave after declining to continue (decision 0065 #1)", async () => {
     await renderScreen();
     await loseByMoves();
@@ -228,11 +245,11 @@ describe("PlayScreen in the campaign", () => {
     await settle();
     expect(screen.getByText("Уровень 1 пройден")).toBeOnTheScreen();
     expect(screen.getByLabelText("Звёзды: 3 из 3")).toBeOnTheScreen();
-    expect(screen.getByText("1 из 4 · лучший: 1")).toBeOnTheScreen();
+    expect(screen.getByText("1 / 4")).toBeOnTheScreen();
     expect(screen.getByText("+50")).toBeOnTheScreen();
     expect(screen.getByText("+10 XP")).toBeOnTheScreen();
 
-    await fireEvent.press(screen.getByText("Дальше"));
+    await fireEvent.press(screen.getByText("ДАЛЬШЕ"));
     expect(mockRouter.replace).toHaveBeenCalledWith({
       pathname: "/play/[mode]/[id]",
       params: { mode: "campaign", id: "2" },
@@ -257,7 +274,7 @@ describe("PlayScreen in the campaign", () => {
     await renderScreen();
 
     expect(screen.getByText("Уровень 1 пройден")).toBeOnTheScreen();
-    await fireEvent.press(screen.getByText("Дальше"));
+    await fireEvent.press(screen.getByText("ДАЛЬШЕ"));
     expect(mockRouter.replace).toHaveBeenCalledWith({
       pathname: "/play/[mode]/[id]",
       params: { mode: "campaign", id: "2" },
@@ -270,7 +287,7 @@ describe("PlayScreen in the campaign", () => {
     await tap(TARGET);
     await settle();
 
-    await act(async () => fireEvent.press(screen.getByText("Дальше")));
+    await act(async () => fireEvent.press(screen.getByText("ДАЛЬШЕ")));
 
     expect(useInterstitialStore.getState().finishedLevels).toBe(0);
   });
@@ -304,7 +321,7 @@ describe("PlayScreen in the campaign", () => {
     await settle();
     expect(offerLinkAfterLevel).not.toHaveBeenCalled();
 
-    await fireEvent.press(screen.getByText("Дальше"));
+    await fireEvent.press(screen.getByText("ДАЛЬШЕ"));
 
     expect(offerLinkAfterLevel).toHaveBeenCalledWith(1);
   });
@@ -417,7 +434,7 @@ describe("PlayScreen in the campaign", () => {
     await renderScreen();
     await tap(0);
     await fireEvent.press(screen.getByTestId("pause"));
-    await act(async () => fireEvent.press(screen.getByText("К уровням")));
+    await act(async () => fireEvent.press(screen.getByText("Выйти к уровням")));
 
     expect(mockRouter.back).toHaveBeenCalled();
     const overview = await apiClient.GET("/campaign");
@@ -427,8 +444,8 @@ describe("PlayScreen in the campaign", () => {
   test("opens and closes the pause menu", async () => {
     await renderScreen();
     await fireEvent.press(screen.getByTestId("pause"));
-    expect(screen.getByText("Пауза · партия сохранится")).toBeOnTheScreen();
-    await fireEvent.press(screen.getByText("Продолжить"));
-    expect(screen.queryByText("Пауза · партия сохранится")).toBeNull();
+    expect(screen.getByText("партия сохранится")).toBeOnTheScreen();
+    await fireEvent.press(screen.getByText("ПРОДОЛЖИТЬ"));
+    expect(screen.queryByText("партия сохранится")).toBeNull();
   });
 });

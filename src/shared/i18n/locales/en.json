@@ -77,7 +77,8 @@
       "targets": "Signals",
       "bombs": "Bombs",
       "buoys": "Buoys",
-      "count": "× {{count}}"
+      "count": "× {{count}}",
+      "hint": "Hint"
     },
     "mode": {
       "distance": "Number",
@@ -100,7 +101,6 @@
       "S": "down",
       "W": "left"
     },
-    "last": "{{cell}} → {{value}} · {{heat}}",
     "panel": {
       "idle": "Tap any tile",
       "idleDistance": "The number shows steps to the signal",
@@ -122,7 +122,9 @@
       "bomb": "{{cell}} · bomb!",
       "buoy": "Buoy: +3 moves · {{text}}",
       "bombNear": "{{text}} · bomb nearby",
-      "fog": "{{text}} · fog: last {{count}}"
+      "fog": "{{text}} · fog: last {{count}}",
+      "bearing": "{{cell}} → {{value}}",
+      "withHeat": "{{text}} · {{heat}}"
     },
     "bomb": "Boom. Minus two moves",
     "found": "Signal found!",
@@ -148,13 +150,15 @@
       "open": "open"
     },
     "pause": {
-      "title": "Paused · progress is saved",
+      "title": "Pause",
       "resume": "Continue",
       "restart": "Start over",
       "rules": "Rules",
-      "sound": "Sounds",
+      "sound": "Sound",
       "music": "Music",
-      "exit": "To levels"
+      "exit": "To levels",
+      "saved": "the game is saved",
+      "leave": "Back to levels"
     },
     "header": {
       "pause": "Pause",
@@ -172,11 +176,12 @@
     "win": {
       "eyebrow": "Level {{n}} cleared",
       "title": "Signal found",
-      "moves": "{{used}} of {{limit}} · best: {{best}}",
-      "movesUnlimited": "Moves: {{used}} · best: {{best}}",
       "record": "New record!",
       "next": "Next",
-      "again": "Play again"
+      "again": "Play again",
+      "best": "Best",
+      "reward": "Reward",
+      "continued": "Cleared with a continue — 1★ max. Replay without it for 3★."
     },
     "lose": {
       "title": "Out of moves",
@@ -187,7 +192,8 @@
     "continue": {
       "title": "+3 moves",
       "gems": "+3 moves",
-      "note": "After continuing — 1★ at most"
+      "note": "After continuing — 1★ at most",
+      "short": "You have <icon/> {{have}} — {{need}} short"
     },
     "stars": "Stars: {{count}} of 3",
     "pvp": {
@@ -1440,5 +1446,8 @@
       "arena": "Arena",
       "events": "Events"
     }
+  },
+  "playCode": {
+    "eyebrow": "Level by code"
   }
 }

@@ -8,6 +8,7 @@ import { Text } from "@shared/ui/text";
 
 import ChevronRightIcon from "@assets/icons/levels/chevron-right.svg";
 
+import RuleIcon from "./rule-icon";
 import { styles } from "./rules-sheet-styles";
 
 interface IRulesSheet {
@@ -46,6 +47,7 @@ const RulesSheet = ({
           onPress={() => onOpenCard(index)}
           style={styles.row}
         >
+          <RuleIcon id={id} />
           <View style={styles.texts}>
             <Text variant="title.s">{t(`rules.title.${id}`)}</Text>
             <Text variant="caption" style={styles.hint} numberOfLines={1}>

@@ -13,6 +13,14 @@ export const styles = StyleSheet.create((theme) => ({
     borderRadius: theme.radius.l,
     backgroundColor: theme.colors.bg.sunken,
   },
+  icon: {
+    width: theme.sizes.icon.xl,
+    height: theme.sizes.icon.xl,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: theme.radius.s,
+    backgroundColor: theme.colors.bg.surface,
+  },
   texts: {
     flex: 1,
     gap: theme.space[1],

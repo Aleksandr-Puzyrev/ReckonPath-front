@@ -1,4 +1,4 @@
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 import { View } from "react-native";
 import { useUnistyles } from "react-native-unistyles";
 
@@ -19,30 +19,38 @@ interface ICampaignContinueOptions extends ContinueCallbacks {
 
 // The ad continue stays hidden until the server can check the view (продолжение за рекламу скрыто, пока сервер не умеет проверять просмотр).
 const CampaignContinueOptions = ({ game, ...callbacks }: ICampaignContinueOptions) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { theme } = useUnistyles();
-  const iconSize = theme.sizes.icon.l;
   const gems = useContinueCampaignGame(game, callbacks);
+  const isShort = gems.balance !== undefined && gems.shortBy > 0;
 
   return (
     <View style={styles.container}>
       <Text variant="eyebrow" style={styles.title}>
-        {t("result.continue.title")}
+        {t("result.continue.title").toLocaleUpperCase(i18n.language)}
       </Text>
-      <View style={styles.row}>
-        <View style={styles.option}>
-          <Button
-            testID="continue-emeralds"
-            label={String(gems.price)}
-            accessibilityLabel={t("result.continue.gems")}
-            icon={<EmeraldIcon width={iconSize} height={iconSize} />}
-            isLabelDanger={!gems.canAfford}
-            isDisabled={gems.isPending}
-            isLoading={gems.isPending}
-            onPress={gems.handlePress}
+      <Button
+        testID="continue-emeralds"
+        label={String(gems.price)}
+        accessibilityLabel={t("result.continue.gems")}
+        icon={<EmeraldIcon width={theme.sizes.icon.l} height={theme.sizes.icon.l} />}
+        size="l"
+        isLabelDanger={!gems.canAfford}
+        isDisabled={gems.isPending}
+        isLoading={gems.isPending}
+        onPress={gems.handlePress}
+      />
+      {isShort ? (
+        <Text variant="body.s" style={styles.short}>
+          <Trans
+            i18nKey="result.continue.short"
+            values={{ have: gems.balance, need: gems.shortBy }}
+            components={{
+              icon: <EmeraldIcon width={theme.sizes.icon.s} height={theme.sizes.icon.s} />,
+            }}
           />
-        </View>
-      </View>
+        </Text>
+      ) : null}
       <Text variant="caption" style={styles.note}>
         {t("result.continue.note")}
       </Text>

@@ -56,10 +56,13 @@ const describeAnswer = (t: TFunction, game: PlayView, idx: Idx): AnswerDescripti
 
   const next = game.foundCount + 1;
   return {
-    title: t("play.last", { cell, value: reveal.value, heat: t(`play.probe.${reveal.heat}`) }),
+    title: t("play.panel.bearing", { cell, value: reveal.value }),
     subtitle: game.board.targetOrder
       ? t("play.panel.order", { n: next, count: reveal.value })
-      : t("play.panel.distance", { count: reveal.value }),
+      : t("play.panel.withHeat", {
+          text: t("play.panel.distance", { count: reveal.value }),
+          heat: t(`play.probe.${reveal.heat}`),
+        }),
     tone: reveal.heat,
   };
 };

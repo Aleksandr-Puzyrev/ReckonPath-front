@@ -16,10 +16,10 @@ const DeclinedBar = ({ onRestart, onExit }: IDeclinedBar) => {
   return (
     <View style={styles.bar}>
       <View style={styles.cell}>
-        <Button label={t("play.pause.restart")} onPress={onRestart} variant="primary" />
+        <Button label={t("play.pause.restart")} onPress={onRestart} />
       </View>
       <View style={styles.cell}>
-        <Button label={t("play.pause.exit")} onPress={onExit} />
+        <Button label={t("play.pause.exit")} onPress={onExit} variant="primary" />
       </View>
     </View>
   );

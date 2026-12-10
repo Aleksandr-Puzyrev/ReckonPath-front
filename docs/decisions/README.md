@@ -97,6 +97,8 @@ Agents record every answer to a clarifying question here (see the `clarify-task`
 | 0089 | [`0089-leaderboards-design-alignment.md`](0089-leaderboards-design-alignment.md) | Leaderboards aligned with design 18.x: «Дейли» tab, «Страна» from the device region (hidden without a country), scope pills, top-3 cards, pinned row with rank, friends empty illustration, season summary restyle. |
 | 0090 | [`0090-arena-map-editor-design-alignment.md`](0090-arena-map-editor-design-alignment.md) | Arena map editor and editor tutorial aligned with design 14.x and 30.2: palette swatches, format chip, status pill, primary save, bot check chip, «Стереть» in the tutorial; the training match waits for the backend (#14). |
 | 0091 | [`0091-shop-items-in-arena.md`](0091-shop-items-in-arena.md) | Shop items in the arena: the rival's map in the rival's skins (or standard with «Чужие скины в PvP» off), my effects on my taps, targets and win, avatar and frame in the match cards, «Видно в матче» for every kind. |
+| 0092 | [`0092-game-screen-design-alignment.md`](0092-game-screen-design-alignment.md) | Game screen aligned with design 5.1, 10.x, 11.x, 31.x: context line over the title, hint as a tile without bombs, bearing card with the flag, gradient star bar, pause restyle, white-thumb switch, rule icons. |
+| 0093 | [`0093-level-result-design-alignment.md`](0093-level-result-design-alignment.md) | Level results aligned with design 6.x and 12.x: compact win sheet with a stats plate, coins in «Награда» and chips for XP and ◆, no double-for-ad, ◆-only continue with a shortfall line, glass bar after declining, «Как заработать» restyle. |
 
 ## Template
 

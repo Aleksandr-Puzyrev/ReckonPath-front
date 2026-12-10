@@ -1,22 +1,30 @@
 import { StyleSheet } from "react-native-unistyles";
 
 export const styles = StyleSheet.create((theme) => ({
+  header: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: theme.space[3],
+  },
+  heading: {
+    flexShrink: 1,
+  },
   title: {
     flexDirection: "row",
     alignItems: "center",
-    gap: theme.space[3],
+    gap: theme.space[2],
   },
   balances: {
-    flexDirection: "row",
-    gap: theme.space[3],
+    gap: theme.space[1],
   },
   balance: {
-    flex: 1,
     flexDirection: "row",
     alignItems: "center",
-    gap: theme.space[3],
-    padding: theme.space[4],
-    borderRadius: theme.radius.l,
+    gap: theme.space[1],
+    paddingVertical: theme.space[1],
+    paddingHorizontal: theme.space[3],
+    borderRadius: theme.radius.m,
     backgroundColor: theme.colors.bg.sunken,
   },
   secondary: {

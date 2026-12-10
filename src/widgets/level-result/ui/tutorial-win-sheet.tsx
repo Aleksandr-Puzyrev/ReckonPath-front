@@ -6,7 +6,7 @@ import { Sheet } from "@shared/ui/sheet";
 import { StarRating } from "@shared/ui/star-rating";
 import { Text } from "@shared/ui/text";
 
-import { styles } from "./win-sheet-styles";
+import { styles } from "./tutorial-win-sheet-styles";
 
 interface ITutorialWinSheet {
   isOpen: boolean;

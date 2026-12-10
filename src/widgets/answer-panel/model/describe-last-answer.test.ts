@@ -36,11 +36,11 @@ describe("describeLastAnswer", () => {
     });
   });
 
-  test("shows the bearing with its heat", () => {
+  test("shows the bearing, with its heat on the second line (decision 0092 #5)", () => {
     const game = applyTap(makeGame(), 23).state;
     expect(describeLastAnswer(i18n.t, game, 23)).toEqual({
-      title: "D5 → 1 · горячо",
-      subtitle: "Сигнал в 1 шаге",
+      title: "D5 → 1",
+      subtitle: "Сигнал в 1 шаге · горячо",
       tone: "hot",
     });
   });
@@ -57,7 +57,7 @@ describe("describeLastAnswer", () => {
   test("adds the bomb hint and the fog note", () => {
     const game = applyTap(makeGame({ bombs: [[0, 1]], fog: 3 }), 0).state;
     expect(describeLastAnswer(i18n.t, game, 0).subtitle).toBe(
-      "Сигнал в 8 шагах · рядом бомба · туман: видно 3",
+      "Сигнал в 8 шагах · холодно · рядом бомба · туман: видно 3",
     );
   });
 });

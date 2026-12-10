@@ -13,7 +13,9 @@ import { Text } from "@shared/ui/text";
 
 import CoinIcon from "@assets/icons/play/coin.svg";
 import EmeraldIcon from "@assets/icons/play/emerald.svg";
+import SunIcon from "@assets/icons/system/sun.svg";
 
+import EarnRow from "./earn-row";
 import { styles } from "./earn-sheet-styles";
 
 export type EarnCurrency = "emeralds" | "coins";
@@ -35,52 +37,64 @@ const EarnSheet = ({
   onMessage,
   onClose,
 }: IEarnSheet) => {
+  // Measured case: after a live theme switch the compiler kept the balance chips in the old theme (замеренный случай: после смены темы на лету компилятор оставлял плашки баланса в старой теме).
+  "use no memo";
   const { t, i18n } = useTranslation();
   const { theme } = useUnistyles();
   const { data: wallet } = useWalletQuery();
   const iconSize = theme.sizes.icon.l;
+  const balanceSize = theme.sizes.icon.m;
 
   return (
     <Sheet isOpen={isOpen} onDismiss={onClose}>
-      {shortBy === null ? (
-        <Text variant="display.m">{t("earn.title")}</Text>
-      ) : (
-        <View style={styles.title}>
-          <Text variant="display.m">{t("earn.short")}</Text>
-          {currency === "emeralds" ? (
-            <EmeraldIcon width={iconSize} height={iconSize} />
-          ) : (
-            <CoinIcon width={iconSize} height={iconSize} />
-          )}
-          <Text variant="display.m">{shortBy}</Text>
-        </View>
-      )}
-      {wallet === undefined ? null : (
-        <View style={styles.balances}>
-          <View
-            style={styles.balance}
-            accessible
-            accessibilityLabel={t("wallet.emeralds", { count: wallet.emeralds })}
-          >
-            <EmeraldIcon width={iconSize} height={iconSize} />
-            <Text variant="title.m">{formatNumber(wallet.emeralds, i18n.language)}</Text>
+      <View style={styles.header}>
+        {shortBy === null ? (
+          <Text variant="display.m" style={styles.heading}>
+            {t("earn.title")}
+          </Text>
+        ) : (
+          <View style={[styles.title, styles.heading]}>
+            <Text variant="display.m">{t("earn.short")}</Text>
+            {currency === "emeralds" ? (
+              <EmeraldIcon width={iconSize} height={iconSize} />
+            ) : (
+              <CoinIcon width={iconSize} height={iconSize} />
+            )}
+            <Text variant="display.m">{shortBy}</Text>
           </View>
-          <View
-            style={styles.balance}
-            accessible
-            accessibilityLabel={t("wallet.coins", { count: wallet.coins })}
-          >
-            <CoinIcon width={iconSize} height={iconSize} />
-            <Text variant="title.m">{formatNumber(wallet.coins, i18n.language)}</Text>
+        )}
+        {wallet === undefined ? null : (
+          <View style={styles.balances}>
+            <View
+              style={styles.balance}
+              accessible
+              accessibilityLabel={t("wallet.emeralds", { count: wallet.emeralds })}
+            >
+              <EmeraldIcon width={balanceSize} height={balanceSize} />
+              <Text variant="title.s">{formatNumber(wallet.emeralds, i18n.language)}</Text>
+            </View>
+            <View
+              style={styles.balance}
+              accessible
+              accessibilityLabel={t("wallet.coins", { count: wallet.coins })}
+            >
+              <CoinIcon width={balanceSize} height={balanceSize} />
+              <Text variant="title.s">{formatNumber(wallet.coins, i18n.language)}</Text>
+            </View>
           </View>
-        </View>
-      )}
+        )}
+      </View>
       <Text variant="body.s" style={styles.secondary}>
         {t("earn.where")}
       </Text>
       {IS_LEGACY_ADVERTISING_ENABLED ? <AdEarnRow onMessage={onMessage} /> : null}
-      <Button testID="earn-daily" label={t("earn.daily")} onPress={onDaily} />
-      <Button label={t("common.close")} onPress={onClose} variant="ghost" />
+      <EarnRow
+        testID="earn-daily"
+        title={t("earn.daily")}
+        icon={<SunIcon width={balanceSize} height={balanceSize} color={theme.colors.accent.cyan} />}
+        onPress={onDaily}
+      />
+      <Button label={t("common.close")} onPress={onClose} />
     </Sheet>
   );
 };

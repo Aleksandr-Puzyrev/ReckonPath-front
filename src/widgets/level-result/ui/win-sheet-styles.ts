@@ -1,25 +1,31 @@
 import { StyleSheet } from "react-native-unistyles";
 
 export const styles = StyleSheet.create((theme) => ({
+  header: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: theme.space[4],
+  },
+  heading: {
+    flexShrink: 1,
+    gap: theme.space[1],
+  },
   eyebrow: {
     color: theme.colors.status.success,
-    textAlign: "center",
-  },
-  center: {
-    textAlign: "center",
-  },
-  stars: {
-    flexDirection: "row",
-    justifyContent: "center",
-    gap: theme.space[3],
   },
   record: {
-    color: theme.colors.currency.coin,
-    textAlign: "center",
+    alignSelf: "flex-start",
+    paddingVertical: theme.space[2],
+    paddingHorizontal: theme.space[4],
+    borderRadius: theme.radius.full,
+    backgroundColor: theme.colors.statusTint.warning,
   },
-  moves: {
+  recordText: {
+    color: theme.colors.status.warning,
+  },
+  secondary: {
     color: theme.colors.text.secondary,
-    textAlign: "center",
   },
   actions: {
     flexDirection: "row",
@@ -31,10 +37,12 @@ export const styles = StyleSheet.create((theme) => ({
   next: {
     flex: 2,
   },
+  link: {
+    alignItems: "center",
+  },
   rewards: {
     flexDirection: "row",
     flexWrap: "wrap",
-    justifyContent: "center",
     gap: theme.space[3],
   },
   reward: {

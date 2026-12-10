@@ -1,11 +1,13 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import { View } from "react-native";
 
 import { Button } from "@shared/ui/button";
 import { Sheet } from "@shared/ui/sheet";
 import { Text } from "@shared/ui/text";
 
 import { styles } from "./lose-sheet-styles";
+import ResultLink from "./result-link";
 
 interface ILoseSheet {
   isOpen: boolean;
@@ -33,18 +35,20 @@ const LoseSheet = ({
 
   return (
     <Sheet isOpen={isOpen} onDismiss={onDecline} isDismissible={false}>
-      <Text variant="display.m" style={styles.center}>
-        {t(isBombLoss ? "result.lose.bombTitle" : "result.lose.title")}
-      </Text>
-      <Text variant="body.m" style={styles.found}>
-        {t("result.lose.found", { found, total })}
-      </Text>
+      <View style={styles.heading}>
+        <Text variant="display.m">
+          {t(isBombLoss ? "result.lose.bombTitle" : "result.lose.title")}
+        </Text>
+        <Text variant="body.m" style={styles.secondary}>
+          {t("result.lose.found", { found, total })}
+        </Text>
+      </View>
       {continueOptions}
       <Button label={t("play.pause.restart")} onPress={onRestart} />
-      <Button label={t("play.pause.exit")} onPress={onExit} variant="ghost" />
-      {canContinue ? (
-        <Button label={t("result.lose.decline")} onPress={onDecline} variant="ghost" />
-      ) : null}
+      <View style={canContinue ? styles.links : styles.single}>
+        <ResultLink label={t("play.pause.exit")} onPress={onExit} />
+        {canContinue ? <ResultLink label={t("result.lose.decline")} onPress={onDecline} /> : null}
+      </View>
     </Sheet>
   );
 };

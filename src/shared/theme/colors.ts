@@ -91,10 +91,11 @@ export const lightColors = {
     opponent: "#F7DDE8",
     me: "#D3F1F3",
   },
-  // The editor status pill of design 14.1–14.2, decision 0090 (подложка строки проверки редактора из дизайна 14.1–14.2, решение 0090).
+  // The editor status pill of design 14.1–14.2 (decision 0090) and the new-best pill of design 12.1 (decision 0093) (подложка строки проверки редактора из дизайна 14.1–14.2, решение 0090, и плашки рекорда из дизайна 12.1, решение 0093).
   statusTint: {
     success: "rgba(31,178,126,0.12)",
     danger: "rgba(229,72,79,0.10)",
+    warning: "rgba(255,200,78,0.22)",
   },
 };
 
@@ -191,5 +192,6 @@ export const darkColors: ThemeColors = {
   statusTint: {
     success: "rgba(62,212,155,0.12)",
     danger: "rgba(255,109,114,0.14)",
+    warning: "rgba(255,200,78,0.22)",
   },
 };

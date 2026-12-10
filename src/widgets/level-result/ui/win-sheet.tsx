@@ -7,9 +7,11 @@ import { Sheet } from "@shared/ui/sheet";
 import { StarRating } from "@shared/ui/star-rating";
 import { Text } from "@shared/ui/text";
 
+import ResultLink from "./result-link";
 import TutorialWinSheet from "./tutorial-win-sheet";
 import WinRewards from "./win-rewards";
 import { styles } from "./win-sheet-styles";
+import WinStats from "./win-stats";
 
 interface IWinSheet {
   isOpen: boolean;
@@ -34,22 +36,21 @@ const WinSheet = ({
   onAgain,
   onExit,
 }: IWinSheet) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { stars, moves } = result;
   if (isTutorial) {
     return <TutorialWinSheet isOpen={isOpen} stars={stars} onNext={onNext} onExit={onExit} />;
   }
-  const best = result.bestMoves ?? moves;
 
   return (
-    <Sheet isOpen={isOpen} onDismiss={onExit} isDismissible={false} isFullWindow>
-      <Text variant="eyebrow" style={styles.eyebrow}>
-        {t("result.win.eyebrow", { n: levelNumber })}
-      </Text>
-      <Text variant="display.l" style={styles.center}>
-        {t("result.win.title")}
-      </Text>
-      <View style={styles.stars}>
+    <Sheet isOpen={isOpen} onDismiss={onExit} isDismissible={false}>
+      <View style={styles.header}>
+        <View style={styles.heading}>
+          <Text variant="eyebrow" style={styles.eyebrow}>
+            {t("result.win.eyebrow", { n: levelNumber })}
+          </Text>
+          <Text variant="display.m">{t("result.win.title")}</Text>
+        </View>
         <StarRating
           stars={stars}
           size="l"
@@ -57,32 +58,42 @@ const WinSheet = ({
         />
       </View>
       {result.newRecord ? (
-        <Text variant="title.s" style={styles.record}>
-          {t("result.win.record")}
-        </Text>
+        <View style={styles.record}>
+          <Text variant="eyebrow" style={styles.recordText}>
+            {t("result.win.record").toLocaleUpperCase(i18n.language)}
+          </Text>
+        </View>
       ) : null}
-      <Text variant="body.m" style={styles.moves}>
-        {limit === null
-          ? t("result.win.movesUnlimited", { used: moves, best })
-          : t("result.win.moves", { used: moves, limit, best })}
-      </Text>
+      <WinStats
+        moves={moves}
+        limit={limit}
+        best={result.bestMoves ?? moves}
+        coins={result.reward}
+      />
+      <WinRewards xp={result.xp} gems={result.worldGems ?? 0} />
       {isContinued ? (
-        <Text variant="caption" style={styles.moves}>
-          {t("result.continue.note")}
+        <Text variant="body.s" style={styles.secondary}>
+          {t("result.win.continued")}
         </Text>
       ) : null}
-      <WinRewards coins={result.reward} xp={result.xp} gems={result.worldGems ?? 0} />
       <View style={styles.actions}>
         <View style={styles.again}>
           <Button label={t("result.win.again")} onPress={onAgain} size="l" />
         </View>
         {result.nextLevel === undefined ? null : (
           <View style={styles.next}>
-            <Button label={t("result.win.next")} onPress={onNext} variant="primary" size="l" />
+            <Button
+              label={t("result.win.next").toLocaleUpperCase(i18n.language)}
+              onPress={onNext}
+              variant="primary"
+              size="l"
+            />
           </View>
         )}
       </View>
-      <Button label={t("play.pause.exit")} onPress={onExit} variant="ghost" />
+      <View style={styles.link}>
+        <ResultLink label={t("play.pause.exit")} onPress={onExit} />
+      </View>
     </Sheet>
   );
 };

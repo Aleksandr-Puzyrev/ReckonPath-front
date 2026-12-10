@@ -10,6 +10,7 @@ import MineIcon from "@assets/icons/play/mine.svg";
 import { hudValuesOf, movesToneOf } from "../model/hud-values";
 
 import { styles } from "./hud-styles";
+import HintTile from "./hint-tile";
 import ModeChip from "./mode-chip";
 import StarBar from "./star-bar";
 
@@ -25,6 +26,8 @@ const Hud = ({ view, onModeInfo }: IHud) => {
   const moves =
     values.limit === null ? String(values.movesUsed) : `${values.movesLeft} / ${values.limit}`;
   const iconSize = theme.sizes.icon.s;
+  // With only moves and targets the hint fills the third tile, as in design 5.1 (когда плиток только две, подсказка занимает третью, как в дизайне 5.1).
+  const isHintTile = !values.hasBombs && !values.hasBuoys;
 
   return (
     <View style={styles.hud}>
@@ -50,6 +53,9 @@ const Hud = ({ view, onModeInfo }: IHud) => {
             value={t("play.hud.count", { count: values.buoysLeft })}
           />
         ) : null}
+        {isHintTile ? (
+          <HintTile mode={view.rules.probeMode} fog={view.rules.fog} onInfo={onModeInfo} />
+        ) : null}
       </View>
       <View style={styles.progressRow}>
         {values.starMarks === null || values.movesShare === null ? (
@@ -57,7 +63,9 @@ const Hud = ({ view, onModeInfo }: IHud) => {
         ) : (
           <StarBar share={values.movesShare} marks={values.starMarks} />
         )}
-        <ModeChip mode={view.rules.probeMode} fog={view.rules.fog} onInfo={onModeInfo} />
+        {isHintTile ? null : (
+          <ModeChip mode={view.rules.probeMode} fog={view.rules.fog} onInfo={onModeInfo} />
+        )}
       </View>
     </View>
   );

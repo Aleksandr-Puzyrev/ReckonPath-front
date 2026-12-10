@@ -7,6 +7,13 @@ export const styles = StyleSheet.create((theme) => ({
     flexDirection: "row",
     alignItems: "center",
     gap: theme.space[4],
+    paddingVertical: theme.space[3],
+    paddingLeft: theme.space[4],
+    paddingRight: theme.space[3],
+    borderRadius: theme.radius.l,
+    borderWidth: 1,
+    borderColor: theme.colors.border.default,
+    backgroundColor: theme.colors.bg.surface,
   },
   texts: {
     flex: 1,

@@ -28,6 +28,10 @@ export const styles = StyleSheet.create((theme) => ({
         true: { backgroundColor: theme.colors.bg.sunken, borderColor: theme.colors.bg.sunken },
         false: {},
       },
+      isLabelDanger: {
+        true: { borderColor: theme.colors.status.danger },
+        false: {},
+      },
     },
   },
   pressed: {

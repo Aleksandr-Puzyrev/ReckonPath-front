@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { View } from "react-native";
+import { Pressable, View } from "react-native";
 
 import { useSettingsStore } from "@entities/settings";
 import { Button } from "@shared/ui/button";
@@ -25,8 +25,20 @@ const PauseSheet = ({ isOpen, onResume, onRestart, onRules, onExit }: IPauseShee
 
   return (
     <Sheet isOpen={isOpen} onDismiss={onResume}>
-      <Text variant="display.m">{t("play.pause.title")}</Text>
-      <Button label={t("play.pause.resume")} onPress={onResume} variant="primary" size="l" />
+      <View style={styles.head}>
+        <Text variant="display.m" accessibilityRole="header">
+          {t("play.pause.title")}
+        </Text>
+        <Text variant="caption" style={styles.secondary}>
+          {t("play.pause.saved")}
+        </Text>
+      </View>
+      <Button
+        label={t("play.pause.resume").toLocaleUpperCase()}
+        onPress={onResume}
+        variant="primary"
+        size="l"
+      />
       <View style={styles.row}>
         <View style={styles.cell}>
           <Button label={t("play.pause.restart")} onPress={onRestart} />
@@ -50,7 +62,16 @@ const PauseSheet = ({ isOpen, onResume, onRestart, onRules, onExit }: IPauseShee
           onToggle={() => toggleVolume("music")}
         />
       </View>
-      <Button label={t("play.pause.exit")} onPress={onExit} variant="ghost" />
+      <Pressable
+        testID="pause-exit"
+        accessibilityRole="button"
+        onPress={onExit}
+        style={({ pressed }) => [styles.leave, pressed ? styles.pressed : null]}
+      >
+        <Text variant="button.m" style={styles.secondary}>
+          {t("play.pause.leave")}
+        </Text>
+      </Pressable>
     </Sheet>
   );
 };

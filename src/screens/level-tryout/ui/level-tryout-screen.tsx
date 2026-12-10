@@ -43,9 +43,16 @@ const LevelTryoutScreen = () => {
             <ChevronLeftIcon width={iconSize} height={iconSize} color={theme.colors.text.primary} />
           }
         />
-        <Text variant="title.m" style={styles.title} numberOfLines={1} accessibilityRole="header">
-          {tryout.title}
-        </Text>
+        <View style={styles.title}>
+          {tryout.isAuthor ? null : (
+            <Text variant="eyebrow" style={styles.eyebrow}>
+              {t("playCode.eyebrow")}
+            </Text>
+          )}
+          <Text variant="title.m" numberOfLines={1} accessibilityRole="header">
+            {tryout.title}
+          </Text>
+        </View>
       </View>
       {values === null ? null : (
         <View style={styles.counters}>

@@ -20,7 +20,7 @@ const Toggle = ({ label, isOn, onToggle, testID, isDisabled = false }: IToggle) 
       disabled={isDisabled}
       onValueChange={onToggle}
       trackColor={{ true: theme.colors.accent.cyan, false: theme.colors.border.strong }}
-      thumbColor={theme.colors.bg.surface}
+      thumbColor={theme.colors.text.onAccent}
     />
   );
 };

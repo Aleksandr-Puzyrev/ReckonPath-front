@@ -16,6 +16,9 @@ export const styles = StyleSheet.create((theme, runtime) => ({
   title: {
     flex: 1,
   },
+  eyebrow: {
+    color: theme.colors.accent.cyan,
+  },
   counters: {
     flexDirection: "row",
     gap: theme.space[2],
