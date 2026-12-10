@@ -6,6 +6,7 @@ import type {
   Featured,
   Shop,
   ShopCatalog,
+  ShopFilter,
   ShopItem,
   ShopItemView,
   ShopTabId,
@@ -89,13 +90,32 @@ const tabItemsOf = (views: readonly ShopItemView[], tabId: ShopTabId) =>
     return item === null ? [] : [item];
   });
 
-export const shopOf = ({ items, featured }: ShopCatalog): Shop => {
+const ALL_KIND = "all";
+const MIN_FILTER_KINDS = 2;
+
+const filtersOf = (
+  tabs: ShopCatalog["tabs"],
+  tabId: ShopTabId,
+  items: readonly ShopItem[],
+): ShopFilter[] => {
+  const subcategories = tabs.find(({ key }) => TAB_OF[key] === tabId)?.subcategories ?? [];
+  const all = subcategories.find(({ key }) => key === ALL_KIND);
+  const kinds = subcategories.flatMap(({ key, title }) => {
+    const slot = slotOfKind(key);
+    return slot !== null && items.some((item) => item.slot === slot) ? [{ slot, title }] : [];
+  });
+  if (all === undefined || kinds.length < MIN_FILTER_KINDS) return [];
+  return [{ slot: null, title: all.title }, ...kinds];
+};
+
+export const shopOf = ({ items, featured, tabs }: ShopCatalog): Shop => {
   const onSale = items.filter((view) => view.default !== true);
   return {
     featured: featuredOf(featured),
-    tabs: TAB_ORDER.map((id) => ({ id, items: tabItemsOf(onSale, id) })).filter(
-      (tab) => tab.items.length > 0,
-    ),
+    tabs: TAB_ORDER.map((id) => {
+      const tabItems = tabItemsOf(onSale, id);
+      return { id, items: tabItems, filters: filtersOf(tabs, id, tabItems) };
+    }).filter((tab) => tab.items.length > 0),
     bundles: onSale.filter(({ kind }) => kind === "bundle").map(bundleOf),
   };
 };

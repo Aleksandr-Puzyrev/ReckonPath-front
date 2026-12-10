@@ -2549,6 +2549,14 @@ components:
           bundle,
         ]
 
+    ShopSubcategory:
+      type: object
+      required: [key, title, count]
+      properties:
+        key: { type: string, description: "all, or a ShopKind of the tab's items" }
+        title: { type: string }
+        count: { type: integer }
+
     ShopTabKey:
       type: string
       enum: [exclusive, holiday, elements, boards, bundles, profile, effects]
@@ -2633,6 +2641,9 @@ components:
               key: { $ref: "#/components/schemas/ShopTabKey" }
               title: { type: string }
               count: { type: integer }
+              subcategories:
+                type: array
+                items: { $ref: "#/components/schemas/ShopSubcategory" }
         items:
           type: array
           items: { $ref: "#/components/schemas/ShopItemView" }

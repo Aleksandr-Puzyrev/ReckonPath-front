@@ -27,6 +27,7 @@ export type {
   Rarity,
   Shop,
   ShopItem,
+  ShopFilter,
   ShopTab,
   Slot,
 } from "./model/item-type";

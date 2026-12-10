@@ -245,3 +245,50 @@ describe("shopOf", () => {
     expect(shopOf(catalogOf([view()], view())).featured).toBeNull();
   });
 });
+
+describe("shopOf kind filters (decision 0094)", () => {
+  const elements = [
+    view({ key: "creek", tab: "elements", kind: "stream" }),
+    view({ key: "plank", tab: "elements", kind: "bridge" }),
+    view({ key: "neon", tab: "elements", kind: "fence" }),
+  ];
+  const subcategories = [
+    { key: "all", title: "Все", count: 3 },
+    { key: "bridge", title: "Мосты", count: 1 },
+    { key: "rock", title: "Скалы", count: 0 },
+    { key: "stream", title: "Ручьи", count: 1 },
+    { key: "badge", title: "Бейджи", count: 2 },
+  ];
+  const filtersOf = (tabs: ShopCatalog["tabs"], items = elements) =>
+    shopOf({ ...catalogOf(items), tabs }).tabs.find(({ id }) => id === "elements")?.filters;
+
+  test("keeps the server order and titles with «Все» first", () => {
+    const filters = filtersOf([{ key: "elements", title: "Элементы", count: 3, subcategories }]);
+
+    expect(filters).toEqual([
+      { slot: null, title: "Все" },
+      { slot: "bridge", title: "Мосты" },
+      { slot: "stream", title: "Ручьи" },
+    ]);
+  });
+
+  test("skips kinds without items on the client", () => {
+    const filters = filtersOf([{ key: "elements", title: "Элементы", count: 3, subcategories }]);
+
+    expect(filters?.map(({ title }) => title)).not.toContain("Скалы");
+    expect(filters?.map(({ title }) => title)).not.toContain("Бейджи");
+  });
+
+  test("shows no chips when fewer than two kinds have items", () => {
+    const filters = filtersOf(
+      [{ key: "elements", title: "Элементы", count: 1, subcategories }],
+      elements.slice(0, 1),
+    );
+
+    expect(filters).toEqual([]);
+  });
+
+  test("shows no chips for a tab without a server menu", () => {
+    expect(filtersOf([{ key: "elements", title: "Элементы", count: 3 }])).toEqual([]);
+  });
+});

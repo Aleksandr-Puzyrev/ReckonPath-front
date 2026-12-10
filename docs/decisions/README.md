@@ -99,6 +99,8 @@ Agents record every answer to a clarifying question here (see the `clarify-task`
 | 0091 | [`0091-shop-items-in-arena.md`](0091-shop-items-in-arena.md) | Shop items in the arena: the rival's map in the rival's skins (or standard with «Чужие скины в PvP» off), my effects on my taps, targets and win, avatar and frame in the match cards, «Видно в матче» for every kind. |
 | 0092 | [`0092-game-screen-design-alignment.md`](0092-game-screen-design-alignment.md) | Game screen aligned with design 5.1, 10.x, 11.x, 31.x: context line over the title, hint as a tile without bombs, bearing card with the flag, gradient star bar, pause restyle, white-thumb switch, rule icons. |
 | 0093 | [`0093-level-result-design-alignment.md`](0093-level-result-design-alignment.md) | Level results aligned with design 6.x and 12.x: compact win sheet with a stats plate, coins in «Награда» and chips for XP and ◆, no double-for-ad, ◆-only continue with a shortfall line, glass bar after declining, «Как заработать» restyle. |
+| 0094 | [`0094-shop-kind-filter.md`](0094-shop-kind-filter.md) | Showroom filter by item kind: chips from the server `subcategories` (order and titles), local filtering of the loaded catalog, «Все» first, reset on tab switch, combined with «Скрыть купленное». |
+| 0095 | [`0095-backend-resync-0a68000.md`](0095-backend-resync-0a68000.md) | Backend re-sync to 0a68000: the backend switches emotes to the design keys `nice, wow, oops, luck, echo, thanks`; the «Эмоции» button is hidden in bot matches. |
 
 ## Template
 

@@ -135,14 +135,30 @@ const shopOf = (locale: Locale, now: number) => {
     serverTime: new Date(now).toISOString(),
     wallet: backendWallet(),
     ...(featured === undefined ? {} : { featured }),
-    tabs: TABS.map((key) => ({
-      key,
-      title: key,
-      count: items.filter(({ tab }) => tab === key).length,
-    })),
+    tabs: TABS.map((key) => {
+      const tabItems = items.filter(({ tab }) => tab === key);
+      return {
+        key,
+        title: key,
+        count: tabItems.length,
+        ...(SUBCATEGORY_TABS.has(key) ? { subcategories: subcategoriesOf(tabItems) } : {}),
+      };
+    }),
     items,
   };
 };
+
+const SUBCATEGORY_TABS: ReadonlySet<string> = new Set(["elements", "profile", "effects"]);
+const ALL_SUBCATEGORY = "all";
+
+const subcategoriesOf = (tabItems: readonly { kind: string }[]) => [
+  { key: ALL_SUBCATEGORY, title: ALL_SUBCATEGORY, count: tabItems.length },
+  ...[...new Set(tabItems.map(({ kind }) => kind))].map((kind) => ({
+    key: kind,
+    title: kind,
+    count: tabItems.filter((item) => item.kind === kind).length,
+  })),
+];
 
 const inventoryOf = (locale: Locale) => ({
   items: MOCK_ITEMS.filter(({ id }) => isOwned(id)).map((item) => itemViewOf(item, locale)),

@@ -1,9 +1,9 @@
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 
-import type { Shop } from "@entities/item";
+import type { Shop, ShopFilter, Slot } from "@entities/item";
 import { Text } from "@shared/ui/text";
-import { HideOwnedChip, ShopTabs } from "@widgets/shop-grid";
+import { HideOwnedChip, KindFilter, ShopTabs } from "@widgets/shop-grid";
 import type { ShopTabId } from "@widgets/shop-grid";
 
 import DropBanner from "./drop-banner";
@@ -15,10 +15,13 @@ interface IShopHeader {
   now: number;
   tabs: readonly ShopTabId[];
   tab: ShopTabId | null;
+  filters: readonly ShopFilter[];
+  slot: Slot | null;
   isOwnedHidden: boolean;
   updatedAtText: string | null;
   onDropOpen: () => void;
   onTabSelect: (tab: ShopTabId) => void;
+  onFilterSelect: (slot: Slot | null) => void;
   onOwnedToggle: () => void;
 }
 
@@ -27,10 +30,13 @@ const ShopHeader = ({
   now,
   tabs,
   tab,
+  filters,
+  slot,
   isOwnedHidden,
   updatedAtText,
   onDropOpen,
   onTabSelect,
+  onFilterSelect,
   onOwnedToggle,
 }: IShopHeader) => {
   const { t } = useTranslation();
@@ -47,6 +53,7 @@ const ShopHeader = ({
       {tab === null ? null : (
         <>
           <ShopTabs tabs={tabs} selected={tab} onSelect={onTabSelect} />
+          <KindFilter filters={filters} selected={slot} onSelect={onFilterSelect} />
           <View style={styles.controls}>
             <Text variant="eyebrow" style={styles.tabTitle}>
               {t(`shop.tabs.${tab}`)}

@@ -66,9 +66,16 @@ export interface Bundle {
 
 export type ShopTabId = "exclusive" | "holiday" | "elements" | "fields" | "profile" | "effects";
 
+export interface ShopFilter {
+  slot: Slot | null;
+  title: string;
+}
+
 export interface ShopTab {
   id: ShopTabId;
   items: ShopItem[];
+  // Absent in a catalog cached before the filters came (отсутствует в витрине, сохранённой до появления фильтров).
+  filters?: ShopFilter[];
 }
 
 export interface Featured {

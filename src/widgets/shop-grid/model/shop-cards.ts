@@ -1,4 +1,4 @@
-import type { Bundle, Rarity, Shop, ShopItem, ShopTab } from "@entities/item";
+import type { Bundle, Rarity, Shop, ShopFilter, ShopItem, ShopTab, Slot } from "@entities/item";
 
 export type ShopTabId = ShopTab["id"] | "bundles";
 
@@ -52,8 +52,17 @@ const compareCards = (left: ShopOffer, right: ShopOffer) => {
 export const visibleTabsOf = (shop: Shop) =>
   TAB_ORDER.filter((tabId) => cardsOfTab(shop, tabId).length > 0);
 
-export const shopCardsOf = (shop: Shop, tabId: ShopTabId, isOwnedHidden: boolean) =>
+export const shopFiltersOf = (shop: Shop, tabId: ShopTabId): ShopFilter[] =>
+  shop.tabs.find(({ id }) => id === tabId)?.filters ?? [];
+
+export const shopCardsOf = (
+  shop: Shop,
+  tabId: ShopTabId,
+  isOwnedHidden: boolean,
+  slot: Slot | null,
+) =>
   cardsOfTab(shop, tabId)
+    .filter((card) => slot === null || (card.kind === "item" && card.item.slot === slot))
     .filter((card) => !(isOwnedHidden && isOwnedCard(card)))
     .sort(compareCards);
 

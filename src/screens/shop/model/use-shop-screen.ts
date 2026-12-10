@@ -2,9 +2,9 @@ import { useState } from "react";
 
 import { useServerMinute } from "@entities/app-config";
 import { offerKeyOf, useShopQuery } from "@entities/item";
-import type { Currency, ShopOffer } from "@entities/item";
+import type { Currency, ShopOffer, Slot } from "@entities/item";
 import { useIsOnline } from "@shared/api";
-import { shopCardsOf, visibleTabsOf } from "@widgets/shop-grid";
+import { shopCardsOf, shopFiltersOf, visibleTabsOf } from "@widgets/shop-grid";
 import type { ShopTabId } from "@widgets/shop-grid";
 
 import { allItemsOf, featuredKeyOf, findOffer } from "./find-offer";
@@ -19,6 +19,7 @@ export const useShopScreen = () => {
   const isOnline = useIsOnline();
   const now = useServerMinute();
   const [chosenTab, setChosenTab] = useState<ShopTabId | null>(null);
+  const [chosenSlot, setChosenSlot] = useState<Slot | null>(null);
   const [isOwnedHidden, setIsOwnedHidden] = useState(false);
   const [selected, setSelected] = useState<ShopOffer | null>(null);
   const [shortage, setShortage] = useState<Shortage | null>(null);
@@ -31,6 +32,8 @@ export const useShopScreen = () => {
   const tabs = shop === undefined ? [] : visibleTabsOf(shop);
   const tab = chosenTab !== null && tabs.includes(chosenTab) ? chosenTab : (tabs[0] ?? null);
   const featured = shop?.featured ?? null;
+  const filters = shop === undefined || tab === null ? [] : shopFiltersOf(shop, tab);
+  const slot = filters.some((filter) => filter.slot === chosenSlot) ? chosenSlot : null;
 
   return {
     shop,
@@ -39,11 +42,17 @@ export const useShopScreen = () => {
     now,
     tabs,
     tab,
-    cards: shop === undefined || tab === null ? [] : shopCardsOf(shop, tab, isOwnedHidden),
+    cards: shop === undefined || tab === null ? [] : shopCardsOf(shop, tab, isOwnedHidden, slot),
+    filters,
+    slot,
     featured: featured !== null && Date.parse(featured.endsAt) > now ? featured : null,
     updatedAt: dataUpdatedAt,
     isOwnedHidden,
-    handleTabSelect: setChosenTab,
+    handleTabSelect: (next: ShopTabId) => {
+      setChosenTab(next);
+      setChosenSlot(null);
+    },
+    handleFilterSelect: setChosenSlot,
     handleOwnedToggle: () => setIsOwnedHidden((value) => !value),
     handleRetry: () => void refetch(),
     offer,

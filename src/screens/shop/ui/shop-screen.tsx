@@ -70,10 +70,13 @@ const ShopScreen = () => {
             now={shop.now}
             tabs={shop.tabs}
             tab={shop.tab}
+            filters={shop.filters}
+            slot={shop.slot}
             isOwnedHidden={shop.isOwnedHidden}
             updatedAtText={updatedAtText}
             onDropOpen={shop.handleDropOpen}
             onTabSelect={shop.handleTabSelect}
+            onFilterSelect={shop.handleFilterSelect}
             onOwnedToggle={shop.handleOwnedToggle}
           />
         }

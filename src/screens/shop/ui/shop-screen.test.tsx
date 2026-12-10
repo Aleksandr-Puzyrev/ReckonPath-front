@@ -57,6 +57,22 @@ describe("ShopScreen", () => {
     expect(screen.queryByText("Искры")).toBeNull();
   });
 
+  test("filters a tab by kind and resets to all on a tab switch (decision 0094)", async () => {
+    await renderShop();
+    await openTab("Элементы");
+
+    await fireEvent.press(screen.getByRole("button", { name: "stream" }));
+
+    expect(screen.getByText("Ледяной ручей")).toBeOnTheScreen();
+    expect(screen.queryByText("Неоновый забор")).toBeNull();
+
+    await openTab("Поля");
+    await openTab("Элементы");
+
+    expect(screen.getByText("Неоновый забор")).toBeOnTheScreen();
+    expect(screen.getByRole("button", { name: "all", selected: true })).toBeOnTheScreen();
+  });
+
   test("marks owned and equipped items and puts them last", async () => {
     await buyMockItem("reef", { emeralds: 480 });
     await buyMockItem("garden", { emeralds: 520 });

@@ -2344,6 +2344,12 @@ export interface components {
       | "title"
       | "avatar"
       | "bundle";
+    ShopSubcategory: {
+      /** @description all, or a ShopKind of the tab's items */
+      key: string;
+      title: string;
+      count: number;
+    };
     /** @enum {string} */
     ShopTabKey: "exclusive" | "holiday" | "elements" | "boards" | "bundles" | "profile" | "effects";
     /** @enum {string} */
@@ -2404,6 +2410,7 @@ export interface components {
         key: components["schemas"]["ShopTabKey"];
         title: string;
         count: number;
+        subcategories?: components["schemas"]["ShopSubcategory"][];
       }[];
       items: components["schemas"]["ShopItemView"][];
     };

@@ -40,7 +40,7 @@ const shopOf = (overrides: Partial<Shop>): Shop => ({
 });
 
 const idsOf = (shop: Shop, isOwnedHidden = false) =>
-  shopCardsOf(shop, "fields", isOwnedHidden).map((card) =>
+  shopCardsOf(shop, "fields", isOwnedHidden, null).map((card) =>
     card.kind === "item" ? card.item.id : card.bundle.id,
   );
 
@@ -79,7 +79,7 @@ describe("visibleTabsOf", () => {
     });
 
     expect(visibleTabsOf(shop)).toEqual(["holiday", "effects"]);
-    expect(shopCardsOf(shop, "effects", false)).toEqual([{ kind: "item", item: effect }]);
+    expect(shopCardsOf(shop, "effects", false, null)).toEqual([{ kind: "item", item: effect }]);
   });
 });
 
@@ -133,7 +133,7 @@ describe("shopCardsOf", () => {
       ],
     });
 
-    const cards = shopCardsOf(shop, "bundles", false);
+    const cards = shopCardsOf(shop, "bundles", false, null);
 
     expect(
       cards.map((card) => (card.kind === "bundle" ? [card.bundle.id, card.isComplete] : [])),
@@ -141,5 +141,36 @@ describe("shopCardsOf", () => {
       ["open", false],
       ["done", true],
     ]);
+  });
+});
+
+describe("shopCardsOf kind filter (decision 0094)", () => {
+  const shop = shopOf({
+    tabs: [
+      {
+        id: "elements",
+        items: [
+          shopItem({ id: "creek", slot: "stream" }),
+          shopItem({ id: "owned-creek", slot: "stream", owned: true }),
+          shopItem({ id: "plank", slot: "bridge" }),
+        ],
+      },
+    ],
+  });
+  const ids = (isOwnedHidden: boolean, slot: "stream" | null) =>
+    shopCardsOf(shop, "elements", isOwnedHidden, slot).map((card) =>
+      card.kind === "item" ? card.item.id : card.bundle.id,
+    );
+
+  test("shows every kind when no filter is chosen", () => {
+    expect(ids(false, null)).toEqual(["creek", "plank", "owned-creek"]);
+  });
+
+  test("keeps only the chosen kind", () => {
+    expect(ids(false, "stream")).toEqual(["creek", "owned-creek"]);
+  });
+
+  test("combines the kind with «Скрыть купленное»", () => {
+    expect(ids(true, "stream")).toEqual(["creek"]);
   });
 });
