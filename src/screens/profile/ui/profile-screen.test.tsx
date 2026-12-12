@@ -140,12 +140,56 @@ describe("ProfileScreen", () => {
     expect(screen.queryByTestId("guest-sign-up")).toBeNull();
   });
 
-  test("shows fourteen collection slots with the default items (decisions 0024 #6, 0055 #2)", async () => {
+  test("shows the existing collection slots and all three effect slots (decision 0096)", async () => {
     await renderProfile();
 
-    expect(screen.getAllByRole("button", { name: /: По умолчанию$/ })).toHaveLength(14);
+    expect(screen.getAllByRole("button", { name: /: По умолчанию$/ })).toHaveLength(17);
     expect(screen.getByLabelText("Буй: По умолчанию")).toBeOnTheScreen();
-    expect(screen.queryByText("FX")).toBeNull();
+    for (const slot of ["fxClick", "fxReveal", "fxVictory"]) {
+      expect(screen.getByTestId(`collection-${slot}`)).toBeOnTheScreen();
+    }
+  });
+
+  test.each([
+    ["fxClick", "sonar", "Сонар", { coins: 4000 }],
+    ["fxReveal", "sparks", "Искры", { emeralds: 1040 }],
+    ["fxVictory", "beacon_w", "Маяк", { emeralds: 200 }],
+  ] as const)("equips and removes a purchased %s effect", async (slot, key, title, price) => {
+    await buyMockItem(key, price);
+    await renderProfile();
+    await fireEvent.press(screen.getByTestId(`collection-${slot}`));
+    await fireEvent.press(await screen.findByTestId(`slot-${key}`));
+    await screen.findByText(`Экипировано: ${title}`);
+    expect(screen.getByTestId(`slot-${key}`)).toBeSelected();
+    await fireEvent.press(screen.getByTestId("slot-default"));
+    await waitFor(() => expect(screen.getByTestId("slot-default")).toBeSelected());
+  });
+
+  test("selects up to three owned badges and can replace a selected one", async () => {
+    const items = ["daily", "league", "campaign", "bought"].map((id) => ({
+      id,
+      title: id,
+      image: `/badges/images/${id}.png`,
+    }));
+    let selected = items.slice(0, 3);
+    const select = jest.fn(async ({ request }: { request: Request }) => {
+      const { ids } = await request.json();
+      selected = items.filter(({ id }) => ids.includes(id));
+      return HttpResponse.json({ badges: selected });
+    });
+    mockServer.use(
+      http.get(mockUrl("/me/badges"), () => HttpResponse.json({ items, selected })),
+      http.put(mockUrl("/me/badges"), select),
+    );
+    await renderProfile();
+    await fireEvent.press(screen.getByTestId("profile-badges"));
+    const bought = await screen.findByTestId("profile-badge-bought");
+    expect(bought).toBeDisabled();
+    await fireEvent.press(screen.getByTestId("profile-badge-daily"));
+    await waitFor(() => expect(screen.getByTestId("profile-badge-bought")).toBeEnabled());
+    await fireEvent.press(screen.getByTestId("profile-badge-bought"));
+    await waitFor(() => expect(screen.getByTestId("profile-badge-bought")).toBeChecked());
+    expect(select).toHaveBeenCalledTimes(2);
   });
 
   test("equips an owned item from the slot sheet", async () => {

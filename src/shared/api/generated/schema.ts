@@ -551,6 +551,22 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/me/badges": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["getMyBadges"];
+    put: operations["putMyBadges"];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/me/equipment": {
     parameters: {
       query?: never;
@@ -2136,6 +2152,11 @@ export interface components {
     Wallet: {
       emeralds: number;
       coins: number;
+    };
+    ProfileBadge: {
+      id: string;
+      title: string;
+      image: string;
     };
     /** @description The backend's player (decision 0058); the wallet comes from GET /wallet */
     Me: {
@@ -4149,6 +4170,59 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["Inventory"];
+        };
+      };
+      default: components["responses"]["Error"];
+    };
+  };
+  getMyBadges: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Owned badges and the current profile selection */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": {
+            items: components["schemas"]["ProfileBadge"][];
+            selected: components["schemas"]["ProfileBadge"][];
+          };
+        };
+      };
+      default: components["responses"]["Error"];
+    };
+  };
+  putMyBadges: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": {
+          ids: string[];
+        };
+      };
+    };
+    responses: {
+      /** @description Badges selected for the profile in display order */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": {
+            badges: components["schemas"]["ProfileBadge"][];
+          };
         };
       };
       default: components["responses"]["Error"];

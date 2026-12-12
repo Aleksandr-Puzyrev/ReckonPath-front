@@ -1,3 +1,4 @@
+import { withAdAudioPaused } from "@shared/audio";
 import { AdUnavailableError, adsProvider } from "@shared/ads";
 
 import { fetchAdIntentStatus, requestAdIntent } from "../api/ad-queries";
@@ -19,7 +20,9 @@ const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 const showAd = async (unitId: string, customData: string, isPersonalized: boolean) => {
   try {
     await adsProvider.loadRewarded(unitId);
-    const { rewarded } = await adsProvider.showRewarded({ unitId, customData, isPersonalized });
+    const { rewarded } = await withAdAudioPaused(() =>
+      adsProvider.showRewarded({ unitId, customData, isPersonalized }),
+    );
     return rewarded;
   } catch (error) {
     if (error instanceof AdUnavailableError) return false;

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, View } from "react-native";
 import { useUnistyles } from "react-native-unistyles";
@@ -30,6 +31,7 @@ interface IProfileHeader {
   league?: ProfileLeague | undefined;
   avatar?: ProfileTextures | undefined;
   frame?: ProfileTextures | undefined;
+  badges?: ReactNode;
   onNicknamePress?: () => void;
 }
 
@@ -42,6 +44,7 @@ const ProfileHeader = ({
   league,
   avatar,
   frame,
+  badges,
   onNicknamePress,
 }: IProfileHeader) => {
   const { t, i18n } = useTranslation();
@@ -128,6 +131,7 @@ const ProfileHeader = ({
           </Text>
         </View>
       )}
+      {badges}
     </View>
   );
 };

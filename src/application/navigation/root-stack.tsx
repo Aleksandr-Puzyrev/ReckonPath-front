@@ -23,6 +23,7 @@ import {
 import { isSystemLanguageSupported } from "@shared/i18n";
 
 import LinkOfferHost from "../account/link-offer-host";
+import { useAppAudio } from "../audio/use-app-audio";
 import PushHost from "../notifications/push-host";
 import DeviceNotificationHost from "../notifications/device-notification-host";
 import OfflineCampaignHost from "../offline/offline-campaign-host";
@@ -65,6 +66,7 @@ const RootStack = () => {
     state.kind === "softUpdate" && !isSoftUpdateSnoozed(softUpdateDismissedAt, launchedAt);
   const isSignedIn =
     hasLogin && !isUpdateRequired && !isMaintenance && !isBanned && !isConsentRequired;
+  useAppAudio(isSignedIn);
 
   return (
     <>

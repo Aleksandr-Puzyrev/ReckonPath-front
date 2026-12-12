@@ -361,3 +361,9 @@ Not connected in the client: no route in `src/shared/api/backend-routes.ts`, no 
 | R42 | `internal/features/arena/emotes.go` `communicate` (`Sides[1-side].Bot`) | Emotes in bot matches are silently dropped: no echo, no event | Part 3 §7 `EmotePicker`; design 16.9 shows emotes in any match | The client hides the «Эмоции» button in bot matches (decision 0095 #2); no backend change | With the button shown in bot matches, an emote has no visible effect | ⚪ |
 | S21 | `GET /shop` `tabs[].subcategories`, `?tab=&kind=` (`shop/categories.go`, `handler.go`) | Tabs `elements`, `profile`, `effects` carry `subcategories` (`all` + every kind of the tab in a fixed order, even with count 0; localized plural titles; counts); optional query filters | Not in the spec; decision 0094 | The client uses `subcategories` for the chips and filters locally; the query filters are unused | None | ⚪ |
 
+## Reward chest (backend 0a68000, 2026-12-11)
+
+| # | Where in the backend | What the backend does | What the sources say | How it should be | Client impact | Severity |
+| --- | --- | --- | --- | --- | --- | --- |
+| ADS1 | `internal/features/rewardads/config.go`, `NewConfig` | With MAX enabled and `MAX_REWARDED_CHEST` empty, the default prizes are 20 coins (90%), 50 coins (9.9%), 150 coins (0.09%), and 1 gem (0.01%). | Decision 0073 #3 specifies 50 coins (60%), 100 coins (25%), 5 gems (12%), and 15 gems (3%) and shows the odds before the ad. | Match the four prizes and odds in decision 0073. The current backend can apply them through `MAX_REWARDED_CHEST`. | When the client adds the chest, the server configuration must match the odds shown to the player. The deployed configuration has not been verified. | 🔴 |
+

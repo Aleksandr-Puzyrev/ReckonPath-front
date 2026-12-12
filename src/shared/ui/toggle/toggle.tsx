@@ -1,6 +1,8 @@
 import { Switch } from "react-native";
 import { useUnistyles } from "react-native-unistyles";
 
+import { playSound } from "../../audio";
+
 interface IToggle {
   label: string;
   isOn: boolean;
@@ -18,7 +20,10 @@ const Toggle = ({ label, isOn, onToggle, testID, isDisabled = false }: IToggle) 
       accessibilityLabel={label}
       value={isOn}
       disabled={isDisabled}
-      onValueChange={onToggle}
+      onValueChange={() => {
+        playSound("ui_toggle");
+        onToggle();
+      }}
       trackColor={{ true: theme.colors.accent.cyan, false: theme.colors.border.strong }}
       thumbColor={theme.colors.text.onAccent}
     />

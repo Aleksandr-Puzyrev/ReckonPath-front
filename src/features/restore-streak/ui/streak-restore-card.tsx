@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 import { useUnistyles } from "react-native-unistyles";
 
 import { useClockOffset } from "@entities/app-config";
 import { nextDayStartOf } from "@entities/daily";
+import { playSound } from "@shared/audio";
 import { Button } from "@shared/ui/button";
 import { Text } from "@shared/ui/text";
 
@@ -30,6 +31,10 @@ const StreakRestoreCard = ({
   onError,
 }: IStreakRestoreCard) => {
   const { t } = useTranslation();
+  const lost = offer.lost;
+  useEffect(() => {
+    if (lost > 0) playSound("streak_lost");
+  }, [lost]);
   const { theme } = useUnistyles();
   const offset = useClockOffset();
   const [openedAt] = useState(() => Date.now() + offset);

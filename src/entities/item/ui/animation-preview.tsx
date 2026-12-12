@@ -2,10 +2,11 @@ import type { ReactNode } from "react";
 import { useState } from "react";
 import { useReducedMotion } from "react-native-reanimated";
 
-import { LottieView, useShopAnimation } from "@entities/item";
-import type { AnimationTheme } from "@entities/item";
+import { useShopAnimation } from "../api/animation-query";
+import type { AnimationTheme } from "../model/shop-animation";
 
-import { styles } from "./preview-details-styles";
+import { styles } from "./animation-preview-styles";
+import { LottieView } from "./lottie-view";
 
 interface IAnimationPreview {
   animation: AnimationTheme;

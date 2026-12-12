@@ -14,6 +14,8 @@ import type { GameEvent, Idx } from "@reckon-path/engine";
 
 import type { EffectSlot } from "@entities/item";
 
+import { playGameSounds } from "./play-game-sounds";
+
 type EffectListener = (cell: Idx, effects: readonly EffectSlot[]) => void;
 
 const POP_FROM = 0.4;
@@ -63,6 +65,7 @@ export const useBoardFx = () => {
   };
 
   const play = (cell: Idx, events: readonly GameEvent[]) => {
+    playGameSounds(events);
     if (listener.current !== null && events.some(({ type }) => type === "targetFound")) {
       const effects: EffectSlot[] = ["fxReveal"];
       if (events.some(({ type }) => type === "win")) effects.push("fxVictory");

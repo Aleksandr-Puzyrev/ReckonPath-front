@@ -16,6 +16,7 @@ import {
 import { levelCardIds } from "@entities/rules";
 import { hapticsForEvents, useTapDailyCell } from "@features/tap-cell";
 import type { ErrorMessageKey } from "@shared/api";
+import { playCurrencyReward, playSound } from "@shared/audio";
 import { haptic } from "@shared/haptics";
 import { motion } from "@shared/theme";
 import type { ToastMessage } from "@shared/ui/toast";
@@ -45,16 +46,21 @@ export const useDailyPlay = ({ game, onRestart }: DailyPlayInput) => {
   const [isFlagMode, setIsFlagMode] = useState(false);
   const [isBombLoss, setIsBombLoss] = useState(false);
   const [toast, setToast] = useState<ToastMessage | null>(null);
-  const showToast = (messageKey: ErrorMessageKey) =>
+  const showToast = (messageKey: ErrorMessageKey) => {
+    playSound("error");
     setToast((current) => ({ id: (current?.id ?? 0) + 1, text: t(messageKey) }));
+  };
 
-  const handleTapped = (cell: Idx, events: GameEvent[]) => {
+  const handleTapped = (cell: Idx, events: GameEvent[], updated: DailyGame) => {
     fx.play(cell, events);
     if (hasEvent(events, "targetFound")) {
       AccessibilityInfo.announceForAccessibility(t("play.found"));
     }
-    if (hasEvent(events, "win"))
+    if (hasEvent(events, "win")) {
       setPending({ overlay: "win", delay: motion.animation.targetFound });
+      playCurrencyReward(updated.result?.coins ?? 0, 1700);
+      if ((updated.result?.streak ?? 0) > 0) playSound("streak_up", 2200);
+    }
     if (hasEvent(events, "lose")) {
       const isBomb = hasEvent(events, "bomb");
       setIsBombLoss(isBomb);
@@ -75,12 +81,17 @@ export const useDailyPlay = ({ game, onRestart }: DailyPlayInput) => {
     if (view.revealed.has(cell) || view.board.kinds[cell] === "rock") return;
     useCampaignFlagsStore.getState().toggle(game.id, cell);
     haptic("selection");
+    playSound(flags.includes(cell) ? "flag_off" : "flag_on");
   };
 
   const handleCellPress = (cell: Idx) => {
     if (overlay !== "none" || view.status !== "playing") return;
     if (tapper.isPending || tapper.isFailed) return;
-    if (!guides.allowsTap(cell) || view.revealed.has(cell)) return;
+    if (!guides.allowsTap(cell)) return;
+    if (view.revealed.has(cell)) {
+      playSound("cell_blocked");
+      return;
+    }
     if (isFlagMode) {
       toggleFlag(cell);
       return;

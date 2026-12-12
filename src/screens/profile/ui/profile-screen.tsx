@@ -21,6 +21,7 @@ import { leagueLabelOf } from "@widgets/arena-hero";
 import { NICKNAME_CHANGED_NOTICE } from "../model/profile-notice";
 import { useProfileScreen } from "../model/use-profile-screen";
 
+import ProfileBadges from "./profile-badges";
 import ProfileHeader from "./profile-header";
 import ProfileStats from "./profile-stats";
 import ProfileStatus from "./profile-status";
@@ -90,6 +91,7 @@ const ProfileScreen = () => {
                   ({ itemId, slot }) => slot === "frame" && itemId === profile.loadout.frame,
                 )?.item.profileTextures
               }
+              badges={<ProfileBadges isOnline={profile.isOnline} onToast={showToast} />}
               onNicknamePress={() => router.push("/profile/nickname")}
             />
             {profile.friendCounts === undefined ? null : (

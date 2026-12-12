@@ -11,6 +11,7 @@ import { matchKeys, useMatchDetailsQuery, useMatchStore } from "@entities/match"
 import { refreshWallet } from "@entities/wallet";
 import { useInterstitial } from "@features/show-interstitial";
 import { IS_LEGACY_ADVERTISING_ENABLED } from "@shared/config";
+import { playCurrencyReward, playSound } from "@shared/audio";
 import { haptic } from "@shared/haptics";
 import { useFindMatch } from "@widgets/find-match";
 
@@ -31,7 +32,14 @@ export const useArenaResult = (onToast: (text: string) => void) => {
   const [isPromotionClosed, setIsPromotionClosed] = useState(false);
   const [isLeaving, setIsLeaving] = useState(false);
   const finishedMatchId = match?.status === "done" && match.result != null ? match.id : null;
-  const outcome = match?.result?.outcome;
+  const outcome = match?.result?.reason === "cancelled" ? undefined : match?.result?.outcome;
+  const result = match?.result;
+  const previousTrophies = result === undefined ? 0 : result.trophyNow - result.trophies;
+  const reachedNewStep =
+    result !== undefined && result.trophies > 0 && previousTrophies < result.league.min;
+  const droppedStep =
+    result?.next !== undefined && result.trophies < 0 && previousTrophies >= result.next.min;
+  const currencyReward = result?.coins ?? 0;
   const liveResult = stored?.friendly === true ? undefined : stored?.result;
 
   useEffect(() => {
@@ -56,9 +64,18 @@ export const useArenaResult = (onToast: (text: string) => void) => {
   }, [finishedMatchId, queryClient]);
 
   useEffect(() => {
-    if (outcome === "win") haptic("success");
-    else if (outcome === "loss") haptic("warning");
-  }, [outcome]);
+    if (outcome === "win") {
+      haptic("success");
+      playSound("match_win");
+    } else if (outcome === "loss") {
+      haptic("warning");
+      playSound("match_lose");
+    } else if (outcome === "draw") playSound("match_draw");
+    if (outcome === undefined) return;
+    if (reachedNewStep) playSound("league_up", 2000);
+    if (droppedStep) playSound("league_down", 2000);
+    playCurrencyReward(currencyReward, 1300);
+  }, [currencyReward, droppedStep, outcome, reachedNewStep]);
 
   // A finished match counts towards the interstitial like a finished level (Part 1 §6.5) (завершённый матч считается для межстраничной рекламы как пройденный уровень).
   const leaveWith = async (next: () => void) => {

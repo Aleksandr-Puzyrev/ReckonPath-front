@@ -14,6 +14,7 @@ import {
 } from "@entities/match";
 import { useMeQuery } from "@entities/wallet";
 import { errorMessageKey } from "@shared/api";
+import { playSound } from "@shared/audio";
 import { haptic } from "@shared/haptics";
 import { useFindMatch } from "@widgets/find-match";
 
@@ -43,6 +44,7 @@ export const useArenaSearch = (onToast: (text: string) => void) => {
   useEffect(() => {
     if (matchId === null) return;
     haptic("success");
+    playSound("match_found");
     router.replace({ pathname: "/arena/match/[id]", params: { id: matchId } });
   }, [matchId]);
 

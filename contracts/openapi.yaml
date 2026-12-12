@@ -588,6 +588,44 @@ paths:
               schema: { $ref: "#/components/schemas/Inventory" }
         default: { $ref: "#/components/responses/Error" }
 
+  /me/badges:
+    get:
+      operationId: getMyBadges
+      responses:
+        "200":
+          description: Owned badges and the current profile selection
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, selected]
+                properties:
+                  items: { type: array, items: { $ref: "#/components/schemas/ProfileBadge" } }
+                  selected: { type: array, items: { $ref: "#/components/schemas/ProfileBadge" } }
+        default: { $ref: "#/components/responses/Error" }
+    put:
+      operationId: putMyBadges
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [ids]
+              properties:
+                ids: { type: array, maxItems: 3, uniqueItems: true, items: { type: string } }
+      responses:
+        "200":
+          description: Badges selected for the profile in display order
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [badges]
+                properties:
+                  badges: { type: array, items: { $ref: "#/components/schemas/ProfileBadge" } }
+        default: { $ref: "#/components/responses/Error" }
+
   /me/equipment:
     put:
       operationId: putEquipment
@@ -2252,6 +2290,14 @@ components:
       properties:
         emeralds: { type: integer }
         coins: { type: integer }
+
+    ProfileBadge:
+      type: object
+      required: [id, title, image]
+      properties:
+        id: { type: string }
+        title: { type: string }
+        image: { type: string }
 
     Me:
       type: object

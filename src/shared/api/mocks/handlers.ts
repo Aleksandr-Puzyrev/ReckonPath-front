@@ -68,6 +68,7 @@ export const handlers = [
   ...campaignHandlers,
   ...dailyHandlers,
   ...meHandlers,
+  http.get(mockUrl("/me/badges"), () => HttpResponse.json({ items: [], selected: [] })),
   ...walletHandlers,
   ...shopHandlers,
   ...adsHandlers,

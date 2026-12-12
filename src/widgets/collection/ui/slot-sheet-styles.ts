@@ -7,6 +7,7 @@ export const styles = StyleSheet.create((theme) => ({
   visual: {
     alignItems: "center",
   },
+  animationPlaceholder: { width: theme.sizes.shop.previewVisual },
   option: {
     flexDirection: "row",
     alignItems: "center",

@@ -101,6 +101,9 @@ Agents record every answer to a clarifying question here (see the `clarify-task`
 | 0093 | [`0093-level-result-design-alignment.md`](0093-level-result-design-alignment.md) | Level results aligned with design 6.x and 12.x: compact win sheet with a stats plate, coins in «Награда» and chips for XP and ◆, no double-for-ad, ◆-only continue with a shortfall line, glass bar after declining, «Как заработать» restyle. |
 | 0094 | [`0094-shop-kind-filter.md`](0094-shop-kind-filter.md) | Showroom filter by item kind: chips from the server `subcategories` (order and titles), local filtering of the loaded catalog, «Все» first, reset on tab switch, combined with «Скрыть купленное». |
 | 0095 | [`0095-backend-resync-0a68000.md`](0095-backend-resync-0a68000.md) | Backend re-sync to 0a68000: the backend switches emotes to the design keys `nice, wow, oops, luck, echo, thanks`; the «Эмоции» button is hidden in bot matches. |
+| 0096 | [`0096-profile-brand-and-audio.md`](0096-profile-brand-and-audio.md) | Profile effects and up to three owned badges, Reckon Path icons, original sound pack and reward chest audit. |
+| 0097 | [`0097-upbeat-music-and-reward-sounds.md`](0097-upbeat-music-and-reward-sounds.md) | More upbeat music, stronger final arena layer, and updated victory and currency sounds. |
+| 0098 | [`0098-dark-signal-puzzle-theme.md`](0098-dark-signal-puzzle-theme.md) | The developer selected the brighter Dark Signal arrangement as the puzzle theme. |
 
 ## Template
 

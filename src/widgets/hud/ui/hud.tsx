@@ -1,8 +1,10 @@
+import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 import { useUnistyles } from "react-native-unistyles";
 
 import type { PlayView } from "@entities/level";
+import { playSound } from "@shared/audio";
 import { HudCounter } from "@shared/ui/hud-counter";
 
 import MineIcon from "@assets/icons/play/mine.svg";
@@ -23,6 +25,15 @@ const Hud = ({ view, onModeInfo }: IHud) => {
   const { t } = useTranslation();
   const { theme } = useUnistyles();
   const values = hudValuesOf(view);
+  const movesTone = movesToneOf(values.movesLeft);
+  const previousTone = useRef(movesTone);
+
+  useEffect(() => {
+    if (view.status === "playing" && previousTone.current === "normal" && movesTone !== "normal") {
+      playSound("moves_low");
+    }
+    previousTone.current = movesTone;
+  }, [movesTone, view.status]);
   const moves =
     values.limit === null ? String(values.movesUsed) : `${values.movesLeft} / ${values.limit}`;
   const iconSize = theme.sizes.icon.s;
@@ -32,11 +43,7 @@ const Hud = ({ view, onModeInfo }: IHud) => {
   return (
     <View style={styles.hud}>
       <View style={styles.counters}>
-        <HudCounter
-          label={t("play.hud.moves")}
-          value={moves}
-          tone={movesToneOf(values.movesLeft)}
-        />
+        <HudCounter label={t("play.hud.moves")} value={moves} tone={movesTone} />
         <HudCounter label={t("play.hud.targets")} value={`${values.found} / ${values.targets}`} />
         {values.hasBombs ? (
           <HudCounter

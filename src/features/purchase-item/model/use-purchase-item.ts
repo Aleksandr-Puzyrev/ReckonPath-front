@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { uuidv7 } from "uuidv7";
 
+import { playSound } from "@shared/audio";
 import {
   amountOf,
   changedPriceOf,
@@ -11,7 +12,7 @@ import {
 } from "@entities/item";
 import type { Currency, Price } from "@entities/item";
 import { useAccountStore } from "@entities/session";
-import { applyWallet, useWalletQuery } from "@entities/wallet";
+import { applyWallet, useWalletQuery, walletKeys } from "@entities/wallet";
 import {
   errorMessageKey,
   isApiError,
@@ -59,6 +60,8 @@ export const usePurchaseItem = (
     retry: shouldRetry,
     retryDelay,
     onSuccess: ({ wallet: next }) => {
+      playSound("purchase");
+      void queryClient.invalidateQueries({ queryKey: walletKeys.badges() });
       applyWallet(queryClient, next);
       void refreshShop();
       onPurchased();

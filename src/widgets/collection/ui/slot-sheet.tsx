@@ -19,7 +19,7 @@ interface ISlotSheet {
 }
 
 const SlotSheet = ({ slot, onClose, ...content }: ISlotSheet) => (
-  <Sheet isOpen={slot !== null} onDismiss={onClose}>
+  <Sheet isOpen={slot !== null} onDismiss={onClose} isScrollable>
     {slot === null ? null : <SlotSheetContent slot={slot} {...content} />}
   </Sheet>
 );

@@ -1,6 +1,7 @@
 import { Pressable, View } from "react-native";
 
 import { Text } from "../text";
+import { playSound } from "../../audio";
 
 import { styles } from "./segmented-styles";
 
@@ -25,7 +26,10 @@ const Segmented = <T extends string>({ options, value, onChange, testID }: ISegm
           accessibilityRole="radio"
           accessibilityLabel={option.label}
           accessibilityState={{ selected: isSelected }}
-          onPress={() => onChange(option.value)}
+          onPress={() => {
+            playSound("ui_toggle");
+            onChange(option.value);
+          }}
           style={[styles.option, isSelected ? styles.selected : null]}
         >
           <Text variant="button.s" style={isSelected ? styles.selectedLabel : styles.label}>

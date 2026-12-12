@@ -22,6 +22,7 @@ import { useInterstitial } from "@features/show-interstitial";
 import { hapticsForEvents, useTapCampaignCell } from "@features/tap-cell";
 import { errorMessageKey } from "@shared/api";
 import { IS_LEGACY_ADVERTISING_ENABLED } from "@shared/config";
+import { playCurrencyReward, playSound } from "@shared/audio";
 import { haptic } from "@shared/haptics";
 import { motion } from "@shared/theme";
 import type { ToastMessage } from "@shared/ui/toast";
@@ -66,12 +67,14 @@ export const useCampaignPlay = ({ level, game, isResuming, onRestart }: Campaign
   const [earnShortBy, setEarnShortBy] = useState<number | null>(null);
   const [toast, setToast] = useState<ToastMessage | null>(null);
   const isLeavingRef = useRef(false);
-  const showToast = (messageKey: AdMessageKey) =>
+  const showToast = (messageKey: AdMessageKey) => {
+    if (messageKey.startsWith("errors.")) playSound("error");
     setToast((current) => ({ id: (current?.id ?? 0) + 1, text: t(messageKey) }));
+  };
   const isPlaying = () => queryClient.getQueryData(campaignGameKey(game.id))?.status === "play";
   usePlayInterrupts({ pending, isPlaying, setOverlay, setPending });
 
-  const handleTapped = (cell: Idx, events: GameEvent[]) => {
+  const handleTapped = (cell: Idx, events: GameEvent[], updated: CampaignGame) => {
     fx.play(cell, events);
     if (guides.tutorialStep !== null) guides.handleTutorialTap();
     if (hasEvent(events, "targetFound")) {
@@ -79,6 +82,7 @@ export const useCampaignPlay = ({ level, game, isResuming, onRestart }: Campaign
     }
     if (hasEvent(events, "win")) {
       guides.handleTutorialWin();
+      playCurrencyReward(updated.result?.reward ?? 0, 1700);
       setPending({ overlay: "win", delay: motion.animation.targetFound });
     }
     if (hasEvent(events, "lose")) {
@@ -137,11 +141,16 @@ export const useCampaignPlay = ({ level, game, isResuming, onRestart }: Campaign
     if (view.revealed.has(cell) || view.board.kinds[cell] === "rock") return;
     useCampaignFlagsStore.getState().toggle(game.id, cell);
     haptic("selection");
+    playSound(flags.includes(cell) ? "flag_off" : "flag_on");
   };
 
   const handleCellPress = (cell: Idx) => {
     if (overlay !== "none" || view.status !== "playing" || tapper.isPending) return;
-    if (!guides.allowsTap(cell) || view.revealed.has(cell)) return;
+    if (!guides.allowsTap(cell)) return;
+    if (view.revealed.has(cell)) {
+      playSound("cell_blocked");
+      return;
+    }
     if (isFlagMode) {
       toggleFlag(cell);
       return;

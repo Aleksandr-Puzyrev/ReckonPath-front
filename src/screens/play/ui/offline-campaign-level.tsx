@@ -18,6 +18,7 @@ import {
   useOfflineCampaign,
 } from "@entities/offline-campaign";
 import type { CampaignPack, OfflineAttempt } from "@entities/offline-campaign";
+import { playSound } from "@shared/audio";
 import { haptic } from "@shared/haptics";
 import { Button } from "@shared/ui/button";
 import { Screen } from "@shared/ui/screen";
@@ -80,6 +81,7 @@ const OfflinePlay = ({ entry, pack, title, level }: IOfflinePlay) => {
 
   const toggleFlag = (idx: Idx) => {
     if (game.status !== "playing" || game.revealed.has(idx)) return;
+    playSound(flags.includes(idx) ? "flag_off" : "flag_on");
     setFlags((current) =>
       current.includes(idx) ? current.filter((cell) => cell !== idx) : [...current, idx],
     );

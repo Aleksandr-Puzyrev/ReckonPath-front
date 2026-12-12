@@ -10,6 +10,8 @@ import { useEffect, useEffectEvent, useRef } from "react";
 import { BackHandler, Platform } from "react-native";
 import { FullWindowOverlay } from "react-native-screens";
 
+import { playSound } from "../../audio";
+
 import { styles } from "./sheet-styles";
 
 interface ISheet {
@@ -50,11 +52,13 @@ const Sheet = ({
     if (isOpen) {
       isPresentedRef.current = true;
       ref.current?.present();
+      playSound("ui_sheet_open");
       return;
     }
     if (!isPresentedRef.current) return;
     isClosingRef.current = true;
     ref.current?.dismiss();
+    playSound("ui_sheet_close");
   }, [isOpen]);
 
   // Leaving the screen unmounts the sheet, and the library reports that as a dismissal too (уход с экрана размонтирует лист, и библиотека тоже сообщает это как закрытие).
@@ -84,6 +88,7 @@ const Sheet = ({
       isClosingRef.current = false;
       return;
     }
+    playSound("ui_sheet_close");
     onDismiss();
   };
 

@@ -8,6 +8,7 @@ import type { MatchView } from "@entities/match";
 import { boardSkinsOf } from "@entities/item";
 import { useSettingsStore } from "@entities/settings";
 import { useTapConfirm } from "@features/confirm-pvp-tap";
+import { playSound } from "@shared/audio";
 import { useBoardFx } from "@widgets/board";
 
 import type { useMatchActions } from "./use-match-actions";
@@ -45,6 +46,8 @@ export const useArenaMatch = (view: MatchView, actions: MatchActions) => {
   const toggleFlag = (idx: Idx) => {
     if (isRevealed(idx)) return;
     const [row, col] = toCell(cols, idx);
+    const isFlagged = flagCells.some(([flagRow, flagCol]) => flagRow === row && flagCol === col);
+    playSound(isFlagged ? "flag_off" : "flag_on");
     useMatchStore.getState().toggleFlag([row, col]);
   };
 
@@ -65,7 +68,12 @@ export const useArenaMatch = (view: MatchView, actions: MatchActions) => {
         toggleFlag(idx);
         return;
       }
-      if (!canTap || isRevealed(idx) || !confirm.shouldSend(idx)) return;
+      if (!canTap) return;
+      if (isRevealed(idx)) {
+        playSound("cell_blocked");
+        return;
+      }
+      if (!confirm.shouldSend(idx)) return;
       const [row, col] = toCell(cols, idx);
       fx.tap(idx);
       actions.tap(view, row, col);

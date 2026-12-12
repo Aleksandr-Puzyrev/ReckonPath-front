@@ -3,6 +3,7 @@ import type { InterstitialRules } from "@entities/ad";
 import { useConfigNumber } from "@entities/app-config";
 import { useCampaignQuery } from "@entities/level";
 import type { CampaignOverview } from "@entities/level";
+import { withAdAudioPaused } from "@shared/audio";
 import { adsProvider } from "@shared/ads";
 
 // Part 6 §7.4 defaults when remote config lacks them (значения Части 6 §7.4, если их нет в remote config).
@@ -50,7 +51,8 @@ export const useInterstitial = () => {
     const moment = { ...useInterstitialStore.getState(), currentLevel, now: Date.now() };
     if (!isInterstitialDue(moment, rules)) return;
     try {
-      await adsProvider.showInterstitial(await prepareAdsConsent());
+      const personalized = await prepareAdsConsent();
+      await withAdAudioPaused(() => adsProvider.showInterstitial(personalized));
       useInterstitialStore.getState().markInterstitialShown(Date.now());
     } catch {
       return;

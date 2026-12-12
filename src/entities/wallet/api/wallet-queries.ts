@@ -15,6 +15,7 @@ const WALLET_STALE_MS = 60_000;
 export const walletKeys = {
   all: ["me"] as const,
   wallet: () => [...walletKeys.all, "wallet"] as const,
+  badges: () => [...walletKeys.all, "badges"] as const,
 };
 
 export const meQueryOptions = () =>

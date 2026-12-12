@@ -2,6 +2,7 @@ import type { ComponentProps } from "react";
 import { useEffect } from "react";
 
 import { msLeft, useServerNow } from "@entities/match";
+import { playSound } from "@shared/audio";
 import { haptic } from "@shared/haptics";
 
 import PlayerBar from "./player-bar";
@@ -23,7 +24,10 @@ const TimedPlayerBar = ({ deadline, totalMs, ...bar }: ITimedPlayerBar) => {
   const { side } = bar;
 
   useEffect(() => {
-    if (side === "me" && isWarning) haptic("light");
+    if (side === "me" && isWarning) {
+      haptic("light");
+      playSound("timer_tick");
+    }
   }, [side, isWarning, seconds]);
 
   return (

@@ -4,7 +4,7 @@ import { Pressable, View } from "react-native";
 import { useUnistyles } from "react-native-unistyles";
 
 import { useEquipItem } from "@features/equip-item";
-import { OfferPreview, isBoardSlot } from "@entities/item";
+import { AnimationPreview, OfferPreview, isBoardSlot } from "@entities/item";
 import type { InventoryEntry, Loadout } from "@entities/item";
 import { Button } from "@shared/ui/button";
 import { Text } from "@shared/ui/text";
@@ -36,15 +36,18 @@ const SlotSheetContent = ({
   onToast,
 }: ISlotSheetContent) => {
   const { t } = useTranslation();
-  const { theme } = useUnistyles();
-  const { equip, reset } = useEquipItem({
+  const { theme, rt } = useUnistyles();
+  const { equip, reset, isPending } = useEquipItem({
     onEquipped: (name) => onToast(t("shop.equippedToast", { item: name })),
     onError: (messageKey) => onToast(t(messageKey)),
   });
 
   const options = slotOptionsOf(slot, loadout, inventory);
   const equipped = equippedEntryOf(slot, loadout, inventory);
+  const animation = equipped?.item.animation;
+  const animationTheme = rt.themeName === "light" ? "light" : "dark";
   const isDefault = equipped === null;
+  const isLocked = !isOnline || isPending;
   const iconSize = theme.sizes.icon.m;
 
   return (
@@ -55,11 +58,29 @@ const SlotSheetContent = ({
       {isBoardSlot(slot) ? (
         <View style={styles.visual}>{renderBoard(equipped?.item ?? null)}</View>
       ) : null}
+      {equipped !== null && animation !== undefined ? (
+        <View style={styles.visual}>
+          <AnimationPreview
+            key={`${equipped.itemId}:${animationTheme}`}
+            animation={animation[animationTheme]}
+            loop={animation.loop}
+            fallback={
+              <View style={styles.animationPlaceholder}>
+                <OfferPreview
+                  preview={equipped.item.preview}
+                  rarity={equipped.item.rarity}
+                  slot={slot}
+                />
+              </View>
+            }
+          />
+        </View>
+      ) : null}
       <Pressable
         testID="slot-default"
         accessibilityRole="radio"
-        accessibilityState={{ selected: isDefault, disabled: !isOnline }}
-        disabled={!isOnline || isDefault}
+        accessibilityState={{ selected: isDefault, disabled: isLocked || isDefault }}
+        disabled={isLocked || isDefault}
         onPress={() => reset(slot, t("profile.default"))}
         style={[styles.option, isDefault ? styles.selected : null]}
       >
@@ -77,8 +98,8 @@ const SlotSheetContent = ({
           key={entry.itemId}
           testID={`slot-${entry.itemId}`}
           accessibilityRole="radio"
-          accessibilityState={{ selected: isEquipped, disabled: !isOnline }}
-          disabled={!isOnline || isEquipped}
+          accessibilityState={{ selected: isEquipped, disabled: isLocked || isEquipped }}
+          disabled={isLocked || isEquipped}
           onPress={() => equip({ id: entry.itemId, slot }, entry.item.name)}
           style={[styles.option, isEquipped ? styles.selected : null]}
         >

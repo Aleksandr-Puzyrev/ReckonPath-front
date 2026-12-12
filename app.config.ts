@@ -42,7 +42,10 @@ const configureApp = ({ config: baseConfig }: ConfigContext) => {
     return [plugin[0], { ...options, ios: { ...options.ios, useFrameworks: "dynamic" } }];
   });
   if (androidGoogleServicesFile) {
-    plugins.push(["expo-notifications", { defaultChannel: "default" }]);
+    plugins.push([
+      "expo-notifications",
+      { defaultChannel: "default", icon: "./assets/images/notification-icon.png" },
+    ]);
   }
 
   const next = {

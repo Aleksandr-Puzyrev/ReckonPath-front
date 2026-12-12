@@ -1,5 +1,7 @@
 import type { BottomTabBarProps } from "expo-router/tabs";
 
+import { playSound } from "@shared/audio";
+
 type Navigation = BottomTabBarProps["navigation"];
 type Route = BottomTabBarProps["state"]["routes"][number];
 
@@ -11,7 +13,10 @@ export const createTabPressHandlers = (
 ) => ({
   onPress: () => {
     const event = navigation.emit({ type: "tabPress", target: route.key, canPreventDefault: true });
-    if (!isActive && !event.defaultPrevented) navigation.navigate(route.name, route.params);
+    if (!isActive && !event.defaultPrevented) {
+      playSound("ui_toggle");
+      navigation.navigate(route.name, route.params);
+    }
   },
   onLongPress: () => {
     navigation.emit({ type: "tabLongPress", target: route.key });

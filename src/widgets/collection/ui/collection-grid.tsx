@@ -54,7 +54,7 @@ const CollectionGrid = ({ loadout, inventory, onSlotPress }: ICollectionGrid) =>
                 <Gradient {...swatch} radius={theme.radius.s} />
               )}
             </View>
-            <Text variant="caption" style={styles.label} numberOfLines={1}>
+            <Text variant="caption" style={styles.label} numberOfLines={2}>
               {label}
             </Text>
           </Pressable>

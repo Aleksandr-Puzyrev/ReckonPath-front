@@ -15,6 +15,9 @@ export const COLLECTION_SLOTS = [
   "avatar",
   "frame",
   "title",
+  "fxClick",
+  "fxReveal",
+  "fxVictory",
 ] as const satisfies readonly Slot[];
 
 export type CollectionSlot = (typeof COLLECTION_SLOTS)[number];

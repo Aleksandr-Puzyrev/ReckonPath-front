@@ -34,6 +34,8 @@ export const BACKEND_ROUTES: readonly BackendRoute[] = [
   { method: "POST", path: "/shop/items/{key}/buy" },
   { method: "GET", path: "/me/items" },
   { method: "PUT", path: "/me/equipment" },
+  { method: "GET", path: "/me/badges" },
+  { method: "PUT", path: "/me/badges" },
   { method: "GET", path: "/campaign" },
   { method: "GET", path: "/campaign/stats" },
   { method: "POST", path: "/campaign/offline/pack" },

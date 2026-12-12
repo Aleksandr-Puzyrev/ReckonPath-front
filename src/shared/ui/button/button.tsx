@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { ActivityIndicator, Pressable, View } from "react-native";
 import { useUnistyles } from "react-native-unistyles";
 
+import { playSound } from "../../audio";
 import { Gradient } from "../gradient";
 import { Text } from "../text";
 
@@ -53,6 +54,16 @@ const Button = ({
     danger: theme.colors.text.onAccent,
   }[variant];
 
+  const handlePress = () => {
+    if (isDisabled) {
+      onDisabledPress?.();
+      return;
+    }
+    if (onPress === undefined) return;
+    playSound("ui_tap");
+    onPress();
+  };
+
   return (
     <Pressable
       testID={testID}
@@ -62,7 +73,7 @@ const Button = ({
       accessibilityState={{ disabled: isDisabled, busy: isLoading }}
       // Pressable's own disabled would overwrite the announced state, so a button that explains itself leaves it unset (собственный disabled у Pressable перезаписал бы объявленное состояние, поэтому кнопка, объясняющая причину, его не задаёт).
       disabled={isLoading || (onDisabledPress === undefined ? isDisabled : undefined)}
-      onPress={isDisabled ? onDisabledPress : onPress}
+      onPress={handlePress}
       style={({ pressed }) => [styles.button, pressed && !isDisabled && styles.pressed]}
     >
       {hasGradient ? <Gradient name="primary" radius={theme.radius.l} /> : null}

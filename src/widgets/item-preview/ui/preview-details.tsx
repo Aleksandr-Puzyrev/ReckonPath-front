@@ -5,6 +5,7 @@ import { View } from "react-native";
 import { useUnistyles } from "react-native-unistyles";
 
 import {
+  AnimationPreview,
   OfferPreview,
   amountOf,
   formatCardLeft,
@@ -19,7 +20,6 @@ import { Text } from "@shared/ui/text";
 
 import type { PreviewLook, PreviewTheme } from "../model/preview-look";
 
-import AnimationPreview from "./animation-preview";
 import BundleParts from "./bundle-parts";
 import { styles } from "./preview-details-styles";
 import ThemeSwitch from "./theme-switch";

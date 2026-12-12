@@ -585,7 +585,16 @@
       "number": "Numbers",
       "avatar": "Avatar",
       "frame": "Frame",
-      "title": "Title"
+      "title": "Title",
+      "fxClick": "Tap FX",
+      "fxReveal": "Target FX",
+      "fxVictory": "Win FX"
+    },
+    "badges": {
+      "title": "Badges",
+      "manage": "Choose badges",
+      "empty": "You don’t have any badges yet.",
+      "limit": "{{count}} of {{count}} badges selected."
     },
     "stats": {
       "title": "Statistics",

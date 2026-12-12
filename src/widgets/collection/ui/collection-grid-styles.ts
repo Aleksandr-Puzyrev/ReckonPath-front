@@ -31,6 +31,7 @@ export const styles = StyleSheet.create((theme) => ({
     height: theme.sizes.collection.swatch,
   },
   label: {
+    textAlign: "center",
     textTransform: "uppercase",
     color: theme.colors.text.secondary,
   },
