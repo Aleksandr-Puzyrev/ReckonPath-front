@@ -22,6 +22,7 @@ import ResultMaps from "./result-maps";
 import ResultStanding from "./result-standing";
 import ResultTitle from "./result-title";
 import RivalMenu from "./rival-menu";
+import TrainingResult from "./training-result";
 
 const TITLES = {
   win: "result.pvp.win",
@@ -36,6 +37,15 @@ const ArenaResultScreen = () => {
   const view = useArenaResult(showToast);
   const { match } = view;
   const rivalActions = useResultRival(match, showToast);
+
+  if (match?.kind === "training" && match.result !== undefined) {
+    return (
+      <>
+        <TrainingResult outcome={match.result.outcome} onError={showToast} />
+        <Toast message={toast} onHide={() => setToast(null)} />
+      </>
+    );
+  }
 
   if (match === null || match.result === undefined || match.rivalMap === undefined) {
     return (

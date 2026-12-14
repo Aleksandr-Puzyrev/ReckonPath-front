@@ -3,11 +3,12 @@ import type { WsSocketHandlers, WsTransport } from "./ws-transport";
 
 const createTransport = () => {
   const opened: { url: string; headers: Record<string, string>; handlers: WsSocketHandlers }[] = [];
+  const send = jest.fn(() => true);
   const transport: WsTransport = (url, headers, handlers) => {
     opened.push({ url, headers, handlers });
-    return { close: jest.fn() };
+    return { close: jest.fn(), send };
   };
-  return { transport, opened, last: () => opened.at(-1) };
+  return { transport, opened, send, last: () => opened.at(-1) };
 };
 
 const MATCH = {
@@ -98,6 +99,41 @@ describe("createArenaSocket", () => {
     expect(events).toEqual([
       expect.objectContaining({ type: "presence", presence: { matchId: "m1", online: false } }),
       expect.objectContaining({ type: "challenge", challenge: { id: "c1", status: "declined" } }),
+    ]);
+  });
+
+  test("sends the exact emote and mute envelopes on the open transport", () => {
+    const { socket, last, send } = setup();
+    const emote = { t: "match.emote", d: { emote: "echo" } } as const;
+    const mute = { t: "match.mute", d: { muted: false } } as const;
+
+    socket.open();
+    expect(socket.send(emote)).toBe(false);
+    last()?.handlers.onOpen();
+    expect(socket.send(emote)).toBe(true);
+    expect(socket.send(mute)).toBe(true);
+    socket.suspend();
+    expect(socket.send(emote)).toBe(false);
+    expect(send.mock.calls).toEqual([[JSON.stringify(emote)], [JSON.stringify(mute)]]);
+  });
+
+  test("passes communication for a match with agreed keys and skips malformed frames", () => {
+    const { socket, last } = setup();
+    const received = jest.fn();
+    socket.onEvent(received);
+    socket.open();
+    const time = "2026-12-13T10:00:00Z";
+    const push = (type: string, d: object) =>
+      last()?.handlers.onMessage(JSON.stringify({ type, t: type, time, d }));
+
+    push("match.emote", { match_id: "m1", player: "opponent", emote: "luck" });
+    push("match.emote", { match_id: "m1", player: "opponent", emote: "gg" });
+    push("match.mute", { match_id: "m1", muted: "false" });
+    push("match.mute", { match_id: "m1", muted: false });
+
+    expect(received.mock.calls).toEqual([
+      [{ type: "match.emote", time, d: { matchId: "m1", player: "opponent", emote: "luck" } }],
+      [{ type: "match.mute", time, d: { matchId: "m1", muted: false } }],
     ]);
   });
 

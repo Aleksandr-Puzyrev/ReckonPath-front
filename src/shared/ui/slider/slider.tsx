@@ -3,7 +3,7 @@ import { View } from "react-native";
 import type { AccessibilityActionEvent, LayoutChangeEvent } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 
-import { Text } from "../text";
+import { Gradient } from "../gradient";
 
 import { styles } from "./slider-styles";
 
@@ -42,27 +42,30 @@ const Slider = ({ label, value, max, step, onChange, testID }: ISlider) => {
   };
 
   return (
-    <View style={styles.row}>
-      <GestureDetector gesture={pan}>
-        <View
-          testID={testID}
-          style={styles.area}
-          accessible
-          accessibilityRole="adjustable"
-          accessibilityLabel={label}
-          accessibilityValue={{ min: 0, max, now: value }}
-          accessibilityActions={[{ name: "increment" }, { name: "decrement" }]}
-          onAccessibilityAction={handleAction}
-          onLayout={({ nativeEvent }: LayoutChangeEvent) => setWidth(nativeEvent.layout.width)}
-        >
-          <View style={styles.track}>
-            <View style={[styles.fill, { width: `${share * PERCENT}%` }]} />
+    <GestureDetector gesture={pan}>
+      <View
+        testID={testID}
+        style={styles.area}
+        accessible
+        accessibilityRole="adjustable"
+        accessibilityLabel={label}
+        accessibilityValue={{ min: 0, max, now: value }}
+        accessibilityActions={[{ name: "increment" }, { name: "decrement" }]}
+        onAccessibilityAction={handleAction}
+        onLayout={({ nativeEvent }: LayoutChangeEvent) => setWidth(nativeEvent.layout.width)}
+      >
+        <View style={styles.track}>
+          <View style={[styles.fill, { width: `${share * PERCENT}%` }]}>
+            {width > 0 && share > 0 && (
+              <View style={[styles.gradient, { width }]}>
+                <Gradient name="primary" />
+              </View>
+            )}
           </View>
-          <View style={[styles.thumb, { left: share * width }]} />
         </View>
-      </GestureDetector>
-      <Text variant="caption" style={styles.value}>{`${Math.round(share * PERCENT)}%`}</Text>
-    </View>
+        <View style={[styles.thumb, { left: share * width }]} />
+      </View>
+    </GestureDetector>
   );
 };
 

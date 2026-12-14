@@ -76,7 +76,9 @@ describe("FriendsScreen (decision 0062)", () => {
     setMockFriends({ friends: {} });
     await renderFriends();
 
-    expect(await screen.findByText("Играть с друзьями веселее")).toBeOnTheScreen();
+    expect(
+      await screen.findByRole("header", { name: "Играть с друзьями веселее" }),
+    ).toBeOnTheScreen();
     await fireEvent.press(screen.getByTestId("friends-invite"));
 
     expect(screen.getByText("Добавить друга")).toBeOnTheScreen();

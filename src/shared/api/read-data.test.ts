@@ -8,14 +8,16 @@ describe("readData", () => {
     });
   });
 
-  test("throws an ApiError with the status and the code of a failed response", () => {
+  test("keeps the status, error code and request ID of a failed response", () => {
     const read = () =>
       readData({
         error: { error: { code: "not_found" } },
-        response: new Response(null, { status: 404 }),
+        response: new Response(null, { status: 404, headers: { "X-Request-Id": "catalog-8f2a" } }),
       });
 
     expect(read).toThrow(ApiError);
-    expect(read).toThrow(expect.objectContaining({ status: 404, code: "not_found" }));
+    expect(read).toThrow(
+      expect.objectContaining({ status: 404, code: "not_found", requestId: "catalog-8f2a" }),
+    );
   });
 });

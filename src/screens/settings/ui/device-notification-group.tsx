@@ -1,9 +1,9 @@
 import { useIsMutating } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { ActivityIndicator, View } from "react-native";
+import { ActivityIndicator, Linking, View } from "react-native";
 import { useUnistyles } from "react-native-unistyles";
 
-import { PushControls } from "@features/push-delivery";
+import { PushControls, usePushPermission } from "@features/push-delivery";
 import {
   deviceNotificationTimeZone,
   updateDeviceNotificationKey,
@@ -41,6 +41,7 @@ const DeviceNotificationGroup = () => {
   const { mutate, error } = useUpdateDeviceNotifications();
   const online = useIsOnline();
   const busy = useIsMutating({ mutationKey: updateDeviceNotificationKey }) > 0;
+  const { isSystemBlocked, handlePermissionChange } = usePushPermission();
   const current = query.data;
 
   const update = (channel: NotificationChannel) =>
@@ -51,8 +52,28 @@ const DeviceNotificationGroup = () => {
     });
 
   return (
-    <SettingsGroup title={t("deviceNotifications.title")}>
-      {HAS_FCM && <PushControls />}
+    <SettingsGroup
+      title={t("deviceNotifications.title")}
+      notice={
+        isSystemBlocked && (
+          <View style={styles.notificationNotice}>
+            <Text variant="body.s" accessibilityLiveRegion="polite">
+              {t("deviceNotifications.systemDisabled")}
+            </Text>
+            <Button
+              label={t("deviceNotifications.openSettings")}
+              onPress={() => void Linking.openSettings()}
+            />
+          </View>
+        )
+      }
+    >
+      {HAS_FCM && (
+        <PushControls
+          isSystemBlocked={isSystemBlocked}
+          onPermissionChange={handlePermissionChange}
+        />
+      )}
       {!online && (
         <Text variant="body.s" style={styles.historyCard}>
           {t("deviceNotifications.offline")}
@@ -84,7 +105,7 @@ const DeviceNotificationGroup = () => {
                   testID={`device-notification-${channel}`}
                   label={label}
                   isOn={current.channels.includes(channel)}
-                  isDisabled={!online || busy}
+                  isDisabled={isSystemBlocked || !online || busy}
                   onToggle={() => update(channel)}
                 />
               }

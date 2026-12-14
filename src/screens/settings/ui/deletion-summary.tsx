@@ -63,11 +63,14 @@ const DeletionSummary = () => {
 
   return (
     <View style={styles.summary}>
-      {lines.map((line) => (
-        <View key={line.key} style={styles.summaryRow}>
-          <Text variant="body.m">{line.label}</Text>
+      {lines.map((line, index) => (
+        <View key={line.key} style={[styles.summaryRow, index > 0 && styles.summaryDivider]}>
+          <View style={styles.summaryDot} aria-hidden />
+          <Text variant="body.m" style={styles.summaryLabel}>
+            {line.label}
+          </Text>
           {typeof line.value === "string" ? (
-            <Text variant="body.m" style={styles.value}>
+            <Text variant="caption" style={[styles.value, styles.summaryValue]}>
               {line.value}
             </Text>
           ) : (

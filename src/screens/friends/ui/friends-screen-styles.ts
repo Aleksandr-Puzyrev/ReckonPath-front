@@ -50,6 +50,23 @@ export const styles = StyleSheet.create((theme, runtime) => ({
     paddingTop: theme.space[9],
     paddingHorizontal: theme.space[5],
   },
+  emptySlot: {
+    position: "absolute",
+    width: theme.sizes.avatar.list,
+    height: theme.sizes.avatar.list,
+    borderRadius: theme.radius.s,
+    borderWidth: theme.sizes.input.border,
+    borderStyle: "dashed",
+    borderColor: theme.colors.border.strong,
+  },
+  emptySlotStart: {
+    top: theme.space[8],
+    left: theme.space[3],
+  },
+  emptySlotEnd: {
+    bottom: theme.space[7],
+    right: theme.space[3],
+  },
   emptyTitle: {
     textAlign: "center",
   },

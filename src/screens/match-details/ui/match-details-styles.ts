@@ -72,6 +72,47 @@ export const styles = StyleSheet.create((theme, runtime) => ({
     borderColor: theme.colors.border.default,
     backgroundColor: theme.colors.bg.surface,
   },
+  replay: {
+    padding: theme.space[4],
+    backgroundColor: theme.colors.bg.surface,
+    borderRadius: theme.radius.xl,
+    borderColor: theme.colors.border.default,
+    borderWidth: 1,
+  },
+  replayHeading: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+  replayControls: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: theme.space[2],
+  },
+  step: {
+    color: theme.colors.text.secondary,
+    fontVariant: ["tabular-nums"],
+  },
+  log: { gap: theme.space[2] },
+  logRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: theme.space[3],
+    padding: theme.space[3],
+    minHeight: theme.sizes.touchTarget,
+    borderRadius: theme.radius.m,
+    backgroundColor: theme.colors.bg.surface,
+  },
+  currentMove: {
+    backgroundColor: theme.colors.bg.sunken,
+  },
+  moveDot: {
+    width: theme.space[2],
+    height: theme.space[2],
+    borderRadius: theme.radius.full,
+    backgroundColor: theme.colors.player.me,
+  },
+  rivalDot: { backgroundColor: theme.colors.player.opponent },
   message: {
     textAlign: "center",
     color: theme.colors.text.secondary,

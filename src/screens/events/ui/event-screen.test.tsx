@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react-native";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react-native";
 import { http, HttpResponse } from "msw/http";
 
 import { i18n } from "@shared/i18n";
@@ -68,6 +68,85 @@ describe("competitive events", () => {
     await fireEvent.press(await screen.findByRole("button", { name: "Claim" }));
 
     expect(await screen.findByText("Reward claimed")).toBeOnTheScreen();
+    expect(screen.queryByRole("progressbar")).toBeNull();
     expect(onClaim).toHaveBeenCalledTimes(1);
+  });
+
+  test("shows the event progress reported by the public list", async () => {
+    const running = { ...finishedEvent, status: "running" };
+    mockServer.use(
+      http.get(mockUrl("/events"), () =>
+        HttpResponse.json([{ ...running, code: "ABCDEF23", progress: { value: 7, goal: 12 } }]),
+      ),
+      http.get(mockUrl("/events/ABCDEF23"), () => HttpResponse.json(running)),
+      http.get(mockUrl("/events/ABCDEF23/leaderboard"), () => HttpResponse.json([])),
+    );
+
+    await render(<EventScreen />, { wrapper: createQueryWrapper() });
+
+    expect(await screen.findByText("Points: 7 / 12")).toBeOnTheScreen();
+    expect(screen.getByRole("progressbar", { name: "Event progress" })).toBeOnTheScreen();
+  });
+
+  test("opens a named map using the player's event details and existing membership", async () => {
+    const running = { ...finishedEvent, status: "running" };
+    const onJoin = jest.fn();
+    mockServer.use(
+      http.get(mockUrl("/events"), () =>
+        HttpResponse.json([{ ...running, code: "ABCDEF23", progress: { value: 1, goal: 12 } }]),
+      ),
+      http.get(mockUrl("/events/ABCDEF23"), () =>
+        HttpResponse.json({
+          ...running,
+          joined: true,
+          prize_claimed: false,
+          progress: { value: 8, goal: 12 },
+          cover_url: "https://cdn.example.com/autumn.png",
+          map_details: [{ id: "east", title: "East Ridge", position: 2 }],
+        }),
+      ),
+      http.get(mockUrl("/events/ABCDEF23/leaderboard"), () => HttpResponse.json([])),
+      http.post(mockUrl("/events/ABCDEF23/join"), () => {
+        onJoin();
+        return HttpResponse.json(running);
+      }),
+      http.post(mockUrl("/events/ABCDEF23/maps/east/play"), () =>
+        HttpResponse.json({ id: "attempt-id", map_id: "east", status: "play" }),
+      ),
+    );
+
+    await render(<EventScreen />, { wrapper: createQueryWrapper() });
+
+    expect(await screen.findByText("Points: 8 / 12")).toBeOnTheScreen();
+    expect(screen.getByTestId("event-cover", { includeHiddenElements: true })).toHaveProp(
+      "source",
+      [{ uri: "https://cdn.example.com/autumn.png" }],
+    );
+    expect(screen.getByText("You’ve joined the event.")).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole("button", { name: "East Ridge" }));
+
+    await waitFor(() =>
+      expect(mockPush).toHaveBeenCalledWith({
+        pathname: "/events/[code]/attempt/[id]",
+        params: { code: "ABCDEF23", id: "attempt-id", map: "2" },
+      }),
+    );
+    expect(onJoin).not.toHaveBeenCalled();
+  });
+
+  test("shows a prize already claimed on another device", async () => {
+    mockServer.use(
+      http.get(mockUrl("/events/ABCDEF23"), () =>
+        HttpResponse.json({ ...finishedEvent, joined: true, prize_claimed: true }),
+      ),
+      http.get(mockUrl("/events/ABCDEF23/leaderboard"), () =>
+        HttpResponse.json([{ rank: 1, nickname: "Player4821", score: 3, moves: 7 }]),
+      ),
+    );
+
+    await render(<EventScreen />, { wrapper: createQueryWrapper() });
+
+    expect(await screen.findByText("Reward claimed")).toBeOnTheScreen();
+    expect(screen.queryByRole("button", { name: "Claim" })).toBeNull();
   });
 });

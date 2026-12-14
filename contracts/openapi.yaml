@@ -976,6 +976,13 @@ paths:
         default: { $ref: "#/components/responses/Error" }
     post:
       operationId: joinArenaQueue
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                mode: { type: string, enum: [ranked, training] }
       responses:
         "200":
           description: In the search, or the match already found
@@ -1594,7 +1601,7 @@ paths:
           description: Success
           content:
             application/json:
-              schema: { $ref: "#/components/schemas/CompetitiveEvent" }
+              schema: { $ref: "#/components/schemas/PlayerCompetitiveEvent" }
         default: { $ref: "#/components/responses/Error" }
 
   /events/{code}/share:
@@ -1621,7 +1628,7 @@ paths:
           description: Success
           content:
             application/json:
-              schema: { $ref: "#/components/schemas/CompetitiveEvent" }
+              schema: { $ref: "#/components/schemas/PlayerCompetitiveEvent" }
         default: { $ref: "#/components/responses/Error" }
 
   /events/{code}/maps/{id}/play:
@@ -2817,6 +2824,23 @@ components:
         joined: { type: boolean }
         rank: { type: integer, description: My place in the event, once I have a result }
         accent: { type: string, description: "The event colour, #RRGGBB" }
+        progress:
+          $ref: "#/components/schemas/EventProgress"
+
+    EventProgress:
+      type: object
+      required: [value, goal]
+      properties:
+        value: { type: integer, description: Sum of the player's best scores by map }
+        goal: { type: integer, description: Configured event goal }
+
+    EventMap:
+      type: object
+      required: [id, title, position]
+      properties:
+        id: { type: string }
+        title: { type: string }
+        position: { type: integer, description: One-based position in the event }
 
     CompetitiveEvent:
       type: object
@@ -2828,19 +2852,34 @@ components:
         status: { type: string, enum: [scheduled, running, finished] }
         startsAt: { type: string, format: date-time }
         endsAt: { type: string, format: date-time }
+        accent: { type: string, description: "The event colour, #RRGGBB" }
+        coverUrl: { type: string, format: uri }
         attemptsPerMap: { type: integer }
         maps:
           type: array
           items: { type: string }
+        mapDetails:
+          type: array
+          items: { $ref: "#/components/schemas/EventMap" }
         prizes:
           type: [array, "null"]
           items: { $ref: "#/components/schemas/CompetitionReward" }
+
+    PlayerCompetitiveEvent:
+      allOf:
+        - $ref: "#/components/schemas/CompetitiveEvent"
+        - type: object
+          properties:
+            progress: { $ref: "#/components/schemas/EventProgress" }
+            joined: { type: boolean }
+            prizeClaimed: { type: boolean }
 
     EventAttempt:
       type: object
       required: [id, board, cells, seq, status, moves, score]
       properties:
         id: { type: string }
+        mapId: { type: string }
         board: { $ref: "#/components/schemas/PublicBoard" }
         cells:
           type: array
@@ -3317,7 +3356,7 @@ components:
 
     MatchKind:
       type: string
-      enum: [duel, bot, map]
+      enum: [duel, bot, map, training]
 
     QueueView:
       type: object
@@ -3458,6 +3497,7 @@ components:
         mapSeenByRival: { type: boolean }
         friendly: { type: boolean, description: A friendly challenge — no trophies or rewards }
         rivalOnline: { type: boolean, description: Duel only — the rival is connected }
+        opponentMuted: { type: boolean, description: Whether this player muted the rival's emotes }
         log:
           type: array
           description: Every move in order
@@ -3469,7 +3509,11 @@ components:
       description: A WebSocket push from /arena/ws (decision 0060 #8)
       required: [type, time]
       properties:
-        type: { type: string, enum: [hello, match, queue, presence, challenge] }
+        type:
+          {
+            type: string,
+            enum: [hello, match, queue, presence, challenge, match.emote, match.mute],
+          }
         time: { type: string, format: date-time }
         match: { $ref: "#/components/schemas/MatchView" }
         queue: { $ref: "#/components/schemas/QueueState" }
@@ -3485,6 +3529,18 @@ components:
           properties:
             id: { type: string }
             status: { $ref: "#/components/schemas/ChallengeStatus" }
+        d:
+          type: object
+          required: [matchId]
+          properties:
+            matchId: { type: string }
+            player: { type: string, enum: [opponent] }
+            emote: { $ref: "#/components/schemas/ArenaEmote" }
+            muted: { type: boolean }
+
+    ArenaEmote:
+      type: string
+      enum: [nice, wow, oops, luck, echo, thanks]
 
     ChallengeStatus:
       type: string

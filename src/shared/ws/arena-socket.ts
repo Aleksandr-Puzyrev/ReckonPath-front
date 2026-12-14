@@ -1,6 +1,6 @@
 import { reconnectDelay } from "./reconnect-delay";
 import { parseArenaEvent } from "./arena-event";
-import type { ArenaEvent } from "./arena-event";
+import type { ArenaCommand, ArenaEvent } from "./arena-event";
 import type { WsSocket, WsTransport } from "./ws-transport";
 
 export const WS_CLOSE_TOKEN = 4001;
@@ -17,7 +17,6 @@ type EventListener = (event: ArenaEvent) => void;
 
 export type ArenaSocket = ReturnType<typeof createArenaSocket>;
 
-// The server only pushes: every action is a REST request, so the socket is opened, read and reopened (сервер только присылает: все действия — REST-запросы, поэтому сокет открывается, читается и переоткрывается).
 export const createArenaSocket = ({
   transport,
   url,
@@ -28,6 +27,7 @@ export const createArenaSocket = ({
   const eventListeners = new Set<EventListener>();
   const reconnectListeners = new Set<() => void>();
   let socket: WsSocket | null = null;
+  let isOpen = false;
   let isWanted = false;
   let hasConnected = false;
   let isTokenRefreshed = false;
@@ -44,10 +44,12 @@ export const createArenaSocket = ({
     stopRetry();
     const current = socket;
     socket = null;
+    isOpen = false;
     current?.close();
   };
 
   const handleOpen = () => {
+    isOpen = true;
     attempt = 0;
     isTokenRefreshed = false;
     if (hasConnected) reconnectListeners.forEach((listener) => listener());
@@ -97,6 +99,7 @@ export const createArenaSocket = ({
 
   const handleClose = (code: number) => {
     socket = null;
+    isOpen = false;
     if (!isWanted) return;
     if (code === WS_CLOSE_TOKEN) {
       void reconnectWithFreshToken();
@@ -134,6 +137,8 @@ export const createArenaSocket = ({
   };
 
   return {
+    send: (command: ArenaCommand) =>
+      isOpen ? (socket?.send(JSON.stringify(command)) ?? false) : false,
     open: () => {
       if (isWanted) return;
       isWanted = true;

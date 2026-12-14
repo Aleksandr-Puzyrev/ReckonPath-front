@@ -1,7 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Linking, View } from "react-native";
+import { View } from "react-native";
 import { useUnistyles } from "react-native-unistyles";
 import { uuidv7 } from "uuidv7";
 
@@ -26,20 +25,25 @@ import { setUpNativeDelivery } from "../model/native-push";
 
 import { styles } from "./push-controls-styles";
 
-const PushControls = () => {
+interface IPushControls {
+  isSystemBlocked: boolean;
+  onPermissionChange: (isGranted: boolean) => void;
+}
+
+const PushControls = ({ isSystemBlocked, onPermissionChange }: IPushControls) => {
   const { t } = useTranslation();
   const { theme } = useUnistyles();
   const client = useQueryClient();
   const enabled = useSettingsStore((state) => state.isPushDeliveryEnabled);
   const setEnabled = useSettingsStore((state) => state.setPushDelivery);
   const online = useIsOnline();
-  const [denied, setDenied] = useState(false);
   const enable = useMutation({
     networkMode: "always",
     mutationFn: () => setUpNativeDelivery(t("deviceNotifications.title"), true, () => true),
     onSuccess: (result) => {
-      setDenied(result === "permissionDenied");
+      if (result === "permissionDenied") onPermissionChange(false);
       if (result === "registered") {
+        onPermissionChange(true);
         setEnabled(true);
         void client.invalidateQueries({ queryKey: deviceKeys.all });
       }
@@ -71,7 +75,6 @@ const PushControls = () => {
   });
 
   const handleDelivery = () => {
-    setDenied(false);
     enable.reset();
     disable.reset();
     test.reset();
@@ -82,8 +85,8 @@ const PushControls = () => {
   const busy = !online || enable.isPending || disable.isPending || test.isPending;
   const error = enable.error ?? disable.error ?? test.error;
   const label = t("deviceNotifications.delivery");
-  const canTest = __DEV__ && enabled;
-  const hasDetails = denied || canTest || test.data !== undefined || error !== null;
+  const canTest = __DEV__ && enabled && !isSystemBlocked;
+  const hasDetails = canTest || test.data !== undefined || error !== null;
 
   return (
     <>
@@ -104,15 +107,6 @@ const PushControls = () => {
       />
       {hasDetails ? (
         <View style={styles.controls}>
-          {denied && (
-            <>
-              <Text variant="body.s">{t("deviceNotifications.systemDisabled")}</Text>
-              <Button
-                label={t("deviceNotifications.openSettings")}
-                onPress={() => void Linking.openSettings()}
-              />
-            </>
-          )}
           {canTest && (
             <Button
               label={t("deviceNotifications.testPush")}

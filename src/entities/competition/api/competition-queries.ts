@@ -83,6 +83,8 @@ export type EventAttempt = Awaited<ReturnType<typeof fetchAttempt>>;
 export const storeEventAttempt = (client: QueryClient, code: string, attempt: EventAttempt) => {
   client.setQueryData(competitionKeys.attempt(code, attempt.id), attempt);
   if (attempt.status === "play") return;
+  void client.invalidateQueries({ queryKey: competitionKeys.event(code), exact: true });
+  void client.invalidateQueries({ queryKey: competitionKeys.events });
   void client.invalidateQueries({ queryKey: competitionKeys.standings(code) });
   void client.invalidateQueries({ queryKey: competitionKeys.achievements });
 };
@@ -91,8 +93,7 @@ export const attemptOptions = (code: string, id: string) =>
   queryOptions({
     queryKey: competitionKeys.attempt(code, id),
     queryFn: ({ signal }) => fetchAttempt(code, id, signal),
-    // A tap returns the complete attempt. Refetch it explicitly when recovering an uncertain write.
-    staleTime: Infinity,
+    staleTime: (query) => (query.state.data?.mapId === undefined ? 0 : Infinity),
   });
 
 export const achievementsOptions = () =>

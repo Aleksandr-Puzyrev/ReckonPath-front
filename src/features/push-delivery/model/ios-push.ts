@@ -14,6 +14,11 @@ const isAuthorized = (status: number, { AuthorizationStatus }: typeof FirebaseMe
   status === AuthorizationStatus.PROVISIONAL ||
   status === AuthorizationStatus.EPHEMERAL;
 
+export const hasIosPushPermission = async () => {
+  const sdk = loadIosMessaging();
+  return isAuthorized(await sdk.hasPermission(sdk.getMessaging()), sdk);
+};
+
 let registeringForApns: Promise<void> | undefined;
 
 const registerForApns = (

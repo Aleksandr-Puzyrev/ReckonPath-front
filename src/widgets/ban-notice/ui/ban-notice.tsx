@@ -29,13 +29,17 @@ const BanNotice = ({ ban, onCampaign, onMessage }: IBanNotice) => {
 
   return (
     <View style={styles.root} testID="ban-notice">
-      <SystemIllustration tone="danger" Icon={BanIcon} />
+      <SystemIllustration tone="danger" Icon={BanIcon} hasSweep />
       <Text variant="display.m" accessibilityRole="header" style={styles.center}>
         {t(ban.scope === "arena" ? "system.banned.arenaTitle" : "system.banned.title")}
       </Text>
-      <Text variant="body.m" style={styles.body}>
-        {lines.join("\n")}
-      </Text>
+      <View style={styles.details}>
+        {lines.map((line) => (
+          <Text key={line} variant="body.m" style={styles.body}>
+            {line}
+          </Text>
+        ))}
+      </View>
       <View style={styles.actions}>
         <Button
           testID="ban-appeal"

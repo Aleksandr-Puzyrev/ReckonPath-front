@@ -28,22 +28,24 @@ const LevelRow = ({ entry, isDeleteDisabled, onOpen, onDelete }: ILevelRow) => {
   ].join(" · ");
 
   return (
-    <Pressable
-      testID={`level-row-${entry.id}`}
-      accessibilityRole="button"
-      accessibilityLabel={`${title}, ${details}`}
-      onPress={() => onOpen(entry.id)}
-      style={({ pressed }) => [styles.row, pressed ? styles.pressed : null]}
-    >
-      <BoardPreview level={level} size={theme.sizes.arena.switchMap} />
-      <View style={styles.rowTexts}>
-        <Text variant="title.s" numberOfLines={1}>
-          {title}
-        </Text>
-        <Text variant="caption" style={styles.secondary}>
-          {details}
-        </Text>
-      </View>
+    <View style={styles.row}>
+      <Pressable
+        testID={`level-row-${entry.id}`}
+        accessibilityRole="button"
+        accessibilityLabel={`${title}, ${details}`}
+        onPress={() => onOpen(entry.id)}
+        style={({ pressed }) => [styles.rowLink, pressed && styles.pressed]}
+      >
+        <BoardPreview level={level} size={theme.sizes.arena.switchMap} />
+        <View style={styles.rowTexts}>
+          <Text variant="title.s" numberOfLines={1}>
+            {title}
+          </Text>
+          <Text variant="caption" style={styles.secondary}>
+            {details}
+          </Text>
+        </View>
+      </Pressable>
       <Button
         testID={`level-delete-${entry.id}`}
         label={t("editor.list.delete")}
@@ -52,7 +54,7 @@ const LevelRow = ({ entry, isDeleteDisabled, onOpen, onDelete }: ILevelRow) => {
         isDisabled={isDeleteDisabled}
         onPress={() => onDelete(entry.id)}
       />
-    </Pressable>
+    </View>
   );
 };
 

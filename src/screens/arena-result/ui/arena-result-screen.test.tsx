@@ -73,6 +73,30 @@ describe("ArenaResultScreen", () => {
     expect(screen.getByText("Карта Kira")).toBeOnTheScreen();
   });
 
+  test("finishes mentor training and continues to the editor without showing ranked rewards", async () => {
+    const rulesSeen = jest.fn();
+    mockServer.use(
+      http.put(mockUrl("/arena/rules-seen"), () => {
+        rulesSeen();
+        return new HttpResponse(null, { status: 204 });
+      }),
+    );
+    finished({ ...doneMatchMock(), kind: "training" });
+    await renderResult();
+
+    expect(screen.getByText("Отлично! Так и выигрывают дуэли")).toBeOnTheScreen();
+    expect(screen.queryByTestId("result-trophies")).toBeNull();
+    await fireEvent.press(screen.getByTestId("training-next"));
+
+    await waitFor(() =>
+      expect(mockRouter.replace).toHaveBeenCalledWith({
+        pathname: "/arena/map/[id]",
+        params: { id: "tutorial" },
+      }),
+    );
+    expect(rulesSeen).toHaveBeenCalledTimes(1);
+  });
+
   test("shows a friendly match without trophies, rewards or another fight (decision 0062 #21)", async () => {
     const done = doneMatchMock();
     if (done.result === undefined) throw new Error("No result");

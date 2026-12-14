@@ -16,21 +16,21 @@ interface IEditorHeader {
   name: string;
   canUndo: boolean;
   canRedo: boolean;
-  canSave: boolean;
-  isSaving: boolean;
+  canSave?: boolean;
+  isSaving?: boolean;
   onBack: () => void;
   onRename?: () => void;
   onUndo: () => void;
   onRedo: () => void;
-  onSave: () => void;
+  onSave?: () => void;
 }
 
 const EditorHeader = ({
   name,
   canUndo,
   canRedo,
-  canSave,
-  isSaving,
+  canSave = false,
+  isSaving = false,
   onBack,
   onRename,
   onUndo,
@@ -82,15 +82,17 @@ const EditorHeader = ({
         onPress={onRedo}
         icon={<RedoIcon width={iconSize} height={iconSize} color={colorOf(canRedo)} />}
       />
-      <Button
-        testID="editor-save"
-        label={t("map.save")}
-        size="s"
-        variant="secondary"
-        isDisabled={!canSave}
-        isLoading={isSaving}
-        onPress={onSave}
-      />
+      {onSave !== undefined && (
+        <Button
+          testID="editor-save"
+          label={t("map.save")}
+          size="s"
+          variant="secondary"
+          isDisabled={!canSave}
+          isLoading={isSaving}
+          onPress={onSave}
+        />
+      )}
     </View>
   );
 };

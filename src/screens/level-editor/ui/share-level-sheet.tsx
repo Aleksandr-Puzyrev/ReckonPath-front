@@ -43,7 +43,7 @@ const ShareLevelSheet = ({ isOpen, level, onToast, onClose }: IShareLevelSheet) 
   };
 
   return (
-    <Sheet isOpen={isOpen} onDismiss={onClose}>
+    <Sheet isOpen={isOpen} onDismiss={onClose} isScrollable>
       <View style={styles.sheet}>
         <Text variant="title.m" accessibilityRole="header">
           {t("code.share.title")}
@@ -57,7 +57,23 @@ const ShareLevelSheet = ({ isOpen, level, onToast, onClose }: IShareLevelSheet) 
         <Text variant="body.s" style={styles.code} testID="share-code" selectable>
           {code}
         </Text>
-        <Button testID="share-copy" label={t("code.share.copy")} onPress={() => void copy()} />
+        <View style={styles.actions}>
+          <Button
+            testID="share-copy"
+            label={t("code.share.copy")}
+            size="l"
+            onPress={() => void copy()}
+          />
+          <View style={styles.action}>
+            <Button
+              testID="share-link"
+              label={t("code.share.link").toLocaleUpperCase()}
+              variant="primary"
+              size="l"
+              onPress={() => void Share.share({ message: `${title}\n${code}\n${linkOf(code)}` })}
+            />
+          </View>
+        </View>
         {best === undefined ? null : (
           <SwitchRow
             testID="share-challenge"
@@ -66,13 +82,6 @@ const ShareLevelSheet = ({ isOpen, level, onToast, onClose }: IShareLevelSheet) 
             onToggle={() => setIsChallenge((current) => !current)}
           />
         )}
-        <Button
-          testID="share-link"
-          label={t("code.share.link").toLocaleUpperCase()}
-          variant="primary"
-          size="l"
-          onPress={() => void Share.share({ message: `${title}\n${code}\n${linkOf(code)}` })}
-        />
       </View>
     </Sheet>
   );

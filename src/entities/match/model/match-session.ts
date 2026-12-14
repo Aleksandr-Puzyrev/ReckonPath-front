@@ -31,10 +31,13 @@ export const createMatchSession = (
     }
   };
 
-  const handle = ({ type, match, queue, presence }: ArenaEvent) => {
+  const handle = ({ type, match, queue, presence, d, time }: ArenaEvent) => {
     if (type === "match" && match !== undefined) store().receive(match);
     if (type === "presence" && presence !== undefined) {
       store().receivePresence(presence.matchId, presence.online);
+    }
+    if (type === "match.mute" && typeof d?.muted === "boolean") {
+      store().receiveMute(d.matchId, d.muted, Date.parse(time));
     }
     if (type !== "queue" || queue === undefined) return;
     store().receiveQueue(queue.queue ?? null);

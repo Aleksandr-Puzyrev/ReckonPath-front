@@ -12,8 +12,12 @@ export const styles = StyleSheet.create((theme) => ({
     alignItems: "center",
     justifyContent: "center",
   },
-  title: {
+  heading: {
     flex: 1,
+    gap: theme.space[1],
+  },
+  recommended: {
+    color: theme.colors.text.secondary,
   },
   actions: {
     flexDirection: "row",

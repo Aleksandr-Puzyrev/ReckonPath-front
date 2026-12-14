@@ -1,14 +1,26 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react-native";
 import type { BottomTabBarProps } from "expo-router/tabs";
+import { http, HttpResponse } from "msw/http";
+import type { ReactNode } from "react";
 
+import { arenaKeys } from "@entities/arena";
+import { dailyKeys, dayKeyOf } from "@entities/daily";
+import { itemKeys } from "@entities/item";
+import { campaignKeys } from "@entities/level";
 import { useAccountStore } from "@entities/session";
 import { i18n } from "@shared/i18n";
-import { mockServer, setMockFriends } from "@shared/test-utils/api-mock";
+import { arenaHomeMock, mockServer, mockUrl, setMockFriends } from "@shared/test-utils/api-mock";
 import { createQueryWrapper } from "@shared/test-utils/query-wrapper";
 
 import { TAB_ITEMS } from "../model/tab-items";
 
 import TabBar from "./tab-bar";
+
+jest.mock("@shared/config", () => ({
+  ...jest.requireActual("@shared/config"),
+  HAS_ARENA_SERVER: true,
+}));
 
 const createProps = (activeIndex: number, isDefaultPrevented = false) => {
   const routes = TAB_ITEMS.map(({ routeName }) => ({ key: `${routeName}-key`, name: routeName }));
@@ -25,9 +37,21 @@ const createProps = (activeIndex: number, isDefaultPrevented = false) => {
   return { props, navigation };
 };
 
+const createCachedWrapper = (seed: (client: QueryClient) => void) => {
+  const client = new QueryClient({
+    defaultOptions: { queries: { retry: false, gcTime: Infinity, refetchOnMount: false } },
+  });
+  seed(client);
+  const CachedWrapper = ({ children }: { children: ReactNode }) => (
+    <QueryClientProvider client={client}>{children}</QueryClientProvider>
+  );
+  return CachedWrapper;
+};
+
 describe("TabBar", () => {
   beforeEach(async () => {
     await i18n.changeLanguage("ru");
+    mockServer.use(http.get(mockUrl("/shop"), () => HttpResponse.json({ items: [], tabs: [] })));
   });
 
   afterEach(async () => {
@@ -44,6 +68,64 @@ describe("TabBar", () => {
     expect(await screen.findByTestId("tab-dot-profile")).toBeOnTheScreen();
     expect(screen.getByRole("tab", { name: "Профиль, Заявки (2)" })).toBeOnTheScreen();
     expect(screen.queryByTestId("tab-dot-shop")).toBeNull();
+  });
+
+  const dropWrapper = (key: string) =>
+    createCachedWrapper((cache) =>
+      cache.setQueryData(itemKeys.shop(), {
+        bundles: [],
+        tabs: [],
+        featured: {
+          id: key,
+          title: key,
+          subtitle: key,
+          endsAt: "2031-12-13T10:00:00Z",
+          target: { bundle: key },
+        },
+      }),
+    );
+
+  test("clears the new drop badge when the showroom opens", async () => {
+    const { rerender } = await render(<TabBar {...createProps(3).props} />, {
+      wrapper: dropWrapper("drop-one"),
+    });
+    await rerender(<TabBar {...createProps(0).props} />);
+    expect(screen.queryByTestId("tab-dot-shop")).toBeNull();
+  });
+
+  test("marks a new showroom drop on an inactive tab", async () => {
+    await render(<TabBar {...createProps(0).props} />, { wrapper: dropWrapper("drop-two") });
+    expect(screen.getByRole("tab", { name: "Витрина, Новый дроп" })).toBeOnTheScreen();
+  });
+
+  test("clears the current daily badge after opening Play", async () => {
+    const wrapper = createCachedWrapper((cache) => {
+      cache.setQueryData(campaignKeys.overview(), { unlocks: { daily: true, dailyLevel: 6 } });
+      cache.setQueryData(dailyKeys.overview(), { day: { date: dayKeyOf(Date.now()) } });
+    });
+    const { props } = createProps(1);
+    const { rerender } = await render(<TabBar {...props} />, { wrapper });
+
+    expect(screen.getByTestId("tab-dot-index")).toBeOnTheScreen();
+    await rerender(<TabBar {...createProps(0).props} />);
+    await rerender(<TabBar {...props} />);
+    expect(screen.queryByTestId("tab-dot-index")).toBeNull();
+  });
+
+  test("shows the arena badge for a claimable season track reward", async () => {
+    const arena = arenaHomeMock([]);
+    if (arena.season === undefined) throw new Error("Missing season fixture");
+    const season = {
+      ...arena.season,
+      track: [{ id: 1, rp: 10, coins: 25, gems: 0, state: "ready" }],
+    };
+    const wrapper = createCachedWrapper((cache) =>
+      cache.setQueryData(arenaKeys.all, { ...arena, unlocked: true, season }),
+    );
+    const { props } = createProps(0);
+    await render(<TabBar {...props} />, { wrapper });
+
+    expect(screen.getByRole("tab", { name: "Арена, Доступна награда сезона" })).toBeOnTheScreen();
   });
 
   test("shows no dot without incoming requests", async () => {
@@ -114,6 +196,7 @@ describe("TabBar", () => {
   });
 
   test("does not navigate when the press is prevented by a listener", async () => {
+    setMockFriends({ requests: [] });
     const { props, navigation } = createProps(0, true);
     await render(<TabBar {...props} />, { wrapper: createQueryWrapper() });
 

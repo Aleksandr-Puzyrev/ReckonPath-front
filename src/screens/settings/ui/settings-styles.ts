@@ -38,6 +38,19 @@ export const styles = StyleSheet.create((theme, runtime) => ({
     backgroundColor: theme.colors.bg.surface,
   },
   historyCard: { gap: theme.space[2], padding: theme.space[4] },
+  volumeValue: {
+    textAlign: "right",
+    fontVariant: ["tabular-nums"],
+    color: theme.colors.text.secondary,
+  },
+  notificationNotice: {
+    gap: theme.space[2],
+    padding: theme.space[3],
+    borderRadius: theme.radius.m,
+    borderWidth: 1,
+    borderColor: theme.colors.status.warning,
+    backgroundColor: theme.colors.statusTint.warning,
+  },
   value: {
     color: theme.colors.text.secondary,
   },
@@ -60,12 +73,34 @@ export const styles = StyleSheet.create((theme, runtime) => ({
     paddingTop: theme.space[2],
   },
   summary: {
-    gap: theme.space[2],
+    backgroundColor: theme.colors.bg.surface,
+    borderColor: theme.colors.border.default,
+    borderWidth: 1,
+    borderRadius: theme.radius.xl,
   },
   summaryRow: {
     flexDirection: "row",
-    justifyContent: "space-between",
+    alignItems: "center",
     gap: theme.space[3],
+    paddingVertical: theme.space[3],
+    paddingHorizontal: theme.space[4],
+  },
+  summaryDivider: {
+    borderTopColor: theme.colors.border.default,
+    borderTopWidth: 1,
+  },
+  summaryDot: {
+    width: theme.space[2],
+    height: theme.space[2],
+    borderRadius: theme.radius.full,
+    backgroundColor: theme.colors.status.danger,
+  },
+  summaryLabel: {
+    flex: 1,
+  },
+  summaryValue: {
+    textAlign: "right",
+    flexShrink: 1,
   },
   scheduled: {
     flex: 1,

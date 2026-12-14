@@ -3,6 +3,7 @@ import { View } from "react-native";
 import type { SvgProps } from "react-native-svg";
 import { useUnistyles } from "react-native-unistyles";
 
+import SonarSweep from "./sonar-sweep";
 import { styles } from "./system-illustration-styles";
 
 export type IllustrationTone = "accent" | "warning" | "danger";
@@ -10,9 +11,10 @@ export type IllustrationTone = "accent" | "warning" | "danger";
 interface ISystemIllustration {
   tone: IllustrationTone;
   Icon: ComponentType<SvgProps>;
+  hasSweep?: boolean;
 }
 
-const SystemIllustration = ({ tone, Icon }: ISystemIllustration) => {
+const SystemIllustration = ({ tone, Icon, hasSweep = false }: ISystemIllustration) => {
   const { theme } = useUnistyles();
   styles.useVariants({ tone });
   const { size, ringGap, icon } = theme.sizes.systemIllustration;
@@ -27,10 +29,11 @@ const SystemIllustration = ({ tone, Icon }: ISystemIllustration) => {
   }[tone];
 
   return (
-    <View style={styles.root} importantForAccessibility="no-hide-descendants">
+    <View style={styles.root} aria-hidden importantForAccessibility="no-hide-descendants">
       {ringSizes.map((ringSize) => (
         <View key={ringSize} style={[styles.ring, { width: ringSize, height: ringSize }]} />
       ))}
+      {hasSweep && <SonarSweep color={iconColor} />}
       <View style={styles.tile}>
         <View style={styles.tint} />
         <Icon width={icon} height={icon} color={iconColor} />

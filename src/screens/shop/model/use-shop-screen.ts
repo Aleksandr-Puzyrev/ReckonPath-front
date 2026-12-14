@@ -15,7 +15,7 @@ interface Shortage {
 }
 
 export const useShopScreen = () => {
-  const { data: shop, isPending, refetch, dataUpdatedAt } = useShopQuery();
+  const { data: shop, error, isPending, refetch, dataUpdatedAt } = useShopQuery();
   const isOnline = useIsOnline();
   const now = useServerMinute();
   const [chosenTab, setChosenTab] = useState<ShopTabId | null>(null);
@@ -37,6 +37,7 @@ export const useShopScreen = () => {
 
   return {
     shop,
+    error,
     isPending,
     isOnline,
     now,

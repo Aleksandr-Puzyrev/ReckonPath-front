@@ -2,7 +2,10 @@ import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 
 import { Button } from "@shared/ui/button";
+import { SystemIllustration } from "@shared/ui/system-illustration";
 import { Text } from "@shared/ui/text";
+
+import ProfileIcon from "@assets/icons/tabs/profile.svg";
 
 import { styles } from "./friends-screen-styles";
 
@@ -16,7 +19,12 @@ const FriendsEmpty = ({ isDisabled, onInvite }: IFriendsEmpty) => {
 
   return (
     <View style={styles.empty}>
-      <Text variant="title.l" style={styles.emptyTitle}>
+      <View aria-hidden pointerEvents="none">
+        <SystemIllustration tone="accent" Icon={ProfileIcon} />
+        <View style={[styles.emptySlot, styles.emptySlotStart]} />
+        <View style={[styles.emptySlot, styles.emptySlotEnd]} />
+      </View>
+      <Text variant="title.l" accessibilityRole="header" style={styles.emptyTitle}>
         {t("friends.empty")}
       </Text>
       <Text variant="body.m" style={styles.message}>

@@ -11,6 +11,8 @@ const draftWith = (target: [number, number]): CustomDraft => {
 };
 
 describe("useCustomCheck", () => {
+  afterEach(() => jest.useRealTimers());
+
   test("finds the bot estimate on a check", async () => {
     const { result } = await renderHook(() => useCustomCheck(draftWith([4, 4]), "check-found"));
 
@@ -21,6 +23,7 @@ describe("useCustomCheck", () => {
   });
 
   test("drops a running check when the map changes", async () => {
+    jest.useFakeTimers();
     const first = draftWith([4, 3]);
     const { result, rerender } = await renderHook(
       ({ draft }: { draft: CustomDraft }) => useCustomCheck(draft, "check-edited"),
@@ -28,11 +31,12 @@ describe("useCustomCheck", () => {
     );
 
     await act(() => result.current.check());
+    expect(result.current.isChecking).toBe(true);
     await rerender({ draft: draftWith([0, 0]) });
+    await act(() => jest.runOnlyPendingTimersAsync());
 
     expect(result.current.isChecking).toBe(false);
     expect(result.current.norm).toBeNull();
-    await new Promise((resolve) => setTimeout(resolve, 50));
     expect(cachedCustomNorm(customNormKeyOf(first, "check-edited"))).toBeUndefined();
   });
 });

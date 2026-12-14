@@ -1,13 +1,19 @@
 import { StyleSheet } from "react-native-unistyles";
 
 export const styles = StyleSheet.create((theme, runtime) => ({
-  screen: {
-    alignItems: "center",
+  area: {
+    flexGrow: 1,
     justifyContent: "center",
-    gap: theme.space[4],
     paddingHorizontal: theme.space[7],
-    paddingTop: runtime.insets.top,
+    paddingTop: runtime.insets.top + theme.space[4],
     paddingBottom: runtime.insets.bottom + theme.space[9],
+  },
+  content: {
+    alignSelf: "center",
+    alignItems: "center",
+    width: "100%",
+    maxWidth: theme.sizes.contentMaxWidth,
+    gap: theme.space[4],
   },
   title: {
     textAlign: "center",

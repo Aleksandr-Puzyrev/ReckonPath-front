@@ -27,7 +27,10 @@ const TabBarItem = ({
   onLongPress,
 }: ITabBarItem) => {
   const { theme } = useUnistyles();
-  styles.useVariants({ isActive });
+  styles.useVariants({
+    isActive,
+    dotTone: item.routeName === "levels" ? undefined : item.routeName,
+  });
 
   const { Icon } = item;
   const iconColor = isActive ? theme.colors.accent.cyan : theme.colors.text.secondary;

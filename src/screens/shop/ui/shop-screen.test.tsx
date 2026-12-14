@@ -1,7 +1,16 @@
 import { focusManager, onlineManager } from "@tanstack/react-query";
-import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react-native";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react-native";
 import { http, HttpResponse } from "msw/http";
 import type { ReactNode } from "react";
+import { View as MockView } from "react-native";
 
 import { i18n } from "@shared/i18n";
 import { buyMockItem, equipMockItem } from "@shared/test-utils/buy-mock-item";
@@ -17,7 +26,10 @@ jest.mock("@shared/ui/sheet", () => ({
   Sheet: ({ isOpen, children }: { isOpen: boolean; children: ReactNode }) =>
     isOpen ? children : null,
 }));
-jest.mock("@widgets/board", () => ({ BoardPreview: () => null, BoardTryout: () => null }));
+jest.mock("@widgets/board", () => ({
+  BoardPreview: () => <MockView testID="shop-board-preview" />,
+  BoardTryout: () => null,
+}));
 
 const renderShop = async () => {
   await render(<ShopScreen />, { wrapper: createQueryWrapper() });
@@ -72,6 +84,53 @@ describe("ShopScreen", () => {
     expect(screen.getByText("Неоновый забор")).toBeOnTheScreen();
     expect(screen.getByRole("button", { name: "all", selected: true })).toBeOnTheScreen();
   });
+
+  test.each(["heavy", "rock", "beacon"])(
+    "shows the catalogue art for animated %s with a mini board fallback",
+    async (kind) => {
+      const image = `/shop/files/${"b".repeat(64)}.png`;
+      const item = {
+        key: `animated-${kind}`,
+        kind,
+        tab: "elements",
+        title: "Анимированный элемент",
+        description: "",
+        rarity: "epic",
+        currency: "coins",
+        price: 1000,
+        owned: false,
+        equipped: false,
+        render: "lottie",
+        animation: `/shop/files/${"a".repeat(64)}.json`,
+      };
+      mockServer.use(
+        http.get(mockUrl("/shop"), () =>
+          HttpResponse.json({
+            serverTime: new Date().toISOString(),
+            wallet: { gems: 0, coins: 0 },
+            tabs: [],
+            items: [
+              { ...item, image },
+              { ...item, key: `animated-${kind}-no-image`, title: "Элемент без превью" },
+            ],
+          }),
+        ),
+      );
+      await render(<ShopScreen />, { wrapper: createQueryWrapper() });
+
+      const card = await screen.findByRole("button", { name: /^Анимированный элемент,/ });
+      const fallback = screen.getByRole("button", { name: /^Элемент без превью,/ });
+      const catalogueImage = within(card).getByTestId("offer-preview-image");
+      expect(catalogueImage).toHaveProp("source", [{ uri: expect.stringContaining(image) }]);
+      expect(within(fallback).getByTestId("shop-board-preview")).toBeOnTheScreen();
+
+      await fireEvent(catalogueImage, "error", {
+        nativeEvent: { error: "Preview failed to load" },
+      });
+
+      expect(within(card).getByTestId("shop-board-preview")).toBeOnTheScreen();
+    },
+  );
 
   test("marks owned and equipped items and puts them last", async () => {
     await buyMockItem("reef", { emeralds: 480 });
@@ -129,17 +188,36 @@ describe("ShopScreen", () => {
     expect(screen.queryByText("LIMITED DROP")).toBeNull();
   });
 
-  test("offers a retry after a failed load", async () => {
+  test("shows the catalogue error with its request ID and retries", async () => {
     mockServer.use(
       http.get(mockUrl("/shop"), () =>
-        HttpResponse.json({ error: { code: "internal_error" } }, { status: 500 }),
+        HttpResponse.json(
+          { error: { code: "internal_error" } },
+          { status: 500, headers: { "X-Request-Id": "catalog-8f2a" } },
+        ),
       ),
     );
     await render(<ShopScreen />, { wrapper: createQueryWrapper() });
-    await screen.findByTestId("shop-retry");
+    const retry = await screen.findByTestId("shop-retry");
+    expect(screen.getByText("Не удалось загрузить каталог")).toBeOnTheScreen();
+    expect(screen.getByText("INTERNAL_ERROR · 500 catalog-8f2a")).toBeOnTheScreen();
     mockServer.reset();
+    const response = Promise.withResolvers<void>();
+    mockServer.use(
+      http.get(mockUrl("/shop"), async () => {
+        await response.promise;
+        return undefined;
+      }),
+    );
 
-    await act(async () => fireEvent.press(screen.getByTestId("shop-retry")));
+    await act(async () => fireEvent.press(retry));
+    try {
+      expect(
+        await screen.findByTestId("shop-grid-skeleton", { includeHiddenElements: true }),
+      ).toBeOnTheScreen();
+    } finally {
+      await act(async () => response.resolve());
+    }
 
     expect(await screen.findByText("Ночной сигнал")).toBeOnTheScreen();
   });

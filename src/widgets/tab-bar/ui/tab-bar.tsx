@@ -4,22 +4,20 @@ import { useTranslation } from "react-i18next";
 import { Platform, StyleSheet as NativeStyleSheet, View } from "react-native";
 import { useUnistyles } from "react-native-unistyles";
 
-import { useFriendsQuery } from "@entities/friend";
-
 import { createTabPressHandlers } from "../model/create-tab-press-handlers";
 import { TAB_ITEMS } from "../model/tab-items";
+import { useTabDots } from "../model/use-tab-dots";
 
 import { styles } from "./tab-bar-styles";
 import TabBarItem from "./tab-bar-item";
 
 const isBlurSupported = Platform.OS === "ios";
-const PROFILE_ROUTE = "profile";
 
 const TabBar = ({ state, navigation }: BottomTabBarProps) => {
   const { t } = useTranslation();
   const { theme, rt } = useUnistyles();
-  const { data: friends } = useFriendsQuery();
-  const incoming = friends?.counts.incoming ?? 0;
+  const active = state.routes[state.index];
+  const dots = useTabDots(active?.name);
 
   return (
     <View style={styles.container}>
@@ -35,8 +33,8 @@ const TabBar = ({ state, navigation }: BottomTabBarProps) => {
           const route = state.routes.find(({ name }) => name === item.routeName);
           if (!route) return null;
 
-          const isActive = state.routes[state.index]?.key === route.key;
-          const hasDot = item.routeName === PROFILE_ROUTE && incoming > 0;
+          const isActive = active?.key === route.key;
+          const dot = isActive ? null : dots[item.routeName];
           const label = t(item.labelKey);
           const { onPress, onLongPress } = createTabPressHandlers(navigation, route, isActive);
 
@@ -45,11 +43,9 @@ const TabBar = ({ state, navigation }: BottomTabBarProps) => {
               key={route.key}
               item={item}
               label={label}
-              accessibilityLabel={
-                hasDot ? `${label}, ${t("friends.requestsCount", { count: incoming })}` : label
-              }
+              accessibilityLabel={dot === null ? label : `${label}, ${dot}`}
               isActive={isActive}
-              hasDot={hasDot}
+              hasDot={dot !== null}
               onPress={onPress}
               onLongPress={onLongPress}
             />

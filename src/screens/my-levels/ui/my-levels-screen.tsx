@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { ScrollView, View } from "react-native";
 import { useUnistyles } from "react-native-unistyles";
 
+import { formatNumber } from "@shared/lib";
 import { Button } from "@shared/ui/button";
 import { Dialog } from "@shared/ui/dialog";
 import { IconButton } from "@shared/ui/icon-button";
@@ -20,7 +21,7 @@ import { styles } from "./my-levels-styles";
 import NewLevelSheet from "./new-level-sheet";
 
 const MyLevelsScreen = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { theme } = useUnistyles();
   const screen = useMyLevels();
   const iconSize = theme.sizes.iconButton.icon;
@@ -36,16 +37,16 @@ const MyLevelsScreen = () => {
             <ChevronLeftIcon width={iconSize} height={iconSize} color={theme.colors.text.primary} />
           }
         />
-        <Text variant="title.m" accessibilityRole="header">
+        <Text variant="title.m" accessibilityRole="header" style={styles.heading}>
           {t("editor.list.title")}
         </Text>
-      </View>
-      <ScrollView contentContainerStyle={styles.content}>
-        {screen.max === null ? null : (
-          <Text variant="body.s" style={styles.secondary}>
-            {t("editor.list.hint", { max: screen.max })}
+        {screen.max !== null && (
+          <Text variant="caption" style={styles.count}>
+            {`${formatNumber(screen.items.length, i18n.language)} / ${formatNumber(screen.max, i18n.language)}`}
           </Text>
         )}
+      </View>
+      <ScrollView style={styles.list} contentContainerStyle={styles.content}>
         <MyLevelsStatus
           isPending={screen.isPending}
           isError={screen.isError}
@@ -62,6 +63,13 @@ const MyLevelsScreen = () => {
             onDelete={screen.handleDeleteAsk}
           />
         ))}
+        {screen.max !== null && (
+          <Text variant="body.s" style={[styles.secondary, styles.hint]}>
+            {t("editor.list.hint", { max: screen.max })}
+          </Text>
+        )}
+      </ScrollView>
+      <View style={styles.footer}>
         <Button
           testID="my-levels-new"
           label={t("editor.list.new").toLocaleUpperCase()}
@@ -69,7 +77,7 @@ const MyLevelsScreen = () => {
           size="l"
           onPress={screen.handleNewOpen}
         />
-      </ScrollView>
+      </View>
       <NewLevelSheet
         isOpen={screen.isNewOpen}
         onCreate={screen.handleCreate}

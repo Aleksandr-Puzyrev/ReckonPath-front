@@ -1,9 +1,11 @@
 import { useTranslation } from "react-i18next";
-import { ActivityIndicator } from "react-native";
+import { View } from "react-native";
 
 import { errorMessageKey } from "@shared/api";
 import { Button } from "@shared/ui/button";
 import { Text } from "@shared/ui/text";
+
+import { styles } from "./event-styles";
 
 interface IEventQueryState {
   isLoading: boolean;
@@ -16,7 +18,13 @@ const EventQueryState = ({ isLoading, isOnline, error, onRetry }: IEventQuerySta
   const { t } = useTranslation();
   return (
     <>
-      {isLoading && <ActivityIndicator accessibilityLabel={t("competition.loading")} />}
+      {isLoading && (
+        <View accessible accessibilityLabel={t("competition.loading")} style={styles.skeleton}>
+          <View style={styles.skeletonTitle} />
+          <View style={styles.skeletonLine} />
+          <View style={styles.skeletonLine} />
+        </View>
+      )}
       {error !== null && (
         <>
           <Text variant="body.s" accessibilityLiveRegion="polite">

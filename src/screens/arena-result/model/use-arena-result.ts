@@ -31,7 +31,9 @@ export const useArenaResult = (onToast: (text: string) => void) => {
   const [zoomed, setZoomed] = useState<ZoomedMap>(null);
   const [isPromotionClosed, setIsPromotionClosed] = useState(false);
   const [isLeaving, setIsLeaving] = useState(false);
-  const finishedMatchId = match?.status === "done" && match.result != null ? match.id : null;
+  const isTraining = match?.kind === "training";
+  const finishedMatchId =
+    !isTraining && match?.status === "done" && match.result != null ? match.id : null;
   const outcome = match?.result?.reason === "cancelled" ? undefined : match?.result?.outcome;
   const result = match?.result;
   const previousTrophies = result === undefined ? 0 : result.trophyNow - result.trophies;
@@ -39,8 +41,8 @@ export const useArenaResult = (onToast: (text: string) => void) => {
     result !== undefined && result.trophies > 0 && previousTrophies < result.league.min;
   const droppedStep =
     result?.next !== undefined && result.trophies < 0 && previousTrophies >= result.next.min;
-  const currencyReward = result?.coins ?? 0;
-  const liveResult = stored?.friendly === true ? undefined : stored?.result;
+  const currencyReward = isTraining ? 0 : (result?.coins ?? 0);
+  const liveResult = isTraining || stored?.friendly === true ? undefined : stored?.result;
 
   useEffect(() => {
     if (stored === null || liveResult === undefined) return;
@@ -91,7 +93,7 @@ export const useArenaResult = (onToast: (text: string) => void) => {
 
   useEffect(() => {
     const subscription = BackHandler.addEventListener("hardwareBackPress", () => {
-      void leaveWith(() => router.back());
+      if (!isTraining) void leaveWith(() => router.back());
       return true;
     });
     return () => subscription.remove();

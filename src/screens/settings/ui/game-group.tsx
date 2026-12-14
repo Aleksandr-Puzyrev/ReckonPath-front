@@ -3,8 +3,10 @@ import { useUnistyles } from "react-native-unistyles";
 import { useShallow } from "zustand/react/shallow";
 
 import { useSettingsStore, VOLUME_MAX, VOLUME_STEP } from "@entities/settings";
+import { formatPercent } from "@shared/lib";
 import { SettingsRow } from "@shared/ui/settings-row";
 import { Slider } from "@shared/ui/slider";
+import { Text } from "@shared/ui/text";
 import { Toggle } from "@shared/ui/toggle";
 
 import ConfirmIcon from "@assets/icons/settings/confirm.svg";
@@ -15,21 +17,27 @@ import SoundIcon from "@assets/icons/settings/sound.svg";
 import VibrationIcon from "@assets/icons/settings/vibration.svg";
 
 import SettingsGroup from "./settings-group";
+import { styles } from "./settings-styles";
 
 const GameGroup = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { theme } = useUnistyles();
   const settings = useSettingsStore(useShallow((state) => state));
   const { colors } = theme;
+  const volumeLabel = (volume: number) => (
+    <Text variant="button.s" aria-hidden style={styles.volumeValue}>
+      {formatPercent(volume, i18n.language)}
+    </Text>
+  );
 
   return (
     <SettingsGroup title={t("settings.group.game")}>
-      {/* TODO: play sound and music by these levels once the assets exist */}
       <SettingsRow
         Icon={SoundIcon}
         iconColor={colors.accent.cyan}
         label={t("settings.sound")}
         isFirst
+        accessory={volumeLabel(settings.volume.sound)}
       >
         <Slider
           testID="settings-sound"
@@ -40,7 +48,12 @@ const GameGroup = () => {
           onChange={(level) => settings.setVolume("sound", level)}
         />
       </SettingsRow>
-      <SettingsRow Icon={MusicIcon} iconColor={colors.accent.blue} label={t("settings.music")}>
+      <SettingsRow
+        Icon={MusicIcon}
+        iconColor={colors.accent.blue}
+        label={t("settings.music")}
+        accessory={volumeLabel(settings.volume.music)}
+      >
         <Slider
           testID="settings-music"
           label={t("settings.music")}

@@ -303,6 +303,8 @@ describe("DailyScreen", () => {
   });
 
   test("restores a streak broken yesterday for emeralds (DLY-09)", async () => {
+    // The card rounds hours up, so keep the test clock away from the hour boundary (карточка округляет часы вверх, поэтому время теста задано вдали от границы часа).
+    jest.setSystemTime(Date.UTC(2026, 8, 28, 12, 30));
     unlockDaily();
     serveStreak();
     await renderScreen();
@@ -311,9 +313,8 @@ describe("DailyScreen", () => {
     expect(screen.getByText("Вчера пеленг не сыгран · вернуть можно ещё 12 ч")).toBeOnTheScreen();
     await act(() => jest.advanceTimersByTimeAsync(0));
     await fireEvent.press(screen.getByTestId("restore-emeralds"));
-    await act(() => jest.advanceTimersByTimeAsync(0));
 
-    expect(screen.getByText("Серия восстановлена")).toBeOnTheScreen();
+    expect(await screen.findByText("Серия восстановлена")).toBeOnTheScreen();
   });
 
   test("opens the same ways to earn as the showroom when emeralds are short", async () => {

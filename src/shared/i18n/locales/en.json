@@ -4,7 +4,9 @@
     "levels": "Levels",
     "arena": "Arena",
     "shop": "Shop",
-    "profile": "Profile"
+    "profile": "Profile",
+    "seasonReward": "Season reward ready",
+    "newDrop": "New drop"
   },
   "common": {
     "cancel": "Cancel",
@@ -436,7 +438,8 @@
       "body": "This version is no longer supported. Update to keep playing — your progress is safe.",
       "cta": "Update",
       "later": "Later",
-      "softTitle": "Version {{version}} is out"
+      "softTitle": "Version {{version}} is out",
+      "recommended": "Recommended update"
     },
     "maintenance": {
       "title": "Maintenance",
@@ -454,6 +457,11 @@
       "id": "ID: {{id}}",
       "appeal": "Appeal",
       "toCampaign": "To campaign"
+    },
+    "critical": {
+      "title": "Something went wrong",
+      "code": "Error code: {{code}}",
+      "restart": "Restart"
     },
     "appeal": {
       "field": "Describe what happened",
@@ -816,6 +824,10 @@
     "eyebrow": "Showroom",
     "title": "Collect your signal.",
     "subtitle": "Cosmetics change the board, profile and effects. Results stay fair.",
+    "catalogError": {
+      "title": "Couldn’t load the catalogue",
+      "hint": "Check your connection and try again."
+    },
     "tabs": {
       "exclusive": "Exclusive",
       "holiday": "Holiday",
@@ -1050,7 +1062,22 @@
       "meta": "{{date}} · {{size}}",
       "score": "{{me}} : {{opponent}}",
       "myMap": "My map · {{name}}’s taps",
-      "theirMap": "{{name}}’s map · my taps"
+      "theirMap": "{{name}}’s map · my taps",
+      "replay": {
+        "title": "Replay",
+        "play": "Play",
+        "pause": "Pause",
+        "previous": "Previous move",
+        "next": "Next move",
+        "move": {
+          "number": "Bearing",
+          "buoy": "Buoy",
+          "target": "Signal!",
+          "bomb": "Bomb",
+          "timeout": "Time ran out",
+          "skip": "Skipped turn"
+        }
+      }
     },
     "serverOnly": "The arena needs the server"
   },
@@ -1212,6 +1239,18 @@
     },
     "flag": "Flag",
     "menu": "Menu",
+    "emotes": {
+      "title": "Emotes",
+      "mute": "Mute rival emotes",
+      "phrases": {
+        "nice": "Nice!",
+        "wow": "Wow!",
+        "oops": "Oops",
+        "luck": "Good luck",
+        "echo": "GG",
+        "thanks": "Thanks"
+      }
+    },
     "over": "Match over",
     "trophies": "Trophies: {{delta}}",
     "you": "You",
@@ -1251,7 +1290,21 @@
       }
     },
     "next": "Next",
+    "toTraining": "To training",
     "skip": "I know the rules"
+  },
+  "arenaTraining": {
+    "subtitle": "Training · no trophy changes",
+    "tap": "Tap any cell",
+    "turns": "Take turns",
+    "bomb": "Bomb! In a match you skip a turn",
+    "noSurrender": "You can’t surrender in training",
+    "result": {
+      "win": "Great! That’s how you win duels",
+      "loss": "Mentor was faster",
+      "draw": "Draw"
+    },
+    "toEditor": "Build your map"
   },
   "editor": {
     "list": {
@@ -1349,6 +1402,10 @@
     "details": "Details",
     "openEvent": "Open {{title}}",
     "noEvents": "The next event is coming soon.",
+    "nextEvent": "“{{title}}” · starts {{date}}",
+    "eventFinished": "The event has ended",
+    "eventProgress": "Points: {{value}} / {{goal}}",
+    "eventProgressLabel": "Event progress",
     "join": "Join event",
     "joined": "You’ve joined the event.",
     "maps": "Event maps",
@@ -1442,8 +1499,8 @@
   },
   "deviceNotifications": {
     "delivery": "Push delivery",
-    "systemDisabled": "Push notifications are disabled in system settings.",
-    "openSettings": "Open system settings",
+    "systemDisabled": "Notifications are off in system settings",
+    "openSettings": "Turn on",
     "testPush": "Send test notification",
     "testSent": "The server accepted the test dispatch.",
     "testNotSent": "The server could not send the test notification.",

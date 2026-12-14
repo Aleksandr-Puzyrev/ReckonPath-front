@@ -2,7 +2,10 @@ import { StyleSheet } from "react-native-unistyles";
 
 export const styles = StyleSheet.create((theme) => ({
   root: {
-    flex: 1,
+    flexGrow: 1,
+    alignSelf: "center",
+    width: "100%",
+    maxWidth: theme.sizes.contentMaxWidth,
     alignItems: "center",
     justifyContent: "center",
     gap: theme.space[4],
@@ -10,6 +13,10 @@ export const styles = StyleSheet.create((theme) => ({
   },
   center: {
     textAlign: "center",
+  },
+  details: {
+    alignItems: "center",
+    gap: theme.space[1],
   },
   body: {
     textAlign: "center",

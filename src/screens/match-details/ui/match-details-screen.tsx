@@ -39,7 +39,7 @@ const MatchDetailsScreen = () => {
         {data === undefined ? (
           <MatchDetailsStatus isPending={isPending} onRetry={() => void refetch()} />
         ) : (
-          <MatchDetailsBody match={data} />
+          <MatchDetailsBody key={data.id} match={data} />
         )}
       </ScrollView>
     </Screen>

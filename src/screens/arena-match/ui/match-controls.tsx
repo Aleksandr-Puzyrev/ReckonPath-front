@@ -13,27 +13,43 @@ interface IMatchControls {
   isFlagMode: boolean;
   onFlag: () => void;
   onMenu: () => void;
+  onEmotes?: () => void;
+  isPickerOpen?: boolean;
 }
 
-const MatchControls = ({ isFlagMode, onFlag, onMenu }: IMatchControls) => {
+const MatchControls = ({ isFlagMode, onFlag, onMenu, onEmotes, isPickerOpen }: IMatchControls) => {
   const { t } = useTranslation();
   const { theme } = useUnistyles();
   const size = theme.sizes.icon.s;
+  const hasEmotes = onEmotes !== undefined;
+  const buttonSize = hasEmotes ? "m" : "s";
 
   return (
     <View style={styles.controls}>
+      {onEmotes !== undefined && (
+        <View style={styles.control}>
+          <Button
+            testID="match-emotes"
+            label={t("match.emotes.title")}
+            variant={isPickerOpen ? "primary" : "secondary"}
+            onPress={onEmotes}
+          />
+        </View>
+      )}
       <View style={styles.control}>
         <Button
           testID="match-flag"
           label={t("match.flag")}
           variant={isFlagMode ? "primary" : "secondary"}
-          size="s"
+          size={buttonSize}
           icon={
-            <FlagIcon
-              width={size}
-              height={size}
-              color={isFlagMode ? theme.colors.text.onAccent : theme.colors.text.primary}
-            />
+            hasEmotes ? undefined : (
+              <FlagIcon
+                width={size}
+                height={size}
+                color={isFlagMode ? theme.colors.text.onAccent : theme.colors.text.primary}
+              />
+            )
           }
           onPress={onFlag}
         />
@@ -43,8 +59,12 @@ const MatchControls = ({ isFlagMode, onFlag, onMenu }: IMatchControls) => {
           testID="match-menu"
           label={t("match.menu")}
           variant="secondary"
-          size="s"
-          icon={<MenuIcon width={size} height={size} color={theme.colors.text.primary} />}
+          size={buttonSize}
+          icon={
+            hasEmotes ? undefined : (
+              <MenuIcon width={size} height={size} color={theme.colors.text.primary} />
+            )
+          }
           onPress={onMenu}
         />
       </View>

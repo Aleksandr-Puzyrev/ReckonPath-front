@@ -16,7 +16,7 @@ export interface SecureToggle {
   hide: string;
 }
 
-interface ITextField extends Pick<
+interface ITextFieldProps extends Pick<
   TextInputProps,
   | "value"
   | "onChangeText"
@@ -31,10 +31,15 @@ interface ITextField extends Pick<
   error?: string;
   counter?: string;
   hint?: ReactNode;
-  secureToggle?: SecureToggle;
   isInSheet?: boolean;
   testID?: string;
 }
+
+type ITextField = ITextFieldProps &
+  (
+    | { secureToggle?: SecureToggle; endAdornment?: never }
+    | { secureToggle?: never; endAdornment?: ReactNode }
+  );
 
 const BODY = "body.l";
 
@@ -44,6 +49,7 @@ const TextField = ({
   counter,
   hint,
   secureToggle,
+  endAdornment,
   isInSheet = false,
   testID,
   onBlur,
@@ -53,12 +59,14 @@ const TextField = ({
   const [isFocused, setIsFocused] = useState(false);
   const [isRevealed, setIsRevealed] = useState(false);
   const hasError = error !== undefined;
+  const hasAdornment = endAdornment !== undefined;
   // Inside a bottom sheet the sheet's own input lets the sheet move above the keyboard (внутри нижнего листа его собственное поле позволяет листу подняться над клавиатурой).
   const Input = isInSheet ? BottomSheetTextInput : TextInput;
   styles.useVariants({
     isFocused,
     hasError,
     hasToggle: secureToggle !== undefined,
+    hasAdornment,
     isMultiline: input.multiline === true,
   });
 
@@ -74,7 +82,7 @@ const TextField = ({
           </Text>
         )}
       </View>
-      <View>
+      <View style={hasAdornment ? styles.adornmentFrame : undefined}>
         <Input
           {...input}
           testID={testID}
@@ -92,6 +100,7 @@ const TextField = ({
           }}
           style={styles.input}
         />
+        {endAdornment}
         {secureToggle === undefined ? null : (
           <Pressable
             accessibilityRole="button"

@@ -12,6 +12,7 @@ import {
   storeEventAttempt,
   isEventCode,
   useCompetitionAvailable,
+  useEvent,
   useEventAttempt,
   useTapEvent,
 } from "@entities/competition";
@@ -27,6 +28,7 @@ import { AnswerPanel } from "@widgets/answer-panel";
 import { Board, useBoardFx } from "@widgets/board";
 import { Hud } from "@widgets/hud";
 
+import { eventMapsOf } from "../model/event-maps";
 import { eventPlayView, serverGameOfEvent } from "../model/event-play-view";
 
 import EventHeader from "./event-header";
@@ -180,15 +182,43 @@ const EventBoard = ({ attempt, code, isOnline, resync }: IEventBoard) => {
 };
 
 const EventAttemptScreen = () => {
-  const { code = "", id = "" } = useLocalSearchParams<{ code: string; id: string }>();
-  const { t } = useTranslation();
+  const {
+    code = "",
+    id = "",
+    map,
+  } = useLocalSearchParams<{
+    code: string;
+    id: string;
+    map?: string;
+  }>();
+  const { t, i18n } = useTranslation();
   const available = useCompetitionAvailable() && isEventCode(code);
   const isOnline = useIsOnline();
   const query = useEventAttempt(code, id);
+  const event = useEvent(code);
+  const attemptMap = query.data?.mapId;
+  const maps = event.data === undefined ? [] : eventMapsOf(event.data);
+  const mapDetails =
+    attemptMap === undefined ? undefined : maps.find(({ id }) => id === attemptMap);
+  const mapNumber = mapDetails?.position ?? Number(map);
+  const mapLabel =
+    Number.isSafeInteger(mapNumber) && mapNumber > 0
+      ? t("competition.map", { value: formatNumber(mapNumber, i18n.language) })
+      : undefined;
+  const mapTitle = mapDetails?.title || mapLabel;
+  const eventTitle = event.data?.title;
+  const context =
+    mapTitle !== undefined && eventTitle !== undefined
+      ? [eventTitle, mapTitle !== mapLabel ? mapLabel : undefined].filter(Boolean).join(" · ")
+      : undefined;
 
   return (
     <Screen style={styles.screen}>
-      <EventHeader title={t("competition.maps")} />
+      <EventHeader
+        title={mapTitle ?? eventTitle ?? t("competition.maps")}
+        context={context}
+        fallback={available ? { pathname: "/events/[code]", params: { code } } : "/events"}
+      />
       {!available && (
         <Text variant="body.s" style={styles.footer}>
           {t("competition.unavailable")}

@@ -1,5 +1,5 @@
 import { router } from "expo-router";
-import { useEffect, useState } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 import { BackHandler } from "react-native";
 
 import { useArenaQuery } from "@entities/arena";
@@ -10,6 +10,7 @@ import { Screen } from "@shared/ui/screen";
 
 import { useMatchActions } from "../model/use-match-actions";
 import { useMatchEffects } from "../model/use-match-effects";
+import { useMatchEmotes } from "../model/use-match-emotes";
 
 import { styles } from "./arena-match-styles";
 import MatchSheets from "./match-sheets";
@@ -29,16 +30,23 @@ const MatchBody = ({ view, onToast }: IMatchBody) => {
   const arena = useArenaQuery();
   const now = useServerNow();
   const actions = useMatchActions(onToast);
+  const emotes = useMatchEmotes(view, onToast);
   const [overlay, setOverlay] = useState<Overlay>(null);
   const phase = matchPhaseOf(view, now);
+  const isTraining = view.kind === "training";
   useMatchEffects({ view, maxTimeouts: arena.data?.timing.maxTimeouts ?? null, onToast });
 
-  useEffect(() => {
-    if (phase === "done") return undefined;
-    const subscription = BackHandler.addEventListener("hardwareBackPress", () => {
-      setOverlay("surrender");
+  const handleBack = useEffectEvent(() => {
+    if (emotes.isPickerOpen) {
+      emotes.closePicker();
       return true;
-    });
+    }
+    setOverlay(isTraining ? "menu" : "surrender");
+    return true;
+  });
+  useEffect(() => {
+    if (phase === "done") return;
+    const subscription = BackHandler.addEventListener("hardwareBackPress", () => handleBack());
     return () => subscription.remove();
   }, [phase]);
 
@@ -48,6 +56,9 @@ const MatchBody = ({ view, onToast }: IMatchBody) => {
       isSurrenderOpen={overlay === "surrender"}
       surrenderLoss={view.surrenderLoss ?? 0}
       isFriendly={view.friendly === true}
+      isTraining={isTraining}
+      isMuted={emotes.isMuted}
+      onMute={emotes.isAvailable ? emotes.toggleMute : undefined}
       onSurrenderOpen={() => setOverlay("surrender")}
       onSurrender={() => {
         setOverlay(null);
@@ -84,7 +95,15 @@ const MatchBody = ({ view, onToast }: IMatchBody) => {
           onSurrender={() => setOverlay("surrender")}
         />
       ) : (
-        <PlayView view={view} actions={actions} onMenu={() => setOverlay("menu")} />
+        <PlayView
+          view={view}
+          actions={actions}
+          emotes={emotes}
+          onMenu={() => {
+            emotes.closePicker();
+            setOverlay("menu");
+          }}
+        />
       )}
       {sheets}
     </Screen>

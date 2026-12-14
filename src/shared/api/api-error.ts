@@ -7,13 +7,20 @@ export class ApiError extends Error {
   readonly status: number;
   readonly code: ApiErrorCode | null;
   readonly details: ApiErrorDetails;
+  readonly requestId: string | null;
 
-  constructor(status: number, code: ApiErrorCode | null, details: ApiErrorDetails = {}) {
+  constructor(
+    status: number,
+    code: ApiErrorCode | null,
+    details: ApiErrorDetails = {},
+    requestId: string | null = null,
+  ) {
     super(code ?? `HTTP ${status}`);
     this.name = "ApiError";
     this.status = status;
     this.code = code;
     this.details = details;
+    this.requestId = requestId;
   }
 }
 

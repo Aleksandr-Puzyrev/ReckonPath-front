@@ -10,7 +10,7 @@ import { Button as MockButton } from "@shared/ui/button";
 import EventAttemptScreen from "./event-attempt-screen";
 
 jest.mock("expo-router", () => ({
-  useLocalSearchParams: () => ({ code: "ABCDEF23", id: "attempt-id" }),
+  useLocalSearchParams: () => ({ code: "ABCDEF23", id: "attempt-id", map: "3" }),
 }));
 jest.mock("@shared/config", () => ({
   ...jest.requireActual("@shared/config"),
@@ -66,6 +66,13 @@ const setupAttempt = async () => {
 
 describe("event attempt", () => {
   beforeAll(() => i18n.changeLanguage("en"));
+  beforeEach(() => {
+    mockServer.use(
+      http.get(mockUrl("/events/ABCDEF23"), () =>
+        HttpResponse.json({ title: "Autumn Storm", status: "running" }),
+      ),
+    );
+  });
   afterEach(() => mockServer.reset());
 
   test("sends the server sequence and flat cell index and draws the returned result", async () => {
@@ -78,7 +85,10 @@ describe("event attempt", () => {
       }),
     );
 
-    await fireEvent.press(await setupAttempt());
+    const cell = await setupAttempt();
+    expect(await screen.findByText("Autumn Storm")).toBeOnTheScreen();
+    expect(screen.getByRole("header", { name: "Map 3" })).toBeOnTheScreen();
+    await fireEvent.press(cell);
 
     expect(await screen.findByText("Map completed · 3 points")).toBeOnTheScreen();
     expect(onTap).toHaveBeenCalledWith({ seq: 0, cell: 6 }, expect.any(String));
@@ -102,5 +112,23 @@ describe("event attempt", () => {
 
     await waitFor(() => expect(screen.getByText("Map completed · 3 points")).toBeOnTheScreen());
     expect(onTap).toHaveBeenCalledTimes(1);
+  });
+
+  test("uses the attempt's map ID for its name and position", async () => {
+    mockServer.use(
+      http.get(mockUrl("/events/ABCDEF23"), () =>
+        HttpResponse.json({
+          title: "Autumn Storm",
+          map_details: [{ id: "east", title: "East Ridge", position: 2 }],
+        }),
+      ),
+      http.get(mockUrl("/events/ABCDEF23/attempts/attempt-id"), () =>
+        HttpResponse.json({ ...attempt, map_id: "east" }),
+      ),
+    );
+    await setupAttempt();
+
+    expect(await screen.findByRole("header", { name: "East Ridge" })).toBeOnTheScreen();
+    expect(screen.getByText("Autumn Storm · Map 2")).toBeOnTheScreen();
   });
 });

@@ -65,28 +65,20 @@ const LevelEditorScreen = () => {
           name={draft.title}
           canUndo={editor.canUndo}
           canRedo={editor.canRedo}
-          canSave={editor.canSave}
-          isSaving={editor.isSaving}
           onBack={editor.handleBack}
           onUndo={editor.handleUndo}
           onRedo={editor.handleRedo}
-          onSave={editor.handleSave}
         />
       </View>
-      <ScrollView contentContainerStyle={styles.content}>
-        <LevelParams
-          title={draft.title}
-          params={draft.params}
-          moveLimit={editor.moveLimit}
-          norm={editor.norm}
-          isLimitLow={editor.isLimitLow}
-          onTitle={editor.handleTitle}
-          onParams={editor.handleParams}
-          onMoveLimit={editor.handleMoveLimit}
-        />
-        <Text variant="caption" style={styles.secondary}>
-          {t(`map.hints.${editor.tool}`)}
-        </Text>
+      <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
+        <View style={styles.hintRow}>
+          <Text variant="button.s" style={styles.format}>
+            {t("editor.list.size", { rows: draft.map.rows, cols: draft.map.cols })}
+          </Text>
+          <Text variant="caption" style={[styles.secondary, styles.hint]}>
+            {t(`map.hints.${editor.tool}`)}
+          </Text>
+        </View>
         <View testID="editor-board-area" style={styles.boardArea} onLayout={handleLayout}>
           {boardWidth > 0 ? (
             <BoardEditor
@@ -107,20 +99,22 @@ const LevelEditorScreen = () => {
           text={levelStatusTextOf(editor.status, t)}
           isValid={editor.status.kind === "valid" || editor.status.kind === "unchecked"}
         />
-        <Button
-          testID="editor-check"
-          label={t("map.check")}
-          variant="secondary"
-          isDisabled={!editor.canCheck}
-          isLoading={editor.isChecking}
-          onPress={editor.handleCheck}
-        />
         <LevelTools
           tool={editor.tool}
           counts={editor.counts}
           limits={editor.limits}
           flash={editor.flash}
           onSelect={editor.handleToolSelect}
+        />
+        <LevelParams
+          title={draft.title}
+          params={draft.params}
+          moveLimit={editor.moveLimit}
+          norm={editor.norm}
+          isLimitLow={editor.isLimitLow}
+          onTitle={editor.handleTitle}
+          onParams={editor.handleParams}
+          onMoveLimit={editor.handleMoveLimit}
         />
         <View style={styles.actions}>
           <View style={styles.action}>
@@ -145,6 +139,28 @@ const LevelEditorScreen = () => {
           </View>
         </View>
       </ScrollView>
+      <View style={styles.footer}>
+        <Button
+          testID="editor-check"
+          label={t("map.check")}
+          variant="secondary"
+          size="l"
+          isDisabled={!editor.canCheck}
+          isLoading={editor.isChecking}
+          onPress={editor.handleCheck}
+        />
+        <View style={styles.action}>
+          <Button
+            testID="editor-save"
+            label={t("map.save").toLocaleUpperCase()}
+            variant="primary"
+            size="l"
+            isDisabled={!editor.canSave}
+            isLoading={editor.isSaving}
+            onPress={editor.handleSave}
+          />
+        </View>
+      </View>
       <Dialog
         isOpen={editor.dialog === "unsaved"}
         title={t("map.unsaved")}

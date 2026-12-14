@@ -16,6 +16,7 @@ interface IPlayerBar {
   title: string;
   status: ReactNode;
   aside?: ReactNode;
+  emote?: string;
   timerShare: number;
   isWarning: boolean;
 }
@@ -27,6 +28,7 @@ const PlayerBar = ({
   title,
   status,
   aside,
+  emote,
   timerShare,
   isWarning,
 }: IPlayerBar) => {
@@ -54,6 +56,16 @@ const PlayerBar = ({
         {status}
       </View>
       {aside}
+      {emote !== undefined && (
+        <View
+          pointerEvents="none"
+          style={[styles.emoteBubble, side === "opponent" && styles.rivalEmoteBubble]}
+        >
+          <Text variant="button.s" accessibilityLiveRegion="polite">
+            {emote}
+          </Text>
+        </View>
+      )}
     </View>
   );
 };

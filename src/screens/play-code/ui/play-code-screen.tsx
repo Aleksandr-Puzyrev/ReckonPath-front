@@ -1,5 +1,6 @@
+import { useLocalSearchParams } from "expo-router";
 import { useTranslation } from "react-i18next";
-import { View } from "react-native";
+import { ScrollView, View } from "react-native";
 import { useUnistyles } from "react-native-unistyles";
 
 import { Button } from "@shared/ui/button";
@@ -15,10 +16,10 @@ import { usePlayCode } from "../model/use-play-code";
 import CodePreview from "./code-preview";
 import { styles } from "./play-code-styles";
 
-const PlayCodeScreen = () => {
+const PlayCodeForm = ({ initialCode }: { initialCode: string }) => {
   const { t } = useTranslation();
   const { theme } = useUnistyles();
-  const screen = usePlayCode();
+  const screen = usePlayCode(initialCode);
   const { decoded } = screen;
   const iconSize = theme.sizes.iconButton.icon;
 
@@ -37,39 +38,41 @@ const PlayCodeScreen = () => {
           {t("code.play.title")}
         </Text>
       </View>
-      <View style={styles.field}>
-        <View style={styles.input}>
-          <TextField
-            testID="play-code-input"
-            label={t("code.play.field")}
-            value={screen.code}
-            onChangeText={screen.handleChange}
-            error={
-              decoded === null || decoded.ok ? undefined : t(`code.play.error.${decoded.error}`)
-            }
-          />
-        </View>
-        <Button
-          testID="play-code-paste"
-          label={t("code.play.paste")}
-          variant="secondary"
-          onPress={() => void screen.handlePaste()}
+      <ScrollView
+        automaticallyAdjustKeyboardInsets
+        keyboardShouldPersistTaps="handled"
+        contentContainerStyle={styles.content}
+      >
+        <TextField
+          testID="play-code-input"
+          label={t("code.play.field")}
+          value={screen.code}
+          onChangeText={screen.handleChange}
+          error={decoded === null || decoded.ok ? undefined : t(`code.play.error.${decoded.error}`)}
+          endAdornment={
+            <Button
+              testID="play-code-paste"
+              label={t("code.play.paste")}
+              variant="primary"
+              onPress={() => void screen.handlePaste()}
+            />
+          }
         />
-      </View>
-      {decoded?.ok === true ? (
-        <>
-          <CodePreview level={decoded.level} challenge={decoded.challenge} />
-          <Button
-            testID="play-code-play"
-            label={t("code.play.play").toLocaleUpperCase()}
-            variant="primary"
-            size="l"
-            onPress={screen.handlePlay}
+        {decoded?.ok === true && (
+          <CodePreview
+            level={decoded.level}
+            challenge={decoded.challenge}
+            onPlay={screen.handlePlay}
           />
-        </>
-      ) : null}
+        )}
+      </ScrollView>
     </Screen>
   );
+};
+
+const PlayCodeScreen = () => {
+  const { c = "" } = useLocalSearchParams<{ c?: string }>();
+  return <PlayCodeForm key={c} initialCode={c} />;
 };
 
 export default PlayCodeScreen;

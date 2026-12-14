@@ -17,6 +17,26 @@ export const styles = StyleSheet.create((theme) => ({
     color: theme.colors.text.secondary,
     fontVariant: ["tabular-nums"],
   },
+  adornmentFrame: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: theme.space[1],
+    paddingRight: theme.space[1],
+    borderRadius: theme.radius.m,
+    borderWidth: theme.sizes.input.border,
+    borderColor: theme.colors.border.default,
+    backgroundColor: theme.colors.bg.sunken,
+    variants: {
+      isFocused: {
+        true: { borderColor: theme.colors.focus.ring },
+        false: {},
+      },
+      hasError: {
+        true: { borderColor: theme.colors.status.danger },
+        false: {},
+      },
+    },
+  },
   input: {
     ...theme.typography["body.l"].style,
     height: theme.sizes.input.height,
@@ -45,6 +65,10 @@ export const styles = StyleSheet.create((theme) => ({
           paddingVertical: theme.space[4],
           textAlignVertical: "top",
         },
+        false: {},
+      },
+      hasAdornment: {
+        true: { flex: 1, minWidth: 0, borderWidth: 0, backgroundColor: "transparent" },
         false: {},
       },
     },

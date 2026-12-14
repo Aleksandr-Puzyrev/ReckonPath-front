@@ -18,9 +18,11 @@ const Toggle = ({ label, isOn, onToggle, testID, isDisabled = false }: IToggle) 
     <Switch
       testID={testID}
       accessibilityLabel={label}
+      accessibilityState={{ disabled: isDisabled }}
       value={isOn}
       disabled={isDisabled}
       onValueChange={() => {
+        if (isDisabled) return;
         playSound("ui_toggle");
         onToggle();
       }}

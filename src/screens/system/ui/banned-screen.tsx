@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ScrollView } from "react-native";
 
 import { useBanStore } from "@entities/app-config";
 import { Screen } from "@shared/ui/screen";
@@ -13,14 +14,16 @@ const BannedScreen = () => {
   const [toast, setToast] = useState<ToastMessage | null>(null);
 
   return (
-    <Screen style={styles.screen}>
-      {ban === null ? null : (
-        <BanNotice
-          ban={ban}
-          onCampaign={null}
-          onMessage={(text) => setToast((current) => ({ id: (current?.id ?? 0) + 1, text }))}
-        />
-      )}
+    <Screen>
+      <ScrollView contentContainerStyle={styles.area}>
+        {ban === null ? null : (
+          <BanNotice
+            ban={ban}
+            onCampaign={null}
+            onMessage={(text) => setToast((current) => ({ id: (current?.id ?? 0) + 1, text }))}
+          />
+        )}
+      </ScrollView>
       <Toast message={toast} onHide={() => setToast(null)} />
     </Screen>
   );

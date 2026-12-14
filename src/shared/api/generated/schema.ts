@@ -2515,6 +2515,19 @@ export interface components {
       rank?: number;
       /** @description The event colour, #RRGGBB */
       accent?: string;
+      progress?: components["schemas"]["EventProgress"];
+    };
+    EventProgress: {
+      /** @description Sum of the player's best scores by map */
+      value: number;
+      /** @description Configured event goal */
+      goal: number;
+    };
+    EventMap: {
+      id: string;
+      title: string;
+      /** @description One-based position in the event */
+      position: number;
     };
     CompetitiveEvent: {
       id: string;
@@ -2526,12 +2539,23 @@ export interface components {
       startsAt: string;
       /** Format: date-time */
       endsAt: string;
+      /** @description The event colour, #RRGGBB */
+      accent?: string;
+      /** Format: uri */
+      coverUrl?: string;
       attemptsPerMap: number;
       maps: string[];
+      mapDetails?: components["schemas"]["EventMap"][];
       prizes: components["schemas"]["CompetitionReward"][] | null;
+    };
+    PlayerCompetitiveEvent: components["schemas"]["CompetitiveEvent"] & {
+      progress?: components["schemas"]["EventProgress"];
+      joined?: boolean;
+      prizeClaimed?: boolean;
     };
     EventAttempt: {
       id: string;
+      mapId?: string;
       board: components["schemas"]["PublicBoard"];
       cells: components["schemas"]["CellView"][];
       seq: number;
@@ -2823,7 +2847,7 @@ export interface components {
       status: "prepare" | "play";
     };
     /** @enum {string} */
-    MatchKind: "duel" | "bot" | "map";
+    MatchKind: "duel" | "bot" | "map" | "training";
     QueueView: {
       /** Format: date-time */
       joinedAt: string;
@@ -2953,6 +2977,8 @@ export interface components {
       friendly?: boolean;
       /** @description Duel only — the rival is connected */
       rivalOnline?: boolean;
+      /** @description Whether this player muted the rival's emotes */
+      opponentMuted?: boolean;
       /** @description Every move in order */
       log: components["schemas"]["MoveView"][];
       result?: components["schemas"]["MatchResultView"];
@@ -2960,7 +2986,7 @@ export interface components {
     /** @description A WebSocket push from /arena/ws (decision 0060 */
     ArenaEvent: {
       /** @enum {string} */
-      type: "hello" | "match" | "queue" | "presence" | "challenge";
+      type: "hello" | "match" | "queue" | "presence" | "challenge" | "match.emote" | "match.mute";
       /** Format: date-time */
       time: string;
       match?: components["schemas"]["MatchView"];
@@ -2974,7 +3000,16 @@ export interface components {
         id: string;
         status: components["schemas"]["ChallengeStatus"];
       };
+      d?: {
+        matchId: string;
+        /** @enum {string} */
+        player?: "opponent";
+        emote?: components["schemas"]["ArenaEmote"];
+        muted?: boolean;
+      };
     };
+    /** @enum {string} */
+    ArenaEmote: "nice" | "wow" | "oops" | "luck" | "echo" | "thanks";
     /** @enum {string} */
     ChallengeStatus: "pending" | "accepted" | "declined" | "cancelled" | "expired";
     ChallengeView: {
@@ -4811,7 +4846,14 @@ export interface operations {
       path?: never;
       cookie?: never;
     };
-    requestBody?: never;
+    requestBody?: {
+      content: {
+        "application/json": {
+          /** @enum {string} */
+          mode?: "ranked" | "training";
+        };
+      };
+    };
     responses: {
       /** @description In the search, or the match already found */
       200: {
@@ -5770,7 +5812,7 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          "application/json": components["schemas"]["CompetitiveEvent"];
+          "application/json": components["schemas"]["PlayerCompetitiveEvent"];
         };
       };
       default: components["responses"]["Error"];
@@ -5816,7 +5858,7 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          "application/json": components["schemas"]["CompetitiveEvent"];
+          "application/json": components["schemas"]["PlayerCompetitiveEvent"];
         };
       };
       default: components["responses"]["Error"];
@@ -6355,6 +6397,9 @@ export const pathsDailyLeaderboardGetParametersQueryScopeValues: ReadonlyArray<
 export const pathsStreakRestorePostRequestBodyContentApplicationJsonMethodValues: ReadonlyArray<
   FlattenedDeepRequired<paths>["/streak/restore"]["post"]["requestBody"]["content"]["application/json"]["method"]
 > = ["gems"];
+export const pathsArenaQueuePostRequestBodyContentApplicationJsonModeValues: ReadonlyArray<
+  FlattenedDeepRequired<paths>["/arena/queue"]["post"]["requestBody"]["content"]["application/json"]["mode"]
+> = ["ranked", "training"];
 export const pathsMeNicknameCheckGetResponses200ContentApplicationJsonReasonValues: ReadonlyArray<
   FlattenedDeepRequired<paths>["/me/nickname/check"]["get"]["responses"]["200"]["content"]["application/json"]["reason"]
 > = ["invalid", "taken", "forbidden"];
@@ -6613,7 +6658,7 @@ export const matchRefStatusValues: ReadonlyArray<
 > = ["prepare", "play"];
 export const matchKindValues: ReadonlyArray<
   FlattenedDeepRequired<components>["schemas"]["MatchKind"]
-> = ["duel", "bot", "map"];
+> = ["duel", "bot", "map", "training"];
 export const moveViewByValues: ReadonlyArray<
   FlattenedDeepRequired<components>["schemas"]["MoveView"]["by"]
 > = ["me", "rival"];
@@ -6647,7 +6692,13 @@ export const matchViewFirstValues: ReadonlyArray<
 > = ["me", "rival"];
 export const arenaEventTypeValues: ReadonlyArray<
   FlattenedDeepRequired<components>["schemas"]["ArenaEvent"]["type"]
-> = ["hello", "match", "queue", "presence", "challenge"];
+> = ["hello", "match", "queue", "presence", "challenge", "match.emote", "match.mute"];
+export const arenaEventDPlayerValues: ReadonlyArray<
+  FlattenedDeepRequired<components>["schemas"]["ArenaEvent"]["d"]["player"]
+> = ["opponent"];
+export const arenaEmoteValues: ReadonlyArray<
+  FlattenedDeepRequired<components>["schemas"]["ArenaEmote"]
+> = ["nice", "wow", "oops", "luck", "echo", "thanks"];
 export const challengeStatusValues: ReadonlyArray<
   FlattenedDeepRequired<components>["schemas"]["ChallengeStatus"]
 > = ["pending", "accepted", "declined", "cancelled", "expired"];

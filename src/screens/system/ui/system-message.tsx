@@ -1,5 +1,5 @@
 import type { ComponentType, ReactNode } from "react";
-import { View } from "react-native";
+import { ScrollView, View } from "react-native";
 import type { SvgProps } from "react-native-svg";
 
 import { Screen } from "@shared/ui/screen";
@@ -18,17 +18,21 @@ interface ISystemMessage {
 }
 
 const SystemMessage = ({ tone, Icon, title, body, children }: ISystemMessage) => (
-  <Screen style={styles.screen}>
-    <SystemIllustration tone={tone} Icon={Icon} />
-    <Text variant="display.m" accessibilityRole="header" style={styles.title}>
-      {title}
-    </Text>
-    {body === null ? null : (
-      <Text variant="body.m" style={styles.body}>
-        {body}
-      </Text>
-    )}
-    <View style={styles.actions}>{children}</View>
+  <Screen>
+    <ScrollView contentContainerStyle={styles.area}>
+      <View style={styles.content}>
+        <SystemIllustration tone={tone} Icon={Icon} hasSweep />
+        <Text variant="display.m" accessibilityRole="header" style={styles.title}>
+          {title}
+        </Text>
+        {body === null ? null : (
+          <Text variant="body.m" style={styles.body}>
+            {body}
+          </Text>
+        )}
+        {children === null ? null : <View style={styles.actions}>{children}</View>}
+      </View>
+    </ScrollView>
   </Screen>
 );
 

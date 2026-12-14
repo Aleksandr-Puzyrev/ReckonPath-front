@@ -16,8 +16,10 @@ import { bannerTextOf } from "../model/banner-text";
 import { rivalLineOf } from "../model/rival-line";
 import { useArenaMatch } from "../model/use-arena-match";
 import type { useMatchActions } from "../model/use-match-actions";
+import type { useMatchEmotes } from "../model/use-match-emotes";
 
 import { styles } from "./arena-match-styles";
+import EmotePicker from "./emote-picker";
 import MatchControls from "./match-controls";
 import SignalDots from "./signal-dots";
 import TimedPlayerBar from "./timed-player-bar";
@@ -26,13 +28,14 @@ import TurnBanner from "./turn-banner";
 interface IPlayView {
   view: MatchView;
   actions: ReturnType<typeof useMatchActions>;
+  emotes: ReturnType<typeof useMatchEmotes>;
   onMenu: () => void;
 }
 
 const MS_PER_SECOND = 1000;
 const MAX_TURNS_KEY = "arena.maxTurns";
 
-const PlayView = ({ view, actions, onMenu }: IPlayView) => {
+const PlayView = ({ view, actions, emotes, onMenu }: IPlayView) => {
   const { t, i18n } = useTranslation();
   const { theme } = useUnistyles();
   const [boardWidth, setBoardWidth] = useState(0);
@@ -40,8 +43,16 @@ const PlayView = ({ view, actions, onMenu }: IPlayView) => {
   const game = useArenaMatch(view, actions);
   const { me, rival, format } = view;
   const isMap = view.kind === "map";
+  const isTraining = view.kind === "training";
   const turnMs = format.moveSeconds * MS_PER_SECOND;
   const gameMs = Date.parse(view.deadline) - Date.parse(view.startsAt ?? view.serverTime);
+  const rivalDescription =
+    rival.bot === true
+      ? t("vs.bot")
+      : rivalLineOf(rival.trophies, rival.look.title?.title, i18n.language);
+  const firstTurnHint = me.moves === 0 ? "arenaTraining.tap" : "arenaTraining.turns";
+  const trainingHint =
+    view.last?.kind === "bomb" && view.last.by === "me" ? "arenaTraining.bomb" : firstTurnHint;
   const handleLayout = ({ nativeEvent }: LayoutChangeEvent) =>
     setBoardWidth(nativeEvent.layout.width);
 
@@ -53,13 +64,16 @@ const PlayView = ({ view, actions, onMenu }: IPlayView) => {
             side="opponent"
             nickname={rival.name}
             look={rival.look}
+            emote={
+              emotes.rivalEmote === null
+                ? undefined
+                : t(`match.emotes.phrases.${emotes.rivalEmote}`)
+            }
             title={rival.bot === true ? rival.name : `${rival.name} · ${stepLabelOf(rival.league)}`}
             status={
               <>
                 <Text variant="caption" style={styles.secondary} numberOfLines={1}>
-                  {rival.bot === true
-                    ? t("vs.bot")
-                    : rivalLineOf(rival.trophies, rival.look.title?.title, i18n.language)}
+                  {isTraining ? t("arenaTraining.subtitle") : rivalDescription}
                 </Text>
                 <SignalDots found={rival.found} total={format.targets} />
               </>
@@ -83,6 +97,11 @@ const PlayView = ({ view, actions, onMenu }: IPlayView) => {
         )}
       </View>
       <TurnBanner text={bannerTextOf(view, t)} isMine={game.isMyTurn} />
+      {isTraining && (
+        <Text variant="body.s" style={styles.turnLine} accessibilityLiveRegion="polite">
+          {t(trainingHint)}
+        </Text>
+      )}
       {view.rivalOnline === false ? (
         <Text
           variant="caption"
@@ -110,7 +129,7 @@ const PlayView = ({ view, actions, onMenu }: IPlayView) => {
           />
         )}
       </View>
-      {isMap || maxTurns === 0 ? null : (
+      {isMap || isTraining || maxTurns === 0 ? null : (
         <Text variant="caption" style={styles.turnLine}>
           {t("match.turn", { n: me.moves + rival.moves, max: maxTurns })}
         </Text>
@@ -120,6 +139,7 @@ const PlayView = ({ view, actions, onMenu }: IPlayView) => {
           side="me"
           nickname={me.name}
           look={me.look}
+          emote={emotes.myEmote === null ? undefined : t(`match.emotes.phrases.${emotes.myEmote}`)}
           title={`${t("match.you")} · ${stepLabelOf(me.league)}`}
           status={
             <Text variant="caption" style={styles.secondary}>
@@ -149,7 +169,21 @@ const PlayView = ({ view, actions, onMenu }: IPlayView) => {
           totalMs={isMap ? gameMs : turnMs}
         />
       </View>
-      <MatchControls isFlagMode={game.isFlagMode} onFlag={game.handleFlagMode} onMenu={onMenu} />
+      <MatchControls
+        isFlagMode={game.isFlagMode}
+        onFlag={game.handleFlagMode}
+        onMenu={onMenu}
+        onEmotes={emotes.isAvailable ? emotes.togglePicker : undefined}
+        isPickerOpen={emotes.isPickerOpen}
+      />
+      {emotes.isPickerOpen && (
+        <EmotePicker
+          isCoolingDown={emotes.isCoolingDown}
+          isMuted={emotes.isMuted}
+          onSelect={emotes.sendEmote}
+          onMute={emotes.toggleMute}
+        />
+      )}
     </>
   );
 };

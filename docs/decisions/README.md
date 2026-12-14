@@ -104,6 +104,18 @@ Agents record every answer to a clarifying question here (see the `clarify-task`
 | 0096 | [`0096-profile-brand-and-audio.md`](0096-profile-brand-and-audio.md) | Profile effects and up to three owned badges, Reckon Path icons, original sound pack and reward chest audit. |
 | 0097 | [`0097-upbeat-music-and-reward-sounds.md`](0097-upbeat-music-and-reward-sounds.md) | More upbeat music, stronger final arena layer, and updated victory and currency sounds. |
 | 0098 | [`0098-dark-signal-puzzle-theme.md`](0098-dark-signal-puzzle-theme.md) | The developer selected the brighter Dark Signal arrangement as the puzzle theme. |
+| 0099 | [`0099-event-design-alignment.md`](0099-event-design-alignment.md) | Event list, details and map aligned with the competitive event flow and the available server fields. |
+| 0100 | [`0100-custom-editor-design-alignment.md`](0100-custom-editor-design-alignment.md) | My levels and the custom editor aligned with the layouts. The visible Delete button stays in each row. |
+| 0101 | [`0101-play-by-code-design-alignment.md`](0101-play-by-code-design-alignment.md) | Play by code aligned with design 27.6, including inline Paste and the challenge panel. |
+| 0102 | [`0102-friends-empty-design-alignment.md`](0102-friends-empty-design-alignment.md) | Friends empty state has a sonar illustration and two empty avatar slots. |
+| 0103 | [`0103-settings-design-alignment.md`](0103-settings-design-alignment.md) | Volume percentages in the settings row headers and a warning when system notifications are blocked. |
+| 0104 | [`0104-system-screen-design-alignment.md`](0104-system-screen-design-alignment.md) | System screen visuals, app restart, and authenticated support after a render error. |
+| 0105 | [`0105-account-screen-design-alignment.md`](0105-account-screen-design-alignment.md) | Sign-in, sign-up and account sheet layout with the existing authentication and deletion flow. |
+| 0106 | [`0106-mentor-training-and-match-replay.md`](0106-mentor-training-and-match-replay.md) | Server mentor training and the step-by-step replay in match details. |
+| 0107 | [`0107-tab-notification-dots.md`](0107-tab-notification-dots.md) | Status dots for daily, season rewards and new showroom drops. |
+| 0108 | [`0108-event-details-and-arena-emotes.md`](0108-event-details-and-arena-emotes.md) | Personal event details and map metadata, PvP emotes and server-confirmed mute. |
+| 0109 | [`0109-catalog-error-and-loading-states.md`](0109-catalog-error-and-loading-states.md) | Catalogue error diagnostics and content-shaped loading states with reduced-motion support. |
+| 0110 | [`0110-animated-tile-catalogue-preview.md`](0110-animated-tile-catalogue-preview.md) | Use server previews for animated ×2 tiles, rocks and beacons in the catalogue. |
 
 ## Template
 

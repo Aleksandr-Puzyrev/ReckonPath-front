@@ -6,6 +6,7 @@ import type { LevelInput } from "@reckon-path/engine";
 
 import { customLevelTitleOf } from "@entities/custom-level";
 import { levelElements } from "@entities/level";
+import { Button } from "@shared/ui/button";
 import { Chip } from "@shared/ui/chip";
 import { Text } from "@shared/ui/text";
 import { BoardPreview } from "@widgets/board";
@@ -15,12 +16,14 @@ import { styles } from "./play-code-styles";
 interface ICodePreview {
   level: LevelInput;
   challenge: number | null;
+  onPlay: () => void;
 }
 
-const CodePreview = ({ level, challenge }: ICodePreview) => {
+const CodePreview = ({ level, challenge, onPlay }: ICodePreview) => {
   const { t, i18n } = useTranslation();
   const { theme } = useUnistyles();
-  const title = customLevelTitleOf(level, i18n.language);
+  const title = customLevelTitleOf(level, i18n.language) || t("editor.list.untitled");
+  const elements = levelElements(level);
   const details = [
     t("editor.list.size", { rows: level.rows, cols: level.cols }),
     t("levels.targets", { count: level.targets.length }),
@@ -40,17 +43,28 @@ const CodePreview = ({ level, challenge }: ICodePreview) => {
           </Text>
         </View>
       </View>
-      <View style={styles.chips}>
-        {levelElements(level).map(({ element, count }) => (
-          <Chip key={element} label={t(`levels.element.${element}`, { count })} />
-        ))}
-      </View>
+      {elements.length > 0 && (
+        <View style={styles.chips}>
+          {elements.map(({ element, count }) => (
+            <Chip key={element} label={t(`levels.element.${element}`, { count })} />
+          ))}
+        </View>
+      )}
       {challenge === null ? null : (
         <View style={styles.challenge}>
-          <Text variant="body.m">{t("code.play.challenge")}</Text>
+          <Text variant="body.m" style={styles.challengeLabel}>
+            {t("code.play.challenge")}
+          </Text>
           <Text variant="title.s">{t("code.play.challengeValue", { count: challenge })}</Text>
         </View>
       )}
+      <Button
+        testID="play-code-play"
+        label={t("code.play.play").toLocaleUpperCase()}
+        variant="primary"
+        size="l"
+        onPress={onPlay}
+      />
     </View>
   );
 };

@@ -10,5 +10,5 @@ interface ApiResult<T> {
 export const readData = <T>({ data, error, response }: ApiResult<T>): T => {
   if (response.ok && data !== undefined) return data;
   const { code, details } = readErrorEnvelope(error);
-  throw new ApiError(response.status, code, details);
+  throw new ApiError(response.status, code, details, response.headers.get("X-Request-Id"));
 };

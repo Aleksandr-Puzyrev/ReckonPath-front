@@ -8,7 +8,7 @@ import ProfileIcon from "@assets/icons/tabs/profile.svg";
 import ShopIcon from "@assets/icons/tabs/shop.svg";
 
 export interface TabItem {
-  routeName: string;
+  routeName: "index" | "levels" | "arena" | "shop" | "profile";
   labelKey: "tabs.play" | "tabs.levels" | "tabs.arena" | "tabs.shop" | "tabs.profile";
   Icon: FC<SvgProps>;
 }

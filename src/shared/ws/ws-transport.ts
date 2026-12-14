@@ -1,5 +1,6 @@
 export interface WsSocket {
   close: () => void;
+  send: (data: string) => boolean;
 }
 
 export interface WsSocketHandlers {

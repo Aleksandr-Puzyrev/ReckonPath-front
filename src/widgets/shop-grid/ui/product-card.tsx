@@ -1,14 +1,17 @@
 import type { ReactNode } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, View } from "react-native";
 
 import { OfferPreview, formatCardLeft, offerViewOf, rarityLookOf } from "@entities/item";
-import type { ShopOffer } from "@entities/item";
+import type { ShopOffer, Slot } from "@entities/item";
 import { RarityTag } from "@shared/ui/rarity-tag";
 import { Text } from "@shared/ui/text";
 
 import ProductPrice from "./product-price";
 import { styles } from "./product-card-styles";
+
+const ANIMATED_BOARD_ART_SLOTS = new Set<Slot>(["x2", "rock", "beacon"]);
 
 interface IProductCard {
   card: ShopOffer;
@@ -20,6 +23,14 @@ interface IProductCard {
 const ProductCard = ({ card, now, board, onPress }: IProductCard) => {
   const { t } = useTranslation();
   const view = offerViewOf(card);
+  const [failedPreview, setFailedPreview] = useState<string | null>(null);
+  const showCatalogueArt =
+    board !== null &&
+    card.kind === "item" &&
+    ANIMATED_BOARD_ART_SLOTS.has(card.item.slot) &&
+    card.item.animation !== undefined &&
+    view.preview !== "" &&
+    failedPreview !== view.preview;
   styles.useVariants({ rarity: rarityLookOf(view.rarity) });
   const type = t(`shop.types.${view.slot}`);
   const typeLine = view.isVisibleInMatch ? `${type} · ${t("shop.inMatch")}` : type;
@@ -43,12 +54,13 @@ const ProductCard = ({ card, now, board, onPress }: IProductCard) => {
       style={({ pressed }) => [styles.card, pressed && styles.pressed]}
     >
       <View>
-        {board === null ? (
+        {board === null || showCatalogueArt ? (
           <OfferPreview
             preview={view.preview}
             profileTextures={view.profileTextures}
             rarity={view.rarity}
             slot={view.slot}
+            onError={showCatalogueArt ? () => setFailedPreview(view.preview) : undefined}
           />
         ) : (
           <View style={styles.board}>{board}</View>

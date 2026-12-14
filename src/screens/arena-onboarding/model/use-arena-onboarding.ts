@@ -6,6 +6,7 @@ import { BackHandler } from "react-native";
 import { useSeenGuides } from "@features/mark-guides-seen";
 import { arenaKeys, markRulesSeenMutationOptions, useArenaQuery } from "@entities/arena";
 import { TUTORIAL_MAP_ID } from "@entities/arena-map";
+import { startTrainingMatchMutationOptions } from "@entities/match";
 import { unseenCards, useRulesStore } from "@entities/rules";
 import type { RuleCardId } from "@entities/rules";
 
@@ -33,6 +34,12 @@ export const useArenaOnboarding = (onError: () => void) => {
     },
     onError,
   });
+  const training = useMutation({
+    ...startTrainingMatchMutationOptions(),
+    onSuccess: ({ id }) => router.replace({ pathname: "/arena/match/[id]", params: { id } }),
+    onError,
+  });
+  const isStarting = rulesSeen.isPending || training.isPending;
 
   // The onboarding cannot be left until the rules are seen (онбординг нельзя покинуть, пока правила не просмотрены).
   useEffect(() => {
@@ -41,12 +48,16 @@ export const useArenaOnboarding = (onError: () => void) => {
   }, []);
 
   const finish = () => {
-    if (!rulesSeen.isPending) rulesSeen.mutate();
+    if (!isStarting) rulesSeen.mutate();
+  };
+
+  const startTraining = () => {
+    if (!isStarting) training.mutate();
   };
 
   const showElements = () => {
     const cards = unseenCards(ARENA_ELEMENT_CARDS, seenCards);
-    if (cards.length === 0) finish();
+    if (cards.length === 0) startTraining();
     else setElements(cards);
   };
 
@@ -58,7 +69,7 @@ export const useArenaOnboarding = (onError: () => void) => {
     card: ARENA_INTRO_CARDS[index],
     index,
     elements,
-    isStarting: rulesSeen.isPending,
+    isStarting,
     handleNext: () => {
       if (index < ARENA_INTRO_CARDS.length - 1) setIndex(index + 1);
       else showElements();
@@ -66,7 +77,7 @@ export const useArenaOnboarding = (onError: () => void) => {
     handleElementsClose: () => {
       markSeen(elements ?? []);
       setElements(null);
-      finish();
+      startTraining();
     },
     handleSkip: finish,
   };

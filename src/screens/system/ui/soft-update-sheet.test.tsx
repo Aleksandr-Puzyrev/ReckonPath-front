@@ -23,6 +23,7 @@ describe("SoftUpdateSheet", () => {
     await renderSheet();
 
     expect(await screen.findByText("Вышла версия 1.5.0")).toBeOnTheScreen();
+    expect(screen.getByText("Рекомендуем обновить")).toBeOnTheScreen();
   });
 
   test("hides «Обновить» when the backend has no link for this store (decision 0049 #6)", async () => {

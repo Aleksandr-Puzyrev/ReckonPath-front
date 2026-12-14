@@ -1,14 +1,9 @@
 import { StyleSheet } from "react-native-unistyles";
 
 export const styles = StyleSheet.create((theme) => ({
-  row: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: theme.space[3],
-  },
   area: {
-    flex: 1,
     height: theme.sizes.touchTarget,
+    marginHorizontal: theme.sizes.settings.sliderThumb / 2,
     justifyContent: "center",
   },
   track: {
@@ -19,7 +14,10 @@ export const styles = StyleSheet.create((theme) => ({
   },
   fill: {
     height: "100%",
-    backgroundColor: theme.colors.accent.cyan,
+    overflow: "hidden",
+  },
+  gradient: {
+    height: "100%",
   },
   thumb: {
     position: "absolute",
@@ -27,12 +25,9 @@ export const styles = StyleSheet.create((theme) => ({
     height: theme.sizes.settings.sliderThumb,
     marginLeft: -theme.sizes.settings.sliderThumb / 2,
     borderRadius: theme.radius.full,
-    backgroundColor: theme.colors.bg.surface,
+    backgroundColor: theme.colors.text.onAccent,
+    borderWidth: 1,
+    borderColor: theme.colors.border.default,
     boxShadow: theme.elevation[1],
-  },
-  value: {
-    minWidth: theme.sizes.touchTarget,
-    textAlign: "right",
-    color: theme.colors.text.secondary,
   },
 }));

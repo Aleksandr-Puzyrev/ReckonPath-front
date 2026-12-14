@@ -17,10 +17,9 @@ const renderSlider = async (value: number, onChange = jest.fn()) => {
 };
 
 describe("Slider", () => {
-  test("shows the level in percent and as an adjustable value", async () => {
+  test("exposes the level as an adjustable value", async () => {
     await renderSlider(80);
 
-    expect(screen.getByText("80%")).toBeOnTheScreen();
     expect(screen.getByRole("adjustable")).toHaveAccessibilityValue({ min: 0, max: 100, now: 80 });
   });
 

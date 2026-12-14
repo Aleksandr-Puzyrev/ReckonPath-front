@@ -32,6 +32,16 @@ export const leaveQueueMutationOptions = () =>
     mutationFn: async () => readEmpty(await apiClient.DELETE("/arena/queue")),
   });
 
+export const startTrainingMatchMutationOptions = () =>
+  mutationOptions({
+    mutationKey: ["match", "queue", "training"],
+    mutationFn: async () => {
+      const state = readData(await apiClient.POST("/arena/queue", { body: { mode: "training" } }));
+      if (state.match === undefined) throw new Error("Training match is missing");
+      return state.match;
+    },
+  });
+
 export const startMapMatchMutationOptions = () =>
   mutationOptions({
     mutationKey: ["match", "map-match"],

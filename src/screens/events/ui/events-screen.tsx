@@ -3,15 +3,20 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ScrollView, View } from "react-native";
 
+import { useServerMinute } from "@entities/app-config";
 import { isEventCode, useCompetitionAvailable, useEvents } from "@entities/competition";
 import { useIsOnline } from "@shared/api";
 import { formatDateTime } from "@shared/lib";
 import { Button } from "@shared/ui/button";
 import { Screen } from "@shared/ui/screen";
+import { SystemIllustration } from "@shared/ui/system-illustration";
 import { Text } from "@shared/ui/text";
 import { TextField } from "@shared/ui/text-field";
 
+import FlagIcon from "@assets/icons/play/flag.svg";
+
 import EventHeader from "./event-header";
+import EventHero from "./event-hero";
 import EventQueryState from "./event-query-state";
 import { styles } from "./event-styles";
 
@@ -22,9 +27,11 @@ const EventsScreen = () => {
   const [input, setInput] = useState("");
   const code = input.trim().toUpperCase();
   const available = useCompetitionAvailable();
+  const now = useServerMinute();
   const isOnline = useIsOnline();
   const events = useEvents();
   const rows = events.data?.pages.flat() ?? [];
+  const next = rows.find((event) => event.status === "scheduled");
 
   return (
     <Screen style={styles.screen}>
@@ -49,28 +56,33 @@ const EventsScreen = () => {
               isOnline={isOnline}
               onRetry={() => void events.refetch()}
             />
-            {events.isSuccess && rows.length === 0 && (
-              <Text variant="body.s">{t("competition.noEvents")}</Text>
+            {events.isSuccess && !rows.some((event) => event.status === "running") && (
+              <View style={[styles.card, styles.empty]}>
+                {rows.length === 0 && <SystemIllustration tone="accent" Icon={FlagIcon} />}
+                <Text variant="title.l" accessibilityRole="header" style={styles.emptyText}>
+                  {t("competition.noEvents")}
+                </Text>
+                {next !== undefined && (
+                  <Text variant="body.s" style={[styles.muted, styles.emptyText]}>
+                    {t("competition.nextEvent", {
+                      title: next.title,
+                      date: formatDateTime(next.startsAt, i18n.language),
+                    })}
+                  </Text>
+                )}
+                {rows.length === 0 && (
+                  <Button label={t("daily.result.home")} onPress={() => router.replace("/")} />
+                )}
+              </View>
             )}
             {rows.map((event) => (
-              <View key={event.id} style={styles.card}>
-                <Text variant="eyebrow">{t(`competition.status.${event.status}`)}</Text>
-                <Text variant="title.m">{event.title}</Text>
-                {!!event.description && <Text variant="body.s">{event.description}</Text>}
-                <Text variant="caption">
-                  {t(event.status === "scheduled" ? "competition.starts" : "competition.ends", {
-                    date: formatDateTime(
-                      event.status === "scheduled" ? event.startsAt : event.endsAt,
-                      i18n.language,
-                    ),
-                  })}
-                </Text>
+              <EventHero key={event.id} event={event} now={now} progress={event.progress} compact>
                 <Button
                   label={t("competition.details")}
                   accessibilityLabel={t("competition.openEvent", { title: event.title })}
                   onPress={() => openEvent(event.code)}
                 />
-              </View>
+              </EventHero>
             ))}
             {events.hasNextPage && (
               <Button

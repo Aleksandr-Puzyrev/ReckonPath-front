@@ -9,6 +9,7 @@ export const styles = StyleSheet.create((theme) => {
       alignItems: "center",
       justifyContent: "center",
     },
+    sweep: StyleSheet.absoluteFillObject,
     ring: {
       position: "absolute",
       borderRadius: theme.radius.full,

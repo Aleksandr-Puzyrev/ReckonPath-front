@@ -7,6 +7,7 @@ import { useAccountStore } from "@entities/session";
 import { useSettingsStore } from "@entities/settings";
 import { apiClient } from "@shared/api";
 import { i18n } from "@shared/i18n";
+import { formatPercent } from "@shared/lib";
 import { mockServer, mockUrl } from "@shared/test-utils/api-mock";
 import { createQueryWrapper } from "@shared/test-utils/query-wrapper";
 
@@ -87,6 +88,18 @@ describe("SettingsScreen", () => {
       isPvpTapConfirmOn: true,
       theme: "light",
     });
+  });
+
+  test("updates the displayed volume when the slider changes", async () => {
+    await renderSettings();
+    const slider = screen.getByRole("adjustable", { name: "Звуки" });
+
+    await fireEvent(slider, "accessibilityAction", { nativeEvent: { actionName: "increment" } });
+
+    expect(
+      screen.getByText(formatPercent(85, "ru"), { includeHiddenElements: true }),
+    ).toBeOnTheScreen();
+    expect(slider).toHaveAccessibilityValue({ min: 0, max: 100, now: 85 });
   });
 
   test("switches the language without a restart (NET-12)", async () => {

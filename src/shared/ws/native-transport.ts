@@ -16,5 +16,16 @@ export const nativeTransport: WsTransport = (url, headers, { onOpen, onMessage, 
     if (typeof data === "string") onMessage(data);
   };
   socket.onclose = ({ code }) => onClose(code);
-  return { close: () => socket.close() };
+  return {
+    close: () => socket.close(),
+    send: (data) => {
+      if (socket.readyState !== WebSocket.OPEN) return false;
+      try {
+        socket.send(data);
+        return true;
+      } catch {
+        return false;
+      }
+    },
+  };
 };

@@ -9,15 +9,16 @@ import PushControls from "./push-controls";
 
 jest.mock("../model/native-push", () => ({ setUpNativeDelivery: jest.fn() }));
 
-const renderControls = async () => {
+const renderControls = async (onPermissionChange = jest.fn()) => {
   const client = new QueryClient({
     defaultOptions: { mutations: { retry: false, gcTime: Infinity } },
   });
   await render(
     <QueryClientProvider client={client}>
-      <PushControls />
+      <PushControls isSystemBlocked={false} onPermissionChange={onPermissionChange} />
     </QueryClientProvider>,
   );
+  return onPermissionChange;
 };
 
 describe("PushControls", () => {
@@ -27,11 +28,22 @@ describe("PushControls", () => {
   });
 
   test("turns delivery on from the switch row", async () => {
-    await renderControls();
+    const onPermissionChange = await renderControls();
 
     await fireEvent(screen.getByTestId("push-delivery"), "valueChange", true);
 
     await waitFor(() => expect(useSettingsStore.getState().isPushDeliveryEnabled).toBe(true));
     expect(setUpNativeDelivery).toHaveBeenCalled();
+    expect(onPermissionChange).toHaveBeenCalledWith(true);
+  });
+
+  test("reports a denied system permission without enabling delivery", async () => {
+    jest.mocked(setUpNativeDelivery).mockResolvedValue("permissionDenied");
+    const onPermissionChange = await renderControls();
+
+    await fireEvent(screen.getByTestId("push-delivery"), "valueChange", true);
+
+    await waitFor(() => expect(onPermissionChange).toHaveBeenCalledWith(false));
+    expect(useSettingsStore.getState().isPushDeliveryEnabled).toBe(false);
   });
 });

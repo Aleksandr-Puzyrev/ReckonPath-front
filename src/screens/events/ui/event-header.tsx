@@ -13,10 +13,12 @@ import { styles } from "./event-styles";
 
 const EventHeader = ({
   title,
+  context,
   isList = false,
   fallback,
 }: {
   title: string;
+  context?: string | undefined;
   isList?: boolean;
   fallback?: Href;
 }) => {
@@ -33,9 +35,16 @@ const EventHeader = ({
           else router.replace(fallback ?? (isList ? "/" : "/events"));
         }}
       />
-      <Text variant="title.m" accessibilityRole="header" style={styles.title}>
-        {title}
-      </Text>
+      <View style={styles.heading}>
+        {context !== undefined && (
+          <Text variant="eyebrow" style={styles.context}>
+            {context}
+          </Text>
+        )}
+        <Text variant={context === undefined ? "title.m" : "title.l"} accessibilityRole="header">
+          {title}
+        </Text>
+      </View>
     </View>
   );
 };

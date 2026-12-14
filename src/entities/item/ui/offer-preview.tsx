@@ -20,6 +20,7 @@ interface IOfferPreview {
   profileTextures?: ProfileTextures | undefined;
   rarity: Rarity;
   slot: Slot | "bundle";
+  onError?: () => void;
 }
 
 const ICONS = {
@@ -43,7 +44,7 @@ const ICONS = {
   bundle: ShopIcon,
 } satisfies Record<Slot | "bundle", unknown>;
 
-const OfferPreview = ({ preview, profileTextures, rarity, slot }: IOfferPreview) => {
+const OfferPreview = ({ preview, profileTextures, rarity, slot, onError }: IOfferPreview) => {
   const { theme, rt } = useUnistyles();
   const texture = profileTextures?.[rt.themeName === "light" ? "light" : "dark"];
   const look = rarityLookOf(rarity);
@@ -55,7 +56,9 @@ const OfferPreview = ({ preview, profileTextures, rarity, slot }: IOfferPreview)
   if (source !== "") {
     return (
       <Image
+        testID="offer-preview-image"
         source={source}
+        onError={onError}
         recyclingKey={source}
         style={styles.preview}
         contentFit={slot === "frame" ? "contain" : "cover"}

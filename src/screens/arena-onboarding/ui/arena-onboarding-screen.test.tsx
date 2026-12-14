@@ -66,8 +66,17 @@ describe("ArenaOnboardingScreen", () => {
     expect(screen.getByText("Кто первым — тот победил")).toBeOnTheScreen();
   });
 
-  test("shows the unseen element cards, then stores the rules and opens the editor tutorial", async () => {
+  test("shows the unseen element cards before starting the mentor match", async () => {
     const seen = trackRulesSeen();
+    const train = jest.fn();
+    mockServer.use(
+      http.post(mockUrl("/arena/queue"), async ({ request }) => {
+        train(await request.json());
+        return HttpResponse.json({
+          match: { id: "mentor-match", kind: "training", status: "play" },
+        });
+      }),
+    );
     useRulesStore.getState().markSeen(ALL_ELEMENTS.filter((id) => id !== "rock"));
     await renderOnboarding();
     await next();
@@ -80,11 +89,12 @@ describe("ArenaOnboardingScreen", () => {
 
     await waitFor(() =>
       expect(mockRouter.replace).toHaveBeenCalledWith({
-        pathname: "/arena/map/[id]",
-        params: { id: "tutorial" },
+        pathname: "/arena/match/[id]",
+        params: { id: "mentor-match" },
       }),
     );
-    expect(seen).toEqual(["seen"]);
+    expect(train).toHaveBeenCalledWith({ mode: "training" });
+    expect(seen).toEqual([]);
     expect(useRulesStore.getState().seenCards).toContain("rock");
   });
 

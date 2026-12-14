@@ -27,6 +27,20 @@ describe("useMatchStore", () => {
     expect(store().offsetMs).toBe(2000);
   });
 
+  test("keeps a confirmed mute over late views and refreshes it at the same sequence", () => {
+    const view = matchViewMock({ seq: 5, opponentMuted: false }, NOW);
+    store().receive(view);
+    store().receiveMute("other", true, NOW + 100);
+    expect(store().view?.opponentMuted).toBe(false);
+
+    store().receiveMute(view.id, true, NOW + 300);
+    store().receive(matchViewMock({ seq: 6, opponentMuted: false }, NOW + 200));
+    expect(store().view).toMatchObject({ seq: 6, opponentMuted: true });
+
+    store().receive(matchViewMock({ seq: 6, opponentMuted: false }, NOW + 400));
+    expect(store().view?.opponentMuted).toBe(false);
+  });
+
   test("clears the search and the flags of another match", () => {
     store().receiveQueue({
       joinedAt: "2026-11-02T12:00:00Z",

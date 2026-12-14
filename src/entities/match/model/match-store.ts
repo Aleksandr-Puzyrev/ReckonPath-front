@@ -7,14 +7,16 @@ interface MatchStore {
   offsetMs: number;
   queue: QueueView | null;
   flags: Cell[];
+  opponentMuteAt: number;
   receive: (view: MatchView, receivedAt?: number) => void;
   receiveQueue: (queue: QueueView | null, receivedAt?: number) => void;
   receivePresence: (matchId: string, isOnline: boolean) => void;
+  receiveMute: (matchId: string, muted: boolean, at: number) => void;
   toggleFlag: (cell: Cell) => void;
   reset: () => void;
 }
 
-const INITIAL = { view: null, offsetMs: 0, queue: null, flags: [] };
+const INITIAL = { view: null, offsetMs: 0, queue: null, flags: [], opponentMuteAt: 0 };
 
 const sameCell = ([a, b]: Cell, [c, d]: Cell) => a === c && b === d;
 
@@ -23,13 +25,22 @@ export const useMatchStore = create<MatchStore>()((set, get) => ({
   ...INITIAL,
 
   receive: (view, receivedAt = Date.now()) => {
-    const current = get().view;
+    const { view: current, opponentMuteAt } = get();
     const isSame = current?.id === view.id;
-    if (isSame && view.seq <= current.seq) return;
+    const currentMuteAt = isSame ? opponentMuteAt : 0;
+    const reportedMute = view.opponentMuted;
+    const serverTime = Date.parse(view.serverTime);
+    const hasMute = typeof reportedMute === "boolean" && serverTime >= currentMuteAt;
+    if (isSame && view.seq <= current.seq) {
+      // Communication updates do not advance the match sequence (настройки общения не меняют номер хода).
+      if (hasMute) get().receiveMute(view.id, reportedMute, serverTime);
+      return;
+    }
     set({
-      view,
+      view: isSame && !hasMute ? { ...view, opponentMuted: current.opponentMuted } : view,
       queue: null,
-      offsetMs: Date.parse(view.serverTime) - receivedAt,
+      offsetMs: serverTime - receivedAt,
+      opponentMuteAt: hasMute ? serverTime : currentMuteAt,
       ...(isSame ? {} : { flags: [] }),
     });
   },
@@ -43,6 +54,16 @@ export const useMatchStore = create<MatchStore>()((set, get) => ({
   receivePresence: (matchId, isOnline) => {
     const { view } = get();
     if (view?.id === matchId) set({ view: { ...view, rivalOnline: isOnline } });
+  },
+
+  receiveMute: (matchId, muted, at) => {
+    const { view, opponentMuteAt } = get();
+    if (view?.id !== matchId || at < opponentMuteAt) return;
+    if (opponentMuteAt === at && view.opponentMuted === muted) return;
+    set({
+      view: view.opponentMuted === muted ? view : { ...view, opponentMuted: muted },
+      opponentMuteAt: at,
+    });
   },
 
   toggleFlag: (cell) => {

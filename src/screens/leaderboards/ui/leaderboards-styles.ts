@@ -80,10 +80,33 @@ export const styles = StyleSheet.create((theme, runtime) => ({
   emptyTitle: {
     textAlign: "center",
   },
+  skeleton: { gap: theme.space[2] },
   skeletonRow: {
-    height: theme.sizes.touchTarget + theme.space[2] * 2,
-    marginBottom: theme.space[2],
+    flexDirection: "row",
+    alignItems: "center",
+    gap: theme.space[4],
+    paddingHorizontal: theme.space[4],
+    paddingVertical: theme.space[2],
     borderRadius: theme.radius.l,
+    backgroundColor: theme.colors.bg.surface,
+  },
+  skeletonRank: {
+    width: theme.sizes.daily.rankBadge,
+    height: theme.sizes.daily.rankBadge,
+    borderRadius: theme.radius.full,
     backgroundColor: theme.colors.bg.sunken,
   },
+  skeletonAvatar: {
+    width: theme.sizes.avatar.list,
+    height: theme.sizes.avatar.list,
+    borderRadius: theme.radius.m,
+    backgroundColor: theme.colors.bg.sunken,
+  },
+  skeletonText: {
+    height: theme.space[3],
+    borderRadius: theme.radius.full,
+    backgroundColor: theme.colors.bg.sunken,
+  },
+  skeletonName: { flex: 1, overflow: "hidden" },
+  skeletonScore: { width: theme.sizes.touchTarget },
 }));

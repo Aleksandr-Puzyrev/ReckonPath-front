@@ -93,13 +93,14 @@ const SignIn = ({
           />
         )}
       />
-      <Button
-        testID="sign-in-forgot"
-        label={t("account.forgot.link")}
-        onPress={() => onForgot(getValues("email").trim())}
-        variant="ghost"
-        size="s"
-      />
+      <View style={styles.forgot}>
+        <Button
+          testID="sign-in-forgot"
+          label={t("account.forgot.link")}
+          onPress={() => onForgot(getValues("email").trim())}
+          variant="ghost"
+        />
+      </View>
       <Button
         testID="sign-in-submit"
         label={signIn.isPending ? t("account.signIn.submitting") : t("account.signIn.submit")}

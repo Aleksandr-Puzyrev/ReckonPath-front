@@ -2,11 +2,14 @@ import type { ReactNode } from "react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
+import { useUnistyles } from "react-native-unistyles";
 
 import type { ErrorMessageKey } from "@shared/api";
 import { Button } from "@shared/ui/button";
 import { Sheet } from "@shared/ui/sheet";
 import { Text } from "@shared/ui/text";
+
+import DeleteIcon from "@assets/icons/settings/delete.svg";
 
 import { styles } from "./delete-account-styles";
 import PasswordConfirmForm from "./password-confirm-form";
@@ -27,6 +30,8 @@ const DeleteAccountSheet = ({
   onClose,
 }: IDeleteAccountSheet) => {
   const { t } = useTranslation();
+  const { theme } = useUnistyles();
+  const icon = theme.sizes.icon.xl;
   const [isConfirming, setIsConfirming] = useState(false);
   const handleClose = () => {
     setIsConfirming(false);
@@ -34,7 +39,7 @@ const DeleteAccountSheet = ({
   };
 
   return (
-    <Sheet isOpen={isOpen} onDismiss={handleClose}>
+    <Sheet isOpen={isOpen} onDismiss={handleClose} isScrollable>
       {isConfirming ? (
         <PasswordConfirmForm
           onDeleted={() => {
@@ -45,16 +50,18 @@ const DeleteAccountSheet = ({
         />
       ) : (
         <View style={styles.sheet}>
-          <Text variant="title.m" accessibilityRole="header">
-            {t("settings.delete.title")}
-          </Text>
-          <Text variant="eyebrow" style={styles.eyebrow}>
-            {t("settings.delete.what")}
-          </Text>
+          <View style={styles.badge} aria-hidden>
+            <DeleteIcon width={icon} height={icon} color={theme.colors.status.danger} />
+          </View>
+          <View style={styles.heading}>
+            <Text variant="display.m" accessibilityRole="header" style={styles.center}>
+              {t("settings.delete.what")}
+            </Text>
+            <Text variant="body.s" style={[styles.secondary, styles.center]}>
+              {t("settings.delete.noRestore")}
+            </Text>
+          </View>
           {summary}
-          <Text variant="body.s" style={styles.secondary}>
-            {t("settings.delete.noRestore")}
-          </Text>
           <Button
             testID="delete-continue"
             label={t("settings.delete.continue").toLocaleUpperCase()}

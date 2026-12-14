@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useWindowDimensions, View } from "react-native";
 import { useUnistyles } from "react-native-unistyles";
@@ -12,6 +13,8 @@ import { trophyTextOf } from "@widgets/match-history";
 import { tapsOfLog } from "../model/taps-of-log";
 
 import { styles } from "./match-details-styles";
+import MatchReplay from "./match-replay";
+import ReplayLog from "./replay-log";
 
 const RESULT_KEYS = {
   win: "result.pvp.win",
@@ -29,11 +32,33 @@ const MatchDetailsBody = ({ match }: IMatchDetailsBody) => {
   const { theme } = useUnistyles();
   const { width } = useWindowDimensions();
   const { rival, myMap, rivalMap, result, format, log } = match;
+  const [position, setPosition] = useState(log.length);
+  const [playing, setPlaying] = useState(false);
+  const isPlaying = playing && position < log.length;
+  const duration = theme.motion.animation.matchReplayStep;
+  const moves = [...log].sort((a, b) => a.turn - b.turn);
+  const shown = moves.slice(0, position);
   const name = rival.name;
   // Two map cards share the row (две карточки карт делят строку).
   const size =
     (width - theme.space[5] * 2 - theme.space[3]) / 2 - (theme.space[3] + CARD_BORDER) * 2;
   styles.useVariants({ outcome: result?.outcome });
+
+  useEffect(() => {
+    if (!isPlaying) return;
+    const timer = setTimeout(() => setPosition(position + 1), duration);
+    return () => clearTimeout(timer);
+  }, [duration, isPlaying, position]);
+
+  const seek = (step: number) => {
+    setPlaying(false);
+    setPosition(step);
+  };
+
+  const toggle = () => {
+    if (position === log.length) setPosition(0);
+    setPlaying(!isPlaying);
+  };
 
   return (
     <>
@@ -64,7 +89,7 @@ const MatchDetailsBody = ({ match }: IMatchDetailsBody) => {
             <BoardMapPreview
               testID="details-my-map"
               level={levelOfBoard(myMap)}
-              taps={tapsOfLog(log, "rival", myMap.cols)}
+              taps={tapsOfLog(shown, "rival", myMap.cols)}
               size={size}
             />
             <Text variant="caption" style={styles.secondary} numberOfLines={1}>
@@ -77,7 +102,7 @@ const MatchDetailsBody = ({ match }: IMatchDetailsBody) => {
             <BoardMapPreview
               testID="details-their-map"
               level={levelOfBoard(rivalMap)}
-              taps={tapsOfLog(log, "me", rivalMap.cols)}
+              taps={tapsOfLog(shown, "me", rivalMap.cols)}
               size={size}
             />
             <Text variant="caption" style={styles.secondary} numberOfLines={1}>
@@ -86,6 +111,24 @@ const MatchDetailsBody = ({ match }: IMatchDetailsBody) => {
           </View>
         )}
       </View>
+      {moves.length > 0 && (
+        <>
+          <MatchReplay
+            position={position}
+            count={moves.length}
+            isPlaying={isPlaying}
+            onSeek={seek}
+            onToggle={toggle}
+          />
+          <ReplayLog
+            moves={moves}
+            position={position}
+            rival={rival.name}
+            myMap={myMap}
+            rivalMap={rivalMap}
+          />
+        </>
+      )}
     </>
   );
 };

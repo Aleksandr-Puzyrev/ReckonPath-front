@@ -1,7 +1,12 @@
 import { Platform } from "react-native";
 
 import { loadAndroidNotifications, setUpAndroidDelivery } from "./android-push";
-import { setUpIosDelivery, subscribeIosFcmToken } from "./ios-push";
+import { hasIosPushPermission, setUpIosDelivery, subscribeIosFcmToken } from "./ios-push";
+
+export const readNativePushPermission = async (): Promise<boolean> => {
+  if (Platform.OS === "ios") return hasIosPushPermission();
+  return (await loadAndroidNotifications().getPermissionsAsync()).granted;
+};
 
 export const setUpNativeDelivery = (
   label: string,

@@ -16,11 +16,14 @@ import {
   setMockMatch,
 } from "@shared/test-utils/api-mock";
 import { createQueryWrapper } from "@shared/test-utils/query-wrapper";
+import type { ArenaCommand, ArenaEvent } from "@shared/ws";
 
 import ArenaMatchScreen from "./arena-match-screen";
 
 const mockRouter = { back: jest.fn(), replace: jest.fn(), push: jest.fn() };
 const mockParams = { id: "match-live" };
+const mockSend = jest.fn((_command: ArenaCommand) => true);
+const mockListeners = new Set<(event: ArenaEvent) => void>();
 
 jest.mock("expo-router", () => ({
   get router() {
@@ -34,10 +37,15 @@ jest.mock("@shared/config", () => ({
   HAS_ARENA_SERVER: true,
 }));
 jest.mock("@shared/ws", () => ({
+  ...jest.requireActual("@shared/ws"),
   arenaSocket: {
     open: () => undefined,
     close: () => undefined,
-    onEvent: () => () => undefined,
+    send: (command: ArenaCommand) => mockSend(command),
+    onEvent: (listener: (event: ArenaEvent) => void) => {
+      mockListeners.add(listener);
+      return () => mockListeners.delete(listener);
+    },
     onReconnect: () => () => undefined,
   },
 }));
@@ -112,6 +120,55 @@ describe("ArenaMatchScreen", () => {
     useMatchStore.getState().reset();
     useSettingsStore.getState().reset();
     mockServer.reset();
+  });
+
+  test("explains turn taking and disallows surrender in the mentor match", async () => {
+    const view = playingMatchMock({ kind: "training", opponentMuted: false });
+    await renderMatch({ ...view, me: { ...view.me, moves: 0 } });
+
+    expect(screen.getByText("Тапни любую клетку")).toBeOnTheScreen();
+    expect(screen.queryByTestId("match-emotes")).toBeNull();
+    await fireEvent.press(screen.getByTestId("match-menu"));
+    expect(screen.getByText("Сдаться нельзя — это тренировка")).toBeOnTheScreen();
+    expect(screen.queryByTestId("match-surrender")).toBeNull();
+  });
+
+  test("sends emotes in PvP and hides the opponent's emotes after the mute is confirmed", async () => {
+    const view = playingMatchMock({ opponentMuted: false });
+    const time = new Date(Date.parse(view.serverTime) + 1000).toISOString();
+    const pushEvent = (event: ArenaEvent) =>
+      act(() => mockListeners.forEach((listener) => listener(event)));
+    await renderMatch(view);
+
+    await fireEvent.press(screen.getByTestId("match-emotes"));
+    await fireEvent.press(screen.getByRole("button", { name: "Хорош!" }));
+    expect(mockSend).toHaveBeenCalledWith({ t: "match.emote", d: { emote: "nice" } });
+    expect(screen.getByText("Хорош!")).toBeOnTheScreen();
+
+    await fireEvent.press(screen.getByTestId("match-emotes"));
+    expect(screen.getByRole("button", { name: "Ого!" })).toBeDisabled();
+    await fireEvent.press(screen.getByTestId("match-menu"));
+    const mute = () => screen.getByRole("switch", { name: "Заглушить эмоции соперника" });
+    await pushEvent({
+      type: "match.emote",
+      time,
+      d: { matchId: view.id, player: "opponent", emote: "wow" },
+    });
+    expect(screen.getByText("Ого!")).toBeOnTheScreen();
+
+    await fireEvent(mute(), "valueChange", true);
+    expect(mockSend).toHaveBeenLastCalledWith({ t: "match.mute", d: { muted: true } });
+    expect(mute()).not.toBeChecked();
+    await pushEvent({ type: "match.mute", time, d: { matchId: view.id, muted: true } });
+    expect(mute()).toBeChecked();
+
+    await pushEvent({
+      type: "match.emote",
+      time,
+      d: { matchId: view.id, player: "opponent", emote: "oops" },
+    });
+    expect(screen.queryByText("Ого!")).toBeNull();
+    expect(screen.queryByText("Упс")).toBeNull();
   });
 
   describe("prepare", () => {

@@ -38,17 +38,11 @@ const NewLevelSheet = ({ isOpen, onCreate, onClose }: INewLevelSheet) => {
   };
 
   return (
-    <Sheet isOpen={isOpen} onDismiss={onClose}>
+    <Sheet isOpen={isOpen} onDismiss={onClose} isScrollable>
       <View style={styles.sheet}>
         <Text variant="title.m" accessibilityRole="header">
           {t("editor.new.title")}
         </Text>
-        <View style={styles.preview}>
-          <BoardPreview
-            level={{ v: 2, id: "u-new", rows, cols, targets: [[0, 0]], probeMode: mode }}
-            size={theme.sizes.arena.myMap}
-          />
-        </View>
         <Stepper
           testID="new-rows"
           label={t("editor.new.rows")}
@@ -67,7 +61,13 @@ const NewLevelSheet = ({ isOpen, onCreate, onClose }: INewLevelSheet) => {
           onChange={setCols}
           {...stepperLabels}
         />
-        <Text variant="body.s" style={styles.secondary}>
+        <View style={styles.preview}>
+          <BoardPreview
+            level={{ v: 2, id: "u-new", rows, cols, targets: [[0, 0]], probeMode: mode }}
+            size={theme.sizes.arena.myMap}
+          />
+        </View>
+        <Text variant="eyebrow" style={styles.secondary}>
           {t("editor.new.mode")}
         </Text>
         <Segmented
@@ -76,13 +76,18 @@ const NewLevelSheet = ({ isOpen, onCreate, onClose }: INewLevelSheet) => {
           value={mode}
           onChange={setMode}
         />
-        <Button
-          testID="new-create"
-          label={t("editor.new.create").toLocaleUpperCase()}
-          variant="primary"
-          size="l"
-          onPress={() => onCreate(rows, cols, mode)}
-        />
+        <View style={styles.actions}>
+          <Button label={t("common.cancel")} size="l" onPress={onClose} />
+          <View style={styles.mainAction}>
+            <Button
+              testID="new-create"
+              label={t("editor.new.create").toLocaleUpperCase()}
+              variant="primary"
+              size="l"
+              onPress={() => onCreate(rows, cols, mode)}
+            />
+          </View>
+        </View>
       </View>
     </Sheet>
   );

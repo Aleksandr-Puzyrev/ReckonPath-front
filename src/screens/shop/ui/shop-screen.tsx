@@ -83,6 +83,7 @@ const ShopScreen = () => {
         ListEmptyComponent={
           shop.shop === undefined ? (
             <ShopStatus
+              error={shop.error}
               isPending={shop.isPending}
               isOnline={shop.isOnline}
               onRetry={shop.handleRetry}

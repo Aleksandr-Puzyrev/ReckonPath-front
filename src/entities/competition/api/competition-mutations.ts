@@ -1,9 +1,10 @@
 import { mutationOptions, useMutation, useQueryClient } from "@tanstack/react-query";
+import type { QueryClient } from "@tanstack/react-query";
 import { uuidv7 } from "uuidv7";
 
 import { apiClient, readData, readEmpty } from "@shared/api";
 
-import { storeEventAttempt } from "./competition-queries";
+import { competitionKeys, eventOptions, storeEventAttempt } from "./competition-queries";
 
 const writeHeaders = () => ({ "Idempotency-Key": uuidv7() });
 
@@ -15,14 +16,24 @@ const joinEvent = async (code: string) =>
     }),
   );
 
-export const joinEventOptions = (code: string) =>
-  mutationOptions({ mutationFn: () => joinEvent(code) });
+const joinAndStore = async (client: QueryClient, code: string) => {
+  const event = await joinEvent(code);
+  const queryKey = eventOptions(code).queryKey;
+  await client.cancelQueries({ queryKey, exact: true });
+  client.setQueryData(queryKey, { ...event, joined: true });
+  void client.invalidateQueries({ queryKey: competitionKeys.events });
+  return event;
+};
 
-export const playEventOptions = (code: string) =>
+export const joinEventOptions = (code: string, client: QueryClient) =>
+  mutationOptions({ mutationFn: () => joinAndStore(client, code) });
+
+export const playEventOptions = (code: string, client: QueryClient) =>
   mutationOptions({
-    // Joining twice is a no-op. The event response does not expose membership.
     mutationFn: async (id: string) => {
-      await joinEvent(code);
+      if (client.getQueryData(eventOptions(code).queryKey)?.joined !== true) {
+        await joinAndStore(client, code);
+      }
       return readData(
         await apiClient.POST("/events/{code}/maps/{id}/play", {
           params: { path: { code, id } },
@@ -72,8 +83,14 @@ export const claimAchievementOptions = () =>
       ),
   });
 
-export const useJoinEvent = (code: string) => useMutation(joinEventOptions(code));
-export const usePlayEvent = (code: string) => useMutation(playEventOptions(code));
+export const useJoinEvent = (code: string) => useMutation(joinEventOptions(code, useQueryClient()));
+export const usePlayEvent = (code: string) => {
+  const client = useQueryClient();
+  return useMutation({
+    ...playEventOptions(code, client),
+    onSuccess: (attempt) => storeEventAttempt(client, code, attempt),
+  });
+};
 export const useTapEvent = (code: string, id: string) => {
   const client = useQueryClient();
   return useMutation({
@@ -82,5 +99,16 @@ export const useTapEvent = (code: string, id: string) => {
     onSuccess: (attempt) => storeEventAttempt(client, code, attempt),
   });
 };
-export const useClaimEvent = (code: string) => useMutation(claimEventOptions(code));
+export const useClaimEvent = (code: string) => {
+  const client = useQueryClient();
+  return useMutation({
+    ...claimEventOptions(code),
+    onSuccess: async () => {
+      const queryKey = eventOptions(code).queryKey;
+      await client.cancelQueries({ queryKey, exact: true });
+      client.setQueryData(queryKey, (event) => event && { ...event, prizeClaimed: true });
+      void client.invalidateQueries({ queryKey, exact: true, refetchType: "none" });
+    },
+  });
+};
 export const useClaimAchievement = () => useMutation(claimAchievementOptions());

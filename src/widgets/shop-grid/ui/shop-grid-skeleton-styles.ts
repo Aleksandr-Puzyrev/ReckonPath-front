@@ -13,5 +13,6 @@ export const styles = StyleSheet.create((theme) => ({
     aspectRatio: theme.sizes.shop.skeletonCardRatio,
     borderRadius: theme.radius.xl,
     backgroundColor: theme.colors.bg.sunken,
+    overflow: "hidden",
   },
 }));

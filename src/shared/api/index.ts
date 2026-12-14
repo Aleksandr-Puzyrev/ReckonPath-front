@@ -13,6 +13,7 @@ export type { ApiSession } from "./api-session";
 export { errorMessageKey, errorMessageValues } from "./error-message-key";
 export type { ErrorMessageKey } from "./error-message-key";
 export type { components, operations } from "./generated/schema";
+export { arenaEmoteValues } from "./generated/schema";
 export { readData } from "./read-data";
 export { readEmpty } from "./read-empty";
 export { readErrorEnvelope } from "./read-error-envelope";

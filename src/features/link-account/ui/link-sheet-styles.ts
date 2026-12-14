@@ -22,4 +22,7 @@ export const styles = StyleSheet.create((theme) => ({
   benefitText: {
     flex: 1,
   },
+  actions: {
+    gap: theme.space[2],
+  },
 }));

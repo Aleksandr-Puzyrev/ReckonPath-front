@@ -28,7 +28,7 @@ const LinkSheet = ({ isOpen, onSignUp, onSignIn, onLater }: ILinkSheet) => {
   const iconSize = theme.sizes.icon.m;
 
   return (
-    <Sheet isOpen={isOpen} onDismiss={onLater}>
+    <Sheet isOpen={isOpen} onDismiss={onLater} isScrollable>
       <View style={styles.badge}>
         <Gradient name="primary" radius={badge.radius} />
         <ShieldIcon width={badge.icon} height={badge.icon} color={theme.colors.text.onAccent} />
@@ -46,15 +46,22 @@ const LinkSheet = ({ isOpen, onSignUp, onSignIn, onLater }: ILinkSheet) => {
           </View>
         ))}
       </View>
-      <Button
-        testID="link-sign-up"
-        label={t("account.signUpAction")}
-        onPress={onSignUp}
-        variant="primary"
-        size="l"
-      />
-      <Button testID="link-sign-in" label={t("account.signInAction")} onPress={onSignIn} size="l" />
-      <Button label={t("account.later")} onPress={onLater} variant="ghost" />
+      <View style={styles.actions}>
+        <Button
+          testID="link-sign-up"
+          label={t("account.signUpAction")}
+          onPress={onSignUp}
+          variant="primary"
+          size="l"
+        />
+        <Button
+          testID="link-sign-in"
+          label={t("account.signInAction")}
+          onPress={onSignIn}
+          size="l"
+        />
+        <Button label={t("account.later")} onPress={onLater} variant="ghost" />
+      </View>
     </Sheet>
   );
 };

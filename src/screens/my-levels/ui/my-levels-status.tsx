@@ -2,7 +2,10 @@ import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 
 import { Button } from "@shared/ui/button";
+import { SystemIllustration } from "@shared/ui/system-illustration";
 import { Text } from "@shared/ui/text";
+
+import EditorIcon from "@assets/icons/levels/editor.svg";
 
 import { styles } from "./my-levels-styles";
 
@@ -39,7 +42,8 @@ const MyLevelsStatus = ({ isPending, isError, isOnline, isEmpty, onRetry }: IMyL
   }
   return (
     <View style={styles.status}>
-      <Text variant="body.m" style={styles.secondary}>
+      <SystemIllustration tone="accent" Icon={EditorIcon} />
+      <Text variant="body.m" style={[styles.secondary, styles.hint]}>
         {t("editor.list.empty")}
       </Text>
     </View>

@@ -52,7 +52,9 @@ const ArenaIntroCard = ({ card, index, format, isStarting, onNext, onSkip }: IAr
       </View>
       <Button
         testID="intro-next"
-        label={t("arenaIntro.next").toLocaleUpperCase()}
+        label={t(
+          index === ARENA_INTRO_CARDS.length - 1 ? "arenaIntro.toTraining" : "arenaIntro.next",
+        ).toLocaleUpperCase()}
         variant="primary"
         size="l"
         isDisabled={isStarting}

@@ -1,12 +1,11 @@
 import * as Clipboard from "expo-clipboard";
-import { router, useLocalSearchParams } from "expo-router";
+import { router } from "expo-router";
 import { useState } from "react";
 
 import { decodeLevel } from "@reckon-path/engine";
 
-export const usePlayCode = () => {
-  const { c: linked } = useLocalSearchParams<{ c?: string }>();
-  const [code, setCode] = useState(linked ?? "");
+export const usePlayCode = (initialCode: string) => {
+  const [code, setCode] = useState(initialCode);
   const trimmed = code.trim();
   const decoded = trimmed === "" ? null : decodeLevel(trimmed);
 

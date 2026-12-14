@@ -32,7 +32,7 @@ const ArenaMatchScreen = () => {
           <View style={styles.boardArea} testID="match-loading" accessibilityElementsHidden />
         </Screen>
       ) : (
-        <MatchBody view={view} onToast={showToast} />
+        <MatchBody key={view.id} view={view} onToast={showToast} />
       )}
       <Toast message={toast} onHide={() => setToast(null)} />
     </>

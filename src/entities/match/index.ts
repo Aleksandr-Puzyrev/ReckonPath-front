@@ -12,6 +12,7 @@ export {
   leaveQueueMutationOptions,
   readyMatchMutationOptions,
   startMapMatchMutationOptions,
+  startTrainingMatchMutationOptions,
   surrenderMatchMutationOptions,
   tapMatchMutationOptions,
 } from "./api/match-mutations";

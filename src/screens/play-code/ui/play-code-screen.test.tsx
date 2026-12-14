@@ -86,9 +86,15 @@ describe("PlayCodeScreen", () => {
   });
 
   test("opens the preview straight from a link (decision 0044 #5)", async () => {
-    mockParams.c = encodeLevel(LEVEL);
-    await renderScreen();
+    mockParams.c = encodeLevel({ ...LEVEL, title: { ru: "", en: "" } });
+    const { rerender } = await render(<PlayCodeScreen />);
 
     expect(screen.getByTestId("code-preview")).toBeOnTheScreen();
+    expect(screen.getByText("Без названия")).toBeOnTheScreen();
+
+    mockParams.c = "ABC";
+    await rerender(<PlayCodeScreen />);
+    expect(screen.getByText("Неверный код")).toBeOnTheScreen();
+    expect(screen.queryByTestId("code-preview")).toBeNull();
   });
 });

@@ -20,7 +20,14 @@ export const styles = StyleSheet.create((theme) => ({
     width: theme.sizes.friends.tabDot,
     height: theme.sizes.friends.tabDot,
     borderRadius: theme.radius.full,
-    backgroundColor: theme.colors.accent.pink,
+    variants: {
+      dotTone: {
+        index: { backgroundColor: theme.colors.feedback.warm },
+        arena: { backgroundColor: theme.colors.currency.coin },
+        shop: { backgroundColor: theme.colors.accent.pink },
+        profile: { backgroundColor: theme.colors.accent.cyan },
+      },
+    },
   },
   label: {
     variants: {

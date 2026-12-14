@@ -66,6 +66,30 @@ describe("MatchDetailsScreen", () => {
     expect(screen.queryByTestId("details-my-map")).toBeNull();
   });
 
+  test("steps through the server move log and seeks with the replay slider", async () => {
+    serve(
+      doneMatchMock({
+        id: "m1",
+        log: [
+          { turn: 1, by: "me", kind: "number", cell: [1, 0], at: "2026-12-13T10:00:00Z" },
+          { turn: 2, by: "rival", kind: "timeout", at: "2026-12-13T10:00:10Z" },
+        ],
+      }),
+    );
+    await render(<MatchDetailsScreen />, { wrapper: createQueryWrapper() });
+
+    expect(await screen.findByText("2 / 2")).toBeOnTheScreen();
+    expect(screen.getByText("Ты · A2")).toBeOnTheScreen();
+    expect(screen.getByText("Время вышло")).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole("button", { name: "Предыдущий ход" }));
+    expect(screen.getByText("1 / 2")).toBeOnTheScreen();
+
+    await fireEvent(screen.getByRole("adjustable", { name: "Повтор" }), "accessibilityAction", {
+      nativeEvent: { actionName: "decrement" },
+    });
+    expect(screen.getByText("0 / 2")).toBeOnTheScreen();
+  });
+
   test("marks a friendly match instead of a zero (decision 0062 #25)", async () => {
     const done = doneMatchMock({ id: "m1" });
     serve({

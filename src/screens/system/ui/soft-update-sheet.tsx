@@ -35,9 +35,14 @@ const SoftUpdateSheet = ({ isOpen, version, storeUrl, onDismiss }: ISoftUpdateSh
           <Gradient name="primary" radius={badge.radius} />
           <UpdateIcon width={badge.icon} height={badge.icon} color={theme.colors.text.onAccent} />
         </View>
-        <Text variant="title.l" accessibilityRole="header" style={styles.title}>
-          {t("system.update.softTitle", { version })}
-        </Text>
+        <View style={styles.heading}>
+          <Text variant="title.l" accessibilityRole="header">
+            {t("system.update.softTitle", { version })}
+          </Text>
+          <Text variant="caption" style={styles.recommended}>
+            {t("system.update.recommended")}
+          </Text>
+        </View>
       </View>
       <View style={styles.actions}>
         <View style={styles.later}>
