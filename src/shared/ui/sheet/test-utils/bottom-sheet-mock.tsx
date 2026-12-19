@@ -10,6 +10,9 @@ interface IModal {
 
 const lastSheet: { onDismiss: (() => void) | null } = { onDismiss: null };
 
+export const present = jest.fn();
+export const dismiss = jest.fn((finish: () => void) => finish());
+
 // Mirrors the library: dismiss() always ends in onDismiss (как в библиотеке: dismiss() всегда завершается onDismiss).
 export const BottomSheetModal = forwardRef(function MockBottomSheetModal(
   { onDismiss, children }: IModal,
@@ -18,7 +21,7 @@ export const BottomSheetModal = forwardRef(function MockBottomSheetModal(
   useEffect(() => {
     lastSheet.onDismiss = onDismiss;
   }, [onDismiss]);
-  useImperativeHandle(ref, () => ({ present: () => undefined, dismiss: onDismiss }));
+  useImperativeHandle(ref, () => ({ present, dismiss: () => dismiss(onDismiss) }));
   return children;
 });
 

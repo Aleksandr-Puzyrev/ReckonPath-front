@@ -38,6 +38,37 @@ const bundle = view({
 });
 
 describe("shopItemOf", () => {
+  test("keeps both beacon themes, loop, number colours and fallback textures after purchase", () => {
+    const light = "/shop/files/" + "a".repeat(64);
+    const dark = "/shop/files/" + "b".repeat(64);
+    const beacon = shopItemOf(
+      view({
+        kind: "beacon",
+        tab: "elements",
+        limitedDrop: true,
+        owned: true,
+        render: "lottie",
+        endsAt: "2025-01-01T00:00:00Z",
+        preview: light + ".png",
+        animation: light + ".json",
+        style: { number: [lightTheme.colors.bg.base] },
+        textures: { beacon: light + ".png" },
+        dark: {
+          preview: dark + ".png",
+          animation: dark + ".json",
+          style: { number: [darkTheme.colors.bg.base] },
+          textures: { beacon: dark + ".png" },
+        },
+      }),
+    );
+    expect(beacon?.previewDark).toContain(dark);
+    expect(beacon?.skin?.light?.beaconNumber).toBe(lightTheme.colors.bg.base);
+    expect(beacon?.skin?.dark?.beaconNumber).toBe(darkTheme.colors.bg.base);
+    expect(beacon?.skin?.dark?.textures?.beacon).toContain(dark);
+    expect(beacon?.skin?.dark?.dropMotion?.beacon?.url).toContain(dark);
+    expect(beacon?.skin?.light?.dropMotion?.beacon?.url).toContain(light);
+    expect(beacon?.animation?.loop).toBe(true);
+  });
   test("keeps the backend discount and a price below the legacy floor", () => {
     const result = shopOf(
       catalogOf([{ ...bundle, bundleDiscount: 15, price: 213, fullPrice: 250, currency: "coins" }]),

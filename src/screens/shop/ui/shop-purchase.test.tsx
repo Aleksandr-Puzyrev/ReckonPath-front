@@ -12,7 +12,11 @@ import { createQueryWrapper } from "@shared/test-utils/query-wrapper";
 
 import ShopScreen from "./shop-screen";
 
-jest.mock("expo-router", () => ({ router: { push: jest.fn() }, useLocalSearchParams: () => ({}) }));
+jest.mock("expo-router", () => ({
+  router: { push: jest.fn() },
+  useIsFocused: () => true,
+  useLocalSearchParams: () => ({}),
+}));
 jest.mock("@shared/ui/sheet", () => ({
   Sheet: ({ isOpen, children }: { isOpen: boolean; children: ReactNode }) =>
     isOpen ? children : null,
@@ -52,6 +56,16 @@ describe("Shop purchase", () => {
 
     expect(screen.getByText("Бирюзовая вода, коралл и тёплый песок.")).toBeOnTheScreen();
     expect(screen.getByTestId("preview-buy")).toBeOnTheScreen();
+  });
+
+  test("opens the random offer and refreshes the banner after purchase", async () => {
+    await renderShop();
+    await fireEvent.press(await screen.findByText("Посмотреть"));
+    await fireEvent.press(screen.getByTestId("preview-buy"));
+    expect(screen.getByText(/^Купить «Тыквенное поле» за/)).toBeOnTheScreen();
+    await act(async () => fireEvent.press(screen.getByText("Купить")));
+    expect(await screen.findByText("Покупка прошла")).toBeOnTheScreen();
+    await waitFor(() => expect(screen.getAllByText("Ночной сигнал")).toHaveLength(2));
   });
 
   test("buys after the confirmation from ◆ 500 and offers to equip (SHP-01)", async () => {

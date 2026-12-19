@@ -1,5 +1,5 @@
 import Constants from "expo-constants";
-import { Platform } from "react-native";
+import { Platform, TurboModuleRegistry } from "react-native";
 
 const readAppVersion = () => {
   const version = Constants.expoConfig?.version;
@@ -13,6 +13,9 @@ export const HAS_BACKEND = !__DEV__ || API_BASE_URL !== "";
 export const HAS_FCM =
   HAS_BACKEND &&
   ((Platform.OS === "android" && Constants.expoConfig?.extra?.androidFcm === true) ||
-    (Platform.OS === "ios" && Constants.expoConfig?.extra?.iosFcm === true));
+    (Platform.OS === "ios" &&
+      Constants.expoConfig?.extra?.iosFcm === true &&
+      TurboModuleRegistry.get("NativeRNFBTurboApp") != null &&
+      TurboModuleRegistry.get("NativeRNFBTurboMessaging") != null));
 export const HAS_ARENA_SERVER = HAS_BACKEND;
 export const APP_VERSION = readAppVersion();

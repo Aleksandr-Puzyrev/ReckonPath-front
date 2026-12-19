@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 
-import type { Shop, ShopFilter, Slot } from "@entities/item";
+import type { ShopItem, ShopFilter, Slot } from "@entities/item";
 import { Text } from "@shared/ui/text";
 import { HideOwnedChip, KindFilter, ShopTabs } from "@widgets/shop-grid";
 import type { ShopTabId } from "@widgets/shop-grid";
@@ -11,7 +11,10 @@ import { styles } from "./shop-header-styles";
 import ShopHero from "./shop-hero";
 
 interface IShopHeader {
-  featured: Shop["featured"];
+  featured: ShopItem | null;
+  dropCount: number;
+  limitedOnly: boolean;
+  onLimitedSelect: (limited: boolean) => void;
   now: number;
   tabs: readonly ShopTabId[];
   tab: ShopTabId | null;
@@ -27,6 +30,9 @@ interface IShopHeader {
 
 const ShopHeader = ({
   featured,
+  dropCount,
+  limitedOnly,
+  onLimitedSelect,
   now,
   tabs,
   tab,
@@ -54,6 +60,16 @@ const ShopHeader = ({
         <>
           <ShopTabs tabs={tabs} selected={tab} onSelect={onTabSelect} />
           <KindFilter filters={filters} selected={slot} onSelect={onFilterSelect} />
+          {dropCount > 0 && (
+            <KindFilter
+              filters={[
+                { slot: null, title: t("shop.drop.all") },
+                { slot: "limited_drop", title: t("shop.drop.label") + " · " + dropCount },
+              ]}
+              selected={limitedOnly ? "limited_drop" : null}
+              onSelect={(value) => onLimitedSelect(value !== null)}
+            />
+          )}
           <View style={styles.controls}>
             <Text variant="eyebrow" style={styles.tabTitle}>
               {t(`shop.tabs.${tab}`)}

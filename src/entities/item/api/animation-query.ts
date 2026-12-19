@@ -13,6 +13,8 @@ const assetSchema = z.looseObject({
   u: z.literal("").optional(),
 });
 
+const MAX_PRESET_SECONDS = 12;
+
 const sourceSchema = z
   .looseObject({
     v: z.string(),
@@ -24,7 +26,7 @@ const sourceSchema = z
     layers: z.array(z.record(z.string(), z.unknown())).min(1).max(300),
     assets: z.array(assetSchema).default([]),
   })
-  .refine(({ ip, op, fr }) => op > ip && (op - ip) / fr <= 10);
+  .refine(({ ip, op, fr }) => op > ip && (op - ip) / fr <= MAX_PRESET_SECONDS);
 
 export type ShopAnimationSource = z.infer<typeof sourceSchema>;
 

@@ -518,6 +518,22 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/shop/limited-drop/random": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["getRandomDrop"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/shop/items/{key}/buy": {
     parameters: {
       query?: never;
@@ -2462,6 +2478,7 @@ export interface components {
       key: string;
       title: string;
       count: number;
+      limitedDropCount?: number;
     };
     /** @enum {string} */
     ShopTabKey: "exclusive" | "holiday" | "elements" | "boards" | "bundles" | "profile" | "effects";
@@ -2505,6 +2522,7 @@ export interface components {
       rarity: components["schemas"]["ShopRarity"];
       currency: components["schemas"]["ShopCurrency"];
       price: number;
+      limitedDrop?: boolean;
       bundleDiscount?: number;
       fullPrice?: number;
       owned: boolean;
@@ -2548,6 +2566,8 @@ export interface components {
         key: components["schemas"]["ShopTabKey"];
         title: string;
         count: number;
+        limitedDropCount?: number;
+        collections?: components["schemas"]["ShopSubcategory"][];
         subcategories?: components["schemas"]["ShopSubcategory"][];
       }[];
       items: components["schemas"]["ShopItemView"][];
@@ -4323,6 +4343,7 @@ export interface operations {
       query?: {
         tab?: components["schemas"]["ShopTabKey"];
         kind?: components["schemas"]["ShopKind"];
+        collection?: "all" | "limited_drop";
       };
       header?: never;
       path?: never;
@@ -4337,6 +4358,34 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["ShopCatalog"];
+        };
+      };
+      default: components["responses"]["Error"];
+    };
+  };
+  getRandomDrop: {
+    parameters: {
+      query?: {
+        tab?: components["schemas"]["ShopTabKey"];
+        kind?: components["schemas"]["ShopKind"];
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Random active limited drop for the player */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": {
+            /** Format: date-time */
+            serverTime: string;
+            item: components["schemas"]["ShopItemView"] | null;
+          };
         };
       };
       default: components["responses"]["Error"];
@@ -6700,6 +6749,9 @@ export const pathsDailyLeaderboardGetParametersQueryScopeValues: ReadonlyArray<
 export const pathsStreakRestorePostRequestBodyContentApplicationJsonMethodValues: ReadonlyArray<
   FlattenedDeepRequired<paths>["/streak/restore"]["post"]["requestBody"]["content"]["application/json"]["method"]
 > = ["gems"];
+export const pathsShopGetParametersQueryCollectionValues: ReadonlyArray<
+  FlattenedDeepRequired<paths>["/shop"]["get"]["parameters"]["query"]["collection"]
+> = ["all", "limited_drop"];
 export const pathsAdsRewardAttemptsPostRequestBodyContentApplicationJsonPlatformValues: ReadonlyArray<
   FlattenedDeepRequired<paths>["/ads/reward-attempts"]["post"]["requestBody"]["content"]["application/json"]["platform"]
 > = ["android", "ios"];

@@ -8,6 +8,7 @@ import {
   changedPriceOf,
   currencyOf,
   itemKeys,
+  inventoryQueryOptions,
   purchaseItemMutationOptions,
 } from "@entities/item";
 import type { Currency, Price } from "@entities/item";
@@ -64,6 +65,7 @@ export const usePurchaseItem = (
       void queryClient.invalidateQueries({ queryKey: walletKeys.badges() });
       applyWallet(queryClient, next);
       void refreshShop();
+      void queryClient.prefetchQuery(inventoryQueryOptions());
       onPurchased();
     },
     onError: (error) => {

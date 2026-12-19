@@ -97,6 +97,7 @@ const Board = ({
         board={board}
         geometry={geometry}
         visuals={visuals}
+        cells={cells}
         fx={fx}
         onCellPress={handleCellPress}
         onCellLongPress={onCellLongPress}

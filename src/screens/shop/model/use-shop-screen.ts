@@ -1,14 +1,13 @@
-import { useLocalSearchParams } from "expo-router";
-import { useState } from "react";
+import { useIsFocused, useLocalSearchParams } from "expo-router";
+import { useEffect, useState } from "react";
 
-import { useServerMinute } from "@entities/app-config";
-import { offerKeyOf, useAvatarShopQuery, useShopQuery } from "@entities/item";
+import { offerKeyOf, useRandomDropQuery, useAvatarShopQuery, useShopQuery } from "@entities/item";
 import type { Currency, ShopOffer, Slot } from "@entities/item";
 import { useIsOnline } from "@shared/api";
 import { shopCardsOf, shopFiltersOf, visibleTabsOf } from "@widgets/shop-grid";
 import type { ShopTabId } from "@widgets/shop-grid";
 
-import { allItemsOf, featuredKeyOf, findOffer } from "./find-offer";
+import { allItemsOf, findOffer } from "./find-offer";
 
 interface Shortage {
   amount: number;
@@ -18,7 +17,20 @@ interface Shortage {
 export const useShopScreen = () => {
   const { data: shop, error, isPending, refetch, dataUpdatedAt } = useShopQuery();
   const isOnline = useIsOnline();
-  const now = useServerMinute();
+  const focused = useIsFocused();
+  const drop = useRandomDropQuery(focused && isOnline);
+  const [tick, setTick] = useState(Date.now);
+  useEffect(() => {
+    if (!focused) return;
+    const timer = setInterval(() => setTick(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, [focused]);
+  const localNow = Math.max(tick, dataUpdatedAt, drop.dataUpdatedAt);
+  const clock = (time: string | undefined, at: number) =>
+    time ? Date.parse(time) + Math.max(0, localNow - at) : localNow;
+  const now = clock(shop?.serverTime, dataUpdatedAt);
+  const dropNow = clock(drop.data?.serverTime, drop.dataUpdatedAt);
+  const [limited, setLimited] = useState(false);
   const { category } = useLocalSearchParams<{ category?: string }>();
   const [chosenTab, setChosenTab] = useState<ShopTabId | null>(
     category === "avatar" ? "profile" : null,
@@ -32,7 +44,15 @@ export const useShopScreen = () => {
   const [isEarnOpen, setIsEarnOpen] = useState(false);
   const tabs = shop === undefined ? [] : visibleTabsOf(shop);
   const tab = chosenTab !== null && tabs.includes(chosenTab) ? chosenTab : (tabs[0] ?? null);
-  const featured = shop?.featured ?? null;
+  const candidate = drop.data?.item;
+  const featured =
+    shop &&
+    isOnline &&
+    !drop.isError &&
+    candidate?.availableTo &&
+    Date.parse(candidate.availableTo) > dropNow
+      ? candidate
+      : null;
   const filters = shop === undefined || tab === null ? [] : shopFiltersOf(shop, tab);
   const hasSelectedFilter =
     (tab === "profile" && chosenSlot === "avatar") ||
@@ -41,12 +61,37 @@ export const useShopScreen = () => {
   const isAvatarFilter = tab === "profile" && slot === "avatar";
   const { data: avatarShop } = useAvatarShopQuery(isAvatarFilter);
   const currentCatalog = isAvatarFilter ? (avatarShop ?? shop) : shop;
-  // Keep the offer open if it expires before the dialog is dismissed (оставляем карточку открытой, если предложение истекло до закрытия диалога).
+  const fromBanner =
+    selected?.kind === "item" && selected.item === candidate && drop.dataUpdatedAt >= dataUpdatedAt;
   const offer =
-    selected === null || currentCatalog === undefined
+    selected === null || currentCatalog === undefined || fromBanner
       ? selected
       : (findOffer(currentCatalog, offerKeyOf(selected)) ?? selected);
 
+  const meta = shop?.tabs.find(({ id }) => id === tab);
+  const count =
+    slot === null ? meta?.dropCount : filters.find((filter) => filter.slot === slot)?.dropCount;
+  const allCards =
+    currentCatalog === undefined || tab === null
+      ? []
+      : shopCardsOf(currentCatalog, tab, false, slot);
+  const active = allCards.filter(
+    (card) =>
+      card.kind !== "item" ||
+      !card.item.limitedDrop ||
+      !card.item.availableTo ||
+      Date.parse(card.item.availableTo) > now,
+  );
+  const dropCount =
+    meta?.collections?.includes("limited_drop") && meta.collections.includes("all")
+      ? Math.max(0, (count ?? 0) - (allCards.length - active.length))
+      : 0;
+  const limitedOnly = limited && dropCount > 0;
+  const expired =
+    offer?.kind === "item" &&
+    offer.item.limitedDrop &&
+    offer.item.availableTo &&
+    Date.parse(offer.item.availableTo) <= (fromBanner ? dropNow : now);
   return {
     shop,
     error,
@@ -55,30 +100,39 @@ export const useShopScreen = () => {
     now,
     tabs,
     tab,
-    cards:
-      currentCatalog === undefined || tab === null
-        ? []
-        : shopCardsOf(currentCatalog, tab, isOwnedHidden, slot),
+    cards: active.filter(
+      (card) =>
+        (!limitedOnly || (card.kind === "item" && card.item.limitedDrop)) &&
+        (!isOwnedHidden || !(card.kind === "item" ? card.item.owned : card.isComplete)),
+    ),
+    dropCount,
+    limitedOnly,
+    setLimited,
+    dropNow,
     filters,
     slot,
-    featured: featured !== null && Date.parse(featured.endsAt) > now ? featured : null,
+    featured,
     updatedAt: dataUpdatedAt,
     isOwnedHidden,
     handleTabSelect: (next: ShopTabId) => {
+      setLimited(false);
       setChosenTab(next);
       setChosenSlot(null);
     },
-    handleFilterSelect: setChosenSlot,
+    handleFilterSelect: (next: Slot | null) => {
+      setLimited(false);
+      setChosenSlot(next);
+    },
     handleOwnedToggle: () => setIsOwnedHidden((value) => !value),
     handleRetry: () => void refetch(),
-    offer,
+    offer: expired ? null : offer,
+    offerNow: fromBanner ? dropNow : now,
     items: shop === undefined ? [] : allItemsOf(shop),
     shortage,
     isEarnOpen: isEarnOpen || shortage !== null,
     handleOfferPress: setSelected,
     handleDropOpen: () => {
-      if (shop === undefined || featured === null) return;
-      setSelected(findOffer(shop, featuredKeyOf(featured)));
+      if (featured) setSelected({ kind: "item", item: featured });
     },
     handlePreviewClose: () => setSelected(null),
     handleShortOf: (amount: number, currency: Currency) => setShortage({ amount, currency }),

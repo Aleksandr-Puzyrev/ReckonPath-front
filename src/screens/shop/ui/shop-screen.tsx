@@ -67,7 +67,10 @@ const ShopScreen = () => {
         ListHeaderComponent={
           <ShopHeader
             featured={shop.featured}
-            now={shop.now}
+            dropCount={shop.dropCount}
+            limitedOnly={shop.limitedOnly}
+            onLimitedSelect={shop.setLimited}
+            now={shop.dropNow}
             tabs={shop.tabs}
             tab={shop.tab}
             filters={shop.filters}
@@ -107,7 +110,7 @@ const ShopScreen = () => {
         renderBoard={(look) => (
           <BoardTryout level={SHOWCASE_LEVEL} size={theme.sizes.shop.previewVisual} look={look} />
         )}
-        now={shop.now}
+        now={shop.offerNow}
         isOnline={shop.isOnline}
         onClose={shop.handlePreviewClose}
         onShortOf={shop.handleShortOf}

@@ -3,7 +3,13 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, View } from "react-native";
 
-import { OfferPreview, formatCardLeft, offerViewOf, rarityLookOf } from "@entities/item";
+import {
+  OfferPreview,
+  formatLimitedDropLeft,
+  formatCardLeft,
+  offerViewOf,
+  rarityLookOf,
+} from "@entities/item";
 import type { ShopOffer, Slot } from "@entities/item";
 import { RarityTag } from "@shared/ui/rarity-tag";
 import { Text } from "@shared/ui/text";
@@ -24,11 +30,12 @@ const ProductCard = ({ card, now, board, onPress }: IProductCard) => {
   const { t } = useTranslation();
   const view = offerViewOf(card);
   const [failedPreview, setFailedPreview] = useState<string | null>(null);
+  const limited = card.kind === "item" && card.item.limitedDrop;
   const showCatalogueArt =
     board !== null &&
     card.kind === "item" &&
-    ANIMATED_BOARD_ART_SLOTS.has(card.item.slot) &&
-    card.item.animation !== undefined &&
+    (limited ||
+      (ANIMATED_BOARD_ART_SLOTS.has(card.item.slot) && card.item.animation !== undefined)) &&
     view.preview !== "" &&
     failedPreview !== view.preview;
   styles.useVariants({ rarity: rarityLookOf(view.rarity) });
@@ -39,14 +46,23 @@ const ProductCard = ({ card, now, board, onPress }: IProductCard) => {
       ? `${type} · ${t("shop.inMatch")}`
       : type;
   const timer =
-    view.availableTo === null ? null : formatCardLeft(t, Date.parse(view.availableTo) - now);
+    view.availableTo === null
+      ? null
+      : (limited ? formatLimitedDropLeft : formatCardLeft)(t, Date.parse(view.availableTo) - now);
   const amount = "emeralds" in view.price ? view.price.emeralds : view.price.coins;
   const priceLabel =
     view.mark === null
       ? t("emeralds" in view.price ? "wallet.emeralds" : "wallet.coins", { count: amount })
       : t(`shop.${view.mark}`);
   // The card reads as one element, so its label carries everything the eye sees on it (карточка читается одним элементом, поэтому её подпись несёт всё, что видно глазу).
-  const label = [view.name, typeLine, t(`shop.rarity.${view.rarity}`), priceLabel, timer]
+  const label = [
+    view.name,
+    typeLine,
+    t(`shop.rarity.${view.rarity}`),
+    priceLabel,
+    timer,
+    limited ? t("shop.drop.label") : null,
+  ]
     .filter((part) => part !== null)
     .join(", ");
 
@@ -79,6 +95,7 @@ const ProductCard = ({ card, now, board, onPress }: IProductCard) => {
           </View>
         )}
       </View>
+      {limited ? <Text variant="eyebrow">{t("shop.drop.label")}</Text> : null}
       <Text variant="title.s" numberOfLines={1}>
         {view.name}
       </Text>

@@ -43,6 +43,7 @@ const BoardLocal = ({ game, size, fx, lastCell, isHiddenShown, onCellPress }: IB
         board={game.board}
         geometry={geometry}
         visuals={visuals}
+        cells={cells}
         fx={fx}
         onCellPress={onCellPress}
       />

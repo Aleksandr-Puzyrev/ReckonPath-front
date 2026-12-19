@@ -82,11 +82,13 @@ const drawCell = (canvas: SkCanvas, scene: BoardScene, idx: number) => {
 export const drawStaticLayer = (canvas: SkCanvas, scene: BoardScene) => {
   "worklet";
   const { width, height, frameRadius } = scene.geometry;
-  canvas.drawRRect(
-    roundRect(0, 0, width, height, frameRadius),
-    diagonalGradient(0, 0, Math.max(width, height), scene.skin.frame),
-  );
-  drawTexture(canvas, scene.textures?.bg, { x: 0, y: 0, width, height }, frameRadius);
+  if (!scene.skin.dropMotion?.bg) {
+    canvas.drawRRect(
+      roundRect(0, 0, width, height, frameRadius),
+      diagonalGradient(0, 0, Math.max(width, height), scene.skin.frame),
+    );
+    drawTexture(canvas, scene.textures?.bg, { x: 0, y: 0, width, height }, frameRadius);
+  }
   scene.kinds.forEach((_, idx) => drawCell(canvas, scene, idx));
 
   const glow = glowPaint(scene.skin.elements.fence, FENCE_GLOW);

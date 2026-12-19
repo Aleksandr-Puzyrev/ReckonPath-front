@@ -958,8 +958,9 @@
     },
     "hideOwned": "Скрыть купленное",
     "drop": {
-      "label": "LIMITED DROP",
-      "open": "Открыть набор",
+      "label": "LIMIT DROP",
+      "all": "Все товары",
+      "open": "Посмотреть",
       "days_one": "{{count}} день",
       "days_few": "{{count}} дня",
       "days_many": "{{count}} дней",

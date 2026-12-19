@@ -37,6 +37,7 @@ export type Slot =
 export type Loadout = Partial<Record<Slot, string>>;
 
 export interface ShopItem {
+  limitedDrop?: boolean;
   id: string;
   slot: Slot;
   rarity: Rarity;
@@ -73,11 +74,14 @@ export interface Bundle {
 export type ShopTabId = "exclusive" | "holiday" | "elements" | "fields" | "profile" | "effects";
 
 export interface ShopFilter {
+  dropCount?: number;
   slot: Slot | null;
   title: string;
 }
 
 export interface ShopTab {
+  dropCount?: number;
+  collections?: string[];
   id: ShopTabId;
   items: ShopItem[];
   // Absent in a catalog cached before the filters came (отсутствует в витрине, сохранённой до появления фильтров).
@@ -94,6 +98,7 @@ export interface Featured {
 }
 
 export interface Shop {
+  serverTime?: string;
   featured: Featured | null;
   tabs: ShopTab[];
   bundles: Bundle[];

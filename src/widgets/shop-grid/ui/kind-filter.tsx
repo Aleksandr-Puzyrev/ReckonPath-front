@@ -1,20 +1,19 @@
 import { Pressable, ScrollView } from "react-native";
 import { useUnistyles } from "react-native-unistyles";
 
-import type { ShopFilter, Slot } from "@entities/item";
 import { Text } from "@shared/ui/text";
 
 import { styles } from "./kind-filter-styles";
 
-interface IKindFilter {
-  filters: readonly ShopFilter[];
-  selected: Slot | null;
-  onSelect: (slot: Slot | null) => void;
+interface IKindFilter<T extends string> {
+  filters: readonly { slot: T | null; title: string }[];
+  selected: T | null;
+  onSelect: (slot: T | null) => void;
 }
 
 const ALL_KEY = "all";
 
-const KindFilter = ({ filters, selected, onSelect }: IKindFilter) => {
+const KindFilter = <T extends string>({ filters, selected, onSelect }: IKindFilter<T>) => {
   const { theme } = useUnistyles();
   // The pill is smaller than a touch target, so the slop makes up the rest (таблетка меньше зоны касания, недостающее добирает slop).
   const hitSlop = (theme.sizes.touchTarget - theme.sizes.button.s) / 2;

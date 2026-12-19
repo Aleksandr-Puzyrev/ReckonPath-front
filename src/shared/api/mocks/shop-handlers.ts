@@ -87,6 +87,7 @@ const endsAtOf = (offer: { dropDays: number | null }) => {
 
 const itemViewOf = (item: MockItem, locale: Locale): ShopItemView => ({
   key: item.id,
+  limitedDrop: item.dropDays !== null && item.kind === "board",
   tab: item.tab,
   kind: item.kind,
   title: item.name[locale],
@@ -141,6 +142,15 @@ const shopOf = (locale: Locale, now: number) => {
         key,
         title: key,
         count: tabItems.length,
+        limitedDropCount: tabItems.filter((item) => item.limitedDrop).length,
+        collections: [
+          { key: "all", title: "All", count: tabItems.length },
+          {
+            key: "limited_drop",
+            title: "LIMIT DROP",
+            count: tabItems.filter((item) => item.limitedDrop).length,
+          },
+        ],
         ...(SUBCATEGORY_TABS.has(key) ? { subcategories: subcategoriesOf(tabItems) } : {}),
       };
     }),
@@ -203,6 +213,13 @@ export const shopHandlers = [
     const skin = Object.entries(skins).find(([skinId]) => skinId === id)?.[1];
     if (skin === undefined) return errorResponse("not_found", HTTP_NOT_FOUND);
     return HttpResponse.json({ id, version: 1, themes: "both", ...skin });
+  }),
+  http.get(mockUrl("/shop/limited-drop/random"), ({ request }) => {
+    const { items, serverTime } = shopOf(localeOf(request), Date.now());
+    return HttpResponse.json({
+      serverTime,
+      item: items.reverse().find((item) => item.limitedDrop && !item.owned) ?? null,
+    });
   }),
   http.get(mockUrl("/shop"), ({ request }) =>
     HttpResponse.json(shopOf(localeOf(request), Date.now())),

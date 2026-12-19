@@ -2,6 +2,7 @@ import { act, render, screen } from "@testing-library/react-native";
 import { BackHandler, Text } from "react-native";
 
 import Sheet from "./sheet";
+import type * as ModalMock from "./test-utils/bottom-sheet-mock";
 
 jest.mock("@gorhom/bottom-sheet", () => jest.requireActual("./test-utils/bottom-sheet-mock"));
 
@@ -9,6 +10,29 @@ const userDismiss = jest.requireActual("./test-utils/bottom-sheet-mock")
   .dismissByUser as () => void;
 
 describe("Sheet", () => {
+  test.each([true, false])(
+    "honours the last open request while a dismiss is pending (%s)",
+    async (reopen) => {
+      const modal = jest.requireActual<typeof ModalMock>("./test-utils/bottom-sheet-mock");
+      modal.present.mockClear();
+      modal.dismiss.mockImplementationOnce(() => undefined);
+      const onDismiss = jest.fn();
+      const sheet = (open: boolean) => (
+        <Sheet isOpen={open} onDismiss={onDismiss}>
+          {null}
+        </Sheet>
+      );
+      const view = await render(sheet(true));
+      await view.rerender(sheet(false));
+      await view.rerender(sheet(true));
+      if (!reopen) await view.rerender(sheet(false));
+      expect(modal.present).toHaveBeenCalledTimes(1);
+      await act(async () => userDismiss());
+      expect(modal.present).toHaveBeenCalledTimes(reopen ? 2 : 1);
+      expect(onDismiss).not.toHaveBeenCalled();
+    },
+  );
+
   test("does not report a close requested by its parent", async () => {
     const onDismiss = jest.fn();
     const view = await render(

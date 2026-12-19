@@ -41,6 +41,8 @@ export type ThemeSkin = Omit<PackageThemeSkin, "frame" | "cell"> & {
   cell?: { stops: string[] };
   revealedTint?: string;
   textures?: BoardTextureUrls;
+  beaconNumber?: string;
+  dropMotion?: Partial<Record<BoardTexture, AnimationTheme>>;
   fenceMotion?: {
     horizontal: AnimationTheme | undefined;
     vertical: AnimationTheme | undefined;

@@ -47,6 +47,7 @@ const BoardTryout = ({ level, size, look }: IBoardTryout) => {
         board={board}
         geometry={geometry}
         visuals={visuals}
+        cells={tryoutVisualsOf(level, taps)}
         fx={fx}
         look={look}
         onCellPress={handleCellPress}

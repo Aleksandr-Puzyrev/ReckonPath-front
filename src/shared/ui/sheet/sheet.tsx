@@ -47,12 +47,22 @@ const Sheet = ({
   const ref = useRef<BottomSheetModal>(null);
   const isPresentedRef = useRef(false);
   const isClosingRef = useRef(false);
+  const reopenRef = useRef(false);
+
+  const present = () => {
+    isPresentedRef.current = true;
+    ref.current?.present();
+    playSound("ui_sheet_open");
+  };
 
   useEffect(() => {
+    // A native dismissal unmounts the portal. Wait for it before presenting the latest content.
+    if (isClosingRef.current) {
+      reopenRef.current = isOpen;
+      return;
+    }
     if (isOpen) {
-      isPresentedRef.current = true;
-      ref.current?.present();
-      playSound("ui_sheet_open");
+      present();
       return;
     }
     if (!isPresentedRef.current) return;
@@ -60,14 +70,6 @@ const Sheet = ({
     ref.current?.dismiss();
     playSound("ui_sheet_close");
   }, [isOpen]);
-
-  // Leaving the screen unmounts the sheet, and the library reports that as a dismissal too (уход с экрана размонтирует лист, и библиотека тоже сообщает это как закрытие).
-  useEffect(
-    () => () => {
-      isClosingRef.current = true;
-    },
-    [],
-  );
 
   const handleBack = useEffectEvent(() => {
     if (isDismissible) onDismiss();
@@ -83,9 +85,15 @@ const Sheet = ({
 
   // The library calls onDismiss for every close; only a close by the user is reported (библиотека вызывает onDismiss при любом закрытии; наружу сообщается только закрытие пользователем).
   const handleDismiss = () => {
+    // A portal can finish dismissing after its screen has unmounted.
+    if (!ref.current) return;
     isPresentedRef.current = false;
     if (isClosingRef.current) {
       isClosingRef.current = false;
+      if (reopenRef.current) {
+        reopenRef.current = false;
+        present();
+      }
       return;
     }
     playSound("ui_sheet_close");

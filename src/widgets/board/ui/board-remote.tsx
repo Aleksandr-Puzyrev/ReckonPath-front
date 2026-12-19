@@ -68,6 +68,7 @@ const BoardRemote = ({
         board={board}
         geometry={geometry}
         visuals={visuals}
+        cells={cells}
         fx={fx}
         ownerSkins={ownerSkins}
         onCellPress={onCellPress}

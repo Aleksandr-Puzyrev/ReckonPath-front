@@ -22,6 +22,7 @@ import type { BoardLook } from "../model/use-board-skin";
 import type { CellVisual } from "../model/cell-visuals";
 import type { BoardFx } from "../model/use-board-fx";
 
+import DropLayer from "./drop-layer";
 import { styles } from "./board-styles";
 import { drawCellLayer } from "./draw-cell-layer";
 import { drawStaticLayer } from "./draw-static-layer";
@@ -36,6 +37,7 @@ const labelFontSource = require("@expo-google-fonts/inter/800ExtraBold/Inter_800
 interface IBoardCanvas {
   board: Board;
   geometry: BoardGeometry;
+  cells?: readonly CellVisual[];
   visuals: SharedValue<CellVisual[]>;
   fx: BoardFx;
   onCellPress?: (idx: Idx) => void;
@@ -51,6 +53,7 @@ const BoardCanvas = ({
   board,
   geometry,
   visuals,
+  cells,
   fx,
   onCellPress = ignoreCell,
   onCellLongPress = ignoreCell,
@@ -62,8 +65,9 @@ const BoardCanvas = ({
   const textures = useBoardTextures(skin.textures);
   const numberFont = useFont(numberFontSource, geometry.fontSize);
   const labelFont = useFont(labelFontSource, geometry.fontSize * LABEL_FONT_SHARE);
+  const drops = isInteractive && cells ? skin.dropMotion : undefined;
   const scene = createBoardScene(board, geometry, {
-    skin,
+    skin: drops ? skin : { ...skin, dropMotion: undefined },
     textures,
     paths,
     font: numberFont,
@@ -110,7 +114,7 @@ const BoardCanvas = ({
   const canvas = (
     <Canvas style={styles.canvas}>
       <Group transform={shakeTransform}>
-        <Picture picture={staticPicture} />
+        {drops ? null : <Picture picture={staticPicture} />}
         <Picture picture={cellPicture} />
       </Group>
     </Canvas>
@@ -124,25 +128,41 @@ const BoardCanvas = ({
   ) : (
     canvas
   );
-  if (!motion || reduced || !isInteractive) return surface;
+  if (!drops && (!motion || reduced || !isInteractive)) return surface;
   return (
     <>
+      {drops && cells ? (
+        <Animated.View
+          pointerEvents="none"
+          style={[styles.underlay, shake]}
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+        >
+          <DropLayer scene={scene} cells={cells} background />
+          <Canvas style={styles.underlay}>
+            <Picture picture={staticPicture} />
+          </Canvas>
+          <DropLayer scene={scene} cells={cells} />
+        </Animated.View>
+      ) : null}
       {surface}
-      {scene.fences.map(({ x, y, width, height }) => {
-        const animation = height > width ? motion.vertical : motion.horizontal;
-        if (!animation) return null;
-        return (
-          <Animated.View
-            pointerEvents="none"
-            accessibilityElementsHidden
-            importantForAccessibility="no-hide-descendants"
-            key={animation.url + ":" + x + ":" + y}
-            style={[{ position: "absolute", left: x, top: y, width, height }, shake]}
-          >
-            <AnimationPreview animation={animation} loop={motion.loop} fallback={null} fill />
-          </Animated.View>
-        );
-      })}
+      {motion &&
+        !reduced &&
+        scene.fences.map(({ x, y, width, height }) => {
+          const animation = height > width ? motion.vertical : motion.horizontal;
+          if (!animation) return null;
+          return (
+            <Animated.View
+              pointerEvents="none"
+              accessibilityElementsHidden
+              importantForAccessibility="no-hide-descendants"
+              key={animation.url + ":" + x + ":" + y}
+              style={[{ position: "absolute", left: x, top: y, width, height }, shake]}
+            >
+              <AnimationPreview animation={animation} loop={motion.loop} fallback={null} fill />
+            </Animated.View>
+          );
+        })}
     </>
   );
 };

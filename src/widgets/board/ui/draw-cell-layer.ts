@@ -183,7 +183,12 @@ const drawAnswer = (
       drawCenteredText(canvas, text, cx, cy, scene.font, solidPaint(elements.plaqueText, alpha));
       return;
     }
-    const textColor = kind === "heavy" ? elements.heavyText : color;
+    const textColor =
+      visual.isBeacon && scene.skin.beaconNumber
+        ? scene.skin.beaconNumber
+        : kind === "heavy"
+          ? elements.heavyText
+          : color;
     drawCenteredText(canvas, text, cx, cy, scene.font, solidPaint(textColor, alpha));
     return;
   }
@@ -258,17 +263,19 @@ const drawRevealed = (
   const cy = y + cell / 2;
 
   if (content.type === "target") {
-    canvas.drawRRect(
-      roundRect(x, y, cell, cell, radius),
-      diagonalGradient(x, y, cell, elements.target),
-    );
-    canvas.drawCircle(
-      cx,
-      cy,
-      cell * TARGET_RING_SHARE,
-      strokePaint(elements.targetRing, RING_WIDTH),
-    );
-    drawPin(canvas, scene, cx, cy, 1);
+    if (!scene.skin.dropMotion?.marker) {
+      canvas.drawRRect(
+        roundRect(x, y, cell, cell, radius),
+        diagonalGradient(x, y, cell, elements.target),
+      );
+      canvas.drawCircle(
+        cx,
+        cy,
+        cell * TARGET_RING_SHARE,
+        strokePaint(elements.targetRing, RING_WIDTH),
+      );
+      drawPin(canvas, scene, cx, cy, 1);
+    }
     if (content.order !== null && scene.labelFont !== null) {
       const size = cell * ORDER_SHARE;
       canvas.drawCircle(
@@ -298,7 +305,7 @@ const drawRevealed = (
     return;
   }
 
-  if (scene.kinds[idx] === "open") {
+  if (scene.kinds[idx] === "open" && !(visual.isBeacon && scene.skin.dropMotion?.beacon)) {
     canvas.drawRRect(roundRect(x, y, cell, cell, radius), solidPaint(scene.skin.revealedTint));
     drawTexture(canvas, scene.textures?.open, { x, y, width: cell, height: cell }, radius);
   }
@@ -308,7 +315,7 @@ const drawRevealed = (
   } else {
     drawAnswer(canvas, scene, visual, idx, x, y);
   }
-  if (visual.isBeacon) {
+  if (visual.isBeacon && !scene.skin.dropMotion?.beacon) {
     canvas.drawRRect(
       roundRect(
         x + RING_WIDTH / 2,

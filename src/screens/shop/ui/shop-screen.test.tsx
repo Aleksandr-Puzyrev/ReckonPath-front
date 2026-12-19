@@ -21,7 +21,11 @@ import ShopScreen from "./shop-screen";
 
 const DAY_MS = 86_400_000;
 
-jest.mock("expo-router", () => ({ router: { push: jest.fn() }, useLocalSearchParams: () => ({}) }));
+jest.mock("expo-router", () => ({
+  router: { push: jest.fn() },
+  useIsFocused: () => true,
+  useLocalSearchParams: () => ({}),
+}));
 jest.mock("@shared/ui/sheet", () => ({
   Sheet: ({ isOpen, children }: { isOpen: boolean; children: ReactNode }) =>
     isOpen ? children : null,
@@ -50,15 +54,113 @@ describe("ShopScreen", () => {
     jest.useRealTimers();
   });
 
+  test("filters drops within a kind using server counts and hides the empty banner", async () => {
+    const item = {
+      tab: "elements",
+      rarity: "exclusive",
+      currency: "coins",
+      price: 4200,
+      owned: false,
+      equipped: false,
+      description: "",
+    };
+    const serverTime = "2030-01-01T00:00:00Z";
+    mockServer.use(
+      http.get(mockUrl("/shop/limited-drop/random"), () =>
+        HttpResponse.json({ serverTime, item: null }),
+      ),
+      http.get(mockUrl("/shop"), () =>
+        HttpResponse.json({
+          serverTime,
+          wallet: { coins: 0, gems: 0 },
+          tabs: [
+            {
+              key: "elements",
+              title: "Элементы",
+              count: 3,
+              limitedDropCount: 2,
+              collections: [{ key: "all" }, { key: "limited_drop" }],
+              subcategories: [
+                { key: "all", title: "Все" },
+                { key: "beacon", title: "Маяки", limitedDropCount: 1 },
+                { key: "rock", title: "Скалы", limitedDropCount: 1 },
+              ],
+            },
+          ],
+          items: [
+            {
+              ...item,
+              key: "prism",
+              kind: "beacon",
+              title: "Призма",
+              limitedDrop: true,
+              endsAt: "2030-01-03T00:00:00Z",
+            },
+            { ...item, key: "plain", kind: "beacon", title: "Обычный" },
+            {
+              ...item,
+              key: "polar",
+              kind: "rock",
+              title: "Полюс",
+              limitedDrop: true,
+              endsAt: "2030-01-03T00:00:00Z",
+            },
+          ],
+        }),
+      ),
+    );
+    await render(<ShopScreen />, { wrapper: createQueryWrapper() });
+    expect(await screen.findByText("LIMIT DROP · 2")).toBeOnTheScreen();
+    expect(screen.queryByText("Посмотреть")).toBeNull();
+    await fireEvent.press(screen.getByText("Маяки"));
+    await fireEvent.press(screen.getByText("LIMIT DROP · 1"));
+    expect(screen.getByText("Призма")).toBeOnTheScreen();
+    expect(screen.queryByText("Обычный")).toBeNull();
+    expect(screen.queryByText("Полюс")).toBeNull();
+    await fireEvent.press(screen.getByText("Все товары"));
+    expect(screen.getByText("Обычный")).toBeOnTheScreen();
+  });
+
+  test("expires the random drop on server time without polling", async () => {
+    jest.useFakeTimers({ advanceTimers: true });
+    const random = jest.fn(() =>
+      HttpResponse.json({
+        serverTime: "2030-01-01T00:00:00Z",
+        item: {
+          key: "timed",
+          title: "Таймер",
+          description: "",
+          kind: "rock",
+          tab: "elements",
+          currency: "coins",
+          price: 4200,
+          rarity: "exclusive",
+          limitedDrop: true,
+          endsAt: "2030-01-01T00:00:04Z",
+          owned: false,
+          equipped: false,
+        },
+      }),
+    );
+    mockServer.use(http.get(mockUrl("/shop/limited-drop/random"), random));
+    await renderShop();
+    expect(await screen.findByText("Таймер")).toBeOnTheScreen();
+    await act(async () => jest.advanceTimersByTimeAsync(5000));
+    expect(screen.queryByText("Таймер")).toBeNull();
+    expect(random).toHaveBeenCalledTimes(1);
+  });
+
   test("shows the hero, the limited drop with its timer and the first tab", async () => {
     await renderShop();
 
     expect(screen.getByText("Собери свой сигнал.")).toBeOnTheScreen();
-    expect(screen.getByText("LIMITED DROP")).toBeOnTheScreen();
-    expect(screen.getByText("Набор «Шторм»")).toBeOnTheScreen();
-    expect(screen.getByText("5 дней")).toBeOnTheScreen();
+    expect((await screen.findAllByText("LIMIT DROP")).length).toBeGreaterThan(0);
+    expect(await screen.findByText("Посмотреть")).toBeOnTheScreen();
+    expect(screen.getAllByText(/^(5д 23ч|6д 0ч)$/).length).toBeGreaterThan(0);
     expect(
-      screen.getByLabelText(/^Ночной сигнал, Поле · в матче, Легендарный, Изумруды: 1680, 5д/),
+      screen.getByLabelText(
+        /^Ночной сигнал, Поле · в матче, Легендарный, Изумруды: 1680, (5д 23ч|6д 0ч), LIMIT DROP$/,
+      ),
     ).toBeOnTheScreen();
   });
 
@@ -185,7 +287,7 @@ describe("ShopScreen", () => {
     await waitFor(() => expect(screen.queryByRole("tab", { name: "Эксклюзив" })).toBeNull());
     expect(screen.queryByText("Ночной сигнал")).toBeNull();
     expect(screen.getByRole("tab", { name: "Элементы" })).toBeOnTheScreen();
-    expect(screen.queryByText("LIMITED DROP")).toBeNull();
+    expect(screen.queryByText("LIMIT DROP")).toBeNull();
   });
 
   test("shows the catalogue error with its request ID and retries", async () => {

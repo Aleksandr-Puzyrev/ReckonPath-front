@@ -1,20 +1,20 @@
 import { i18n } from "@shared/i18n";
 
-import { formatCardLeft, formatDropLeft } from "./format-offer-time";
+import { formatCardLeft, formatLimitedDropLeft } from "./format-offer-time";
 
 const HOUR_MS = 3_600_000;
 const DAY_MS = 24 * HOUR_MS;
 
-describe("formatDropLeft", () => {
+describe("formatLimitedDropLeft", () => {
   beforeAll(() => i18n.changeLanguage("ru"));
 
-  test("counts whole days", () => {
-    expect(formatDropLeft(i18n.t, 6 * DAY_MS + 5 * HOUR_MS)).toBe("6 дней");
-    expect(formatDropLeft(i18n.t, 2 * DAY_MS)).toBe("2 дня");
+  test("counts days and hours", () => {
+    expect(formatLimitedDropLeft(i18n.t, 6 * DAY_MS + 5 * HOUR_MS)).toBe("6д 5ч");
+    expect(formatLimitedDropLeft(i18n.t, 2 * DAY_MS)).toBe("2д 0ч");
   });
 
-  test("switches to hours and minutes in the last day", () => {
-    expect(formatDropLeft(i18n.t, 5 * HOUR_MS + 7 * 60_000)).toBe("05:07");
+  test("shows seconds in the last day", () => {
+    expect(formatLimitedDropLeft(i18n.t, 5 * HOUR_MS + 7 * 60_000)).toBe("05:07:00");
   });
 });
 

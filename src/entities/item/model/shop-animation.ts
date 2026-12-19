@@ -37,5 +37,5 @@ export const shopAnimationOf = (view: ShopItemView): ShopAnimation | undefined =
     view.singleTheme === true || view.dark === undefined
       ? light
       : (animationThemeOf(view.dark.animation ?? view.animation, view.dark.layerColors) ?? light);
-  return { light, dark, loop: view.loop === true };
+  return { light, dark, loop: view.limitedDrop === true || view.loop === true };
 };

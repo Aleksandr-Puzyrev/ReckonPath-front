@@ -26,7 +26,7 @@ export const styles = StyleSheet.create((theme) => ({
   timerText: {
     fontVariant: ["tabular-nums"],
   },
-  subtitle: {
-    color: theme.colors.text.secondary,
-  },
+  product: { flexDirection: "row", alignItems: "center", gap: theme.space[3] },
+  art: { width: "30%" },
+  details: { flex: 1, gap: theme.space[2] },
 }));

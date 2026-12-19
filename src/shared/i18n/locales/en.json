@@ -911,8 +911,9 @@
     },
     "hideOwned": "Hide owned",
     "drop": {
-      "label": "LIMITED DROP",
-      "open": "Open bundle",
+      "label": "LIMIT DROP",
+      "all": "All items",
+      "open": "View",
       "days_one": "{{count}} day",
       "days_other": "{{count}} days"
     },

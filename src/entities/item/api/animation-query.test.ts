@@ -28,6 +28,11 @@ describe("shopAnimationOptions", () => {
     keyValueStorage.removeItem(`shop-animation-cache:${url}`);
   });
 
+  test("keeps all frames of a twelve-second preset", async () => {
+    fetchAnimation.mockResolvedValue({ ...animation, op: 720 });
+    await expect(client.fetchQuery(shopAnimationOptions(url))).resolves.toMatchObject({ op: 720 });
+  });
+
   test("loads and reuses the composition by URL", async () => {
     fetchAnimation.mockResolvedValue(animation);
     const options = shopAnimationOptions(url);

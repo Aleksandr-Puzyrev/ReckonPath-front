@@ -541,12 +541,35 @@ paths:
       parameters:
         - { name: tab, in: query, schema: { $ref: "#/components/schemas/ShopTabKey" } }
         - { name: kind, in: query, schema: { $ref: "#/components/schemas/ShopKind" } }
+        - { name: collection, in: query, schema: { type: string, enum: [all, limited_drop] } }
       responses:
         "200":
           description: Catalog for the player
           content:
             application/json:
               schema: { $ref: "#/components/schemas/ShopCatalog" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /shop/limited-drop/random:
+    get:
+      operationId: getRandomDrop
+      parameters:
+        - { name: tab, in: query, schema: { $ref: "#/components/schemas/ShopTabKey" } }
+        - { name: kind, in: query, schema: { $ref: "#/components/schemas/ShopKind" } }
+      responses:
+        "200":
+          description: Random active limited drop for the player
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [serverTime, item]
+                properties:
+                  serverTime: { type: string, format: date-time }
+                  item:
+                    oneOf:
+                      - { $ref: "#/components/schemas/ShopItemView" }
+                      - { type: "null" }
         default: { $ref: "#/components/responses/Error" }
 
   /shop/items/{key}/buy:
@@ -2695,6 +2718,7 @@ components:
         key: { type: string, description: "all, or a ShopKind of the tab's items" }
         title: { type: string }
         count: { type: integer }
+        limitedDropCount: { type: integer }
 
     ShopTabKey:
       type: string
@@ -2761,6 +2785,7 @@ components:
         rarity: { $ref: "#/components/schemas/ShopRarity" }
         currency: { $ref: "#/components/schemas/ShopCurrency" }
         price: { type: integer }
+        limitedDrop: { type: boolean }
         bundleDiscount: { type: integer, minimum: 0, maximum: 90 }
         fullPrice: { type: integer }
         owned: { type: boolean }
@@ -2814,6 +2839,10 @@ components:
               key: { $ref: "#/components/schemas/ShopTabKey" }
               title: { type: string }
               count: { type: integer }
+              limitedDropCount: { type: integer }
+              collections:
+                type: array
+                items: { $ref: "#/components/schemas/ShopSubcategory" }
               subcategories:
                 type: array
                 items: { $ref: "#/components/schemas/ShopSubcategory" }

@@ -119,6 +119,9 @@ Agents record every answer to a clarifying question here (see the `clarify-task`
 | 0111 | [`0111-client-statistics-and-reward-chest.md`](0111-client-statistics-and-reward-chest.md) | Adopt profile statistics, legacy progress comparison, release notes, Daily push navigation, and the reward chest interface and API. |
 | 0112 | [`0112-avatar-collection-and-colors.md`](0112-avatar-collection-and-colors.md) | Themed avatar previews and equipped portraits, frame masks, and a color editor using static custom palettes. |
 | 0113 | [`0113-bundles-and-fences.md`](0113-bundles-and-fences.md) | Server discounts, full bundle equipment and directional fence assets including PvP. |
+| 0114 | [`0114-release-plan.md`](0114-release-plan.md) | План первого релиза и проверка сборок iOS и Android. |
+| 0115 | [0115-limited-drop.md](0115-limited-drop.md) | LIMIT DROP в витрине и на игровом поле. |
+| 0116 | [0116-eas-environments.md](0116-eas-environments.md) | Проект Expo, API и Firebase для development и preview. |
 
 ## Template
 

@@ -1,15 +1,16 @@
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 
-import { formatDropLeft } from "@entities/item";
-import type { Shop } from "@entities/item";
+import { ProductPrice } from "@widgets/shop-grid";
+import { OfferPreview, formatLimitedDropLeft } from "@entities/item";
+import type { ShopItem } from "@entities/item";
 import { Button } from "@shared/ui/button";
 import { Text } from "@shared/ui/text";
 
 import { styles } from "./drop-banner-styles";
 
 interface IDropBanner {
-  featured: NonNullable<Shop["featured"]>;
+  featured: ShopItem;
   now: number;
   onOpen: () => void;
 }
@@ -25,16 +26,27 @@ const DropBanner = ({ featured, now, onOpen }: IDropBanner) => {
         </Text>
         <View style={styles.timer}>
           <Text variant="eyebrow" style={styles.timerText}>
-            {formatDropLeft(t, Date.parse(featured.endsAt) - now)}
+            {formatLimitedDropLeft(t, Date.parse(featured.availableTo ?? "") - now)}
           </Text>
         </View>
       </View>
-      <Text variant="title.l" accessibilityRole="header">
-        {featured.title}
-      </Text>
-      <Text variant="body.s" style={styles.subtitle}>
-        {featured.subtitle}
-      </Text>
+      <View style={styles.product}>
+        <View style={styles.art}>
+          <OfferPreview
+            preview={featured.preview}
+            previewDark={featured.previewDark}
+            rarity={featured.rarity}
+            slot={featured.slot}
+            preferPreview
+          />
+        </View>
+        <View style={styles.details}>
+          <Text variant="title.s" accessibilityRole="header">
+            {featured.name}
+          </Text>
+          <ProductPrice price={featured.price} mark={null} />
+        </View>
+      </View>
       <Button label={t("shop.drop.open")} onPress={onOpen} variant="primary" />
     </View>
   );

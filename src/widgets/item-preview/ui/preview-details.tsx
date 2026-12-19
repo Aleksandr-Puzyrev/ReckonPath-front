@@ -10,6 +10,7 @@ import {
   ProfilePortrait,
   amountOf,
   formatCardLeft,
+  formatLimitedDropLeft,
   isBoardSlot,
   offerViewOf,
   rarityLookOf,
@@ -38,10 +39,13 @@ const PreviewDetails = ({ offer, items, renderBoard, now }: IPreviewDetails) => 
   const [theme, setTheme] = useState<PreviewTheme>(rt.themeName === "light" ? "light" : "dark");
   const view = offerViewOf(offer);
   const animation = offer.kind === "item" ? offer.item.animation : undefined;
+  const limited = offer.kind === "item" && offer.item.limitedDrop;
+  const textures = offer.kind === "item" ? offer.item.skin?.[theme]?.textures : undefined;
+  const fallback = limited && textures ? Object.values(textures)[0] : undefined;
   const still = (
     <OfferPreview
-      preview={view.preview}
-      previewDark={offer.kind === "item" ? offer.item.previewDark : undefined}
+      preview={fallback ?? view.preview}
+      previewDark={fallback ?? (offer.kind === "item" ? offer.item.previewDark : undefined)}
       profileTextures={view.profileTextures}
       themeMode={theme}
       rarity={view.rarity}
@@ -69,7 +73,12 @@ const PreviewDetails = ({ offer, items, renderBoard, now }: IPreviewDetails) => 
       </Text>
       {view.availableTo === null ? null : (
         <Text variant="caption" style={styles.timer}>
-          {t("shop.preview.left", { time: formatCardLeft(t, Date.parse(view.availableTo) - now) })}
+          {t("shop.preview.left", {
+            time: (limited ? formatLimitedDropLeft : formatCardLeft)(
+              t,
+              Date.parse(view.availableTo) - now,
+            ),
+          })}
         </Text>
       )}
       <View style={styles.visual}>

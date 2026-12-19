@@ -40,15 +40,17 @@ export const shopItemOf = (view: ShopItemView): ShopItem | null => {
   const skin = shopSkinOf(view);
   const animation = slot === "fence" ? undefined : shopAnimationOf(view);
   const profileTextures = profileTexturesOf(view);
-  const avatarPreview = slot === "avatar" ? shopTextureUrl(view.preview) : undefined;
-  const previewDark = slot === "avatar" ? shopTextureUrl(view.dark?.preview) : undefined;
+  const usePoster = slot === "avatar" || view.limitedDrop;
+  const poster = usePoster ? shopTextureUrl(view.preview) : undefined;
+  const previewDark = usePoster ? shopTextureUrl(view.dark?.preview) : undefined;
   return {
     id: view.key,
     slot,
     rarity: view.rarity,
     name: view.title,
     description: view.description,
-    preview: avatarPreview ?? apiAssetUrl(view.image ?? ""),
+    ...(view.limitedDrop ? { limitedDrop: true } : {}),
+    preview: poster ?? apiAssetUrl(view.image ?? ""),
     ...(previewDark === undefined ? {} : { previewDark }),
     ...(view.avatarCustomization === undefined || slot !== "avatar"
       ? {}
@@ -107,21 +109,41 @@ const filtersOf = (
 ): ShopFilter[] => {
   const subcategories = tabs.find(({ key }) => TAB_OF[key] === tabId)?.subcategories ?? [];
   const all = subcategories.find(({ key }) => key === ALL_KIND);
-  const kinds = subcategories.flatMap(({ key, title }) => {
+  const kinds = subcategories.flatMap(({ key, title, limitedDropCount }) => {
     const slot = slotOfKind(key);
-    return slot !== null && items.some((item) => item.slot === slot) ? [{ slot, title }] : [];
+    return slot !== null && items.some((item) => item.slot === slot)
+      ? [
+          {
+            slot,
+            title,
+            ...(limitedDropCount === undefined ? {} : { dropCount: limitedDropCount }),
+          },
+        ]
+      : [];
   });
   if (all === undefined || kinds.length < MIN_FILTER_KINDS) return [];
   return [{ slot: null, title: all.title }, ...kinds];
 };
 
-export const shopOf = ({ items, featured, tabs }: ShopCatalog): Shop => {
+export const shopOf = ({ items, featured, tabs, serverTime }: ShopCatalog): Shop => {
   const onSale = items.filter((view) => view.default !== true);
   return {
+    serverTime,
     featured: featuredOf(featured),
     tabs: TAB_ORDER.map((id) => {
       const tabItems = tabItemsOf(onSale, id);
-      return { id, items: tabItems, filters: filtersOf(tabs, id, tabItems) };
+      const meta = tabs.find(({ key }) => TAB_OF[key] === id);
+      return {
+        id,
+        ...(meta?.collections
+          ? {
+              collections: meta.collections.map(({ key }) => key),
+              dropCount: meta.limitedDropCount ?? 0,
+            }
+          : {}),
+        items: tabItems,
+        filters: filtersOf(tabs, id, tabItems),
+      };
     }).filter((tab) => tab.items.length > 0),
     bundles: onSale.filter(({ kind }) => kind === "bundle").map(bundleOf),
   };

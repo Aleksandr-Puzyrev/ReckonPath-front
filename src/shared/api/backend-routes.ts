@@ -31,6 +31,7 @@ export const BACKEND_ROUTES: readonly BackendRoute[] = [
   { method: "POST", path: "/auth/logout-all" },
   { method: "GET", path: "/wallet" },
   { method: "GET", path: "/shop" },
+  { method: "GET", path: "/shop/limited-drop/random" },
   { method: "GET", path: "/shop/files/{file}" },
   { method: "POST", path: "/shop/items/{key}/buy" },
   { method: "GET", path: "/me/items" },

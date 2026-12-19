@@ -118,6 +118,13 @@
     "locales": {
       "ru": "./locales/ru.json",
       "en": "./locales/en.json"
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "5b931bdd-cd34-4bf8-841b-2bc3c1d3b433"
+      }
+    },
+    "owner": "aleksandr-puzyrev"
   }
 }
