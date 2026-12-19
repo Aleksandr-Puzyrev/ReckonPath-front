@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import type { AnimationTheme } from "./shop-animation";
+
 const color = z.string();
 const colorStops = z.array(color).min(2);
 
@@ -23,6 +25,7 @@ export type BoardTexture =
   | "cell"
   | "open"
   | "fence"
+  | "fenceVertical"
   | "water"
   | "bridge"
   | "heavy"
@@ -38,6 +41,11 @@ export type ThemeSkin = Omit<PackageThemeSkin, "frame" | "cell"> & {
   cell?: { stops: string[] };
   revealedTint?: string;
   textures?: BoardTextureUrls;
+  fenceMotion?: {
+    horizontal: AnimationTheme | undefined;
+    vertical: AnimationTheme | undefined;
+    loop: boolean;
+  };
 };
 
 export interface SkinData {

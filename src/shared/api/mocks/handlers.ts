@@ -63,6 +63,26 @@ export const handlers = [
   http.get(mockUrl("/bootstrap"), () => HttpResponse.json(bootstrapMock())),
   http.get(mockUrl("/version"), () => HttpResponse.json(versionMock())),
   http.get(mockUrl("/maintenance"), () => new HttpResponse(null, { status: HTTP_NO_CONTENT })),
+  http.get(mockUrl("/arena/stats"), () =>
+    HttpResponse.json({
+      period: "all_time",
+      averageMovesToWin: null,
+      bombHits: 0,
+      timeouts: 0,
+      trophyHistory: [],
+    }),
+  ),
+  http.get(mockUrl("/daily/stats"), () =>
+    HttpResponse.json({
+      period: "all_time",
+      daysPlayed: 0,
+      daysWon: 0,
+      bestRank: null,
+      bestRankDate: null,
+      top10: 0,
+      streakRestores: 0,
+    }),
+  ),
   ...authHandlers,
   ...deviceHandlers,
   ...campaignHandlers,

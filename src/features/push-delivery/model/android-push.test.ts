@@ -3,12 +3,15 @@ import { http, HttpResponse } from "msw/http";
 import { endSession, useAccountStore } from "@entities/session";
 import { mockServer, mockUrl } from "@shared/test-utils/api-mock";
 
-import { setUpAndroidDelivery } from "./android-push";
+import { setUpAndroidDelivery, subscribeAndroidNotificationOpens } from "./android-push";
 
 const mockGetPermission = jest.fn();
 const mockAskPermission = jest.fn();
 const mockDeviceToken = jest.fn();
 const mockChannel = jest.fn();
+const mockLastResponse = jest.fn();
+const mockClearResponse = jest.fn();
+const mockAddResponseListener = jest.fn();
 
 jest.mock("expo-notifications", () => ({
   AndroidImportance: { DEFAULT: 3 },
@@ -16,6 +19,10 @@ jest.mock("expo-notifications", () => ({
   getPermissionsAsync: mockGetPermission,
   requestPermissionsAsync: mockAskPermission,
   getDevicePushTokenAsync: mockDeviceToken,
+  DEFAULT_ACTION_IDENTIFIER: "default-action",
+  getLastNotificationResponse: mockLastResponse,
+  clearLastNotificationResponse: mockClearResponse,
+  addNotificationResponseReceivedListener: mockAddResponseListener,
 }));
 
 jest.mock("@shared/config", () => ({
@@ -31,6 +38,25 @@ afterEach(() => {
   jest.clearAllMocks();
   mockServer.reset();
   useAccountStore.getState().reset();
+});
+
+test("consumes the notification tap that started Android and clears its saved response", () => {
+  const remove = jest.fn();
+  mockAddResponseListener.mockReturnValue({ remove });
+  mockLastResponse.mockReturnValue({
+    actionIdentifier: "default-action",
+    notification: {
+      request: { identifier: "daily-id", content: { data: { type: "daily_reminder" } } },
+    },
+  });
+  const handle = jest.fn(() => true);
+
+  const stop = subscribeAndroidNotificationOpens(handle);
+
+  expect(handle).toHaveBeenCalledWith({ type: "daily_reminder" }, "daily-id");
+  expect(mockClearResponse).toHaveBeenCalledTimes(1);
+  stop();
+  expect(remove).toHaveBeenCalledTimes(1);
 });
 
 test("registers the Android token after permission is granted", async () => {

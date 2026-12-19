@@ -10,7 +10,13 @@ type Maintenance = components["schemas"]["Maintenance"];
 export type SystemState =
   | { kind: "ready" }
   | { kind: "forcedUpdate"; storeUrl: string | null }
-  | { kind: "softUpdate"; version: string; storeUrl: string | null }
+  | {
+      kind: "softUpdate";
+      version: string;
+      storeUrl: string | null;
+      downloadBytes?: number;
+      changelog?: string[];
+    }
   | { kind: "maintenance"; until: string | null; message: string | null };
 
 interface SystemInput {
@@ -54,10 +60,13 @@ export const systemStateOf = ({ version, maintenance, error, store }: SystemInpu
     return { kind: "maintenance", until: maintenance.until, message: textOf(maintenance.message) };
   }
   if (version?.showModal === true) {
+    const downloadBytes = version.downloadBytes?.[store];
     return {
       kind: "softUpdate",
       version: version.currentVersion,
       storeUrl: linkOf(version, store),
+      ...(downloadBytes !== undefined && downloadBytes > 0 ? { downloadBytes } : {}),
+      ...(version.changelog?.length ? { changelog: version.changelog } : {}),
     };
   }
   return { kind: "ready" };

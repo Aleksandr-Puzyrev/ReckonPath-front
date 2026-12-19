@@ -116,6 +116,9 @@ Agents record every answer to a clarifying question here (see the `clarify-task`
 | 0108 | [`0108-event-details-and-arena-emotes.md`](0108-event-details-and-arena-emotes.md) | Personal event details and map metadata, PvP emotes and server-confirmed mute. |
 | 0109 | [`0109-catalog-error-and-loading-states.md`](0109-catalog-error-and-loading-states.md) | Catalogue error diagnostics and content-shaped loading states with reduced-motion support. |
 | 0110 | [`0110-animated-tile-catalogue-preview.md`](0110-animated-tile-catalogue-preview.md) | Use server previews for animated ×2 tiles, rocks and beacons in the catalogue. |
+| 0111 | [`0111-client-statistics-and-reward-chest.md`](0111-client-statistics-and-reward-chest.md) | Adopt profile statistics, legacy progress comparison, release notes, Daily push navigation, and the reward chest interface and API. |
+| 0112 | [`0112-avatar-collection-and-colors.md`](0112-avatar-collection-and-colors.md) | Themed avatar previews and equipped portraits, frame masks, and a color editor using static custom palettes. |
+| 0113 | [`0113-bundles-and-fences.md`](0113-bundles-and-fences.md) | Server discounts, full bundle equipment and directional fence assets including PvP. |
 
 ## Template
 

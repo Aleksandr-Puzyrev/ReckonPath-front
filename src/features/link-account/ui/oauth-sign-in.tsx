@@ -14,13 +14,14 @@ interface IOAuthSignIn {
   onError: (key: ErrorMessageKey) => void;
   consents?: OAuthConsents;
   isDisabled: boolean;
+  stageSignIn?: Parameters<typeof oauthLoginOptions>[0];
 }
 
-const OAuthSignIn = ({ onSignedIn, onError, consents, isDisabled }: IOAuthSignIn) => {
+const OAuthSignIn = ({ onSignedIn, onError, consents, isDisabled, stageSignIn }: IOAuthSignIn) => {
   const { t } = useTranslation();
   const client = useQueryClient();
   const login = useMutation({
-    ...oauthLoginOptions(),
+    ...oauthLoginOptions(stageSignIn),
     onSuccess: async (signedIn) => {
       if (!signedIn) return;
       await client.invalidateQueries();

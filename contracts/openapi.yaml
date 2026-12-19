@@ -214,6 +214,7 @@ paths:
               type: object
               properties:
                 locale: { type: string, enum: [ru, en] }
+                avatarColors: { $ref: "#/components/schemas/AvatarColors" }
                 country:
                   type: string
                   description: ISO 3166-1 alpha-2 from the device region; "" clears it (decision 0089)
@@ -537,6 +538,9 @@ paths:
     get:
       operationId: getShop
       description: The backend showroom (decision 0055); the client groups the flat list itself.
+      parameters:
+        - { name: tab, in: query, schema: { $ref: "#/components/schemas/ShopTabKey" } }
+        - { name: kind, in: query, schema: { $ref: "#/components/schemas/ShopKind" } }
       responses:
         "200":
           description: Catalog for the player
@@ -703,6 +707,41 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/AdIntentStatus" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /ads/reward-attempts:
+    post:
+      operationId: createRewardAttempt
+      description: Open or resume a server-verified AppLovin MAX reward attempt (decision 0076).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [purpose, platform]
+              properties:
+                purpose: { type: string, const: reward_chest }
+                platform: { type: string, enum: [android, ios] }
+      responses:
+        "200":
+          description: The attempt including custom data for the SDK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/RewardAttempt" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /ads/reward-attempts/{id}:
+    get:
+      operationId: getRewardAttempt
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "200":
+          description: Attempt status and the prize confirmed by the server
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/RewardAttempt" }
         default: { $ref: "#/components/responses/Error" }
 
   /arena:
@@ -1741,6 +1780,40 @@ paths:
               schema: { $ref: "#/components/schemas/CampaignStats" }
         default: { $ref: "#/components/responses/Error" }
 
+  /arena/stats:
+    get:
+      operationId: getArenaStatistics
+      responses:
+        "200":
+          description: Arena statistics and seven daily trophy balances
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ArenaStatistics" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /daily/stats:
+    get:
+      operationId: getDailyStatistics
+      responses:
+        "200":
+          description: All-time Daily Bearing statistics
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/DailyStatistics" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /me/progress:
+    get:
+      operationId: getSavedProgress
+      description: Read progress using the candidate account's access token before accepting sign-in.
+      responses:
+        "200":
+          description: Saved account progress
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/SavedProgress" }
+        default: { $ref: "#/components/responses/Error" }
+
   /me/nickname/check:
     get:
       operationId: checkNickname
@@ -2029,6 +2102,9 @@ components:
         - sold_out
         - price_changed
         - limit_reached
+        - ad_reward_limit
+        - ad_reward_unavailable
+        - ad_attempt_not_found
         - map_invalid
         - level_invalid
         - attempt_rejected
@@ -2144,6 +2220,15 @@ components:
         ruStore: { type: string, description: Store link; empty when not set }
         playMarket: { type: string, description: Store link; empty when not set }
         appStore: { type: string, description: Store link; empty when not set }
+        downloadBytes:
+          type: object
+          properties:
+            ruStore: { type: integer, minimum: 1 }
+            playMarket: { type: integer, minimum: 1 }
+            appStore: { type: integer, minimum: 1 }
+        changelog:
+          type: array
+          items: { type: string }
     Maintenance:
       type: object
       required: [until, message]
@@ -2326,6 +2411,7 @@ components:
         id: { type: string }
         nickname: { type: string }
         locale: { type: string, enum: [ru, en] }
+        avatarColors: { $ref: "#/components/schemas/AvatarColors" }
         country:
           {
             type: string,
@@ -2635,6 +2721,34 @@ components:
       type: object
       additionalProperties: { type: string }
 
+    AvatarPalette:
+      type: object
+      required: [signal, face, metal]
+      properties:
+        signal: { type: string }
+        face: { type: string }
+        metal: { type: string }
+
+    AvatarColors:
+      type: object
+      required: [dark, light]
+      properties:
+        dark: { $ref: "#/components/schemas/AvatarPalette" }
+        light: { $ref: "#/components/schemas/AvatarPalette" }
+
+    AvatarCustomization:
+      type: object
+      required: [version, defaults, signal, face, metal, contentScale, scaleBakedIn, recolorMode]
+      properties:
+        version: { type: integer }
+        defaults: { $ref: "#/components/schemas/AvatarColors" }
+        signal: { type: array, items: { type: string } }
+        face: { type: array, items: { type: string } }
+        metal: { type: array, items: { type: string } }
+        contentScale: { type: number }
+        scaleBakedIn: { type: boolean }
+        recolorMode: { type: string }
+
     ShopItemView:
       type: object
       required: [key, tab, kind, title, description, rarity, currency, price, owned, equipped]
@@ -2647,16 +2761,20 @@ components:
         rarity: { $ref: "#/components/schemas/ShopRarity" }
         currency: { $ref: "#/components/schemas/ShopCurrency" }
         price: { type: integer }
+        bundleDiscount: { type: integer, minimum: 0, maximum: 90 }
         fullPrice: { type: integer }
         owned: { type: boolean }
         equipped: { type: boolean }
         default: { type: boolean }
         endsAt: { type: string, format: date-time }
         image: { type: string }
+        preview: { type: string }
+        avatarCustomization: { $ref: "#/components/schemas/AvatarCustomization" }
         style: { $ref: "#/components/schemas/ShopPalette" }
         render: { type: string, enum: [colors, textures, lottie] }
         textures: { $ref: "#/components/schemas/ShopTexturePaths" }
         animation: { type: string }
+        animationVertical: { type: string }
         loop: { type: boolean }
         layerColors:
           type: object
@@ -2665,9 +2783,11 @@ components:
         dark:
           type: object
           properties:
+            preview: { type: string }
             style: { $ref: "#/components/schemas/ShopPalette" }
             textures: { $ref: "#/components/schemas/ShopTexturePaths" }
             animation: { type: string }
+            animationVertical: { type: string }
             layerColors:
               type: object
               additionalProperties: { type: string }
@@ -3057,6 +3177,22 @@ components:
               reward: { type: integer }
         wallet: { $ref: "#/components/schemas/BackendWallet" }
 
+    RewardAttempt:
+      type: object
+      required: [id, purpose, adUnitId, expiresAt, status]
+      properties:
+        id: { type: string, format: uuid }
+        purpose: { type: string, const: reward_chest }
+        adUnitId: { type: string }
+        customData: { type: string }
+        expiresAt: { type: string, format: date-time }
+        status: { type: string, enum: [pending, granted, expired, rejected] }
+        reward:
+          type: object
+          properties:
+            coins: { type: integer, minimum: 1 }
+            gems: { type: integer, minimum: 1 }
+
     CampaignStats:
       type: object
       required: [levelsDone, levelsTotal, stars, starsMax, perfect, coinsEarned]
@@ -3067,6 +3203,64 @@ components:
         starsMax: { type: integer }
         perfect: { type: integer }
         coinsEarned: { type: integer }
+        averageMoves: { type: [number, "null"] }
+        bombHits: { type: integer }
+        bombHitsCompleteSince: { type: string, format: date-time }
+        recentLevels:
+          type: array
+          items:
+            type: object
+            required: [level, moves, stars]
+            properties:
+              level: { type: integer }
+              moves: { type: integer }
+              stars: { type: integer }
+
+    ArenaStatistics:
+      type: object
+      required: [period, averageMovesToWin, bombHits, timeouts, trophyHistory]
+      properties:
+        period: { type: string, const: all_time }
+        averageMovesToWin: { type: [number, "null"] }
+        bombHits: { type: integer }
+        timeouts: { type: integer }
+        trophyHistory:
+          type: array
+          items:
+            type: object
+            required: [date, trophies]
+            properties:
+              date: { type: string, format: date }
+              trophies: { type: [integer, "null"], description: Null without a reliable snapshot }
+
+    DailyStatistics:
+      type: object
+      required: [period, daysPlayed, daysWon, bestRank, bestRankDate, top10, streakRestores]
+      properties:
+        period: { type: string, const: all_time }
+        daysPlayed: { type: integer }
+        daysWon: { type: integer }
+        bestRank: { type: [integer, "null"] }
+        bestRankDate: { type: [string, "null"], format: date }
+        top10: { type: integer }
+        streakRestores: { type: integer }
+
+    SavedProgress:
+      type: object
+      required: [accountId, level, levelsDone, stars]
+      properties:
+        accountId: { type: string }
+        level: { type: integer }
+        levelsDone: { type: integer }
+        stars: { type: integer }
+        arena:
+          type: object
+          required: [trophies, league, leagueTitle, division]
+          properties:
+            trophies: { type: integer }
+            league: { type: string }
+            leagueTitle: { type: string }
+            division: { type: string }
 
     CampaignLevel:
       type: object
@@ -3394,6 +3588,7 @@ components:
     Look:
       type: object
       properties:
+        avatarColors: { $ref: "#/components/schemas/AvatarColors" }
         avatar: { $ref: "#/components/schemas/ShopItemView" }
         frame: { $ref: "#/components/schemas/ShopItemView" }
         title: { $ref: "#/components/schemas/ShopItemView" }
@@ -3932,6 +4127,10 @@ components:
         name: { type: string }
         trophies: { type: integer }
         rank: { type: integer, description: The world place by trophies }
+        level: { type: integer }
+        levelsDone: { type: integer }
+        stars: { type: integer }
+        defenseWins: { type: integer }
         league: { $ref: "#/components/schemas/LeagueStep" }
         look: { $ref: "#/components/schemas/Look" }
         stats: { $ref: "#/components/schemas/ArenaStats" }

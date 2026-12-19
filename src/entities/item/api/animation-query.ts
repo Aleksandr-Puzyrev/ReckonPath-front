@@ -56,7 +56,7 @@ const cacheSource = (url: string, source: ShopAnimationSource) => {
   }
 };
 
-export const shopAnimationOptions = (url: string) =>
+export const shopAnimationOptions = (url: string, imageBacked = false) =>
   queryOptions({
     queryKey: ["shop-animation", url],
     initialData: () => readCached(url),
@@ -66,8 +66,9 @@ export const shopAnimationOptions = (url: string) =>
       return source;
     },
     staleTime: Infinity,
-    gcTime: 10 * 60_000,
+    gcTime: imageBacked ? 0 : 10 * 60_000,
     meta: { persist: false },
   });
 
-export const useShopAnimation = (url: string) => useQuery(shopAnimationOptions(url));
+export const useShopAnimation = (url: string, imageBacked?: boolean) =>
+  useQuery(shopAnimationOptions(url, imageBacked));

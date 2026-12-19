@@ -26,6 +26,15 @@ const pathOf = (request: Request) => new URL(request.url).pathname;
 const isSessionRequest = (request: Request) =>
   SESSION_PATHS.some((path) => pathOf(request).includes(path));
 
+const usesCandidateToken = (request: Request) => {
+  if (!request.headers.get("Authorization")?.startsWith("Bearer ")) return false;
+  const path = pathOf(request);
+  return (
+    (request.method === "GET" && path.endsWith("/v1/me/progress")) ||
+    (request.method === "POST" && path.endsWith("/v1/auth/logout"))
+  );
+};
+
 // A guest has no account on the server, so its private requests never leave the device (у гостя нет аккаунта на сервере, поэтому его закрытые запросы не уходят с устройства).
 const isHeldForGuest = (request: Request) =>
   !hasAccount() &&
@@ -66,6 +75,7 @@ const sendWithTimeout = async (transport: Transport, request: Request) => {
 export const createApiFetch =
   (transport: Transport): Transport =>
   async (request) => {
+    if (usesCandidateToken(request)) return sendWithTimeout(transport, request);
     if (isHeldForGuest(request)) return guestResponse();
     // Sending consumes the body, so the replay copy is taken first (отправка расходует тело запроса, поэтому копия для повтора берётся заранее).
     const replay = request.clone();

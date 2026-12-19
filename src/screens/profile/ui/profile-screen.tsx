@@ -1,11 +1,11 @@
-import { router, useLocalSearchParams } from "expo-router";
+import { router, useIsFocused, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ScrollView, View } from "react-native";
 import { useUnistyles } from "react-native-unistyles";
 
 import { useCompetitionAvailable } from "@entities/competition";
-import { PREVIEW_LEVEL } from "@entities/level";
+import { PREVIEW_LEVEL, SHOWCASE_LEVEL } from "@entities/level";
 import { AccountGate } from "@features/link-account";
 import { Button } from "@shared/ui/button";
 import { Screen } from "@shared/ui/screen";
@@ -32,6 +32,7 @@ const ProfileScreen = () => {
   const { t } = useTranslation();
   const { theme, rt } = useUnistyles();
   const profile = useProfileScreen();
+  const isFocused = useIsFocused();
   const competitionAvailable = useCompetitionAvailable();
   const [toast, setToast] = useState<ToastMessage | null>(null);
   const showToast = (text: string) => setToast((current) => ({ id: (current?.id ?? 0) + 1, text }));
@@ -67,6 +68,8 @@ const ProfileScreen = () => {
           <>
             <ProfileHeader
               nickname={profile.me.nickname}
+              avatarColors={profile.me.avatarColors}
+              animateAvatar={isFocused && profile.slot === null}
               progress={profile.me}
               title={
                 profile.inventory.find(
@@ -125,13 +128,15 @@ const ProfileScreen = () => {
       </ScrollView>
       <SlotSheet
         slot={profile.slot}
+        profileName={profile.me?.nickname ?? ""}
+        avatarColors={profile.me?.avatarColors}
         loadout={profile.loadout}
         inventory={profile.inventory}
         isOnline={profile.isOnline}
         renderBoard={(item) =>
           PREVIEW_LEVEL === undefined ? null : (
             <BoardTryout
-              level={PREVIEW_LEVEL}
+              level={profile.slot === "fence" ? SHOWCASE_LEVEL : PREVIEW_LEVEL}
               size={theme.sizes.shop.previewVisual}
               look={{
                 packageUrl: item?.skinUrl ?? null,
@@ -142,8 +147,9 @@ const ProfileScreen = () => {
           )
         }
         onOpenShop={() => {
+          const isAvatar = profile.slot === "avatar";
           profile.handleSlotClose();
-          router.push("/shop");
+          router.push(isAvatar ? { pathname: "/shop", params: { category: "avatar" } } : "/shop");
         }}
         onToast={showToast}
         onClose={profile.handleSlotClose}

@@ -4,7 +4,7 @@ import { Pressable, View } from "react-native";
 import { useUnistyles } from "react-native-unistyles";
 
 import { ProfilePortrait } from "@entities/item";
-import type { ProfileTextures } from "@entities/item";
+import type { AvatarColors, ProfileTextures } from "@entities/item";
 import { formatNumber } from "@shared/lib";
 import { Gradient } from "@shared/ui/gradient";
 import { Text } from "@shared/ui/text";
@@ -31,6 +31,8 @@ interface IProfileHeader {
   league?: ProfileLeague | undefined;
   avatar?: ProfileTextures | undefined;
   frame?: ProfileTextures | undefined;
+  avatarColors?: AvatarColors | undefined;
+  animateAvatar?: boolean | undefined;
   badges?: ReactNode;
   onNicknamePress?: () => void;
 }
@@ -44,6 +46,8 @@ const ProfileHeader = ({
   league,
   avatar,
   frame,
+  avatarColors,
+  animateAvatar,
   badges,
   onNicknamePress,
 }: IProfileHeader) => {
@@ -89,6 +93,8 @@ const ProfileHeader = ({
           name={nickname}
           avatar={avatar}
           frame={frame}
+          avatarColors={avatarColors}
+          animate={animateAvatar}
           radius={theme.sizes.avatar.profile / 2}
         />
         <View style={styles.texts}>

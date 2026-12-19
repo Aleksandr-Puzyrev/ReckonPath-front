@@ -1,10 +1,15 @@
 import { Canvas, Group, Picture, createPicture, useFont } from "@shopify/react-native-skia";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
-import { useDerivedValue } from "react-native-reanimated";
+import Animated, {
+  useAnimatedStyle,
+  useReducedMotion,
+  useDerivedValue,
+} from "react-native-reanimated";
 import type { SharedValue } from "react-native-reanimated";
 
 import type { Board, Idx } from "@reckon-path/engine";
 
+import { AnimationPreview } from "@entities/item";
 import type { BoardSkinSource } from "@entities/item";
 
 import type { BoardGeometry } from "../model/board-geometry";
@@ -110,9 +115,36 @@ const BoardCanvas = ({
       </Group>
     </Canvas>
   );
-  if (!isInteractive) return canvas;
+  const reduced = useReducedMotion();
+  const shake = useAnimatedStyle(() => ({ transform: [{ translateX: fx.boardShake.value }] }));
 
-  return <GestureDetector gesture={Gesture.Exclusive(longPress, tap)}>{canvas}</GestureDetector>;
+  const motion = skin.fenceMotion;
+  const surface = isInteractive ? (
+    <GestureDetector gesture={Gesture.Exclusive(longPress, tap)}>{canvas}</GestureDetector>
+  ) : (
+    canvas
+  );
+  if (!motion || reduced || !isInteractive) return surface;
+  return (
+    <>
+      {surface}
+      {scene.fences.map(({ x, y, width, height }) => {
+        const animation = height > width ? motion.vertical : motion.horizontal;
+        if (!animation) return null;
+        return (
+          <Animated.View
+            pointerEvents="none"
+            accessibilityElementsHidden
+            importantForAccessibility="no-hide-descendants"
+            key={animation.url + ":" + x + ":" + y}
+            style={[{ position: "absolute", left: x, top: y, width, height }, shake]}
+          >
+            <AnimationPreview animation={animation} loop={motion.loop} fallback={null} fill />
+          </Animated.View>
+        );
+      })}
+    </>
+  );
 };
 
 export default BoardCanvas;

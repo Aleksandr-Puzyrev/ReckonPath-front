@@ -1,6 +1,6 @@
 import { mutationOptions } from "@tanstack/react-query";
 
-import { deviceInfo, startSession, useAccountStore } from "@entities/session";
+import { deviceInfo } from "@entities/session";
 import { apiClient, readData } from "@shared/api";
 
 interface LoginInput {
@@ -17,7 +17,6 @@ export const loginMutationOptions = () =>
     gcTime: 0,
     mutationFn: async ({ email, password }: LoginInput) => {
       const body = { email, password, device: await deviceInfo() };
-      await startSession(readData(await apiClient.POST("/auth/login", { body })));
-      useAccountStore.getState().markSignedIn();
+      return readData(await apiClient.POST("/auth/login", { body }));
     },
   });

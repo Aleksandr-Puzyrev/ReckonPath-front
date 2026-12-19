@@ -4,7 +4,7 @@ import { z } from "zod";
 import type { components } from "../generated/schema";
 
 import { mockUrl } from "./mock-url";
-import { creditEmeralds, mockWallet } from "./mock-wallet";
+import { creditCoins, creditEmeralds, mockWallet } from "./mock-wallet";
 
 type Placement = components["schemas"]["AdPlacement"];
 
@@ -37,11 +37,15 @@ const intentSchema = z.object({
 let intents = new Map<string, Intent>();
 let used: Partial<Record<Placement, { day: number; count: number }>> = {};
 let intentCount = 0;
+let chestAttempts = new Map<string, components["schemas"]["RewardAttempt"]>();
+let lastChestDay: number | null = null;
 
 export const resetMockAds = () => {
   intents = new Map();
   used = {};
   intentCount = 0;
+  chestAttempts = new Map();
+  lastChestDay = null;
 };
 
 const dayOf = (now: number) => Math.floor(now / DAY_MS);
@@ -68,6 +72,48 @@ const reward = (intent: Intent, now: number) => {
 };
 
 export const adsHandlers = [
+  http.post(mockUrl("/ads/reward-attempts"), () => {
+    const now = Date.now();
+    if (lastChestDay === dayOf(now)) {
+      return HttpResponse.json({ error: { code: "ad_reward_limit" } }, { status: 409 });
+    }
+    const pending = Array.from(chestAttempts.values()).find(
+      (attempt) => attempt.status === "pending" && Date.parse(attempt.expiresAt) > now,
+    );
+    if (pending !== undefined) return HttpResponse.json(pending);
+    const id = `chest-${++intentCount}`;
+    const attempt = {
+      id,
+      purpose: "reward_chest",
+      adUnitId: "mock-reward-chest",
+      customData: id,
+      expiresAt: new Date(now + INTENT_TTL_MS).toISOString(),
+      status: "pending",
+    } as const;
+    chestAttempts.set(id, attempt);
+    return HttpResponse.json(attempt);
+  }),
+  http.get<{ id: string }>(mockUrl("/ads/reward-attempts/:id"), ({ params }) => {
+    const attempt = chestAttempts.get(params.id);
+    if (attempt === undefined) {
+      return HttpResponse.json(
+        { error: { code: "ad_attempt_not_found" } },
+        { status: HTTP_NOT_FOUND },
+      );
+    }
+    if (attempt.status === "pending") {
+      const now = Date.now();
+      if (Date.parse(attempt.expiresAt) <= now) attempt.status = "expired";
+      else if (lastChestDay === dayOf(now)) attempt.status = "rejected";
+      else {
+        lastChestDay = dayOf(now);
+        attempt.status = "granted";
+        attempt.reward = { coins: 50 };
+        creditCoins(50);
+      }
+    }
+    return HttpResponse.json(attempt);
+  }),
   http.get(mockUrl("/ads/limits"), () => {
     const now = Date.now();
     return HttpResponse.json({

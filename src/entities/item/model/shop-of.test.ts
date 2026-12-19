@@ -38,6 +38,36 @@ const bundle = view({
 });
 
 describe("shopItemOf", () => {
+  test("keeps the backend discount and a price below the legacy floor", () => {
+    const result = shopOf(
+      catalogOf([{ ...bundle, bundleDiscount: 15, price: 213, fullPrice: 250, currency: "coins" }]),
+    );
+    expect(result.bundles[0]).toMatchObject({
+      discount: 15,
+      price: { coins: 213 },
+      basePrice: { coins: 250 },
+    });
+  });
+  test("maps both fence directions and keeps static assets when motion is unavailable", () => {
+    const path = "/shop/files/" + "b".repeat(64);
+    const night = "/shop/files/" + "c".repeat(64);
+    const item = shopItemOf(
+      view({
+        kind: "fence",
+        render: "lottie",
+        animation: path + ".json",
+        animationVertical: night + ".json",
+        textures: { fenceVertical: path + ".png" },
+        dark: { animationVertical: "invalid", textures: { fenceVertical: night + ".png" } },
+      }),
+    );
+    expect(item?.skin?.light?.fenceMotion?.horizontal?.url).toContain(path);
+    expect(item?.skin?.light?.fenceMotion?.vertical?.url).toContain(night);
+    expect(item?.skin?.light?.textures?.fenceVertical).toContain(path);
+    expect(item?.skin?.dark?.textures?.fenceVertical).toContain(night);
+    expect(item?.skin?.dark?.fenceMotion).toBeUndefined();
+  });
+
   test("turns a backend item into a shop item with its slot and price", () => {
     expect(shopItemOf(view())).toEqual({
       id: "night",

@@ -12,6 +12,7 @@ export {
   deleteMeMutationOptions,
   restoreMeMutationOptions,
   updateCountryMutationOptions,
+  updateAvatarColorsMutationOptions,
   updateLocaleMutationOptions,
   updateNicknameMutationOptions,
 } from "./api/me-mutations";

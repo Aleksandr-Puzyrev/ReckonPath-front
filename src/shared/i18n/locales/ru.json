@@ -9,6 +9,7 @@
     "newDrop": "Новый дроп"
   },
   "common": {
+    "save": "Сохранить",
     "cancel": "Отмена",
     "back": "Назад",
     "close": "Закрыть",
@@ -249,7 +250,19 @@
     },
     "loading": "Загрузка…",
     "offline": "Нет сети",
-    "rewardLater": "Награда придёт чуть позже"
+    "rewardLater": "Награда придёт чуть позже",
+    "chest": {
+      "title": "Сундук с наградой",
+      "daily": "Один сундук за игровые сутки",
+      "used": "Сегодняшний сундук уже получен",
+      "prizes": "За просмотр рекламы выпадет одна награда.",
+      "coins": "Монеты: {{count}}",
+      "gems": "Изумруды: {{count}}",
+      "coinsWon": "Получено монет: {{count}}",
+      "gemsWon": "Получено изумрудов: {{count}}",
+      "watch": "Смотреть рекламу",
+      "check": "Проверить награду"
+    }
   },
   "levels": {
     "eyebrow": "Путь сигнала",
@@ -664,6 +677,54 @@
       "trophies_few": "{{value}} кубка",
       "trophies_many": "{{value}} кубков",
       "trophies_other": "{{value}} кубка"
+    },
+    "statistics": {
+      "details": "Подробнее",
+      "campaign": "Кампания",
+      "daily": "Дейли",
+      "averageMoves": "Средние ходы",
+      "averageWinMoves": "Средние ходы к победе",
+      "perfect": "На 3★",
+      "campaignChart": "Ходы на уровень · последние 7",
+      "arenaChart": "Кубки · 7 дней",
+      "dailyChart": "Ходы · последние 7 дней",
+      "empty": "Пока нет данных для графика",
+      "bombHits": "Бомб взорвано",
+      "bombHistorySince": "Полный учёт с {{date}}",
+      "matches": "Сыграно матчей",
+      "draws": "Ничьи",
+      "rivalBombs": "Бомб у соперников",
+      "timeouts": "Тайм-аутов",
+      "daysPlayed": "Сыграно дней",
+      "bestRank": "Лучшее место",
+      "bestRankDate": "Дата лучшего места",
+      "topTen": "В топ-10",
+      "streakRestores": "Восстановлений серии"
+    },
+    "avatarColors": {
+      "title": "Цвета аватара",
+      "dark": "Тёмная",
+      "light": "Светлая",
+      "signal": "Цвет сигнала",
+      "face": "Стекло",
+      "metal": "Металл корпуса",
+      "reset": "Сбросить",
+      "saved": "Цвета аватара сохранены",
+      "still": "Пользовательская палитра отображается статично",
+      "option_auto": "Исходный",
+      "option_scarlet": "Алый",
+      "option_amber": "Янтарь",
+      "option_azure": "Лазурь",
+      "option_jade": "Нефрит",
+      "option_opal": "Опал",
+      "option_pearl": "Жемчуг",
+      "option_ocean": "Океан",
+      "option_arctic": "Арктика",
+      "option_graphite": "Графит",
+      "option_wine": "Вино",
+      "option_porcelain": "Фарфор",
+      "option_titanium": "Титан",
+      "option_champagne": "Шампань"
     }
   },
   "friends": {
@@ -865,6 +926,17 @@
       "codeBody": "Мы отправили код на {{email}}",
       "passwordDone": "Пароль изменён",
       "emailDone": "E-mail изменён"
+    },
+    "conflict": {
+      "header": "Привязка аккаунта",
+      "title": "Найдено два прогресса",
+      "description": "У этого аккаунта уже есть прогресс. Если загрузить его, прогресс на этом устройстве удалится.",
+      "thisDevice": "Это устройство",
+      "saved": "Сохранённый",
+      "level": "Уровень",
+      "arena": "Арена",
+      "load": "Загрузить сохранённый",
+      "keep": "Оставить"
     }
   },
   "shop": {
@@ -941,6 +1013,9 @@
       "title": "Покупка прошла",
       "balance": "Баланс: <icon/> {{amount}}"
     },
+    "equipBundle": "Надеть весь набор",
+    "partialEquip": "Надета только часть набора. Попробуйте ещё раз.",
+    "discount": "−{{percent}}%",
     "equip": "Экипировать",
     "equippedAction": "Экипировано",
     "needInternet": "Нужен интернет",

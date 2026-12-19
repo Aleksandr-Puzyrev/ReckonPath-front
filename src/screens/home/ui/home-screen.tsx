@@ -3,6 +3,7 @@ import { ScrollView, View } from "react-native";
 import { useUnistyles } from "react-native-unistyles";
 
 import { StreakRestoreCard } from "@features/restore-streak";
+import { RewardChest } from "@features/reward-chest";
 import { useCompetitionAvailable } from "@entities/competition";
 import { campaignLevelId, levelOfPublicBoard } from "@entities/level";
 import { Screen } from "@shared/ui/screen";
@@ -61,6 +62,7 @@ const HomeScreen = () => {
             onError={home.handleRestoreError}
           />
         )}
+        <RewardChest />
         {competitionAvailable ? (
           <LiveEventBanner onOpen={home.handleEvent} onAll={home.handleEvents} />
         ) : null}

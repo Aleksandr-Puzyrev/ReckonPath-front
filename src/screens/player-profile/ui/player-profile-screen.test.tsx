@@ -19,6 +19,7 @@ jest.mock("expo-router", () => ({
     return mockRouter;
   },
   useLocalSearchParams: () => mockParams,
+  useIsFocused: () => true,
   useNavigation: () => ({ dispatch: jest.fn(), canGoBack: () => true }),
 }));
 jest.mock("expo-router/react-navigation", () => ({ usePreventRemove: () => undefined }));
@@ -95,6 +96,10 @@ describe("PlayerProfileScreen (decision 0066 #5)", () => {
         HttpResponse.json({
           id: "player-9",
           name: "Kira",
+          level: 31,
+          levelsDone: 44,
+          stars: 121,
+          defenseWins: 22,
           trophies: 2910,
           rank: 41,
           league: { league: "gold", title: "Gold", division: "I", min: 2800 },
@@ -135,6 +140,10 @@ describe("PlayerProfileScreen (decision 0066 #5)", () => {
 
     expect(await screen.findByText("ты · Kira · последний матч вчера")).toBeOnTheScreen();
     expect(screen.getByLabelText("3 : 2")).toBeOnTheScreen();
+    expect(screen.getByText(/^Уровень 31 · GOLD I/u)).toBeOnTheScreen();
+    expect(screen.getByTestId("player-stat-defended")).toHaveTextContent("Защита22");
+    expect(screen.getByTestId("player-stat-levels")).toHaveTextContent("Уровни44");
+    expect(screen.getByTestId("player-stat-stars")).toHaveTextContent("Звёзды121");
   });
 
   test("says the players have not met yet without meetings", async () => {

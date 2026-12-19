@@ -40,7 +40,15 @@ const PreviewMainAction = ({
     );
 
   if (view.mark === "complete") {
-    return <Button label={t("shop.complete")} onPress={ignorePress} size="l" isDisabled />;
+    return (
+      <Button
+        testID="preview-equip"
+        label={t("shop.equipBundle")}
+        onPress={onEquip}
+        size="l"
+        isDisabled={!isOnline || isPending}
+      />
+    );
   }
   if (view.mark === "equipped") {
     return (
@@ -62,7 +70,7 @@ const PreviewMainAction = ({
         onPress={onEquip}
         variant="primary"
         size="l"
-        isDisabled={!isOnline}
+        isDisabled={!isOnline || isPending}
       />
     );
   }
@@ -80,7 +88,7 @@ const PreviewMainAction = ({
       variant="primary"
       size="l"
       isLabelDanger={isShort}
-      isDisabled={!isOnline}
+      isDisabled={!isOnline || isPending}
       isLoading={isPending}
     />
   );

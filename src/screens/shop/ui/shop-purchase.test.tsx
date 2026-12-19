@@ -12,7 +12,7 @@ import { createQueryWrapper } from "@shared/test-utils/query-wrapper";
 
 import ShopScreen from "./shop-screen";
 
-jest.mock("expo-router", () => ({ router: { push: jest.fn() } }));
+jest.mock("expo-router", () => ({ router: { push: jest.fn() }, useLocalSearchParams: () => ({}) }));
 jest.mock("@shared/ui/sheet", () => ({
   Sheet: ({ isOpen, children }: { isOpen: boolean; children: ReactNode }) =>
     isOpen ? children : null,
@@ -111,6 +111,7 @@ describe("Shop purchase", () => {
               rarity: "rare",
               currency: "gems",
               price: 560,
+              bundle_discount: 20,
               owned: false,
               equipped: false,
               parts: ["garden"],
@@ -122,7 +123,9 @@ describe("Shop purchase", () => {
     );
     await renderShop();
     await openTab("Наборы");
+    expect(screen.getByText(/−20%/)).toBeOnTheScreen();
     await openCard("Набор «Сад»");
+    expect(screen.getAllByText(/−20%/)).toHaveLength(2);
     await fireEvent.press(screen.getByTestId("preview-buy"));
     await act(async () => fireEvent.press(screen.getByText("Купить")));
     await screen.findByText("Покупка прошла");
@@ -190,6 +193,43 @@ describe("Shop purchase", () => {
 
     expect(screen.queryByTestId("preview-buy")).toBeNull();
     expect(screen.getAllByText("Собрано").length).toBeGreaterThan(0);
+  });
+
+  test("equips every part of a complete bundle in order", async () => {
+    await buyMockItem("set_garden", { emeralds: 560 });
+    await renderShop();
+    await openTab("Наборы");
+    await openCard("Набор «Сад»");
+    await fireEvent.press(screen.getByTestId("preview-equip"));
+    await waitFor(async () =>
+      expect((await apiClient.GET("/me/items")).data?.equipped).toMatchObject({
+        board: "garden",
+        marker: "marker_gold",
+        win: "beacon_w",
+      }),
+    );
+  });
+
+  test("stops at a failed slot and reports a partial equip", async () => {
+    await buyMockItem("set_garden", { emeralds: 560 });
+    const calls: unknown[] = [];
+    mockServer.use(
+      http.put(mockUrl("/me/equipment"), async ({ request }) => {
+        calls.push(await request.json());
+        if (calls.length === 2)
+          return HttpResponse.json({ error: { code: "not_owned" } }, { status: 403 });
+        return HttpResponse.json({ items: [], equipped: { board: "garden" } });
+      }),
+    );
+    await renderShop();
+    await openTab("Наборы");
+    await openCard("Набор «Сад»");
+    await fireEvent.press(screen.getByTestId("preview-equip"));
+    expect(await screen.findByText(/Надета только часть/)).toBeOnTheScreen();
+    expect(calls).toEqual([
+      { slot: "board", item: "garden" },
+      { slot: "marker", item: "marker_gold" },
+    ]);
   });
 
   test("explains an ended offer and closes the preview (SHP-06)", async () => {

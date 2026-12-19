@@ -100,6 +100,7 @@ const RootStack = () => {
           <Stack.Screen name="leaderboards" />
           <Stack.Screen name="profile/nickname" />
           <Stack.Screen name="profile/achievements" />
+          <Stack.Screen name="profile/statistics" />
           <Stack.Screen name="arena/history/[id]" />
           <Stack.Screen name="arena/map/[id]" options={{ gestureEnabled: false }} />
           <Stack.Screen
@@ -169,6 +170,8 @@ const RootStack = () => {
           isOpen={isSoftUpdateOpen}
           version={state.version}
           storeUrl={state.storeUrl}
+          downloadBytes={state.downloadBytes}
+          changelog={state.changelog}
           onDismiss={useSystemNoticeStore.getState().dismissSoftUpdate}
         />
       ) : null}

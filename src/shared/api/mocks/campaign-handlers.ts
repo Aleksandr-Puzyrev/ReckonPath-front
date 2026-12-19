@@ -52,6 +52,26 @@ export const campaignHandlers = [
   http.get(mockUrl("/campaign"), ({ request }) =>
     HttpResponse.json(mockOverview(localeOf(request))),
   ),
+  http.get(mockUrl("/campaign/stats"), ({ request }) => {
+    const { levelsDone, stars, starsMax, perfect, coinsEarned, worlds } = mockOverview(
+      localeOf(request),
+    );
+    const levels = worlds.flatMap(({ levels }) => levels);
+    const best = levels.flatMap(({ number, stars: count, bestMoves }) =>
+      bestMoves === undefined ? [] : [{ level: number, stars: count, moves: bestMoves }],
+    );
+    return HttpResponse.json({
+      levelsDone,
+      levelsTotal: levels.length,
+      stars,
+      starsMax,
+      perfect,
+      coinsEarned,
+      averageMoves:
+        best.length === 0 ? null : best.reduce((sum, level) => sum + level.moves, 0) / best.length,
+      recentLevels: best.slice(-7),
+    });
+  }),
   http.get<{ number: string }>(mockUrl("/campaign/levels/:number"), ({ request, params }) => {
     const level = findMockLevel(Number(params.number));
     if (level === null) return errorResponse("level_not_found", HTTP_NOT_FOUND);

@@ -1,3 +1,4 @@
+import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 
@@ -6,6 +7,7 @@ import { useArenaQuery } from "@entities/arena";
 import { useCampaignStats } from "@entities/level";
 import { useStreakQuery } from "@entities/streak";
 import { formatNumber, formatPercent } from "@shared/lib";
+import { Button } from "@shared/ui/button";
 import { Text } from "@shared/ui/text";
 
 import { styles } from "./profile-screen-styles";
@@ -63,6 +65,12 @@ const ProfileStats = () => {
           </View>
         ))}
       </View>
+      <Button
+        label={t("profile.statistics.details")}
+        onPress={() => router.push("/profile/statistics")}
+        variant="ghost"
+        size="s"
+      />
     </View>
   );
 };

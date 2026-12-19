@@ -6,6 +6,7 @@ export type BoardTheme = "light" | "dark";
 export type BoardSkin = (typeof skin)["dark"] & {
   elements: (typeof skin)["elements"];
   textures?: BoardTextureUrls;
+  fenceMotion?: ThemeSkin["fenceMotion"];
 };
 type SkinElements = BoardSkin["elements"];
 
@@ -26,6 +27,7 @@ const mergeElements = (base: SkinElements, overrides: ThemeSkin["elements"]): Sk
 
 const applySkin = (base: BoardSkin, part: ThemeSkin): BoardSkin => ({
   ...base,
+  ...(part.fenceMotion ? { fenceMotion: part.fenceMotion } : {}),
   frame: part.frame?.gradient ?? base.frame,
   cell: part.cell?.stops ?? base.cell,
   number: part.number ?? base.number,

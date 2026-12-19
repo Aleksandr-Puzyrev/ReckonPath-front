@@ -47,6 +47,7 @@ export const useBoardTextures = (urls: BoardTextureUrls | undefined): BoardTextu
   bg: useTexture(urls?.bg),
   cell: useTexture(urls?.cell),
   open: useTexture(urls?.open),
+  fenceVertical: useTexture(urls?.fenceVertical),
   fence: useTexture(urls?.fence),
   water: useTexture(urls?.water),
   bridge: useTexture(urls?.bridge),

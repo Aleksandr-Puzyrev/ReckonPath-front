@@ -16,6 +16,7 @@ jest.mock("expo-router", () => ({
     return mockRouter;
   },
   useLocalSearchParams: () => mockParams,
+  useIsFocused: () => true,
   useNavigation: () => ({ dispatch: jest.fn(), canGoBack: () => true }),
 }));
 jest.mock("expo-router/react-navigation", () => ({ usePreventRemove: () => undefined }));

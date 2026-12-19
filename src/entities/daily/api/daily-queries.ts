@@ -18,6 +18,7 @@ export const dailyKeys = {
   days: () => [...dailyKeys.all, "day"] as const,
   day: (date: string) => [...dailyKeys.days(), date] as const,
   history: () => [...dailyKeys.all, "history"] as const,
+  statistics: () => [...dailyKeys.all, "statistics"] as const,
   leaderboards: () => [...dailyKeys.all, "leaderboard"] as const,
   leaderboard: (scope: DailyLeaderboardScope) => [...dailyKeys.leaderboards(), scope] as const,
   game: (id: string) => [...dailyKeys.all, "game", id] as const,
@@ -55,6 +56,16 @@ export const dailyHistoryQueryOptions = () =>
     staleTime: HISTORY_STALE_MS,
   });
 
+export const dailyStatisticsOptions = () =>
+  queryOptions({
+    queryKey: dailyKeys.statistics(),
+    queryFn: async ({ signal }) => readData(await apiClient.GET("/daily/stats", { signal })),
+    staleTime: DAILY_STALE_MS,
+  });
+
+export const useDailyStatistics = () =>
+  useQuery({ ...dailyStatisticsOptions(), enabled: useHasAccount() });
+
 export const dailyLeaderboardQueryOptions = (scope: DailyLeaderboardScope) =>
   queryOptions({
     queryKey: dailyKeys.leaderboard(scope),
@@ -77,6 +88,7 @@ export const invalidateDailyProgress = (queryClient: QueryClient) =>
   Promise.all([
     queryClient.invalidateQueries({ queryKey: dailyKeys.overview() }),
     queryClient.invalidateQueries({ queryKey: dailyKeys.history() }),
+    queryClient.invalidateQueries({ queryKey: dailyKeys.statistics() }),
     queryClient.invalidateQueries({ queryKey: dailyKeys.days() }),
     queryClient.invalidateQueries({ queryKey: dailyKeys.leaderboards() }),
   ]);

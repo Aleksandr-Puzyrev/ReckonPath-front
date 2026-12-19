@@ -92,7 +92,11 @@ export const drawStaticLayer = (canvas: SkCanvas, scene: BoardScene) => {
   const glow = glowPaint(scene.skin.elements.fence, FENCE_GLOW);
   const bar = solidPaint(scene.skin.elements.fence);
   scene.fences.forEach((fence) => {
-    if (drawTexture(canvas, scene.textures?.fence, fence)) return;
+    const texture =
+      fence.height > fence.width
+        ? (scene.textures?.fenceVertical ?? scene.textures?.fence)
+        : scene.textures?.fence;
+    if (drawTexture(canvas, texture, fence)) return;
     const rect = roundRect(
       fence.x,
       fence.y,

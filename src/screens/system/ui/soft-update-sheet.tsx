@@ -15,13 +15,33 @@ interface ISoftUpdateSheet {
   isOpen: boolean;
   version: string;
   storeUrl: string | null;
+  downloadBytes?: number | undefined;
+  changelog?: readonly string[] | undefined;
   onDismiss: () => void;
 }
 
-const SoftUpdateSheet = ({ isOpen, version, storeUrl, onDismiss }: ISoftUpdateSheet) => {
-  const { t } = useTranslation();
+const BYTES_PER_MEGABYTE = 1_000_000;
+
+const SoftUpdateSheet = ({
+  isOpen,
+  version,
+  storeUrl,
+  downloadBytes,
+  changelog,
+  onDismiss,
+}: ISoftUpdateSheet) => {
+  const { t, i18n } = useTranslation();
   const { theme } = useUnistyles();
   const badge = theme.sizes.softUpdateBadge;
+  const recommended = t("system.update.recommended");
+  const size =
+    downloadBytes === undefined
+      ? null
+      : new Intl.NumberFormat(i18n.language, {
+          style: "unit",
+          unit: "megabyte",
+          maximumFractionDigits: 1,
+        }).format(downloadBytes / BYTES_PER_MEGABYTE);
 
   const handleUpdate = (url: string) => {
     onDismiss();
@@ -29,7 +49,7 @@ const SoftUpdateSheet = ({ isOpen, version, storeUrl, onDismiss }: ISoftUpdateSh
   };
 
   return (
-    <Sheet isOpen={isOpen} onDismiss={onDismiss}>
+    <Sheet isOpen={isOpen} onDismiss={onDismiss} isScrollable>
       <View style={styles.header}>
         <View style={styles.badge}>
           <Gradient name="primary" radius={badge.radius} />
@@ -40,10 +60,19 @@ const SoftUpdateSheet = ({ isOpen, version, storeUrl, onDismiss }: ISoftUpdateSh
             {t("system.update.softTitle", { version })}
           </Text>
           <Text variant="caption" style={styles.recommended}>
-            {t("system.update.recommended")}
+            {size === null ? recommended : `${size} · ${recommended}`}
           </Text>
         </View>
       </View>
+      {changelog?.length ? (
+        <View style={styles.changes}>
+          {changelog.map((change, index) => (
+            <Text key={`${change}-${index}`} variant="body.s">
+              {`• ${change}`}
+            </Text>
+          ))}
+        </View>
+      ) : null}
       <View style={styles.actions}>
         <View style={styles.later}>
           <Button label={t("system.update.later")} onPress={onDismiss} size="l" />

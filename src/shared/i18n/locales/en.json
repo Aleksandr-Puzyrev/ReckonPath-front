@@ -9,6 +9,7 @@
     "newDrop": "New drop"
   },
   "common": {
+    "save": "Save",
     "cancel": "Cancel",
     "back": "Back",
     "close": "Close",
@@ -235,7 +236,19 @@
     },
     "loading": "Loading…",
     "offline": "Offline",
-    "rewardLater": "Your reward is on its way"
+    "rewardLater": "Your reward is on its way",
+    "chest": {
+      "title": "Reward chest",
+      "daily": "One chest per game day",
+      "used": "Today’s chest has been claimed",
+      "prizes": "Watch an ad to receive one of these prizes.",
+      "coins": "Coins: {{count}}",
+      "gems": "Gems: {{count}}",
+      "coinsWon": "Coins received: {{count}}",
+      "gemsWon": "Gems received: {{count}}",
+      "watch": "Watch ad",
+      "check": "Check reward"
+    }
   },
   "levels": {
     "eyebrow": "Signal path",
@@ -618,6 +631,54 @@
       "titleLine": "Title “{{title}}”",
       "trophies_one": "{{value}} trophy",
       "trophies_other": "{{value}} trophies"
+    },
+    "statistics": {
+      "details": "Details",
+      "campaign": "Campaign",
+      "daily": "Daily",
+      "averageMoves": "Avg moves",
+      "averageWinMoves": "Avg moves to win",
+      "perfect": "At 3★",
+      "campaignChart": "Moves per level · last 7",
+      "arenaChart": "Trophies · 7 days",
+      "dailyChart": "Moves · last 7 days",
+      "empty": "No chart data yet",
+      "bombHits": "Bombs hit",
+      "bombHistorySince": "Complete records since {{date}}",
+      "matches": "Matches",
+      "draws": "Draws",
+      "rivalBombs": "Rival bombs hit",
+      "timeouts": "Timeouts",
+      "daysPlayed": "Days played",
+      "bestRank": "Best rank",
+      "bestRankDate": "Best rank date",
+      "topTen": "Top-10 finishes",
+      "streakRestores": "Streak restores"
+    },
+    "avatarColors": {
+      "title": "Avatar colors",
+      "dark": "Dark",
+      "light": "Light",
+      "signal": "Signal color",
+      "face": "Glass",
+      "metal": "Case metal",
+      "reset": "Reset",
+      "saved": "Avatar colors saved",
+      "still": "Custom palettes are displayed as still images",
+      "option_auto": "Original",
+      "option_scarlet": "Scarlet",
+      "option_amber": "Amber",
+      "option_azure": "Azure",
+      "option_jade": "Jade",
+      "option_opal": "Opal",
+      "option_pearl": "Pearl",
+      "option_ocean": "Ocean",
+      "option_arctic": "Arctic",
+      "option_graphite": "Graphite",
+      "option_wine": "Wine",
+      "option_porcelain": "Porcelain",
+      "option_titanium": "Titanium",
+      "option_champagne": "Champagne"
     }
   },
   "friends": {
@@ -818,6 +879,17 @@
       "codeBody": "We sent a code to {{email}}",
       "passwordDone": "Password changed",
       "emailDone": "E-mail changed"
+    },
+    "conflict": {
+      "header": "Link account",
+      "title": "Two progress saves found",
+      "description": "This account already has progress. If you load it, the progress on this device is deleted.",
+      "thisDevice": "This device",
+      "saved": "Saved",
+      "level": "Level",
+      "arena": "Arena",
+      "load": "Load saved",
+      "keep": "Keep"
     }
   },
   "shop": {
@@ -892,6 +964,9 @@
       "title": "Purchased",
       "balance": "Balance: <icon/> {{amount}}"
     },
+    "equipBundle": "Equip full set",
+    "partialEquip": "Only part of the set was equipped. Try again.",
+    "discount": "−{{percent}}%",
     "equip": "Equip",
     "equippedAction": "Equipped",
     "needInternet": "Internet required",

@@ -7,6 +7,7 @@ import { useUnistyles } from "react-native-unistyles";
 import {
   AnimationPreview,
   OfferPreview,
+  ProfilePortrait,
   amountOf,
   formatCardLeft,
   isBoardSlot,
@@ -33,14 +34,16 @@ interface IPreviewDetails {
 
 const PreviewDetails = ({ offer, items, renderBoard, now }: IPreviewDetails) => {
   const { t, i18n } = useTranslation();
-  const { rt } = useUnistyles();
+  const { rt, theme: appTheme } = useUnistyles();
   const [theme, setTheme] = useState<PreviewTheme>(rt.themeName === "light" ? "light" : "dark");
   const view = offerViewOf(offer);
   const animation = offer.kind === "item" ? offer.item.animation : undefined;
   const still = (
     <OfferPreview
       preview={view.preview}
+      previewDark={offer.kind === "item" ? offer.item.previewDark : undefined}
       profileTextures={view.profileTextures}
+      themeMode={theme}
       rarity={view.rarity}
       slot={view.slot}
     />
@@ -54,6 +57,7 @@ const PreviewDetails = ({ offer, items, renderBoard, now }: IPreviewDetails) => 
       <View style={styles.tags}>
         <Text variant="eyebrow" style={styles.type}>
           {t(`shop.types.${view.slot}`)}
+          {view.discount ? " · " + t("shop.discount", { percent: view.discount }) : null}
         </Text>
         <RarityTag rarity={rarityLookOf(view.rarity)} label={t(`shop.rarity.${view.rarity}`)} />
       </View>
@@ -69,7 +73,20 @@ const PreviewDetails = ({ offer, items, renderBoard, now }: IPreviewDetails) => 
         </Text>
       )}
       <View style={styles.visual}>
-        {animation !== undefined ? (
+        {view.slot === "avatar" && view.profileTextures !== undefined ? (
+          <>
+            <ProfilePortrait
+              name={view.name}
+              avatar={view.profileTextures}
+              frame={items.find((item) => item.slot === "frame" && item.equipped)?.profileTextures}
+              radius={appTheme.radius.xl}
+              size={appTheme.sizes.shop.previewVisual}
+              themeMode={theme}
+              animate
+            />
+            <ThemeSwitch theme={theme} onChange={setTheme} />
+          </>
+        ) : animation !== undefined ? (
           <>
             <AnimationPreview
               key={`${theme}:${animation[theme].url}`}

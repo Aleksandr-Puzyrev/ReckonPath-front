@@ -14,7 +14,7 @@ import type {
 import { slotOfKind } from "./kind-slots";
 import { shopAnimationOf } from "./shop-animation";
 import { shopSkinOf } from "./shop-skin";
-import { profileTexturesOf } from "./shop-texture";
+import { profileTexturesOf, shopTextureUrl } from "./shop-texture";
 
 const TAB_OF = {
   exclusive: "exclusive",
@@ -38,15 +38,21 @@ export const shopItemOf = (view: ShopItemView): ShopItem | null => {
   const slot = slotOfKind(view.kind);
   if (slot === null) return null;
   const skin = shopSkinOf(view);
-  const animation = shopAnimationOf(view);
+  const animation = slot === "fence" ? undefined : shopAnimationOf(view);
   const profileTextures = profileTexturesOf(view);
+  const avatarPreview = slot === "avatar" ? shopTextureUrl(view.preview) : undefined;
+  const previewDark = slot === "avatar" ? shopTextureUrl(view.dark?.preview) : undefined;
   return {
     id: view.key,
     slot,
     rarity: view.rarity,
     name: view.title,
     description: view.description,
-    preview: apiAssetUrl(view.image ?? ""),
+    preview: avatarPreview ?? apiAssetUrl(view.image ?? ""),
+    ...(previewDark === undefined ? {} : { previewDark }),
+    ...(view.avatarCustomization === undefined || slot !== "avatar"
+      ? {}
+      : { avatarCustomization: view.avatarCustomization }),
     skinUrl: "",
     ...(skin === undefined ? {} : { skin }),
     ...(animation === undefined ? {} : { animation }),
@@ -66,6 +72,7 @@ const bundleOf = (view: ShopItemView): Bundle => ({
   rarity: view.rarity,
   preview: apiAssetUrl(view.image ?? ""),
   items: view.parts ?? [],
+  ...(view.bundleDiscount ? { discount: view.bundleDiscount } : {}),
   basePrice: priceOf(view.fullPrice ?? view.price, view.currency),
   price: priceOf(view.price, view.currency),
   ownedItems: view.partsOwned ?? [],

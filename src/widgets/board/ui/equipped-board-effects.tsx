@@ -95,7 +95,7 @@ const EquippedBoardEffects = ({ geometry, fx }: IEquippedBoardEffects) => {
   const { data: inventory } = useInventoryQuery();
   const equipped = equippedAnimationsOf(inventory, rt.themeName === "light" ? "light" : "dark");
   const urls = Array.from(new Set(equipped.map(({ animation }) => animation.url)));
-  const compositions = useQueries({ queries: urls.map(shopAnimationOptions) });
+  const compositions = useQueries({ queries: urls.map((url) => shopAnimationOptions(url)) });
   const [effects, setEffects] = useState<ActiveEffect[]>([]);
   const nextId = useRef(0);
   const { subscribeEffects } = fx;

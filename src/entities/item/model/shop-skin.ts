@@ -1,6 +1,7 @@
 import type { components } from "@shared/api";
 
 import type { ShopKind, ShopItemView } from "./item-type";
+import { animationThemeOf } from "./shop-animation";
 import { shopTextureUrl } from "./shop-texture";
 import type { BoardTexture, BoardTextureUrls, SkinData, ThemeSkin } from "./skin-data";
 
@@ -67,7 +68,7 @@ const themeOf = (kind: ShopKind, palette: Palette): ThemeSkin => {
 
 const TEXTURE_PARTS: Partial<Record<ShopKind, readonly BoardTexture[]>> = {
   board: ["bg", "cell", "open"],
-  fence: ["fence"],
+  fence: ["fence", "fenceVertical"],
   stream: ["water"],
   bridge: ["bridge"],
   heavy: ["heavy"],
@@ -97,19 +98,23 @@ const skinOf = (
   return Object.keys(palette).length === 0 ? undefined : palette;
 };
 
-export const shopSkinOf = ({
-  kind,
-  style,
-  dark,
-  singleTheme,
-  render,
-  textures,
-}: ShopItemView): SkinData | undefined => {
-  const light = skinOf(kind, style, render === "textures" ? textures : undefined);
-  const darkSkin =
-    singleTheme === true
-      ? light
-      : skinOf(kind, dark?.style, render === "textures" ? dark?.textures : undefined);
+export const shopSkinOf = (view: ShopItemView): SkinData | undefined => {
+  const { kind, render } = view;
+  const fromTheme = (theme: ShopItemView["dark"]) => {
+    const animatedFence = kind === "fence" && render === "lottie";
+    const skin = skinOf(
+      kind,
+      theme?.style,
+      render === "textures" || animatedFence ? theme?.textures : undefined,
+    );
+    if (!animatedFence) return skin;
+    const horizontal = animationThemeOf(theme?.animation, theme?.layerColors);
+    const vertical = animationThemeOf(theme?.animationVertical, theme?.layerColors);
+    if (!horizontal && !vertical) return skin;
+    return { ...skin, fenceMotion: { horizontal, vertical, loop: view.loop === true } };
+  };
+  const light = fromTheme(view);
+  const darkSkin = view.singleTheme === true ? light : fromTheme(view.dark);
   if (light === undefined && darkSkin === undefined) return undefined;
   return { light, dark: darkSkin };
 };

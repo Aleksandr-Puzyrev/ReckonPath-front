@@ -1,11 +1,19 @@
 import type { ReactNode } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, View } from "react-native";
 import { useUnistyles } from "react-native-unistyles";
 
 import { useEquipItem } from "@features/equip-item";
-import { AnimationPreview, OfferPreview, isBoardSlot } from "@entities/item";
-import type { InventoryEntry, Loadout } from "@entities/item";
+import { AvatarColorEditor } from "@features/customize-avatar";
+import {
+  AnimationPreview,
+  OfferPreview,
+  ProfilePortrait,
+  isBoardSlot,
+  supportsAvatarArt,
+} from "@entities/item";
+import type { AvatarColors, InventoryEntry, Loadout } from "@entities/item";
 import { Button } from "@shared/ui/button";
 import { Text } from "@shared/ui/text";
 
@@ -18,6 +26,8 @@ import { styles } from "./slot-sheet-styles";
 
 interface ISlotSheetContent {
   slot: CollectionSlot;
+  profileName?: string;
+  avatarColors?: AvatarColors | undefined;
   loadout: Loadout;
   inventory: readonly InventoryEntry[];
   isOnline: boolean;
@@ -28,6 +38,8 @@ interface ISlotSheetContent {
 
 const SlotSheetContent = ({
   slot,
+  profileName = "",
+  avatarColors,
   loadout,
   inventory,
   isOnline,
@@ -37,6 +49,7 @@ const SlotSheetContent = ({
 }: ISlotSheetContent) => {
   const { t } = useTranslation();
   const { theme, rt } = useUnistyles();
+  const [isEditingAvatar, setEditingAvatar] = useState(false);
   const { equip, reset, isPending } = useEquipItem({
     onEquipped: (name) => onToast(t("shop.equippedToast", { item: name })),
     onError: (messageKey) => onToast(t(messageKey)),
@@ -44,11 +57,36 @@ const SlotSheetContent = ({
 
   const options = slotOptionsOf(slot, loadout, inventory);
   const equipped = equippedEntryOf(slot, loadout, inventory);
+  const avatar = equippedEntryOf("avatar", loadout, inventory)?.item;
+  const frame = equippedEntryOf("frame", loadout, inventory)?.item.profileTextures;
+  const customization = avatar?.avatarCustomization;
+  const avatarTexture = avatar?.profileTextures;
+  const canCustomize =
+    slot === "avatar" &&
+    customization?.version === 1 &&
+    customization.recolorMode === "source_renderer" &&
+    avatarTexture?.avatarKey !== undefined &&
+    supportsAvatarArt(avatarTexture.avatarKey);
   const animation = equipped?.item.animation;
   const animationTheme = rt.themeName === "light" ? "light" : "dark";
   const isDefault = equipped === null;
   const isLocked = !isOnline || isPending;
   const iconSize = theme.sizes.icon.m;
+
+  if (isEditingAvatar && canCustomize && avatarTexture !== undefined) {
+    return (
+      <AvatarColorEditor
+        name={profileName}
+        avatar={avatarTexture}
+        frame={frame}
+        customization={customization}
+        saved={avatarColors}
+        isOnline={isOnline}
+        onClose={() => setEditingAvatar(false)}
+        onToast={onToast}
+      />
+    );
+  }
 
   return (
     <View style={styles.content}>
@@ -58,7 +96,19 @@ const SlotSheetContent = ({
       {isBoardSlot(slot) ? (
         <View style={styles.visual}>{renderBoard(equipped?.item ?? null)}</View>
       ) : null}
-      {equipped !== null && animation !== undefined ? (
+      {slot === "avatar" || (slot === "frame" && animation === undefined) ? (
+        <View style={styles.visual}>
+          <ProfilePortrait
+            name={profileName}
+            avatar={avatarTexture}
+            avatarColors={avatarColors}
+            frame={frame}
+            radius={theme.radius.xl}
+            size={theme.sizes.shop.previewVisual}
+            animate
+          />
+        </View>
+      ) : equipped !== null && animation !== undefined ? (
         <View style={styles.visual}>
           <AnimationPreview
             key={`${equipped.itemId}:${animationTheme}`}
@@ -75,6 +125,13 @@ const SlotSheetContent = ({
             }
           />
         </View>
+      ) : null}
+      {canCustomize ? (
+        <Button
+          label={t("profile.avatarColors.title")}
+          variant="secondary"
+          onPress={() => setEditingAvatar(true)}
+        />
       ) : null}
       <Pressable
         testID="slot-default"

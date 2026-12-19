@@ -1,3 +1,4 @@
+import { useIsFocused } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 import { useUnistyles } from "react-native-unistyles";
@@ -18,7 +19,9 @@ interface IPlayerHero {
 const PlayerHero = ({ profile }: IPlayerHero) => {
   const { t, i18n } = useTranslation();
   const { theme } = useUnistyles();
+  const isFocused = useIsFocused();
   const title = profile.look.title?.title;
+  const arena = `${stepLabelOf(profile.league)} · ${formatNumber(profile.trophies, i18n.language)}`;
 
   return (
     <View style={styles.hero}>
@@ -27,6 +30,8 @@ const PlayerHero = ({ profile }: IPlayerHero) => {
         name={profile.name}
         avatar={profileTexturesOf(profile.look.avatar)}
         frame={profileTexturesOf(profile.look.frame)}
+        avatarColors={profile.look.avatarColors}
+        animate={isFocused}
         radius={theme.radius.xl}
       />
       <View style={styles.heroTexts}>
@@ -39,7 +44,9 @@ const PlayerHero = ({ profile }: IPlayerHero) => {
           {profile.name}
         </Text>
         <Text variant="body.s" style={styles.onHero}>
-          {`${stepLabelOf(profile.league)} · ${formatNumber(profile.trophies, i18n.language)}`}
+          {profile.level === undefined
+            ? arena
+            : `${t("profile.level", { level: profile.level })} · ${arena}`}
         </Text>
         <Text variant="body.s" style={styles.onHero} testID="player-rank">
           {t("player.rank", { rank: formatNumber(profile.rank, i18n.language) })}

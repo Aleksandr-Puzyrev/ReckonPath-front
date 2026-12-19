@@ -17,6 +17,7 @@ export interface EquipTarget {
 }
 
 export interface EquipCallbacks {
+  onPartial?: () => void;
   onEquipped: (name: string) => void;
   onError: (messageKey: ErrorMessageKey) => void;
 }
@@ -42,7 +43,7 @@ const withLoadout = (inventory: Inventory, { slot, itemId }: EquipChange): Inven
 });
 
 // Equip is the one optimistic write: the board changes at once and rolls back on an error (экипировка — единственная оптимистичная запись: вид меняется сразу и откатывается при ошибке).
-export const useEquipItem = ({ onEquipped, onError }: EquipCallbacks) => {
+export const useEquipItem = ({ onEquipped, onError, onPartial }: EquipCallbacks) => {
   const queryClient = useQueryClient();
   const shopKey = shopQueryOptions().queryKey;
   const inventoryKey = inventoryQueryOptions().queryKey;
@@ -82,5 +83,32 @@ export const useEquipItem = ({ onEquipped, onError }: EquipCallbacks) => {
     mutate({ slot, itemId: null });
   };
 
-  return { equip, reset, isPending };
+  const batch = useMutation({
+    mutationKey: ["item", "equip-bundle"],
+    mutationFn: async ({ targets }: { targets: EquipTarget[]; name: string }, context) => {
+      const { mutationFn } = equipItemMutationOptions();
+      if (!mutationFn) throw new Error("Missing equipment mutation");
+      await queryClient.cancelQueries({ queryKey: itemKeys.all });
+      let applied = 0;
+      for (const { id, slot } of targets) {
+        try {
+          const inventory = await mutationFn({ slot, itemId: id }, context);
+          queryClient.setQueryData(inventoryKey, inventory);
+          queryClient.setQueryData(
+            shopKey,
+            (shop) => shop && withEquipped(shop, { slot, itemId: id }),
+          );
+          applied++;
+        } catch (error) {
+          if (applied === 0) throw error;
+          return false;
+        }
+      }
+      return true;
+    },
+    onSuccess: (complete, { name }) => (complete ? onEquipped(name) : onPartial?.()),
+    onError: (error) => onError(errorMessageKey(error)),
+    onSettled: () => queryClient.invalidateQueries({ queryKey: itemKeys.all }),
+  });
+  return { equip, reset, equipBundle: batch.mutate, isPending: isPending || batch.isPending };
 };

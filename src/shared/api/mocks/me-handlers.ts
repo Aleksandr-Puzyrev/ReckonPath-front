@@ -32,10 +32,22 @@ const CONSENT_VERSION = "1";
 
 type ConsentType = (typeof CONSENT_TYPES)[number];
 
+const paletteSchema = z.object({
+  signal: z.enum(["auto", "scarlet", "amber", "azure", "jade", "opal", "pearl"]),
+  face: z.enum(["auto", "ocean", "arctic", "graphite", "wine", "porcelain"]),
+  metal: z.enum(["auto", "titanium", "champagne", "graphite", "porcelain"]),
+});
+const avatarColorsSchema = z.object({ dark: paletteSchema, light: paletteSchema });
+const DEFAULT_AVATAR_COLORS: z.infer<typeof avatarColorsSchema> = {
+  dark: { signal: "auto", face: "auto", metal: "auto" },
+  light: { signal: "auto", face: "porcelain", metal: "porcelain" },
+};
+
 const patchSchema = z.object({
   locale: z.enum(["ru", "en"]).optional(),
   country: z.string().optional(),
   nickname: z.string().optional(),
+  avatarColors: z.unknown().optional(),
 });
 const NICKNAME_PATTERN = /^[A-Za-z0-9_]{3,16}$/;
 const deleteSchema = z.object({ password: z.string() });
@@ -55,12 +67,14 @@ let deletionScheduledAt: string | null = null;
 let consents = acceptedAtSignUp();
 let nickname = START_NICKNAME;
 let nicknameChanges: string[] = [];
+let avatarColors = DEFAULT_AVATAR_COLORS;
 
 export const resetMockMe = () => {
   locale = null;
   country = "";
   nickname = START_NICKNAME;
   nicknameChanges = [];
+  avatarColors = DEFAULT_AVATAR_COLORS;
   deletionScheduledAt = null;
   consents = acceptedAtSignUp();
 };
@@ -98,6 +112,7 @@ const nicknameChangeOf = () => {
 const meOf = () => ({
   ...ME,
   nickname,
+  avatarColors,
   nicknameChange: nicknameChangeOf(),
   locale: locale ?? DEFAULT_LOCALE,
   ...(country === "" ? {} : { country }),
@@ -144,6 +159,8 @@ export const meHandlers = [
   http.patch(mockUrl("/me"), async ({ request }) => {
     const body = patchSchema.safeParse(await request.json().catch(() => null));
     if (!body.success) return validation();
+    const palette = avatarColorsSchema.optional().safeParse(body.data.avatarColors);
+    if (!palette.success) return errorResponse("validation_failed", HTTP_UNPROCESSABLE);
     const { nickname: next } = body.data;
     if (next !== undefined && next !== nickname) {
       const rejection = changeNickname(next);
@@ -151,6 +168,7 @@ export const meHandlers = [
     }
     locale = body.data.locale ?? locale;
     country = body.data.country ?? country;
+    avatarColors = palette.data ?? avatarColors;
     return HttpResponse.json(meOf());
   }),
   http.delete(mockUrl("/me"), async ({ request }) => {

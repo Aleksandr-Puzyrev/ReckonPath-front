@@ -16,6 +16,7 @@ export const offerKeyOf = (offer: ShopOffer) =>
 export type OfferMark = "owned" | "equipped" | "complete";
 
 export interface OfferView {
+  discount?: number;
   name: string;
   slot: Slot | "bundle";
   rarity: Rarity;
@@ -42,6 +43,7 @@ export const offerViewOf = (card: ShopOffer): OfferView => {
   if (card.kind === "bundle") {
     const { bundle, isComplete } = card;
     return {
+      ...(bundle.discount && !isComplete ? { discount: bundle.discount } : {}),
       name: bundle.name,
       slot: "bundle",
       rarity: bundle.rarity,

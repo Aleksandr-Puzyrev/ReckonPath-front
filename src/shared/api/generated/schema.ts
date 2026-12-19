@@ -649,6 +649,39 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/ads/reward-attempts": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** @description Open or resume a server-verified AppLovin MAX reward attempt (decision 0076). */
+    post: operations["createRewardAttempt"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/ads/reward-attempts/{id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["getRewardAttempt"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/arena": {
     parameters: {
       query?: never;
@@ -1692,6 +1725,55 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/arena/stats": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["getArenaStatistics"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/daily/stats": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["getDailyStatistics"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/me/progress": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** @description Read progress using the candidate account's access token before accepting sign-in. */
+    get: operations["getSavedProgress"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/me/nickname/check": {
     parameters: {
       query?: never;
@@ -1912,6 +1994,9 @@ export interface components {
       | "sold_out"
       | "price_changed"
       | "limit_reached"
+      | "ad_reward_limit"
+      | "ad_reward_unavailable"
+      | "ad_attempt_not_found"
       | "map_invalid"
       | "level_invalid"
       | "attempt_rejected"
@@ -2031,6 +2116,12 @@ export interface components {
       playMarket: string;
       /** @description Store link; empty when not set */
       appStore: string;
+      downloadBytes?: {
+        ruStore?: number;
+        playMarket?: number;
+        appStore?: number;
+      };
+      changelog?: string[];
     };
     Maintenance: {
       /**
@@ -2164,6 +2255,7 @@ export interface components {
       nickname: string;
       /** @enum {string} */
       locale: "ru" | "en";
+      avatarColors?: components["schemas"]["AvatarColors"];
       /** @description ISO 3166-1 alpha-2 for the country leaderboards; absent when not set (decision 0089) */
       country?: string;
       level: number;
@@ -2385,6 +2477,25 @@ export interface components {
     ShopTexturePaths: {
       [key: string]: string;
     };
+    AvatarPalette: {
+      signal: string;
+      face: string;
+      metal: string;
+    };
+    AvatarColors: {
+      dark: components["schemas"]["AvatarPalette"];
+      light: components["schemas"]["AvatarPalette"];
+    };
+    AvatarCustomization: {
+      version: number;
+      defaults: components["schemas"]["AvatarColors"];
+      signal: string[];
+      face: string[];
+      metal: string[];
+      contentScale: number;
+      scaleBakedIn: boolean;
+      recolorMode: string;
+    };
     ShopItemView: {
       key: string;
       tab: components["schemas"]["ShopTabKey"];
@@ -2394,6 +2505,7 @@ export interface components {
       rarity: components["schemas"]["ShopRarity"];
       currency: components["schemas"]["ShopCurrency"];
       price: number;
+      bundleDiscount?: number;
       fullPrice?: number;
       owned: boolean;
       equipped: boolean;
@@ -2401,20 +2513,25 @@ export interface components {
       /** Format: date-time */
       endsAt?: string;
       image?: string;
+      preview?: string;
+      avatarCustomization?: components["schemas"]["AvatarCustomization"];
       style?: components["schemas"]["ShopPalette"];
       /** @enum {string} */
       render?: "colors" | "textures" | "lottie";
       textures?: components["schemas"]["ShopTexturePaths"];
       animation?: string;
+      animationVertical?: string;
       loop?: boolean;
       layerColors?: {
         [key: string]: string;
       };
       singleTheme?: boolean;
       dark?: {
+        preview?: string;
         style?: components["schemas"]["ShopPalette"];
         textures?: components["schemas"]["ShopTexturePaths"];
         animation?: string;
+        animationVertical?: string;
         layerColors?: {
           [key: string]: string;
         };
@@ -2677,6 +2794,22 @@ export interface components {
       }[];
       wallet: components["schemas"]["BackendWallet"];
     };
+    RewardAttempt: {
+      /** Format: uuid */
+      id: string;
+      /** @constant */
+      purpose: "reward_chest";
+      adUnitId: string;
+      customData?: string;
+      /** Format: date-time */
+      expiresAt: string;
+      /** @enum {string} */
+      status: "pending" | "granted" | "expired" | "rejected";
+      reward?: {
+        coins?: number;
+        gems?: number;
+      };
+    };
     CampaignStats: {
       levelsDone: number;
       levelsTotal: number;
@@ -2684,6 +2817,51 @@ export interface components {
       starsMax: number;
       perfect: number;
       coinsEarned: number;
+      averageMoves?: number | null;
+      bombHits?: number;
+      /** Format: date-time */
+      bombHitsCompleteSince?: string;
+      recentLevels?: {
+        level: number;
+        moves: number;
+        stars: number;
+      }[];
+    };
+    ArenaStatistics: {
+      /** @constant */
+      period: "all_time";
+      averageMovesToWin: number | null;
+      bombHits: number;
+      timeouts: number;
+      trophyHistory: {
+        /** Format: date */
+        date: string;
+        /** @description Null without a reliable snapshot */
+        trophies: number | null;
+      }[];
+    };
+    DailyStatistics: {
+      /** @constant */
+      period: "all_time";
+      daysPlayed: number;
+      daysWon: number;
+      bestRank: number | null;
+      /** Format: date */
+      bestRankDate: string | null;
+      top10: number;
+      streakRestores: number;
+    };
+    SavedProgress: {
+      accountId: string;
+      level: number;
+      levelsDone: number;
+      stars: number;
+      arena?: {
+        trophies: number;
+        league: string;
+        leagueTitle: string;
+        division: string;
+      };
     };
     CampaignLevel: {
       number: number;
@@ -2877,6 +3055,7 @@ export interface components {
       updatedAt: string;
     };
     Look: {
+      avatarColors?: components["schemas"]["AvatarColors"];
       avatar?: components["schemas"]["ShopItemView"];
       frame?: components["schemas"]["ShopItemView"];
       title?: components["schemas"]["ShopItemView"];
@@ -3277,6 +3456,10 @@ export interface components {
       trophies: number;
       /** @description The world place by trophies */
       rank: number;
+      level?: number;
+      levelsDone?: number;
+      stars?: number;
+      defenseWins?: number;
       league: components["schemas"]["LeagueStep"];
       look: components["schemas"]["Look"];
       stats: components["schemas"]["ArenaStats"];
@@ -3697,6 +3880,7 @@ export interface operations {
         "application/json": {
           /** @enum {string} */
           locale?: "ru" | "en";
+          avatarColors?: components["schemas"]["AvatarColors"];
           /** @description ISO 3166-1 alpha-2 from the device region; "" clears it (decision 0089) */
           country?: string;
           /** @description The first change is free, then nicknameChange.price; nickname rules in decision 0059 */
@@ -4136,7 +4320,10 @@ export interface operations {
   };
   getShop: {
     parameters: {
-      query?: never;
+      query?: {
+        tab?: components["schemas"]["ShopTabKey"];
+        kind?: components["schemas"]["ShopKind"];
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -4380,6 +4567,59 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["AdIntentStatus"];
+        };
+      };
+      default: components["responses"]["Error"];
+    };
+  };
+  createRewardAttempt: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": {
+          /** @constant */
+          purpose: "reward_chest";
+          /** @enum {string} */
+          platform: "android" | "ios";
+        };
+      };
+    };
+    responses: {
+      /** @description The attempt including custom data for the SDK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["RewardAttempt"];
+        };
+      };
+      default: components["responses"]["Error"];
+    };
+  };
+  getRewardAttempt: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Attempt status and the prize confirmed by the server */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["RewardAttempt"];
         };
       };
       default: components["responses"]["Error"];
@@ -6052,6 +6292,69 @@ export interface operations {
       default: components["responses"]["Error"];
     };
   };
+  getArenaStatistics: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Arena statistics and seven daily trophy balances */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ArenaStatistics"];
+        };
+      };
+      default: components["responses"]["Error"];
+    };
+  };
+  getDailyStatistics: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description All-time Daily Bearing statistics */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["DailyStatistics"];
+        };
+      };
+      default: components["responses"]["Error"];
+    };
+  };
+  getSavedProgress: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Saved account progress */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["SavedProgress"];
+        };
+      };
+      default: components["responses"]["Error"];
+    };
+  };
   checkNickname: {
     parameters: {
       query: {
@@ -6397,6 +6700,9 @@ export const pathsDailyLeaderboardGetParametersQueryScopeValues: ReadonlyArray<
 export const pathsStreakRestorePostRequestBodyContentApplicationJsonMethodValues: ReadonlyArray<
   FlattenedDeepRequired<paths>["/streak/restore"]["post"]["requestBody"]["content"]["application/json"]["method"]
 > = ["gems"];
+export const pathsAdsRewardAttemptsPostRequestBodyContentApplicationJsonPlatformValues: ReadonlyArray<
+  FlattenedDeepRequired<paths>["/ads/reward-attempts"]["post"]["requestBody"]["content"]["application/json"]["platform"]
+> = ["android", "ios"];
 export const pathsArenaQueuePostRequestBodyContentApplicationJsonModeValues: ReadonlyArray<
   FlattenedDeepRequired<paths>["/arena/queue"]["post"]["requestBody"]["content"]["application/json"]["mode"]
 > = ["ranked", "training"];
@@ -6434,6 +6740,9 @@ export const errorCodeValues: ReadonlyArray<
   "sold_out",
   "price_changed",
   "limit_reached",
+  "ad_reward_limit",
+  "ad_reward_unavailable",
+  "ad_attempt_not_found",
   "map_invalid",
   "level_invalid",
   "attempt_rejected",
@@ -6635,6 +6944,9 @@ export const offlineCampaignPackAlgValues: ReadonlyArray<
 export const offlineCampaignSyncResultsStatusValues: ReadonlyArray<
   FlattenedDeepRequired<components>["schemas"]["OfflineCampaignSync"]["results"]["status"]
 > = ["won", "lost", "rejected"];
+export const rewardAttemptStatusValues: ReadonlyArray<
+  FlattenedDeepRequired<components>["schemas"]["RewardAttempt"]["status"]
+> = ["pending", "granted", "expired", "rejected"];
 export const campaignGameStatusValues: ReadonlyArray<
   FlattenedDeepRequired<components>["schemas"]["CampaignGame"]["status"]
 > = ["play", "lost", "won", "abandoned"];

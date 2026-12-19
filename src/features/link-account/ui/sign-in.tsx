@@ -12,6 +12,7 @@ import type { SignInSchema } from "../model/sign-in-schema";
 import { fieldErrorKey } from "../model/field-error-key";
 import { useSignIn } from "../model/use-sign-in";
 
+import AccountConflict from "./account-conflict";
 import FormFooter from "./form-footer";
 import FormHeader from "./form-header";
 import OAuthSignIn from "./oauth-sign-in";
@@ -51,6 +52,17 @@ const SignIn = ({
     const key = fieldErrorKey(message);
     return key === undefined ? undefined : t(key);
   };
+
+  if (signIn.conflict !== null) {
+    return (
+      <AccountConflict
+        conflict={signIn.conflict}
+        pending={signIn.isPending}
+        onLoad={signIn.accept}
+        onCancel={signIn.cancel}
+      />
+    );
+  }
 
   return (
     <View style={styles.form}>
@@ -110,7 +122,12 @@ const SignIn = ({
         isDisabled={signIn.isPending}
         isLoading={signIn.isPending}
       />
-      <OAuthSignIn onSignedIn={onSignedIn} onError={onError} isDisabled={signIn.isPending} />
+      <OAuthSignIn
+        onSignedIn={onSignedIn}
+        onError={onError}
+        isDisabled={signIn.isPending}
+        stageSignIn={signIn.stageSignIn}
+      />
       <FormFooter
         question={t("account.signIn.noAccount")}
         action={t("account.signUpAction")}

@@ -11,6 +11,9 @@ export type ShopKind = components["schemas"]["ShopKind"];
 export type ShopCurrency = components["schemas"]["ShopCurrency"];
 export type Price = components["schemas"]["Price"];
 export type Rarity = components["schemas"]["ShopRarity"];
+export type AvatarPalette = components["schemas"]["AvatarPalette"];
+export type AvatarColors = components["schemas"]["AvatarColors"];
+export type AvatarCustomization = components["schemas"]["AvatarCustomization"];
 
 export type Slot =
   | "field"
@@ -40,6 +43,8 @@ export interface ShopItem {
   name: string;
   description: string;
   preview: string;
+  previewDark?: string;
+  avatarCustomization?: AvatarCustomization;
   skinUrl: string;
   skin?: SkinData;
   profileTextures?: ProfileTextures;
@@ -58,6 +63,7 @@ export interface Bundle {
   rarity: Rarity;
   preview: string;
   items: string[];
+  discount?: number;
   basePrice: Price;
   price: Price;
   ownedItems: string[];
@@ -102,6 +108,8 @@ export interface InventoryEntry {
     | "description"
     | "rarity"
     | "preview"
+    | "previewDark"
+    | "avatarCustomization"
     | "skinUrl"
     | "skin"
     | "profileTextures"

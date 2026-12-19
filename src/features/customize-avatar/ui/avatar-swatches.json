@@ -1,0 +1,23 @@
+{
+  "signal": {
+    "scarlet": "#e45c58",
+    "amber": "#dfa75f",
+    "azure": "#58b6df",
+    "jade": "#60bda4",
+    "opal": "#ac9adf",
+    "pearl": "#d7dfd1"
+  },
+  "face": {
+    "ocean": "#194e60",
+    "arctic": "#345e7e",
+    "graphite": "#344958",
+    "wine": "#4d3e58",
+    "porcelain": "#e0e7dc"
+  },
+  "metal": {
+    "titanium": "#8ba7ae",
+    "champagne": "#c0a376",
+    "graphite": "#3d566d",
+    "porcelain": "#d6e1d7"
+  }
+}

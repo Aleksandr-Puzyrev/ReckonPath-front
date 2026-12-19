@@ -25,6 +25,10 @@ export const SHOWCASE_LEVEL: LevelInput = {
   heavy: [[4, 4]],
   fences: [
     [
+      [1, 2],
+      [2, 2],
+    ],
+    [
       [2, 1],
       [2, 2],
     ],

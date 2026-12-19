@@ -71,6 +71,9 @@ export const styles = StyleSheet.create((theme, runtime) => ({
     color: theme.colors.text.secondary,
   },
   stats: {
+    gap: theme.space[2],
+  },
+  statRow: {
     flexDirection: "row",
     gap: theme.space[2],
   },

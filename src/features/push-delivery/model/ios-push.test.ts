@@ -2,7 +2,7 @@ import { http, HttpResponse } from "msw/http";
 
 import { mockServer, mockUrl } from "@shared/test-utils/api-mock";
 
-import { setUpIosDelivery, subscribeIosFcmToken } from "./ios-push";
+import { setUpIosDelivery, subscribeIosFcmToken, subscribeIosNotificationOpens } from "./ios-push";
 
 const mockHasPermission = jest.fn();
 const mockRequestPermission = jest.fn();
@@ -10,6 +10,8 @@ const mockIsRegistered = jest.fn();
 const mockRegisterDevice = jest.fn();
 const mockGetToken = jest.fn();
 const mockOnTokenRefresh = jest.fn();
+const mockInitialNotification = jest.fn();
+const mockNotificationOpened = jest.fn();
 
 jest.mock("@react-native-firebase/messaging", () => ({
   AuthorizationStatus: {
@@ -26,6 +28,8 @@ jest.mock("@react-native-firebase/messaging", () => ({
   registerDeviceForRemoteMessages: mockRegisterDevice,
   getToken: mockGetToken,
   onTokenRefresh: mockOnTokenRefresh,
+  getInitialNotification: mockInitialNotification,
+  onNotificationOpenedApp: mockNotificationOpened,
 }));
 
 const path = "/me/devices/current/push-tokens";
@@ -34,6 +38,23 @@ const fcmToken = "ios-fixture-fcm-registration-token";
 afterEach(() => {
   jest.resetAllMocks();
   mockServer.reset();
+});
+
+test("forwards the notification that started iOS and releases the subscription", async () => {
+  const unsubscribe = jest.fn();
+  mockNotificationOpened.mockReturnValue(unsubscribe);
+  mockInitialNotification.mockResolvedValue({
+    messageId: "daily-id",
+    data: { type: "streak_warning" },
+  });
+  const handle = jest.fn(() => true);
+
+  const stop = subscribeIosNotificationOpens(handle);
+  await Promise.resolve();
+
+  expect(handle).toHaveBeenCalledWith({ type: "streak_warning" }, "daily-id");
+  stop();
+  expect(unsubscribe).toHaveBeenCalledTimes(1);
 });
 
 test("requests APNs registration before obtaining and uploading the FCM token", async () => {

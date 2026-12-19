@@ -1,7 +1,16 @@
 import { Platform } from "react-native";
 
-import { loadAndroidNotifications, setUpAndroidDelivery } from "./android-push";
-import { hasIosPushPermission, setUpIosDelivery, subscribeIosFcmToken } from "./ios-push";
+import {
+  loadAndroidNotifications,
+  setUpAndroidDelivery,
+  subscribeAndroidNotificationOpens,
+} from "./android-push";
+import {
+  hasIosPushPermission,
+  setUpIosDelivery,
+  subscribeIosFcmToken,
+  subscribeIosNotificationOpens,
+} from "./ios-push";
 
 export const readNativePushPermission = async (): Promise<boolean> => {
   if (Platform.OS === "ios") return hasIosPushPermission();
@@ -24,3 +33,10 @@ export const subscribeNativeFcmToken = (listener: (token: unknown) => void) => {
   });
   return () => subscription.remove();
 };
+
+export const subscribeNativeNotificationOpens = (
+  listener: (data: unknown, id?: string) => boolean,
+) =>
+  Platform.OS === "ios"
+    ? subscribeIosNotificationOpens(listener)
+    : subscribeAndroidNotificationOpens(listener);

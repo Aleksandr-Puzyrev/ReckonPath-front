@@ -19,7 +19,7 @@ const PlayerProfileBody = ({ profile, screen }: IPlayerProfileBody) => (
     {profile.relation === "blocked" ? null : (
       <HeadToHeadCard profile={profile} now={screen.openedAt} />
     )}
-    <PlayerStats stats={profile.stats} />
+    <PlayerStats profile={profile} />
     <PlayerMainAction
       profile={profile}
       isDisabled={screen.isDisabled}

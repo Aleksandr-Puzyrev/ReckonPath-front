@@ -10,6 +10,7 @@ export {
   useDailyHistoryQuery,
   useDailyLeaderboardQuery,
   useDailyQuery,
+  useDailyStatistics,
 } from "./api/daily-queries";
 export type { DailyLeaderboardScope } from "./api/daily-queries";
 export { playDailyMutationOptions, tapDailyGameMutationOptions } from "./api/daily-game-mutations";

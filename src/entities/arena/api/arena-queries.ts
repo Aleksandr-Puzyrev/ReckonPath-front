@@ -10,7 +10,18 @@ const ARENA_STALE_MS = 30_000;
 
 export const arenaKeys = {
   all: ["arena"] as const,
+  statistics: () => [...arenaKeys.all, "statistics"] as const,
 };
+
+export const arenaStatisticsOptions = () =>
+  queryOptions({
+    queryKey: arenaKeys.statistics(),
+    queryFn: async ({ signal }) => readData(await apiClient.GET("/arena/stats", { signal })),
+    staleTime: ARENA_STALE_MS,
+  });
+
+export const useArenaStatistics = () =>
+  useQuery({ ...arenaStatisticsOptions(), enabled: useHasAccount() });
 
 export const arenaQueryOptions = () =>
   queryOptions({

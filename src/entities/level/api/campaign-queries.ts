@@ -2,7 +2,6 @@ import { queryOptions, useQuery } from "@tanstack/react-query";
 import type { QueryClient } from "@tanstack/react-query";
 
 import { apiClient, readData, useHasAccount } from "@shared/api";
-import { HAS_BACKEND } from "@shared/config";
 
 const CAMPAIGN_STALE_MS = 30_000;
 const LEVEL_STALE_MS = 60_000;
@@ -40,7 +39,7 @@ export const campaignStatsOptions = () =>
 
 export const useCampaignStats = () => {
   const hasAccount = useHasAccount();
-  return useQuery({ ...campaignStatsOptions(), enabled: HAS_BACKEND && hasAccount });
+  return useQuery({ ...campaignStatsOptions(), enabled: hasAccount });
 };
 
 export const campaignLevelQueryOptions = (number: number) =>

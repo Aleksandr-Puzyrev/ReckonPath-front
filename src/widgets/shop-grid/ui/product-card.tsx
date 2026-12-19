@@ -33,7 +33,11 @@ const ProductCard = ({ card, now, board, onPress }: IProductCard) => {
     failedPreview !== view.preview;
   styles.useVariants({ rarity: rarityLookOf(view.rarity) });
   const type = t(`shop.types.${view.slot}`);
-  const typeLine = view.isVisibleInMatch ? `${type} · ${t("shop.inMatch")}` : type;
+  const typeLine = view.discount
+    ? `${type} · ${t("shop.discount", { percent: view.discount })}`
+    : view.isVisibleInMatch
+      ? `${type} · ${t("shop.inMatch")}`
+      : type;
   const timer =
     view.availableTo === null ? null : formatCardLeft(t, Date.parse(view.availableTo) - now);
   const amount = "emeralds" in view.price ? view.price.emeralds : view.price.coins;
@@ -57,7 +61,9 @@ const ProductCard = ({ card, now, board, onPress }: IProductCard) => {
         {board === null || showCatalogueArt ? (
           <OfferPreview
             preview={view.preview}
+            previewDark={card.kind === "item" ? card.item.previewDark : undefined}
             profileTextures={view.profileTextures}
+            preferPreview={view.slot === "avatar"}
             rarity={view.rarity}
             slot={view.slot}
             onError={showCatalogueArt ? () => setFailedPreview(view.preview) : undefined}

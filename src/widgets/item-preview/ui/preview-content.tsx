@@ -4,7 +4,6 @@ import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 
 import { useEquipItem } from "@features/equip-item";
-import type { EquipTarget } from "@features/equip-item";
 import { usePurchaseItem } from "@features/purchase-item";
 import type { EndedReason } from "@features/purchase-item";
 import { amountOf, currencyOf, offerKeyOf, offerViewOf } from "@entities/item";
@@ -31,13 +30,6 @@ interface IPreviewContent {
   onToast: (text: string) => void;
 }
 
-// A bundle equips only its first part (decision 0054 #3) (набор надевает только свою первую часть).
-const equipTargetOf = (offer: ShopOffer, items: readonly ShopItem[]): EquipTarget | null => {
-  if (offer.kind === "item") return offer.item;
-  const [first] = offer.bundle.items;
-  return items.find(({ id }) => id === first) ?? null;
-};
-
 const PreviewContent = ({
   offer,
   items,
@@ -60,7 +52,8 @@ const PreviewContent = ({
     onEnded: setEnded,
     onError: (messageKey) => onToast(t(messageKey)),
   });
-  const { equip } = useEquipItem({
+  const { equip, equipBundle, isPending } = useEquipItem({
+    onPartial: () => onToast(t("shop.partialEquip")),
     onEquipped: (name) => onToast(t("shop.equippedToast", { item: name })),
     onError: (messageKey) => onToast(t(messageKey)),
   });
@@ -68,13 +61,20 @@ const PreviewContent = ({
   const isShort = amountOf(purchase.price) > (wallet?.[currencyOf(purchase.price)] ?? 0);
 
   const handleEquip = () => {
+    if (isPending || !isOnline) return;
     setIsSuccess(false);
-    const target = equipTargetOf(offer, items);
-    if (target === null) {
+    if (offer.kind === "item") {
+      equip(offer.item, view.name);
+      return;
+    }
+    const targets = offer.bundle.items.flatMap(
+      (key) => items.find((item) => item.id === key) ?? [],
+    );
+    if (!targets.length || targets.length !== offer.bundle.items.length) {
       onToast(t("errors.generic"));
       return;
     }
-    equip(target, view.name);
+    equipBundle({ targets, name: view.name });
   };
 
   const handleEndedClose = () => {
@@ -85,14 +85,19 @@ const PreviewContent = ({
   return (
     <View style={styles.content}>
       {isSuccess ? (
-        <PurchaseSuccess view={shownView} canEquip onLater={onClose} onEquip={handleEquip} />
+        <PurchaseSuccess
+          view={shownView}
+          canEquip={isOnline}
+          onLater={onClose}
+          onEquip={handleEquip}
+        />
       ) : (
         <>
           <PreviewDetails offer={offer} items={items} renderBoard={renderBoard} now={now} />
           <PreviewActions
             view={shownView}
             isOnline={isOnline}
-            isPending={purchase.isPending}
+            isPending={purchase.isPending || isPending}
             isShort={isShort}
             onBuy={purchase.handleBuy}
             onEquip={handleEquip}

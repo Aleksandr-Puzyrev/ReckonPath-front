@@ -12,10 +12,11 @@ interface IAnimationPreview {
   animation: AnimationTheme;
   loop: boolean;
   fallback: ReactNode;
+  fill?: boolean;
 }
 
-const AnimationPreview = ({ animation, loop, fallback }: IAnimationPreview) => {
-  const { data } = useShopAnimation(animation.url);
+const AnimationPreview = ({ animation, loop, fallback, fill }: IAnimationPreview) => {
+  const { data } = useShopAnimation(animation.url, fill);
   const reduceMotion = useReducedMotion();
   const [hasFailed, setHasFailed] = useState(false);
 
@@ -30,7 +31,7 @@ const AnimationPreview = ({ animation, loop, fallback }: IAnimationPreview) => {
       {...(reduceMotion ? { progress: 1 } : {})}
       colorFilters={animation.colorFilters}
       onAnimationFailure={() => setHasFailed(true)}
-      style={styles.animation}
+      style={fill ? styles.fill : styles.animation}
     />
   );
 };

@@ -3,6 +3,7 @@ export {
   inventoryQueryOptions,
   itemKeys,
   shopQueryOptions,
+  useAvatarShopQuery,
   useInventoryQuery,
   useShopQuery,
 } from "./api/item-queries";
@@ -19,6 +20,9 @@ export type { OfferMark, OfferView, ShopOffer } from "./model/shop-offer";
 export type { BoardTexture, BoardTextureUrls, SkinData, ThemeSkin } from "./model/skin-data";
 export { default as OfferPreview } from "./ui/offer-preview";
 export type {
+  AvatarColors,
+  AvatarCustomization,
+  AvatarPalette,
   Bundle,
   Inventory,
   InventoryEntry,
@@ -33,6 +37,7 @@ export type {
 } from "./model/item-type";
 export { profileTexturesOf } from "./model/shop-texture";
 export type { ProfileTextures } from "./model/shop-texture";
+export { isDefaultAvatarPalette, renderAvatarArt, supportsAvatarArt } from "./model/avatar-art";
 export { default as ProfilePortrait } from "./ui/profile-portrait";
 export { shopAnimationOptions, useShopAnimation } from "./api/animation-query";
 export type { AnimationTheme } from "./model/shop-animation";

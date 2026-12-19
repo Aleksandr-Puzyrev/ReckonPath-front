@@ -16,7 +16,7 @@ export interface ShopAnimation {
 const LOTTIE_PATH = /^\/shop\/files\/[0-9a-f]{64}\.json$/;
 const HEX_COLOR = /^#[\da-f]{6}$/i;
 
-const animationThemeOf = (
+export const animationThemeOf = (
   path: string | undefined,
   colors: Record<string, string> | undefined,
 ): AnimationTheme | undefined => {

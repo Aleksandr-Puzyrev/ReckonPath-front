@@ -19,6 +19,9 @@ export const styles = StyleSheet.create((theme) => ({
   recommended: {
     color: theme.colors.text.secondary,
   },
+  changes: {
+    gap: theme.space[2],
+  },
   actions: {
     flexDirection: "row",
     gap: theme.space[3],

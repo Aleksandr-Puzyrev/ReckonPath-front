@@ -3,6 +3,7 @@ import { uuidv7 } from "uuidv7";
 
 import { deviceInfo, startSession, useAccountStore } from "@entities/session";
 import { apiClient, readData, readEmpty } from "@shared/api";
+import type { components } from "@shared/api";
 
 import { requestOAuthCode } from "../model/oauth-provider";
 import type { OAuthProvider } from "../model/oauth-provider";
@@ -16,7 +17,9 @@ export interface OAuthConsents {
   acceptMarketing: boolean;
 }
 
-export const oauthLoginOptions = () =>
+export const oauthLoginOptions = (
+  stageSignIn?: (tokens: components["schemas"]["TokenPair"]) => Promise<void>,
+) =>
   mutationOptions({
     ...options,
     mutationFn: async ({
@@ -29,15 +32,18 @@ export const oauthLoginOptions = () =>
       const code = await requestOAuthCode(provider);
       if (code === null) return false;
       const body = { ...code, ...consents, device: await deviceInfo() };
-      await startSession(
-        readData(
-          await apiClient.POST("/auth/oauth/{provider}", {
-            params: { path: { provider } },
-            body,
-            headers: headers(),
-          }),
-        ),
+      const tokens = readData(
+        await apiClient.POST("/auth/oauth/{provider}", {
+          params: { path: { provider } },
+          body,
+          headers: headers(),
+        }),
       );
+      if (stageSignIn !== undefined) {
+        await stageSignIn(tokens);
+        return false;
+      }
+      await startSession(tokens);
       useAccountStore.getState().markSignedIn();
       return true;
     },

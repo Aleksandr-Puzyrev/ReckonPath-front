@@ -70,3 +70,23 @@ export const subscribeIosFcmToken = (listener: (token: string) => void) => {
       .catch(() => undefined);
   });
 };
+
+export const subscribeIosNotificationOpens = (
+  listener: (data: unknown, id?: string) => boolean,
+) => {
+  const sdk = loadIosMessaging();
+  const messaging = sdk.getMessaging();
+  let active = true;
+  const receive = (message: FirebaseMessaging.RemoteMessage | null) => {
+    if (active && message !== null) listener(message.data, message.messageId);
+  };
+  const unsubscribe = sdk.onNotificationOpenedApp(messaging, receive);
+  void sdk
+    .getInitialNotification(messaging)
+    .then(receive)
+    .catch(() => undefined);
+  return () => {
+    active = false;
+    unsubscribe();
+  };
+};

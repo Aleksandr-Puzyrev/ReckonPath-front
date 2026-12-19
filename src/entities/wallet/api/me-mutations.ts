@@ -1,6 +1,8 @@
 import { mutationOptions } from "@tanstack/react-query";
+import { uuidv7 } from "uuidv7";
 
 import { apiClient, readData, readEmpty } from "@shared/api";
+import type { components } from "@shared/api";
 import type { AppLanguage } from "@shared/i18n";
 
 import { mapMe } from "../model/map-me";
@@ -41,4 +43,19 @@ export const updateCountryMutationOptions = () =>
     mutationKey: ["me", "country"],
     mutationFn: async (country: string) =>
       mapMe(readData(await apiClient.PATCH("/me", { body: { country } }))),
+  });
+
+export const updateAvatarColorsMutationOptions = () =>
+  mutationOptions({
+    mutationKey: ["me", "avatar-colors"],
+    networkMode: "always",
+    mutationFn: async (avatarColors: components["schemas"]["AvatarColors"]) =>
+      mapMe(
+        readData(
+          await apiClient.PATCH("/me", {
+            body: { avatarColors },
+            headers: { "Idempotency-Key": uuidv7() },
+          }),
+        ),
+      ),
   });

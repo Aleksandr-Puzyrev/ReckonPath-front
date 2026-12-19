@@ -12,6 +12,23 @@ export const loadAndroidNotifications = (): typeof Notifications => {
   return require("expo-notifications") as typeof Notifications;
 };
 
+export const subscribeAndroidNotificationOpens = (
+  listener: (data: unknown, id?: string) => boolean,
+) => {
+  const notifications = loadAndroidNotifications();
+  const receive = (response: Notifications.NotificationResponse | null) => {
+    if (response === null || response.actionIdentifier !== notifications.DEFAULT_ACTION_IDENTIFIER)
+      return;
+    const request = response.notification.request;
+    if (listener(request.content.data, request.identifier)) {
+      notifications.clearLastNotificationResponse();
+    }
+  };
+  const subscription = notifications.addNotificationResponseReceivedListener(receive);
+  receive(notifications.getLastNotificationResponse());
+  return () => subscription.remove();
+};
+
 export const setUpAndroidDelivery = async (
   label: string,
   shouldPrompt: boolean,

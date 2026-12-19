@@ -4,6 +4,7 @@ export {
   arenaKeys,
   arenaQueryOptions,
   useArenaQuery,
+  useArenaStatistics,
 } from "./api/arena-queries";
 export {
   claimSeasonResultMutationOptions,

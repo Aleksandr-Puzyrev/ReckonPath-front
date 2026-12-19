@@ -90,6 +90,28 @@ describe("useBoardSkin", () => {
     await waitFor(() => expect(result.current.frame).toEqual(skin.dark.frame));
   });
 
+  test("uses the rival's vertical fence only when rival skins are enabled", async () => {
+    const vertical = { url: "night.json", colorFilters: [] };
+    const owner = {
+      skinUrl: "",
+      skin: {
+        dark: {
+          textures: { fenceVertical: "night.png" },
+          fenceMotion: { vertical, horizontal: undefined, loop: true },
+        },
+      },
+    };
+    const { result, rerender } = await renderHook(
+      (enabled: boolean) => useBoardSkin(undefined, enabled ? [owner] : []),
+      { initialProps: true, wrapper: createQueryWrapper() },
+    );
+    expect(result.current.fenceMotion?.vertical).toEqual(vertical);
+    expect(result.current.textures?.fenceVertical).toBe("night.png");
+    await rerender(false);
+    expect(result.current.fenceMotion).toBeUndefined();
+    expect(result.current.textures?.fenceVertical).toBeUndefined();
+  });
+
   test("wears a given package in a given theme for a preview", async () => {
     const { result } = await renderHook(
       () => useBoardSkin({ packageUrl: skinUrlOf("aurora"), theme: "light" }),

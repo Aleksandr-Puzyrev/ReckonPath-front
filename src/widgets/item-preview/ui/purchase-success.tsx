@@ -56,7 +56,7 @@ const PurchaseSuccess = ({ view, canEquip, onLater, onEquip }: IPurchaseSuccess)
           <View style={styles.equip}>
             <Button
               testID="success-equip"
-              label={t("shop.equip")}
+              label={t(view.slot === "bundle" ? "shop.equipBundle" : "shop.equip")}
               onPress={onEquip}
               variant="primary"
               size="l"

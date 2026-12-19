@@ -33,6 +33,22 @@ describe("SoftUpdateSheet", () => {
     expect(screen.queryByRole("button", { name: "Обновить" })).toBeNull();
   });
 
+  test("shows the supplied download size and localized changes", async () => {
+    await render(
+      <SoftUpdateSheet
+        isOpen
+        version="1.5.0"
+        storeUrl={STORE_URL}
+        downloadBytes={42_000_000}
+        changelog={["Эмоции в матчах"]}
+        onDismiss={jest.fn()}
+      />,
+    );
+
+    expect(screen.getByText(/^42\s*МБ · Рекомендуем обновить$/iu)).toBeOnTheScreen();
+    expect(screen.getByText("• Эмоции в матчах")).toBeOnTheScreen();
+  });
+
   test("«Позже» closes the sheet", async () => {
     const onDismiss = jest.fn();
     await renderSheet(onDismiss);

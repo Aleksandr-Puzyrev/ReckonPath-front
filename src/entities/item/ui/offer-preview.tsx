@@ -17,7 +17,10 @@ import { styles } from "./offer-preview-styles";
 
 interface IOfferPreview {
   preview: string;
+  previewDark?: string | undefined;
   profileTextures?: ProfileTextures | undefined;
+  preferPreview?: boolean;
+  themeMode?: "light" | "dark";
   rarity: Rarity;
   slot: Slot | "bundle";
   onError?: () => void;
@@ -44,15 +47,26 @@ const ICONS = {
   bundle: ShopIcon,
 } satisfies Record<Slot | "bundle", unknown>;
 
-const OfferPreview = ({ preview, profileTextures, rarity, slot, onError }: IOfferPreview) => {
+const OfferPreview = ({
+  preview,
+  previewDark,
+  profileTextures,
+  preferPreview,
+  themeMode,
+  rarity,
+  slot,
+  onError,
+}: IOfferPreview) => {
   const { theme, rt } = useUnistyles();
-  const texture = profileTextures?.[rt.themeName === "light" ? "light" : "dark"];
+  const dark = (themeMode ?? rt.themeName) !== "light";
+  const texture = profileTextures?.[dark ? "dark" : "light"];
+  const poster = dark ? (previewDark ?? preview) : preview;
   const look = rarityLookOf(rarity);
   styles.useVariants({ rarity: look });
   const Icon = ICONS[slot];
   const iconSize = theme.sizes.icon.xl;
 
-  const source = texture ?? preview;
+  const source = preferPreview && poster !== "" ? poster : (texture ?? poster);
   if (source !== "") {
     return (
       <Image
