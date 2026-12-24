@@ -34,7 +34,7 @@ const LoseSheet = ({
   const canContinue = continueOptions !== null;
 
   return (
-    <Sheet isOpen={isOpen} onDismiss={onDecline} isDismissible={false}>
+    <Sheet isOpen={isOpen} onDismiss={onDecline} isDismissible={false} isFullWindow>
       <View style={styles.heading}>
         <Text variant="display.m">
           {t(isBombLoss ? "result.lose.bombTitle" : "result.lose.title")}

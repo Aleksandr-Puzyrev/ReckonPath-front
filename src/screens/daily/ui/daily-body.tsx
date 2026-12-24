@@ -9,6 +9,7 @@ import { StreakCard } from "@widgets/streak-card";
 
 import type { useDailyScreen } from "../model/use-daily-screen";
 
+import DailyActivity from "./daily-activity";
 import DailyHistoryResult from "./daily-history-result";
 import DailyPreview from "./daily-preview";
 import DailyMessage from "./daily-message";
@@ -46,6 +47,7 @@ const DailyBody = ({ daily }: IDailyBody) => {
         onReplay={daily.handleReplay}
       />
       {daily.hasLogin ? <StreakCard streak={daily.streak} /> : null}
+      {daily.hasLogin && daily.activity ? <DailyActivity activity={daily.activity} /> : null}
       <DailyCalendar
         todayKey={daily.todayKey}
         wonDays={daily.wonDays}

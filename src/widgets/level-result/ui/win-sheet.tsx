@@ -43,7 +43,7 @@ const WinSheet = ({
   }
 
   return (
-    <Sheet isOpen={isOpen} onDismiss={onExit} isDismissible={false}>
+    <Sheet isOpen={isOpen} onDismiss={onExit} isDismissible={false} isFullWindow>
       <View style={styles.header}>
         <View style={styles.heading}>
           <Text variant="eyebrow" style={styles.eyebrow}>

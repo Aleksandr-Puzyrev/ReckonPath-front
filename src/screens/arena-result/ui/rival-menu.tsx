@@ -21,7 +21,11 @@ const RivalMenu = ({ rival }: IRivalMenu) => {
   const player = rival.rival;
 
   return (
-    <Sheet isOpen={rival.isMenuOpen && player !== null} onDismiss={rival.handleMenuClose}>
+    <Sheet
+      isOpen={rival.isMenuOpen && player !== null}
+      onDismiss={rival.handleMenuClose}
+      isFullWindow
+    >
       <View style={styles.menu}>
         {player === null ? null : (
           <PlayerLink testID="result-rival" name={player.name} onPress={rival.handleOpenProfile}>

@@ -31,7 +31,7 @@ const HintTile = ({ mode, fog, onInfo }: IHintTile) => {
       onPress={onInfo}
       style={({ pressed }) => [styles.card, pressed ? styles.pressed : null]}
     >
-      <Text variant="eyebrow" style={styles.label} numberOfLines={1}>
+      <Text variant="eyebrow" style={styles.label} numberOfLines={1} adjustsFontSizeToFit>
         {t("play.hud.hint")}
       </Text>
       <View style={styles.value}>

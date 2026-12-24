@@ -38,6 +38,33 @@ const bundle = view({
 });
 
 describe("shopItemOf", () => {
+  test("separates bomb phases, fence orientations and masked frames by theme", () => {
+    const path = (c: string) => "/shop/files/" + c.repeat(64);
+    const assets = (a: string, b: string) => ({
+      animation: path(a) + ".json",
+      animationIdle: path(b) + ".json",
+      animationVertical: path(b) + ".json",
+      textures: { avatarMask: path(b) + ".png", frame: path(a) + ".png" },
+    });
+    const item = (kind: ShopItemView["kind"]) =>
+      shopItemOf(
+        view({
+          kind,
+          render: "lottie",
+          limitedDrop: true,
+          loop: false,
+          ...assets("a", "b"),
+          dark: assets("c", "d"),
+        }),
+      );
+    expect(item("bomb")?.skin?.dark?.bombIdle?.url).toContain(path("d"));
+    expect(item("bomb")?.skin?.dark?.dropMotion?.bomb?.url).toContain(path("c"));
+    expect(item("buoy")?.skin?.light?.dropMotion?.buoy?.loop).toBe(false);
+    expect(item("fence")?.skin?.dark?.fenceMotion?.vertical?.url).toContain(path("d"));
+    expect(item("fence")?.skin?.light?.fenceMotion?.horizontal?.url).toContain(path("a"));
+    expect(item("frame")?.profileTextures?.animation?.dark.url).toContain(path("c"));
+    expect(item("frame")?.profileTextures?.mask?.dark).toContain(path("d"));
+  });
   test("keeps both beacon themes, loop, number colours and fallback textures after purchase", () => {
     const light = "/shop/files/" + "a".repeat(64);
     const dark = "/shop/files/" + "b".repeat(64);

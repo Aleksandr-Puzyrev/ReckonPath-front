@@ -20,6 +20,7 @@ import { resetMockPlayer } from "./mock-player";
 import { resetMockMe } from "./me-handlers";
 import { resetMockShop } from "./mock-shop";
 import { resetMockSupport } from "./support-handlers";
+import { resetExchanges } from "./wallet-handlers";
 import { resetMockWallet } from "./mock-wallet";
 import { resetMockPurchases } from "./shop-handlers";
 import { handlers } from "./handlers";
@@ -50,6 +51,7 @@ export const mockServer = {
     resetMockCampaign();
     resetMockDaily();
     resetMockDevices();
+    resetExchanges();
     resetMockWallet();
     resetMockShop();
     resetMockMe();

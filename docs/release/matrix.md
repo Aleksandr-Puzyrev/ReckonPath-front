@@ -1,0 +1,268 @@
+# Проверка экранов и сценариев
+
+Срез от 23.12.2026. [Порядок работы и находки](audit.md) · [План](README.md).
+
+В колонках iOS и Android прочерк означает, что приёмка не зафиксирована. Для каждого прогона записывать дату, сборку, окружение, результат и ссылку на доказательство или номер дефекта. Частичные наблюдения на симуляторе перечислены в аудите. В этой таблице они не закрывают проверку релиза.
+
+Отметки 23.12 — Debug-сборка на эмуляторе с хостингом, а не подписанный кандидат. Для R6 проверку повторить. Колонка iOS заполнена по прогону через idb на симуляторе. Офлайн, крупный шрифт и VoiceOver на iOS не проверялись.
+
+## Маршруты
+
+Из src/app взяты все файлы .tsx кроме двух _layout. Ссылка слева ведёт на маршрут, справа на реализацию. Для каждого проверить вход, возврат, ограничения до входа по 0060, загрузку, ошибку и повтор, обе темы и языки, крупный шрифт и озвучку на поддерживаемых устройствах. Проверить пустое состояние и потерю сети там, где они применимы.
+
+| Маршрут | Реализация | iOS | Android |
+| --- | --- | --- | --- |
+| [`(tabs)/arena`](../../src/app/%28tabs%29/arena.tsx) | [arena-home](../../src/screens/arena-home) | 23.12 ✅ [iOS R1 №1](audit.md#прогон-r1-1--ios-debug-хостинг-23122026) | 23.12 ✅ [R1 №1](audit.md#прогон-r1-1--android-debug-хостинг-23122026), офлайн ✅ |
+| [`(tabs)/index`](../../src/app/%28tabs%29/index.tsx) | [home](../../src/screens/home) | 23.12 ✅ [iOS R1 №1](audit.md#прогон-r1-1--ios-debug-хостинг-23122026) | 23.12 ✅ [R1 №1](audit.md#прогон-r1-1--android-debug-хостинг-23122026), офлайн ✅, сундук — REL-03 |
+| [`(tabs)/levels`](../../src/app/%28tabs%29/levels.tsx) | [levels](../../src/screens/levels) | — | — |
+| [`(tabs)/profile`](../../src/app/%28tabs%29/profile.tsx) | [profile](../../src/screens/profile) | 23.12 ✅ [iOS R1 №1](audit.md#прогон-r1-1--ios-debug-хостинг-23122026), тёмная тема | 23.12 ✅ [R1 №1](audit.md#прогон-r1-1--android-debug-хостинг-23122026) |
+| [`(tabs)/shop`](../../src/app/%28tabs%29/shop.tsx) | [shop](../../src/screens/shop) | 23.12 ✅ [iOS R1 №1](audit.md#прогон-r1-1--ios-debug-хостинг-23122026) | 23.12 ✅ [R1 №1](audit.md#прогон-r1-1--android-debug-хостинг-23122026), офлайн ✅, REL-12 |
+| [`account/code`](../../src/app/account/code.tsx) | [account](../../src/screens/account) | — | — |
+| [`account/consents`](../../src/app/account/consents.tsx) | [account](../../src/screens/account) | — | — |
+| [`account/email`](../../src/app/account/email.tsx) | [account](../../src/screens/account) | — | — |
+| [`account/forgot`](../../src/app/account/forgot.tsx) | [account](../../src/screens/account) | — | — |
+| [`account/password`](../../src/app/account/password.tsx) | [account](../../src/screens/account) | — | — |
+| [`account/sign-in`](../../src/app/account/sign-in.tsx) | [account](../../src/screens/account) | — | 23.12 ✅ вход по e-mail на тестовом аккаунте, после выхода — REL-16 |
+| [`account/sign-up`](../../src/app/account/sign-up.tsx) | [account](../../src/screens/account) | — | — |
+| [`arena/history/[id]`](../../src/app/arena/history/%5Bid%5D.tsx) | [match-details](../../src/screens/match-details) | — | — |
+| [`arena/map/[id]`](../../src/app/arena/map/%5Bid%5D.tsx) | [arena-map](../../src/screens/arena-map) | — | — |
+| [`arena/match/[id]`](../../src/app/arena/match/%5Bid%5D.tsx) | [arena-match](../../src/screens/arena-match) | — | — |
+| [`arena/onboarding`](../../src/app/arena/onboarding.tsx) | [arena-onboarding](../../src/screens/arena-onboarding) | — | — |
+| [`arena/result/[id]`](../../src/app/arena/result/%5Bid%5D.tsx) | [arena-result](../../src/screens/arena-result) | — | — |
+| [`arena/search`](../../src/app/arena/search.tsx) | [arena-search](../../src/screens/arena-search) | — | — |
+| [`daily`](../../src/app/daily.tsx) | [daily](../../src/screens/daily) | 23.12 ✅ без игры [iOS R1 №1](audit.md#прогон-r1-1--ios-debug-хостинг-23122026) | 23.12 ✅ без игры [R1 №1](audit.md#прогон-r1-1--android-debug-хостинг-23122026), REL-13 |
+| [`editor/[id]`](../../src/app/editor/%5Bid%5D.tsx) | [level-editor](../../src/screens/level-editor) | — | — |
+| [`editor/index`](../../src/app/editor/index.tsx) | [my-levels](../../src/screens/my-levels) | — | — |
+| [`editor/tryout`](../../src/app/editor/tryout.tsx) | [level-tryout](../../src/screens/level-tryout) | — | — |
+| [`event-preview/[code]`](../../src/app/event-preview/%5Bcode%5D.tsx) | [events](../../src/screens/events) | — | — |
+| [`events/[code]/attempt/[id]`](../../src/app/events/%5Bcode%5D/attempt/%5Bid%5D.tsx) | [events](../../src/screens/events) | — | — |
+| [`events/[code]/index`](../../src/app/events/%5Bcode%5D/index.tsx) | [events](../../src/screens/events) | — | 23.12 ✅ без вступления [R1 №1](audit.md#прогон-r1-1--android-debug-хостинг-23122026), REL-13 |
+| [`events/index`](../../src/app/events/index.tsx) | [events](../../src/screens/events) | 23.12 ✅ [iOS R1 №1](audit.md#прогон-r1-1--ios-debug-хостинг-23122026) | 23.12 ✅ [R1 №1](audit.md#прогон-r1-1--android-debug-хостинг-23122026), REL-13 |
+| [`friends`](../../src/app/friends.tsx) | [friends](../../src/screens/friends) | — | — |
+| [`leaderboards`](../../src/app/leaderboards.tsx) | [leaderboards](../../src/screens/leaderboards) | — | — |
+| [`onboarding/language`](../../src/app/onboarding/language.tsx) | [language](../../src/screens/language) | — | — |
+| [`play/[mode]/[id]`](../../src/app/play/%5Bmode%5D/%5Bid%5D.tsx) | [play](../../src/screens/play) | — | — |
+| [`play/code`](../../src/app/play/code.tsx) | [level-tryout](../../src/screens/level-tryout) | — | — |
+| [`play/index`](../../src/app/play/index.tsx) | [play-code](../../src/screens/play-code) | — | — |
+| [`profile/achievements`](../../src/app/profile/achievements.tsx) | [achievements](../../src/screens/achievements) | — | — |
+| [`profile/nickname`](../../src/app/profile/nickname.tsx) | [profile](../../src/screens/profile) | — | — |
+| [`profile/statistics`](../../src/app/profile/statistics.tsx) | [profile-statistics](../../src/screens/profile-statistics) | — | — |
+| [`settings/blocked-players`](../../src/app/settings/blocked-players.tsx) | [blocked-players](../../src/screens/blocked-players) | — | — |
+| [`settings/deletion`](../../src/app/settings/deletion.tsx) | [settings](../../src/screens/settings) | — | — |
+| [`settings/devices`](../../src/app/settings/devices.tsx) | [devices](../../src/screens/devices) | — | — |
+| [`settings/index`](../../src/app/settings/index.tsx) | [settings](../../src/screens/settings) | 23.12 ✅ тема [iOS R1 №1](audit.md#прогон-r1-1--ios-debug-хостинг-23122026), Player ID — REL-15 | 23.12 ✅ тема [R1 №1](audit.md#прогон-r1-1--android-debug-хостинг-23122026), ссылка ✅ после REL-14, Player ID — REL-15 |
+| [`settings/notifications`](../../src/app/settings/notifications.tsx) | [settings](../../src/screens/settings) | — | — |
+| [`settings/support-history`](../../src/app/settings/support-history.tsx) | [settings](../../src/screens/settings) | — | — |
+| [`system/banned`](../../src/app/system/banned.tsx) | [system](../../src/screens/system) | — | — |
+| [`system/maintenance`](../../src/app/system/maintenance.tsx) | [system](../../src/screens/system) | — | — |
+| [`system/update`](../../src/app/system/update.tsx) | [system](../../src/screens/system) | — | — |
+| [`user/[id]`](../../src/app/user/%5Bid%5D.tsx) | [player-profile](../../src/screens/player-profile) | — | — |
+| [`wallet`](../../src/app/wallet.tsx) | [wallet](../../src/screens/wallet) | 23.12 ✅ с главной, арены, витрины [iOS R1 №1](audit.md#прогон-r1-1--ios-debug-хостинг-23122026). Ссылка reckonpath.dev://wallet ✅, холодный старт и «назад» ✅ (REL-14, REL-18) | 23.12 ✅ с главной, арены, витрины, офлайн, светлая тема, шрифт 1.3 [R1 №1](audit.md#прогон-r1-1--android-debug-хостинг-23122026). Лист нехватки → кошелёк ✅ и обмен ✅ на тестовом аккаунте, REL-11, REL-17 |
+
+## Сценарии
+
+[Часть 11](../spec/11-scenarios-and-edge-cases.md) задаёт предусловия и ожидаемый результат. Ниже краткий указатель действий. Исключены 12 ADM. Ссылки на тесты найдены по буквальным ID в `*.test.ts` и `*.test.tsx` в src, packages/engine/src и packages/content/src. Проверить смысл каждого совпадения. Тест может упоминать ID только в комментарии, а тест без ID может проверять сценарий.
+
+**Конфликты версий.** Для гостя и офлайн-кампании действуют 0060 и 0072. ACC-05–07 сверять с решением 0077. DLY-09, DLY-12, цены SHP и ADS сверить с 0119 и фактической версией сезона. Новые сценарии из economy-v2 проверять отдельно с префиксом EV2 в отчёте, например EV2/LVL-01. Их ID пересекаются со старой нумерацией. Не менять требования молча.
+
+### ACC
+
+| ID | Действие | Тесты с ID | iOS | Android |
+| --- | --- | --- | --- | --- |
+| ACC-01 | Запуск | [home-screen](../../src/screens/home/ui/home-screen.test.tsx) | — | — |
+| ACC-02 | Запуск | — | — | — |
+| ACC-03 | Запуск → уровни 1–3 → включить сеть | — | — | — |
+| ACC-04 | «Пропустить» | [home-screen](../../src/screens/home/ui/home-screen.test.tsx), [play-guides](../../src/screens/play/ui/play-guides.test.tsx) | — | — |
+| ACC-05 | Привязать новый Apple ID | — | — | — |
+| ACC-06 | Войти в Google, уже привязанный к аккаунту (ур. 58) | — | — | — |
+| ACC-07 | Новый телефон → вход через Apple | — | — | — |
+| ACC-08 | На A пройти ур. 20 на 3★, на B — на 1★ офлайн, затем синхронизация | — | — | — |
+| ACC-09 | На A идёт матч, на B — «В бой» | — | — | — |
+| ACC-10 | Удалить аккаунт → войти снова через 10 дней | — | — | — |
+| ACC-11 | Прошло 30 дней | — | — | — |
+| ACC-12 | Первая смена ника | [nickname-note](../../src/features/change-nickname/model/nickname-note.test.ts), [nickname-screen](../../src/screens/profile/ui/nickname-screen.test.tsx) | — | — |
+| ACC-13 | Ник из стоп-листа / 2 символа / занятый (регистр не важен) | — | — | — |
+| ACC-14 | Открыть Арену | — | — | — |
+| ACC-15 | Легитимный клиент обновляет токен старым refresh | — | — | — |
+
+### LVL
+
+| ID | Действие | Тесты с ID | iOS | Android |
+| --- | --- | --- | --- | --- |
+| LVL-01 | Тап по обычной клетке | [play-screen](../../src/screens/play/ui/play-screen.test.tsx) | — | — |
+| LVL-02 | Повторный тап | [play-screen](../../src/screens/play/ui/play-screen.test.tsx) | — | — |
+| LVL-03 | Тап по скале | — | — | — |
+| LVL-04 | Тап рядом с забором | — | — | — |
+| LVL-05 | Тап | — | — | — |
+| LVL-06 | Тап по соседней клетке | — | — | — |
+| LVL-07 | Тап | — | — | — |
+| LVL-08 | Тап по бомбе | [play-screen](../../src/screens/play/ui/play-screen.test.tsx) | — | — |
+| LVL-09 | Тап по бомбе | [server-tap-events](../../src/entities/level/model/server-tap-events.test.ts), [play-screen](../../src/screens/play/ui/play-screen.test.tsx) | — | — |
+| LVL-10 | Бомба | — | — | — |
+| LVL-11 | Тап по цели | [play-screen](../../src/screens/play/ui/play-screen.test.tsx) | — | — |
+| LVL-12 | Победа за 8 / 9 / 12 потраченных ходов (с бомбой считается 2) | [play-screen](../../src/screens/play/ui/play-screen.test.tsx) | — | — |
+| LVL-13 | «+3 за рекламу» → досмотреть → победить | [play-screen](../../src/screens/play/ui/play-screen.test.tsx) | — | — |
+| LVL-14 | «+3 за рекламу» → закрыть | [watch-rewarded-ad](../../src/entities/ad/model/watch-rewarded-ad.test.ts) | — | — |
+| LVL-15 | Второе поражение | [play-screen](../../src/screens/play/ui/play-screen.test.tsx) | — | — |
+| LVL-16 | Поражение | — | — | — |
+| LVL-17 | «+3 за ◆ 15» | — | — | — |
+| LVL-18 | Пройти на 3★ | — | — | — |
+| LVL-19 | Свернуть → убить приложение → открыть | [play-screen](../../src/screens/play/ui/play-screen.test.tsx) | — | — |
+| LVL-20 | Долгий тап по клетке → тап по флажку | [play-screen](../../src/screens/play/ui/play-screen.test.tsx) | — | — |
+| LVL-21 | Тап, у клетки два соседа с одинаково меньшим пеленгом | — | — | — |
+| LVL-22 | Первый тап; затем бомба; затем тап | — | — | — |
+| LVL-23 | Тап в списке | [levels-screen](../../src/screens/levels/levels-screen.test.tsx) | — | — |
+| LVL-24 | Победа | — | — | — |
+| LVL-25 | Открыть уровень | — | — | — |
+| LVL-26 | Пройти 5 уровней → сеть | [wallet-queries](../../src/entities/wallet/api/wallet-queries.test.ts), [top-bar](../../src/widgets/top-bar/ui/top-bar.test.tsx) | — | — |
+| LVL-27 | Отправка | — | — | — |
+| LVL-28 | Главная | — | — | — |
+
+### DLY
+
+| ID | Действие | Тесты с ID | iOS | Android |
+| --- | --- | --- | --- | --- |
+| DLY-01 | Открыть дейли | — | 23.12 ✅ тот же уровень, что на Android [iOS R1 №1](audit.md#прогон-r1-1--ios-debug-хостинг-23122026) | 23.12 ✅ «Лесной берег» 7×7 [R1 №1](audit.md#прогон-r1-1--android-debug-хостинг-23122026) |
+| DLY-02 | Дождаться 03:00 | [day-key](../../src/entities/daily/model/day-key.test.ts), [daily-card](../../src/widgets/daily-card/ui/daily-card.test.tsx) | — | — |
+| DLY-03 | Закончить в 00:03 | — | — | — |
+| DLY-04 | «Сыграть ещё» → победа за меньшее число ходов | — | — | — |
+| DLY-05 | «Заново» | — | — | — |
+| DLY-06 | Итог | — | — | — |
+| DLY-07 | Синхронизация | — | — | — |
+| DLY-08 | Синхронизация | — | — | — |
+| DLY-09 | «Восстановить за рекламу» | [restore-offer](../../src/features/restore-streak/model/restore-offer.test.ts), [use-restore-streak](../../src/features/restore-streak/model/use-restore-streak.test.tsx), [daily-screen](../../src/screens/daily/ui/daily-screen.test.tsx) | — | — |
+| DLY-10 | Пропуск → открыть дейли | [restore-offer](../../src/features/restore-streak/model/restore-offer.test.ts), [daily-screen](../../src/screens/daily/ui/daily-screen.test.tsx) | — | — |
+| DLY-11 | Открыть дейли | [streak-summary](../../src/entities/streak/model/streak-summary.test.ts), [restore-offer](../../src/features/restore-streak/model/restore-offer.test.ts) | — | — |
+| DLY-12 | Победа в дейли | — | — | — |
+| DLY-13 | Завтра открыть офлайн (переопределения загружены сегодня) | — | — | — |
+| DLY-14 | — | — | — | — |
+| DLY-15 | Открыть | [day-leaderboard](../../src/widgets/day-leaderboard/ui/day-leaderboard.test.tsx) | — | 23.12 ⚠️ частично: поле не раскрыто, «Your rank — after your attempt», топа и медианы не видно — проверить на дне с результатами [R1 №1](audit.md#прогон-r1-1--android-debug-хостинг-23122026) |
+
+### PVP
+
+| ID | Действие | Тесты с ID | iOS | Android |
+| --- | --- | --- | --- | --- |
+| PVP-01 | A тапает обычную клетку на карте B | — | — | — |
+| PVP-02 | A пытается тапнуть | — | — | — |
+| PVP-03 | A попадает на бомбу | — | — | — |
+| PVP-04 | B тоже подрывается первым из двух ходов | — | — | — |
+| PVP-05 | — | — | — | — |
+| PVP-06 | Третий тайм-аут | — | — | — |
+| PVP-07 | A делает ход вовремя | — | — | — |
+| PVP-08 | — | — | — | — |
+| PVP-09 | A находит вторую, у B на один ход меньше | — | — | — |
+| PVP-10 | B находит её | — | — | — |
+| PVP-11 | B не находит / попадает на бомбу / тайм-аут | — | — | — |
+| PVP-12 | — | — | — | — |
+| PVP-13 | — | — | — | — |
+| PVP-14 | — | — | — | — |
+| PVP-15 | A сдаётся | — | — | — |
+| PVP-16 | A возвращается | — | — | — |
+| PVP-17 | — | — | — | — |
+| PVP-18 | 30 с | — | — | — |
+| PVP-19 | Убить под `game` с этим матчем | — | — | — |
+| PVP-20 | A сворачивает приложение на 20 с | — | — | — |
+| PVP-21 | Android «назад» | — | — | — |
+| PVP-22 | Экран итога | [rewards-of](../../src/screens/arena-result/model/rewards-of.test.ts) | — | — |
+| PVP-23 | — | — | — | — |
+| PVP-24 | Поражение − 30 | — | — | — |
+| PVP-25 | Четвёртая победа | [rewards-of](../../src/screens/arena-result/model/rewards-of.test.ts) | — | — |
+| PVP-26 | Сезон сменился во время матча | — | — | — |
+| PVP-27 | Эмоция 2 раза за 3 с | — | — | — |
+| PVP-28 | Просмотр WS-сообщений | — | — | — |
+| PVP-29 | Ход A | — | — | — |
+| PVP-30 | Начало хода | — | — | — |
+| PVP-31 | Старт матча с ботом | — | — | — |
+
+### ARN
+
+| ID | Действие | Тесты с ID | iOS | Android |
+| --- | --- | --- | --- | --- |
+| ARN-01 | Открыть Арену | [arena-unlock](../../src/features/arena-access/model/arena-unlock.test.ts) | — | — |
+| ARN-02 | «В бой» | [account-store](../../src/entities/session/model/account-store.test.ts) | — | — |
+| ARN-03 | «В бой» | — | — | — |
+| ARN-04 | «В бой» со старой картой | — | — | — |
+| ARN-05 | «В бой» | — | — | — |
+| ARN-06 | «В бой», ждать | — | — | — |
+| ARN-07 | «Отмена» / сворачивание | — | — | — |
+| ARN-08 | Снова в поиск, других нет | — | — | — |
+| ARN-09 | Оба в поиске | — | — | — |
+| ARN-10 | 20 матчей | — | — | — |
+| ARN-11 | «Против карты» | — | — | — |
+| ARN-12 | Решить за 9 / 11 / 13 ходов (бомба и тайм-аут = +1) | — | — | — |
+| ARN-13 | — | — | — | — |
+| ARN-14 | Поставить 5-ю бомбу на 7×7 (лимит 4) | [map-edit](../../src/entities/arena-map/model/map-edit.test.ts), [arena-map-screen](../../src/screens/arena-map/ui/arena-map-screen.test.tsx) | — | — |
+| ARN-15 | Поставить 4-ю бомбу | [map-edit](../../src/entities/arena-map/model/map-edit.test.ts) | — | — |
+| ARN-16 | Заборами отрезать угол поля | — | — | — |
+| ARN-17 | Цель на скалу / бомба на цель / мост не на ручей | [map-edit](../../src/entities/arena-map/model/map-edit.test.ts), [arena-map-screen](../../src/screens/arena-map/ui/arena-map-screen.test.tsx) | — | — |
+| ARN-18 | «Назад» | — | — | — |
+| ARN-19 | RANDOM × 20 | — | — | — |
+| ARN-20 | Сохранение / вход в очередь | — | — | — |
+| ARN-21 | «Забрать» дважды быстро | — | — | — |
+
+### SHP
+
+| ID | Действие | Тесты с ID | iOS | Android |
+| --- | --- | --- | --- | --- |
+| SHP-01 | Купить | [purchase-item-mutation](../../src/entities/item/api/purchase-item-mutation.test.ts), [use-purchase-item](../../src/features/purchase-item/model/use-purchase-item.test.tsx), [shop-purchase](../../src/screens/shop/ui/shop-purchase.test.tsx) | — | — |
+| SHP-02 | Купить | [purchase-item-mutation](../../src/entities/item/api/purchase-item-mutation.test.ts), [use-purchase-item](../../src/features/purchase-item/model/use-purchase-item.test.tsx), [shop-purchase](../../src/screens/shop/ui/shop-purchase.test.tsx) | — | — |
+| SHP-03 | Повтор с тем же ключом | [purchase-item-mutation](../../src/entities/item/api/purchase-item-mutation.test.ts), [use-purchase-item](../../src/features/purchase-item/model/use-purchase-item.test.tsx) | — | — |
+| SHP-04 | — | [purchase-item-mutation](../../src/entities/item/api/purchase-item-mutation.test.ts), [shop-purchase](../../src/screens/shop/ui/shop-purchase.test.tsx) | — | — |
+| SHP-05 | Купить со старым кэшем | [purchase-item-mutation](../../src/entities/item/api/purchase-item-mutation.test.ts), [use-purchase-item](../../src/features/purchase-item/model/use-purchase-item.test.tsx) | — | — |
+| SHP-06 | Запрос в 12:00:08 / 12:00:15 | [purchase-item-mutation](../../src/entities/item/api/purchase-item-mutation.test.ts), [use-purchase-item](../../src/features/purchase-item/model/use-purchase-item.test.tsx), [shop-purchase](../../src/screens/shop/ui/shop-purchase.test.tsx) | — | — |
+| SHP-07 | Два игрока покупают одновременно | [use-purchase-item](../../src/features/purchase-item/model/use-purchase-item.test.tsx), [shop-purchase](../../src/screens/shop/ui/shop-purchase.test.tsx) | — | — |
+| SHP-08 | Открыть превью | [purchase-item-mutation](../../src/entities/item/api/purchase-item-mutation.test.ts), [shop-purchase](../../src/screens/shop/ui/shop-purchase.test.tsx) | — | — |
+| SHP-09 | Открыть набор | [shop-purchase](../../src/screens/shop/ui/shop-purchase.test.tsx) | — | — |
+| SHP-10 | Экипировать → открыть уровень | [use-board-skin](../../src/widgets/board/model/use-board-skin.test.tsx) | — | — |
+| SHP-11 | Открыть уровень | [use-board-skin](../../src/widgets/board/model/use-board-skin.test.tsx) | — | — |
+| SHP-12 | Победа в PvP | — | — | — |
+| SHP-13 | Открыть витрину | — | — | — |
+
+### ADS
+
+| ID | Действие | Тесты с ID | iOS | Android |
+| --- | --- | --- | --- | --- |
+| ADS-01 | Досмотреть | [ad-queries](../../src/entities/ad/api/ad-queries.test.ts), [watch-rewarded-ad](../../src/entities/ad/model/watch-rewarded-ad.test.ts) | — | — |
+| ADS-02 | — | [watch-rewarded-ad](../../src/entities/ad/model/watch-rewarded-ad.test.ts) | — | — |
+| ADS-03 | — | [ad-queries](../../src/entities/ad/api/ad-queries.test.ts) | — | — |
+| ADS-04 | Лист «Как заработать» | [ad-queries](../../src/entities/ad/api/ad-queries.test.ts), [watch-rewarded-ad](../../src/entities/ad/model/watch-rewarded-ad.test.ts) | — | — |
+| ADS-05 | Пройти 3 уровня | [interstitial-rule](../../src/entities/ad/model/interstitial-rule.test.ts), [use-interstitial](../../src/features/show-interstitial/model/use-interstitial.test.tsx) | — | — |
+| ADS-06 | 3-й завершённый уровень | [interstitial-rule](../../src/entities/ad/model/interstitial-rule.test.ts), [use-interstitial](../../src/features/show-interstitial/model/use-interstitial.test.tsx) | — | — |
+| ADS-07 | Завершить уровень | [interstitial-rule](../../src/entities/ad/model/interstitial-rule.test.ts), [use-interstitial](../../src/features/show-interstitial/model/use-interstitial.test.tsx) | — | — |
+| ADS-08 | Первая реклама | [prepare-ads-consent](../../src/entities/ad/model/prepare-ads-consent.test.ts) | — | — |
+| ADS-09 | Любая реклама | — | — | — |
+| ADS-10 | «+3 за рекламу» | [watch-rewarded-ad](../../src/entities/ad/model/watch-rewarded-ad.test.ts) | — | — |
+
+### FRN
+
+| ID | Действие | Тесты с ID | iOS | Android |
+| --- | --- | --- | --- | --- |
+| FRN-01 | «Добавить друга» | — | — | — |
+| FRN-02 | Поиск по нику «kir» | [add-friend-sheet](../../src/widgets/add-friend-sheet/ui/add-friend-sheet.test.tsx) | — | — |
+| FRN-03 | B отправляет заявку A | [add-friend-sheet](../../src/widgets/add-friend-sheet/ui/add-friend-sheet.test.tsx) | — | — |
+| FRN-04 | Принять ещё одну заявку | [friends-screen](../../src/screens/friends/ui/friends-screen.test.tsx), [add-friend-sheet](../../src/widgets/add-friend-sheet/ui/add-friend-sheet.test.tsx) | — | — |
+| FRN-05 | Установка → онбординг → привязка | — | — | — |
+| FRN-06 | Переход по ссылке | — | — | — |
+| FRN-07 | «Вызвать», друг принимает | — | — | — |
+| FRN-08 | «Вызвать» | — | — | — |
+| FRN-09 | 60 с без ответа | [friends-challenge](../../src/screens/friends/ui/friends-challenge.test.tsx) | — | — |
+| FRN-10 | Друг открывает push через 2 мин | — | — | — |
+| FRN-11 | Заблокировать друга | [friends-screen](../../src/screens/friends/ui/friends-screen.test.tsx), [player-profile-actions](../../src/screens/player-profile/ui/player-profile-actions.test.tsx) | — | — |
+
+### NET
+
+| ID | Действие | Тесты с ID | iOS | Android |
+| --- | --- | --- | --- | --- |
+| NET-01 | Запуск | [root-stack](../../src/application/navigation/root-stack.test.tsx), [update-screen](../../src/screens/system/ui/update-screen.test.tsx) | — | — |
+| NET-02 | Запуск | [root-stack](../../src/application/navigation/root-stack.test.tsx), [system-notice-store](../../src/entities/app-config/model/system-notice-store.test.ts) | — | — |
+| NET-03 | Любой запрос | [use-system-signal-refetch](../../src/application/query/use-system-signal-refetch.test.tsx) | — | — |
+| NET-04 | Запуск | [root-stack](../../src/application/navigation/root-stack.test.tsx), [maintenance-screen](../../src/screens/system/ui/maintenance-screen.test.tsx) | — | — |
+| NET-05 | «В бой» | — | — | — |
+| NET-06 | Открыть Витрину / Лидерборды | [shop-screen](../../src/screens/shop/ui/shop-screen.test.tsx) | — | 23.12 ✅ витрина из кэша с пометкой [R1 №1](audit.md#прогон-r1-1--android-debug-хостинг-23122026), покупка не нажималась |
+| NET-07 | Матч | — | — | — |
+| NET-08 | Дейли и матч | — | — | — |
+| NET-09 | — | [session-api](../../src/entities/session/api/session-api.test.ts) | — | — |
+| NET-10 | Перезапуск приложения | — | — | — |
+| NET-11 | Вернуться | — | — | — |
+| NET-12 | RU → EN | [change-language](../../src/features/change-language/model/change-language.test.ts), [settings-screen](../../src/screens/settings/ui/settings-screen.test.tsx) | 24.12 ✅ RU ↔ EN без перезапуска после REL-20; события ждут REL-13 | 24.12 ✅ после исправления REL-20: интерфейс и названия уровней без перезапуска; события ждут REL-13 [R1 №2](audit.md#прогон-r1-2--android-debug-хостинг-24122026) |
+| NET-13 | — | [system-theme](../../src/shared/theme/system-theme.test.ts) | — | — |

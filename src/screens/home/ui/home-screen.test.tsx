@@ -94,14 +94,14 @@ describe("HomeScreen", () => {
     expect(mockRouter.push).toHaveBeenCalledWith("/daily");
   });
 
-  test("shows the balance and opens the ways to earn from it (LVL-26)", async () => {
+  test("shows the balance and opens the wallet from it (0119)", async () => {
     useRulesStore.getState().skipTutorial();
     await renderHome();
 
     expect(screen.getByLabelText("Изумруды: 2640")).toBeOnTheScreen();
     await fireEvent.press(screen.getByTestId("wallet-coins"));
 
-    expect(screen.getByText("Где получить изумруды:")).toBeOnTheScreen();
+    expect(mockRouter.push).toHaveBeenCalledWith("/wallet");
     expect(screen.queryByTestId("earn-ad")).toBeNull();
   });
   test("offers the current level with its limit, world and elements (Part 4 §3.1)", async () => {

@@ -9,10 +9,13 @@ import { Screen } from "@shared/ui/screen";
 import { Toast } from "@shared/ui/toast";
 import type { ToastMessage } from "@shared/ui/toast";
 
+import { useCanGoBack } from "../model/use-can-go-back";
+
 import { styles } from "./account-screen-styles";
 
 const SignUpScreen = () => {
   const { t } = useTranslation();
+  const canGoBack = useCanGoBack();
   const [toast, setToast] = useState<ToastMessage | null>(null);
 
   const showError = (messageKey: ErrorMessageKey) =>
@@ -25,7 +28,7 @@ const SignUpScreen = () => {
         keyboardShouldPersistTaps="handled"
       >
         <SignUp
-          onBack={router.canGoBack() ? () => router.back() : undefined}
+          onBack={canGoBack ? () => router.back() : undefined}
           onCodeSent={(email, resendAfter) =>
             router.push({
               pathname: "/account/code",

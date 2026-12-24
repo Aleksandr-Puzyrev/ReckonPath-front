@@ -222,12 +222,12 @@ describe("PlayScreen in the campaign", () => {
 
   test("tells how many ◆ are missing for the continue (decision 0093 #5)", async () => {
     useAccountStore.getState().markSignedIn();
-    mockServer.use(http.get(mockUrl("/wallet"), () => HttpResponse.json({ gems: 8, coins: 0 })));
+    mockServer.use(http.get(mockUrl("/wallet"), () => HttpResponse.json({ gems: 2, coins: 0 })));
     await renderScreen();
     await loseByMoves();
     await flushRequests();
 
-    expect(screen.getByText(/не хватает 7/)).toBeOnTheScreen();
+    expect(screen.getByText(/не хватает 3/)).toBeOnTheScreen();
   });
 
   test("offers to restart or leave after declining to continue (decision 0065 #1)", async () => {
@@ -246,7 +246,7 @@ describe("PlayScreen in the campaign", () => {
     expect(screen.getByText("Уровень 1 пройден")).toBeOnTheScreen();
     expect(screen.getByLabelText("Звёзды: 3 из 3")).toBeOnTheScreen();
     expect(screen.getByText("1 / 4")).toBeOnTheScreen();
-    expect(screen.getByText("+50")).toBeOnTheScreen();
+    expect(screen.getByText("+24")).toBeOnTheScreen();
     expect(screen.getByText("+10 XP")).toBeOnTheScreen();
 
     await fireEvent.press(screen.getByText("ДАЛЬШЕ"));

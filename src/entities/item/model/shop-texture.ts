@@ -30,7 +30,7 @@ export const profileTexturesOf = (item: ShopItemView | undefined): ProfileTextur
   }
   const light = shopTextureUrl(item.textures?.[item.kind]);
   const dark = item.singleTheme === true ? light : shopTextureUrl(item.dark?.textures?.[item.kind]);
-  const animation = item.kind === "avatar" ? shopAnimationOf(item) : undefined;
+  const animation = shopAnimationOf(item);
   const lightMask = item.kind === "frame" ? shopTextureUrl(item.textures?.avatarMask) : undefined;
   const darkMask =
     item.kind === "frame"

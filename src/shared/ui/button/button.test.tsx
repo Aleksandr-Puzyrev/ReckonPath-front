@@ -14,6 +14,20 @@ describe("Button", () => {
     expect(onPress).not.toHaveBeenCalled();
   });
 
+  test("shrinks a single-line label instead of breaking the word (REL-23)", async () => {
+    await render(<Button label="ПРОДОЛЖИТЬ" isSingleLine />);
+
+    const label = screen.getByText("ПРОДОЛЖИТЬ");
+    expect(label).toHaveProp("numberOfLines", 1);
+    expect(label).toHaveProp("adjustsFontSizeToFit", true);
+  });
+
+  test("gives the label the whole button width (REL-12)", async () => {
+    await render(<Button label="View" />);
+
+    expect(screen.getByText("View").parent).toHaveStyle({ flexGrow: 1 });
+  });
+
   test("reports a press when idle", async () => {
     const onPress = jest.fn();
     await render(<Button label="Сохранить" onPress={onPress} />);

@@ -13,11 +13,16 @@ interface IAnimationPreview {
   loop: boolean;
   fallback: ReactNode;
   fill?: boolean;
+  onFinish?: () => void;
 }
 
-const AnimationPreview = ({ animation, loop, fallback, fill }: IAnimationPreview) => {
+const AnimationPreview = (props: IAnimationPreview) => {
+  const reduced = useReducedMotion();
+  return reduced || !LottieView ? props.fallback : <Player key={props.animation.url} {...props} />;
+};
+const Player = ({ animation, loop, fallback, fill, onFinish }: IAnimationPreview) => {
   const { data } = useShopAnimation(animation.url, fill);
-  const reduceMotion = useReducedMotion();
+
   const [hasFailed, setHasFailed] = useState(false);
 
   if (data === undefined || hasFailed || LottieView === null) return fallback;
@@ -26,9 +31,12 @@ const AnimationPreview = ({ animation, loop, fallback, fill }: IAnimationPreview
     <LottieView
       testID="shop-animation-preview"
       source={data}
-      autoPlay={!reduceMotion}
-      loop={!reduceMotion && loop}
-      {...(reduceMotion ? { progress: 1 } : {})}
+      autoPlay
+      loop={loop}
+      resizeMode="contain"
+      onAnimationFinish={(cancelled) => {
+        if (!cancelled) onFinish?.();
+      }}
       colorFilters={animation.colorFilters}
       onAnimationFailure={() => setHasFailed(true)}
       style={fill ? styles.fill : styles.animation}

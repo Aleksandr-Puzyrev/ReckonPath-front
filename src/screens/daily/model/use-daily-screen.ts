@@ -91,8 +91,11 @@ export const useDailyScreen = () => {
     hasLogin,
     todayKey,
     day,
+    activity: day ? daily.data?.activity : undefined,
     rewards: daily.data?.rewards,
-    streak: streakSummaryOf(streak),
+    streak: streakSummaryOf(
+      streak && daily.data?.activity ? { ...streak, milestones: [] } : streak,
+    ),
     wonDays: new Set(
       (history.data?.days ?? []).filter(({ status }) => status !== "lost").map(({ date }) => date),
     ),

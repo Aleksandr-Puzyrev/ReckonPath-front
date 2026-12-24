@@ -1,3 +1,4 @@
+import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 import { useUnistyles } from "react-native-unistyles";
@@ -46,7 +47,7 @@ const EarnSheet = ({
   const balanceSize = theme.sizes.icon.m;
 
   return (
-    <Sheet isOpen={isOpen} onDismiss={onClose}>
+    <Sheet isOpen={isOpen} onDismiss={onClose} isFullWindow>
       <View style={styles.header}>
         {shortBy === null ? (
           <Text variant="display.m" style={styles.heading}>
@@ -94,6 +95,16 @@ const EarnSheet = ({
         icon={<SunIcon width={balanceSize} height={balanceSize} color={theme.colors.accent.cyan} />}
         onPress={onDaily}
       />
+      {shortBy !== null && wallet !== undefined ? (
+        <Button
+          variant="primary"
+          label={t("economy.open")}
+          onPress={() => {
+            onClose();
+            router.push("/wallet");
+          }}
+        />
+      ) : null}
       <Button label={t("common.close")} onPress={onClose} />
     </Sheet>
   );

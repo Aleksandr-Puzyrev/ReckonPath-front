@@ -42,6 +42,14 @@ export const styles = StyleSheet.create((theme) => ({
     alignItems: "center",
     gap: theme.space[3],
   },
+  // Android can reuse a stale label measurement after a remount and cut the word, so a label without an icon takes the button width (Android может взять устаревший замер подписи после перемонтирования и обрезать слово, поэтому подпись без иконки занимает ширину кнопки).
+  wide: {
+    alignSelf: "stretch",
+  },
+  grow: {
+    flexGrow: 1,
+    flexShrink: 1,
+  },
   label: {
     textAlign: "center",
     variants: {

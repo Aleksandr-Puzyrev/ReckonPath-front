@@ -5,27 +5,31 @@ import type { TextInputProps } from "react-native";
 
 interface IModal {
   onDismiss: () => void;
+  topInset?: number;
   children: ReactNode;
 }
 
-const lastSheet: { onDismiss: (() => void) | null } = { onDismiss: null };
+const lastSheet: { onDismiss: (() => void) | null; topInset?: number } = { onDismiss: null };
 
 export const present = jest.fn();
 export const dismiss = jest.fn((finish: () => void) => finish());
 
 // Mirrors the library: dismiss() always ends in onDismiss (как в библиотеке: dismiss() всегда завершается onDismiss).
 export const BottomSheetModal = forwardRef(function MockBottomSheetModal(
-  { onDismiss, children }: IModal,
+  { onDismiss, topInset, children }: IModal,
   ref,
 ) {
   useEffect(() => {
     lastSheet.onDismiss = onDismiss;
-  }, [onDismiss]);
+    lastSheet.topInset = topInset;
+  }, [onDismiss, topInset]);
   useImperativeHandle(ref, () => ({ present, dismiss: () => dismiss(onDismiss) }));
   return children;
 });
 
 export const dismissByUser = () => lastSheet.onDismiss?.();
+
+export const lastTopInset = () => lastSheet.topInset;
 
 export const BottomSheetView = ({ children }: { children: ReactNode }) => children;
 

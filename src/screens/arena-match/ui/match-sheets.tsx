@@ -38,7 +38,7 @@ const MatchSheets = ({
 
   return (
     <>
-      <Sheet isOpen={isMenuOpen} onDismiss={onClose}>
+      <Sheet isOpen={isMenuOpen} onDismiss={onClose} isFullWindow>
         <View style={styles.menu}>
           {onMute !== undefined && <MatchMuteRow isMuted={isMuted} onToggle={onMute} />}
           {isTraining ? (

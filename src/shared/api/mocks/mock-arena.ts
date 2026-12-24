@@ -12,7 +12,7 @@ type ArenaMapView = Schemas["ArenaMapView"];
 
 const ARENA_UNLOCK_LEVEL = 12;
 const DAY_MS = 86_400_000;
-const SEASON_DAYS = 28;
+const SEASON_DAYS = 30;
 const SEASON_NUMBER = 2;
 const HISTORY_SIZE = 25;
 const MINUTE_MS = 60_000;
@@ -38,9 +38,11 @@ export const MOCK_LEAGUE: Schemas["LeagueView"] = {
 };
 
 const START_TRACK: TrackStepView[] = [
-  { id: 1, rp: 0, coins: 200, gems: 0, state: "ready" },
-  { id: 2, rp: 50, coins: 0, gems: 10, state: "locked" },
-  { id: 3, rp: 100, coins: 400, gems: 0, state: "locked" },
+  { id: 1, rp: 50, coins: 100, gems: 2, state: "ready" },
+  { id: 2, rp: 150, coins: 150, gems: 3, state: "locked" },
+  { id: 3, rp: 300, coins: 200, gems: 5, state: "locked" },
+  { id: 4, rp: 500, coins: 250, gems: 6, state: "locked" },
+  { id: 5, rp: 900, coins: 300, gems: 8, state: "locked" },
 ];
 
 const PAST_SEASON: Schemas["SeasonResult"] = {
@@ -76,8 +78,13 @@ interface MockArenaState {
 const START_STATE: MockArenaState = { rulesSeen: true, track: START_TRACK, hasPastSeason: false };
 
 let state = START_STATE;
+let bonusTrophies = 0;
+export const creditMockTrophies = (amount: number) => {
+  bonusTrophies += amount;
+};
 
 export const resetMockArena = () => {
+  bonusTrophies = 0;
   state = START_STATE;
 };
 
@@ -92,7 +99,7 @@ export const mockHistory = Array.from({ length: HISTORY_SIZE }, (_, index) => hi
 export const mockSeason = (now = Date.now()): SeasonView => ({
   number: SEASON_NUMBER,
   startsAt: new Date(now - DAY_MS).toISOString(),
-  endsAt: new Date(now + SEASON_DAYS * DAY_MS).toISOString(),
+  endsAt: new Date(now + (SEASON_DAYS - 1) * DAY_MS).toISOString(),
   rp: 60,
   peak: 120,
   track: state.track,
@@ -132,7 +139,7 @@ export const arenaHomeMock = (maps: readonly ArenaMapView[], now = Date.now()): 
     unlocked: mockPassedLevels() >= ARENA_UNLOCK_LEVEL,
     unlockLevel: ARENA_UNLOCK_LEVEL,
     rulesSeen: state.rulesSeen,
-    trophies: 120,
+    trophies: 120 + bonusTrophies,
     rank: 1532,
     league: MOCK_LEAGUE,
     stats: {
@@ -149,12 +156,12 @@ export const arenaHomeMock = (maps: readonly ArenaMapView[], now = Date.now()): 
     maps: maps.length,
     maxMaps: 3,
     rewards: {
-      winCoins: 40,
-      drawCoins: 15,
-      lossCoins: 10,
-      winGems: 3,
-      gemWinsLeft: 2,
-      botFactor: 50,
+      winCoins: 64,
+      drawCoins: 16,
+      lossCoins: 0,
+      winGems: 0,
+      gemWinsLeft: 0,
+      botFactor: 25,
     },
     history: mockHistory.slice(0, 5),
     timing: { prepareSeconds: 60, vsSeconds: 3, mapOfferAfter: 10, botAfter: 20, maxTimeouts: 3 },

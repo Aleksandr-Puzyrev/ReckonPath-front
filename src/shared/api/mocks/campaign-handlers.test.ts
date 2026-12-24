@@ -31,7 +31,7 @@ describe("campaign mocks", () => {
     expect(win.data?.game).toMatchObject({ status: "won", found: 1 });
     expect(win.data?.game.result).toMatchObject({
       stars: 3,
-      reward: 50,
+      reward: 24,
       xp: 10,
       nextLevel: 2,
       secrets: { targets: [[1, 2]] },

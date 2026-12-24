@@ -122,6 +122,10 @@ Agents record every answer to a clarifying question here (see the `clarify-task`
 | 0114 | [`0114-release-plan.md`](0114-release-plan.md) | План первого релиза и проверка сборок iOS и Android. |
 | 0115 | [0115-limited-drop.md](0115-limited-drop.md) | LIMIT DROP в витрине и на игровом поле. |
 | 0116 | [0116-eas-environments.md](0116-eas-environments.md) | Проект Expo, API и Firebase для development и preview. |
+| 0117 | [0117-limited-drop-motion.md](0117-limited-drop-motion.md) | Анимации LIMIT DROP, маски и окончание продажи. |
+| 0118 | [0118-hot-cold-cell-tints.md](0118-hot-cold-cell-tints.md) | Цветовая подсветка без стрелок в режиме «Горячо-холодно». |
+| 0119 | [0119-economy-v2.md](0119-economy-v2.md) | Wallet, server rewards and an incremental rollout of Economy V2. |
+| 0120 | [0120-release-audit-r1-answers.md](0120-release-audit-r1-answers.md) | Серверные тексты на RU/EN; якорь вкладок для возврата после ссылки; своя схема ссылок у dev и preview. |
 
 ## Template
 

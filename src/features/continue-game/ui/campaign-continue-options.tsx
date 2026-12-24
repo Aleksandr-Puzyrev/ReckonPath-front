@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { View } from "react-native";
 import { useUnistyles } from "react-native-unistyles";
@@ -15,10 +16,16 @@ import { styles } from "./continue-options-styles";
 
 interface ICampaignContinueOptions extends ContinueCallbacks {
   game: CampaignGame;
+  adBusy?: boolean;
+  renderAd?: (disabled: boolean) => ReactNode;
 }
 
-// The ad continue stays hidden until the server can check the view (продолжение за рекламу скрыто, пока сервер не умеет проверять просмотр).
-const CampaignContinueOptions = ({ game, ...callbacks }: ICampaignContinueOptions) => {
+const CampaignContinueOptions = ({
+  game,
+  adBusy,
+  renderAd,
+  ...callbacks
+}: ICampaignContinueOptions) => {
   const { t, i18n } = useTranslation();
   const { theme } = useUnistyles();
   const gems = useContinueCampaignGame(game, callbacks);
@@ -36,10 +43,11 @@ const CampaignContinueOptions = ({ game, ...callbacks }: ICampaignContinueOption
         icon={<EmeraldIcon width={theme.sizes.icon.l} height={theme.sizes.icon.l} />}
         size="l"
         isLabelDanger={!gems.canAfford}
-        isDisabled={gems.isPending}
+        isDisabled={gems.isPending || !!adBusy}
         isLoading={gems.isPending}
         onPress={gems.handlePress}
       />
+      {renderAd?.(gems.isPending)}
       {isShort ? (
         <Text variant="body.s" style={styles.short}>
           <Trans

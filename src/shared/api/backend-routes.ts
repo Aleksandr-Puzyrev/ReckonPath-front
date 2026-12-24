@@ -2,6 +2,20 @@ import type { BackendRoute } from "./hybrid-transport";
 
 // Grows task by task as the client adopts each backend endpoint; until then a path stays on the mocks (растёт от задачи к задаче, по мере подстройки клиента под эндпоинты бэкенда; до тех пор путь остаётся на моках).
 export const BACKEND_ROUTES: readonly BackendRoute[] = [
+  { method: "GET", path: "/wallet/exchanges" },
+  { method: "POST", path: "/wallet/exchanges/{exchangeId}/buy" },
+  { method: "GET", path: "/commerce/catalog" },
+  { method: "POST", path: "/commerce/orders" },
+  { method: "GET", path: "/commerce/orders/{id}" },
+  { method: "POST", path: "/commerce/orders/{id}/verify" },
+  { method: "GET", path: "/me/monthly-card" },
+  { method: "GET", path: "/ads/placements" },
+  { method: "GET", path: "/me/events/claimable" },
+  { method: "POST", path: "/events/{code}/milestones/{milestone}/claim" },
+  { method: "GET", path: "/arena/seasons/results" },
+  { method: "GET", path: "/arena/seasons/{season}/track" },
+  { method: "POST", path: "/arena/seasons/{season}/track/{step}/claim" },
+  { method: "POST", path: "/arena/seasons/{season}/result/claim" },
   { method: "GET", path: "/version" },
   { method: "GET", path: "/maintenance" },
   { method: "GET", path: "/bootstrap" },

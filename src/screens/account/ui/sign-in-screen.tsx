@@ -10,10 +10,13 @@ import { Screen } from "@shared/ui/screen";
 import { Toast } from "@shared/ui/toast";
 import type { ToastMessage } from "@shared/ui/toast";
 
+import { useCanGoBack } from "../model/use-can-go-back";
+
 import { styles } from "./account-screen-styles";
 
 const SignInScreen = () => {
   const { t } = useTranslation();
+  const canGoBack = useCanGoBack();
   const {
     email = "",
     reset,
@@ -41,7 +44,7 @@ const SignInScreen = () => {
         <SignIn
           key={email}
           initialEmail={email}
-          onBack={router.canGoBack() ? () => router.back() : undefined}
+          onBack={canGoBack ? () => router.back() : undefined}
           onSignedIn={() =>
             router.dismissTo(
               isEventCode(eventCode)

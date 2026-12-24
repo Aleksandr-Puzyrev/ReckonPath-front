@@ -63,9 +63,19 @@ export const styles = StyleSheet.create((theme, runtime) => ({
     alignItems: "center",
     gap: theme.space[1],
   },
+  // The ID shares the row with its label instead of squeezing it to zero width (ID делит строку с подписью, а не сжимает её до нулевой ширины).
+  idRow: {
+    flex: 1,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "flex-end",
+    gap: theme.space[1],
+  },
   idText: {
     flexShrink: 1,
     color: theme.colors.accent.cyan,
+    // Android shortens text without its tracking and cuts the last glyph (Android сокращает текст без учёта трекинга и срезает последний знак).
+    letterSpacing: 0,
   },
   footer: {
     alignItems: "center",

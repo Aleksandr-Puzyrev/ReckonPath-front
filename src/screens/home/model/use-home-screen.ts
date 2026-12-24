@@ -147,10 +147,7 @@ export const useHomeScreen = () => {
       setIsEarnOpen(true);
     },
     handleRestoreError: (messageKey: AdMessageKey) => showToast(t(messageKey)),
-    handleEarnOpen: () => {
-      setEarnShortBy(null);
-      setIsEarnOpen(true);
-    },
+    handleEarnOpen: () => router.push("/wallet"),
     handleEarnClose: () => setIsEarnOpen(false),
   };
 };

@@ -124,6 +124,7 @@ export const useDailyPlay = ({ game, onRestart }: DailyPlayInput) => {
     },
     handleToggleFlagMode: () => setIsFlagMode((value) => !value),
     handlePause: () => setOverlay("pause"),
+    handleContinued: () => setOverlay("none"),
     handleResume: () => setOverlay(view.status === "lost" ? "lose" : "none"),
     handleRestartRequest: () => {
       if (view.status === "won") return;

@@ -8,6 +8,7 @@ export interface ArenaTap {
   outcome: "pelang" | "target" | "bomb";
   value: number | null;
   bombNear: boolean;
+  buoy?: boolean;
 }
 
 const BOARD_ID = "u-arena-match";
@@ -44,7 +45,8 @@ export const tapsOfBoard = ({ cols, revealed }: BoardView): ArenaTap[] =>
   revealed.map((cell) => ({
     cell: toIdx(cols, [cell.row, cell.col]),
     outcome: outcomeOf(cell),
-    value: cell.kind === "number" ? (cell.value ?? null) : null,
+    ...(cell.kind === "buoy" ? { buoy: true } : {}),
+    value: cell.kind === "number" || cell.kind === "buoy" ? (cell.value ?? null) : null,
     bombNear: cell.nearBomb === true,
   }));
 

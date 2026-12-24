@@ -9,6 +9,7 @@ import type { PropsWithChildren, ReactNode } from "react";
 import { useEffect, useEffectEvent, useRef } from "react";
 import { BackHandler, Platform } from "react-native";
 import { FullWindowOverlay } from "react-native-screens";
+import { useUnistyles } from "react-native-unistyles";
 
 import { playSound } from "../../audio";
 
@@ -45,6 +46,7 @@ const Sheet = ({
   children,
 }: ISheet) => {
   const ref = useRef<BottomSheetModal>(null);
+  const { rt } = useUnistyles();
   const isPresentedRef = useRef(false);
   const isClosingRef = useRef(false);
   const reopenRef = useRef(false);
@@ -112,6 +114,7 @@ const Sheet = ({
   return (
     <BottomSheetModal
       ref={ref}
+      topInset={rt.insets.top}
       containerComponent={
         isFullWindow && Platform.OS === "ios" ? FullWindowSheetContainer : undefined
       }

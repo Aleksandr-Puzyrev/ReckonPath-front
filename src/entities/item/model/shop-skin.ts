@@ -107,14 +107,19 @@ export const shopSkinOf = (view: ShopItemView): SkinData | undefined => {
       theme?.style,
       render === "textures" || animatedFence || view.limitedDrop ? theme?.textures : undefined,
     );
-    if (view.limitedDrop && render === "lottie") {
+    if (!animatedFence && view.limitedDrop && render === "lottie" && TEXTURE_PARTS[kind]) {
       const part = TEXTURE_PARTS[kind]?.[0];
       const motion = animationThemeOf(theme?.animation, theme?.layerColors);
+      const idle =
+        kind === "bomb" ? animationThemeOf(theme?.animationIdle, theme?.layerColors) : undefined;
       const number = kind === "beacon" && theme?.style ? first(theme.style, "number") : undefined;
       return {
         ...skin,
         ...(number ? { beaconNumber: number } : {}),
-        ...(part && motion ? { dropMotion: { [part]: motion } } : {}),
+        ...(idle ? { bombIdle: idle } : {}),
+        ...(part && motion
+          ? { dropMotion: { [part]: { ...motion, loop: view.loop ?? true } } }
+          : {}),
       };
     }
     if (!animatedFence) return skin;

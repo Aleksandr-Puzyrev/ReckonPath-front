@@ -1,5 +1,6 @@
 import { act, render, screen } from "@testing-library/react-native";
 import { BackHandler, Text } from "react-native";
+import { UnistylesRuntime } from "react-native-unistyles";
 
 import Sheet from "./sheet";
 import type * as ModalMock from "./test-utils/bottom-sheet-mock";
@@ -58,6 +59,16 @@ describe("Sheet", () => {
     await view.unmount();
     await act(async () => userDismiss());
     expect(onDismiss).not.toHaveBeenCalled();
+  });
+
+  test("stops below the status bar when the content is tall", async () => {
+    const modal = jest.requireActual<typeof ModalMock>("./test-utils/bottom-sheet-mock");
+    await render(
+      <Sheet isOpen onDismiss={jest.fn()}>
+        {null}
+      </Sheet>,
+    );
+    expect(modal.lastTopInset()).toBe(UnistylesRuntime.insets.top);
   });
 
   test("reports a close by the user", async () => {

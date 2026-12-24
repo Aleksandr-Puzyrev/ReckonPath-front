@@ -50,7 +50,7 @@ describe("season claims", () => {
     const claim = await new MutationObserver(client, claimTrackStepMutationOptions()).mutate(1);
     applySeason(client, claim.season);
 
-    expect(claim).toEqual(expect.objectContaining({ coins: 200, gems: 0 }));
+    expect(claim).toEqual(expect.objectContaining({ coins: 100, gems: 2 }));
     expect(claim.wallet).toEqual(expect.objectContaining({ coins: expect.any(Number) }));
     expect(client.getQueryData(arenaQueryOptions().queryKey)?.season?.track[0]?.state).toBe(
       "claimed",

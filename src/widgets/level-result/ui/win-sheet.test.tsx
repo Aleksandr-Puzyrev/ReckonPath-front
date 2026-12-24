@@ -1,15 +1,27 @@
 import { render, screen } from "@testing-library/react-native";
 import type { ReactNode } from "react";
+import type * as ReactNative from "react-native";
 
 import type { CampaignGameResult } from "@entities/level";
 import { i18n } from "@shared/i18n";
 
 import WinSheet from "./win-sheet";
 
-jest.mock("@shared/ui/sheet", () => ({
-  Sheet: ({ isOpen, children }: { isOpen: boolean; children: ReactNode }) =>
-    isOpen ? children : null,
-}));
+jest.mock("@shared/ui/sheet", () => {
+  const { View } = jest.requireActual<typeof ReactNative>("react-native");
+  return {
+    Sheet: ({
+      isOpen,
+      isFullWindow,
+      children,
+    }: {
+      isOpen: boolean;
+      isFullWindow?: boolean;
+      children: ReactNode;
+    }) =>
+      isOpen ? <View testID={isFullWindow ? "full-window-sheet" : "sheet"}>{children}</View> : null,
+  };
+});
 
 const RESULT: CampaignGameResult = {
   stars: 3,
@@ -40,6 +52,12 @@ const renderSheet = (result: Partial<CampaignGameResult> = {}, isContinued = fal
 
 describe("WinSheet", () => {
   beforeAll(() => i18n.changeLanguage("ru"));
+
+  test("opens above the full-screen game on iOS (REL-22)", async () => {
+    await renderSheet();
+
+    expect(screen.getByTestId("full-window-sheet")).toBeOnTheScreen();
+  });
 
   test("shows the moves, the best result and the coins in the stats plate", async () => {
     await renderSheet();

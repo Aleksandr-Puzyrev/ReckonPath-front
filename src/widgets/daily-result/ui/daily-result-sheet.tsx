@@ -37,7 +37,7 @@ const DailyResultSheet = ({
   const iconSize = theme.sizes.icon.xl;
 
   return (
-    <Sheet isOpen={isOpen} onDismiss={onHome} isDismissible={false}>
+    <Sheet isOpen={isOpen} onDismiss={onHome} isDismissible={false} isFullWindow>
       <View style={styles.header}>
         <View>
           <Text variant="eyebrow" style={styles.eyebrow}>
@@ -70,7 +70,11 @@ const DailyResultSheet = ({
         </View>
       )}
       {isPractice ? null : (
-        <DailyRewardChips coins={result.coins} gems={result.streakGems ?? 0} xp={result.xp} />
+        <DailyRewardChips
+          coins={result.coins}
+          gems={result.gems ?? result.streakGems ?? 0}
+          xp={result.xp}
+        />
       )}
       <Button label={t("daily.result.home")} onPress={onHome} size="l" />
     </Sheet>

@@ -216,7 +216,7 @@ describe("PlayScreen in the daily", () => {
     await flushRequests();
 
     expect(screen.getByText("Пеленг дня пройден")).toBeOnTheScreen();
-    expect(screen.getByText("+60")).toBeOnTheScreen();
+    expect(screen.getByText("+35")).toBeOnTheScreen();
     expect(screen.getByText("+15 XP")).toBeOnTheScreen();
     expect(screen.getByText("Место 1 из 9")).toBeOnTheScreen();
     expect(screen.queryByText(/Ещё раз/)).toBeNull();

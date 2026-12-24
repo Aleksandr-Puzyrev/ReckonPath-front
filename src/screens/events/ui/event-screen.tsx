@@ -1,5 +1,5 @@
 import * as Linking from "expo-linking";
-import { useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
@@ -21,8 +21,8 @@ import {
 } from "@entities/competition";
 import { itemKeys } from "@entities/item";
 import { refreshWallet, useMeQuery } from "@entities/wallet";
-import { errorMessageKey, useIsOnline } from "@shared/api";
-import { formatNumber } from "@shared/lib";
+import { apiClient, readEmpty, errorMessageKey, useIsOnline } from "@shared/api";
+import { formatNumber, formatDateTime } from "@shared/lib";
 import { Button } from "@shared/ui/button";
 import { Screen } from "@shared/ui/screen";
 import { Text } from "@shared/ui/text";
@@ -67,11 +67,29 @@ const EventDetail = ({ code }: { code: string }) => {
     }
   }, [client, code, status]);
   const prizes = event?.prizes ?? [];
-  const actionError = join.error ?? play.error ?? claim.error;
-  const busy = !isOnline || join.isPending || play.isPending || claim.isPending;
+  const expired = !!event?.claimUntil && Date.parse(event.claimUntil) <= now;
+  const milestone = useMutation({
+    mutationFn: async (id: string) =>
+      readEmpty(
+        await apiClient.POST("/events/{code}/milestones/{milestone}/claim", {
+          params: { path: { code, milestone: id } },
+        }),
+      ),
+    onSettled: () =>
+      Promise.all([
+        refreshWallet(client),
+        client.invalidateQueries({ queryKey: itemKeys.all }),
+        client.invalidateQueries({ queryKey: competitionKeys.events }),
+        client.invalidateQueries({ queryKey: competitionKeys.event(code) }),
+      ]),
+  });
+  const actionError = milestone.error ?? join.error ?? play.error ?? claim.error;
+  const busy =
+    milestone.isPending || !isOnline || join.isPending || play.isPending || claim.isPending;
   const format = (value: number) => formatNumber(value, i18n.language);
   const place = standings.data?.pages[0]?.find((row) => row.nickname === me.data?.nickname)?.rank;
-  const canClaim = event?.status === "finished" && place !== undefined && place <= prizes.length;
+  const canClaim =
+    !expired && event?.status === "finished" && place !== undefined && place <= prizes.length;
 
   const start = (id: string, mapNumber: number) => {
     if (join.isError) join.reset();
@@ -190,6 +208,48 @@ const EventDetail = ({ code }: { code: string }) => {
                 );
               })}
             </View>
+            {event.milestones?.length ? (
+              <View style={styles.section}>
+                <Text variant="eyebrow" accessibilityRole="header">
+                  {t("economy.milestones")}
+                </Text>
+                {event.claimUntil ? (
+                  <Text variant="caption">
+                    {expired
+                      ? t("economy.expired")
+                      : t("economy.until", {
+                          date: formatDateTime(event.claimUntil, i18n.language),
+                        })}
+                  </Text>
+                ) : null}
+                {event.milestones.map((step) => (
+                  <View key={step.id} style={styles.card}>
+                    <Text variant="title.s">
+                      {t("economy.threshold", { value: step.threshold })}
+                    </Text>
+                    <CompetitionReward reward={step.reward} />
+                    {step.eligible && !expired && !step.claimed ? (
+                      <Button
+                        label={t("season.claim")}
+                        isLoading={milestone.isPending && milestone.variables === step.id}
+                        isDisabled={busy}
+                        onPress={() => milestone.mutate(step.id)}
+                      />
+                    ) : (
+                      <Text variant="caption">
+                        {t(
+                          step.claimed
+                            ? "competition.claimed"
+                            : expired
+                              ? "economy.expired"
+                              : "economy.locked",
+                        )}
+                      </Text>
+                    )}
+                  </View>
+                ))}
+              </View>
+            ) : null}
             <EventStandings standings={standings} isOnline={isOnline} />
             {prizes.length > 0 && (
               <View style={styles.section}>

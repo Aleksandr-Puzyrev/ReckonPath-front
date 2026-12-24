@@ -53,7 +53,7 @@ jest.mock("@shared/ui/sheet", () => ({
   Sheet: ({ isOpen, children }: { isOpen: boolean; children: ReactNode }) =>
     isOpen ? children : null,
 }));
-const mockFx = { play: jest.fn(), tap: jest.fn(), reveal: jest.fn() };
+const mockFx = { detonate: jest.fn(), play: jest.fn(), tap: jest.fn(), reveal: jest.fn() };
 const mockRemote: { ownerSkins: unknown[] } = { ownerSkins: [] };
 
 jest.mock("@widgets/board", () => ({
@@ -397,6 +397,21 @@ describe("ArenaMatchScreen", () => {
       ).toBeOnTheScreen();
     });
 
+    test("detonates only a new bomb on the board I play", async () => {
+      const view = playingMatchMock({ seq: 5 });
+      const last = {
+        turn: 1,
+        by: "me" as const,
+        cell: [1, 4],
+        kind: "bomb" as const,
+        at: "2026-11-02T12:00:10Z",
+      };
+      await renderMatch({ ...view, last });
+      expect(mockFx.detonate).not.toHaveBeenCalled();
+      await receive({ ...view, seq: 6, last: { ...last, turn: 2, cell: [1, 2] } });
+      expect(mockFx.detonate).toHaveBeenCalledWith(8);
+      expect(mockFx.detonate).toHaveBeenCalledTimes(1);
+    });
     test("tells that the rival hit my bomb", async () => {
       const view = playingMatchMock({ seq: 5 });
       await renderMatch(view);
@@ -407,6 +422,7 @@ describe("ArenaMatchScreen", () => {
         last: { turn: 1, by: "rival", cell: [1, 4], kind: "bomb", at: "2026-11-02T12:00:10Z" },
       });
 
+      expect(mockFx.detonate).not.toHaveBeenCalled();
       expect(await screen.findByText("Соперник на твоей бомбе — пропустит ход")).toBeOnTheScreen();
     });
 

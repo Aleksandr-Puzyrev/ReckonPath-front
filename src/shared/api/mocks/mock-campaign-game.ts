@@ -28,7 +28,7 @@ export interface MockGame {
   result: CampaignGameResult | null;
 }
 
-export const CONTINUE_COST = 15;
+export const CONTINUE_COST = 5;
 const NO_LIMIT = 0;
 const FULL_STARS = 3;
 

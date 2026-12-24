@@ -20,6 +20,7 @@ const errorResponse = (code: string, status: number) =>
   HttpResponse.json({ error: { code } }, { status });
 
 export const arenaHandlers = [
+  http.get(mockUrl("/arena/seasons/results"), () => HttpResponse.json([])),
   http.get(mockUrl("/arena"), () => HttpResponse.json(arenaHomeMock(mockArenaMaps()))),
   http.put(mockUrl("/arena/rules-seen"), () => {
     markMockRulesSeen();

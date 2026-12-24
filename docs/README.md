@@ -4,6 +4,7 @@ Where every requirement for Reckon Path lives. Agents start here to locate the o
 
 | What | Where | Authority |
 | --- | --- | --- |
+| First release and chat handoff | [Plan and next steps](release/README.md) · [Audit](release/audit.md) · [Screen and scenario matrix](release/matrix.md) | Working status, findings and verification evidence. Decisions and spec remain authoritative. |
 | Product specification (13 parts) | [`spec/README.md`](spec/README.md) → `spec/NN-*.md` | Source of truth for requirements |
 | Specification, original single file | [`PELENGE_TZ.md`](PELENGE_TZ.md) | Same content as `spec/`; `.docx`/`.pdf`/`.html` copies are not used by agents |
 | Design (screens, both themes) | [`../design/README.md`](../design/README.md) | Visual reference; the spec wins on conflict |

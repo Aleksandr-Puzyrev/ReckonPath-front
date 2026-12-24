@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 
 import { toCell, toIdx } from "@reckon-path/engine";
 import type { Idx } from "@reckon-path/engine";
@@ -30,6 +30,16 @@ export const useArenaMatch = (view: MatchView, actions: MatchActions) => {
   const isRevealed = (idx: Idx) => taps.some(({ cell }) => cell === idx);
 
   const { last } = view;
+  const bombKey = last?.by === "me" && last.kind === "bomb" ? last.turn : null;
+  const previousBomb = useRef(bombKey);
+  const explode = useEffectEvent(() => {
+    const [row, col] = last?.cell ?? [];
+    if (row !== undefined && col !== undefined) fx.detonate(toIdx(cols, [row, col]));
+  });
+  useEffect(() => {
+    if (bombKey !== null && previousBomb.current !== bombKey) explode();
+    previousBomb.current = bombKey;
+  }, [bombKey]);
   const foundCell = last?.by === "me" && last.kind === "target" ? last.cell : undefined;
   const foundKey = foundCell === undefined ? null : `${last?.turn}:${foundCell.join(",")}`;
   const announceFound = useEffectEvent(() => {

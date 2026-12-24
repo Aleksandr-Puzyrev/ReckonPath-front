@@ -8,6 +8,7 @@ export const BOARD_SLOTS = [
   "x2",
   "bridge",
   "bomb",
+  "buoy",
   "beacon",
   "target",
 ] as const satisfies readonly Slot[];

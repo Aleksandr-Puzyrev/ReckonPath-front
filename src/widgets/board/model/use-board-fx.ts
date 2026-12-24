@@ -29,6 +29,14 @@ const ANSWER_EVENTS: ReadonlySet<GameEvent["type"]> = new Set([
 const BLOCKED_EVENTS: ReadonlySet<GameEvent["type"]> = new Set(["blocked", "alreadyRevealed"]);
 
 export const useBoardFx = () => {
+  const bombListener = useRef<((cell: Idx) => void) | null>(null);
+  const subscribeBomb = (next: (cell: Idx) => void) => {
+    bombListener.current = next;
+    return () => {
+      if (bombListener.current === next) bombListener.current = null;
+    };
+  };
+  const detonate = (cell: Idx) => bombListener.current?.(cell);
   const listener = useRef<EffectListener | null>(null);
   const subscribeEffects = (next: EffectListener) => {
     listener.current = next;
@@ -78,6 +86,7 @@ export const useBoardFx = () => {
     }
     if (isReducedMotion) return;
     if (events.some(({ type }) => type === "bomb")) {
+      detonate(cell);
       boardShake.set(oscillate(shake.bomb.distance, shake.bomb.count, animation.bomb));
     }
     if (events.some(({ type }) => BLOCKED_EVENTS.has(type))) {
@@ -97,6 +106,8 @@ export const useBoardFx = () => {
     tap,
     reveal,
     subscribeEffects,
+    subscribeBomb,
+    detonate,
   };
 };
 

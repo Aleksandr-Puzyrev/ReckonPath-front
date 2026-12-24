@@ -78,7 +78,7 @@ export const tapMockDaily = (
   if (result !== null) {
     creditCoins(result.coins);
     creditXp(result.xp);
-    creditEmeralds(result.streakGems ?? 0);
+    creditEmeralds(result.gems);
   }
   const next = { ...tapped, status, result };
   saveMockDailyGame(next);

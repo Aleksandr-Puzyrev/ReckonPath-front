@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 
 import type { MatchResultView } from "@entities/match";
-import { formatNumber } from "@shared/lib";
+import { formatDateTime, formatNumber } from "@shared/lib";
 import { LeagueEmblem } from "@shared/ui/league-emblem";
 import { Text } from "@shared/ui/text";
 import { LeagueProgress, leagueToneOf } from "@widgets/arena-hero";
@@ -53,6 +53,28 @@ const ResultStanding = ({ result, note }: IResultStanding) => {
         />
       </View>
       <RewardRow rewards={rewardsOf(result)} />
+      {result.dailyMatchIndex ? (
+        <Text variant="body.s" style={styles.secondary}>
+          {t("economy.matchPay", {
+            index: result.dailyMatchIndex,
+            percent: result.payoutPercent ?? 0,
+            coins: result.matchCoins ?? 0,
+          })}
+        </Text>
+      ) : null}
+      {result.divisionCoins || result.divisionGems ? (
+        <Text variant="body.s">
+          {t("economy.promotion", {
+            coins: result.divisionCoins ?? 0,
+            gems: result.divisionGems ?? 0,
+          })}
+        </Text>
+      ) : null}
+      {result.nextResetAt ? (
+        <Text variant="caption" style={styles.secondary}>
+          {t("economy.reset", { time: formatDateTime(result.nextResetAt, i18n.language) })}
+        </Text>
+      ) : null}
     </>
   );
 };

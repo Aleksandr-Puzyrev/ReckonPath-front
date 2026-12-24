@@ -3,6 +3,7 @@ import type { JsonBodyType } from "msw";
 
 import {
   DAILY_REWARDS,
+  mockActivity,
   mockDailyDay,
   mockDailyHistory,
   mockDailyLeaderboard,
@@ -57,6 +58,7 @@ export const dailyHandlers = [
       day: mockDailyDay(mockToday()),
       streak: mockStreakView(),
       rewards: DAILY_REWARDS,
+      activity: mockActivity(mockToday()),
     }),
   ),
   http.get(mockUrl("/daily/history"), ({ request }) =>

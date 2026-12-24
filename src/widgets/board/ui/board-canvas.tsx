@@ -1,4 +1,5 @@
 import { Canvas, Group, Picture, createPicture, useFont } from "@shopify/react-native-skia";
+import { Image } from "expo-image";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import Animated, {
   useAnimatedStyle,
@@ -65,9 +66,11 @@ const BoardCanvas = ({
   const textures = useBoardTextures(skin.textures);
   const numberFont = useFont(numberFontSource, geometry.fontSize);
   const labelFont = useFont(labelFontSource, geometry.fontSize * LABEL_FONT_SHARE);
+  const reduced = useReducedMotion();
+  const motion = isInteractive && !reduced ? skin.fenceMotion : undefined;
   const drops = isInteractive && cells ? skin.dropMotion : undefined;
   const scene = createBoardScene(board, geometry, {
-    skin: drops ? skin : { ...skin, dropMotion: undefined },
+    skin: { ...skin, dropMotion: drops, fenceMotion: motion },
     textures,
     paths,
     font: numberFont,
@@ -119,16 +122,15 @@ const BoardCanvas = ({
       </Group>
     </Canvas>
   );
-  const reduced = useReducedMotion();
+
   const shake = useAnimatedStyle(() => ({ transform: [{ translateX: fx.boardShake.value }] }));
 
-  const motion = skin.fenceMotion;
   const surface = isInteractive ? (
     <GestureDetector gesture={Gesture.Exclusive(longPress, tap)}>{canvas}</GestureDetector>
   ) : (
     canvas
   );
-  if (!drops && (!motion || reduced || !isInteractive)) return surface;
+  if (!drops && !motion) return surface;
   return (
     <>
       {drops && cells ? (
@@ -142,15 +144,18 @@ const BoardCanvas = ({
           <Canvas style={styles.underlay}>
             <Picture picture={staticPicture} />
           </Canvas>
-          <DropLayer scene={scene} cells={cells} />
+          <DropLayer scene={scene} cells={cells} subscribeBomb={fx.subscribeBomb} />
         </Animated.View>
       ) : null}
       {surface}
       {motion &&
-        !reduced &&
         scene.fences.map(({ x, y, width, height }) => {
           const animation = height > width ? motion.vertical : motion.horizontal;
           if (!animation) return null;
+          const texture = height > width ? skin.textures?.fenceVertical : skin.textures?.fence;
+          const fallback = texture ? (
+            <Image style={styles.underlay} contentFit="contain" source={texture} />
+          ) : null;
           return (
             <Animated.View
               pointerEvents="none"
@@ -159,7 +164,7 @@ const BoardCanvas = ({
               key={animation.url + ":" + x + ":" + y}
               style={[{ position: "absolute", left: x, top: y, width, height }, shake]}
             >
-              <AnimationPreview animation={animation} loop={motion.loop} fallback={null} fill />
+              <AnimationPreview animation={animation} loop={motion.loop} fallback={fallback} fill />
             </Animated.View>
           );
         })}

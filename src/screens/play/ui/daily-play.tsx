@@ -1,5 +1,7 @@
 import { useTranslation } from "react-i18next";
 
+import { TargetReward } from "@features/reward-chest";
+import { rewardAttemptAdsProvider } from "@shared/ads";
 import type { DailyGame, DayPlace } from "@entities/daily";
 import { formatDayMonth } from "@shared/lib";
 import { Dialog } from "@shared/ui/dialog";
@@ -77,7 +79,21 @@ const DailyPlay = ({ game, place, onRestart }: IDailyPlay) => {
         isBombLoss={play.isBombLoss}
         found={view.foundCount}
         total={view.targetCount}
-        continueOptions={null}
+        continueOptions={
+          rewardAttemptAdsProvider &&
+          overlay === "lose" &&
+          !game.practice &&
+          !play.isBombLoss &&
+          game.limit > 0 &&
+          game.moves >= game.limit ? (
+            <TargetReward
+              key={game.id}
+              purpose="daily_extra_moves"
+              id={game.id}
+              onContinued={play.handleContinued}
+            />
+          ) : null
+        }
         onRestart={play.handleRestart}
         onDecline={play.handleExit}
         onExit={play.handleExit}

@@ -6,6 +6,7 @@ import { createQueryWrapper } from "@shared/test-utils/query-wrapper";
 import SignInScreen from "./sign-in-screen";
 
 const mockParams: { email?: string; reset?: string } = {};
+const mockRoot = { index: 1 };
 
 jest.mock("expo-router", () => ({
   router: {
@@ -16,6 +17,7 @@ jest.mock("expo-router", () => ({
     replace: jest.fn(),
   },
   useLocalSearchParams: () => mockParams,
+  useRootNavigationState: () => mockRoot,
 }));
 
 // Longer than any toast stays on the screen (дольше, чем любой тост держится на экране).
@@ -29,6 +31,21 @@ describe("SignInScreen", () => {
   afterEach(() => {
     delete mockParams.email;
     delete mockParams.reset;
+    mockRoot.index = 1;
+  });
+
+  test("offers back when a screen lies under the sign-in", async () => {
+    await renderScreen();
+
+    expect(screen.getByLabelText("Назад")).toBeOnTheScreen();
+  });
+
+  test("hides back after sign-out, when nothing lies under the sign-in (REL-16)", async () => {
+    mockRoot.index = 0;
+
+    await renderScreen();
+
+    expect(screen.queryByLabelText("Назад")).toBeNull();
   });
 
   test("tells about the new password and fills the e-mail after the recovery (decision 0053 #9)", async () => {

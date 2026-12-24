@@ -7,6 +7,7 @@ export type BoardSkin = (typeof skin)["dark"] & {
   elements: (typeof skin)["elements"];
   textures?: BoardTextureUrls;
   beaconNumber?: string;
+  bombIdle?: ThemeSkin["bombIdle"];
   dropMotion?: ThemeSkin["dropMotion"];
   fenceMotion?: ThemeSkin["fenceMotion"];
 };
@@ -30,6 +31,7 @@ const mergeElements = (base: SkinElements, overrides: ThemeSkin["elements"]): Sk
 const applySkin = (base: BoardSkin, part: ThemeSkin): BoardSkin => ({
   ...base,
   ...(part.beaconNumber ? { beaconNumber: part.beaconNumber } : {}),
+  ...(part.bombIdle ? { bombIdle: part.bombIdle } : {}),
   ...(part.dropMotion ? { dropMotion: { ...base.dropMotion, ...part.dropMotion } } : {}),
   ...(part.fenceMotion ? { fenceMotion: part.fenceMotion } : {}),
   frame: part.frame?.gradient ?? base.frame,

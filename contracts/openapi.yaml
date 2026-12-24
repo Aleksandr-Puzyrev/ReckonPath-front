@@ -19,6 +19,184 @@ security:
   - bearer: []
 
 paths:
+  /wallet/exchanges:
+    get:
+      operationId: listExchanges
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Exchanges" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /wallet/exchanges/{exchangeId}/buy:
+    post:
+      operationId: buyExchange
+      parameters:
+        - { name: exchangeId, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ExchangeRequest" }
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ExchangeReceipt" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /commerce/catalog:
+    get:
+      operationId: getCommerceCatalog
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/CommerceCatalog" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /commerce/orders:
+    post:
+      operationId: createPaymentOrder
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/OrderRequest" }
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PaymentOrder" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /commerce/orders/{id}:
+    get:
+      operationId: getPaymentOrder
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PaymentOrder" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /commerce/orders/{id}/verify:
+    post:
+      operationId: verifyPaymentOrder
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PaymentOrder" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /me/monthly-card:
+    get:
+      operationId: getMonthlyCard
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MonthlyStatus" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /ads/placements:
+    get:
+      operationId: getAdPlacements
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AdPlacements" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /me/events/claimable:
+    get:
+      operationId: getClaimableEvents
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                { type: array, items: { $ref: "#/components/schemas/PlayerCompetitiveEvent" } }
+        default: { $ref: "#/components/responses/Error" }
+
+  /events/{code}/milestones/{milestone}/claim:
+    post:
+      operationId: claimEventMilestone
+      parameters:
+        - { name: code, in: path, required: true, schema: { type: string } }
+        - { name: milestone, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: Success
+        default: { $ref: "#/components/responses/Error" }
+
+  /arena/seasons/results:
+    get:
+      operationId: listSeasonResults
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/PastResult" } }
+        default: { $ref: "#/components/responses/Error" }
+
+  /arena/seasons/{season}/track:
+    get:
+      operationId: getPastTrack
+      parameters:
+        - { name: season, in: path, required: true, schema: { type: integer } }
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PastTrack" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /arena/seasons/{season}/track/{step}/claim:
+    post:
+      operationId: claimPastStep
+      parameters:
+        - { name: season, in: path, required: true, schema: { type: integer } }
+        - { name: step, in: path, required: true, schema: { type: integer } }
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/SeasonClaim" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /arena/seasons/{season}/result/claim:
+    post:
+      operationId: claimPastResult
+      parameters:
+        - { name: season, in: path, required: true, schema: { type: integer } }
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/SeasonClaim" }
+        default: { $ref: "#/components/responses/Error" }
+
   /bootstrap:
     get:
       operationId: getBootstrap
@@ -744,8 +922,9 @@ paths:
               type: object
               required: [purpose, platform]
               properties:
-                purpose: { type: string, const: reward_chest }
+                purpose: { $ref: "#/components/schemas/AdPurpose" }
                 platform: { type: string, enum: [android, ios] }
+                targetId: { type: string }
       responses:
         "200":
           description: The attempt including custom data for the SDK
@@ -2079,6 +2258,198 @@ components:
           schema: { $ref: "#/components/schemas/ErrorEnvelope" }
 
   schemas:
+    Exchange:
+      type: object
+      required: [id, gems, coins]
+      properties:
+        id: { type: string }
+        gems: { type: integer }
+        coins: { type: integer }
+
+    Exchanges:
+      type: object
+      required: [priceVersion, exchanges]
+      properties:
+        priceVersion: { type: string }
+        exchanges: { type: array, items: { $ref: "#/components/schemas/Exchange" } }
+
+    ExchangeRequest:
+      type: object
+      required: [requestId, expectedGems, expectedCoins, priceVersion]
+      properties:
+        requestId: { type: string }
+        expectedGems: { type: integer }
+        expectedCoins: { type: integer }
+        priceVersion: { type: string }
+
+    ExchangeReceipt:
+      type: object
+      required: [operationId, economyVersion, wallet]
+      properties:
+        operationId: { type: string }
+        economyVersion: { type: string }
+        wallet: { $ref: "#/components/schemas/BackendWallet" }
+
+    GemPack:
+      type: object
+      required: [id, gems, kopecks]
+      properties:
+        id: { type: string }
+        gems: { type: integer }
+        kopecks: { type: integer }
+
+    PaymentChannel:
+      type: object
+      required: [id, currency, test, available]
+      properties:
+        id: { type: string }
+        currency: { type: string }
+        test: { type: boolean }
+        available: { type: boolean }
+
+    CommerceCatalog:
+      type: object
+      required: [offers, channels]
+      properties:
+        offers: { type: array, items: { $ref: "#/components/schemas/GemPack" } }
+        channels: { type: array, items: { $ref: "#/components/schemas/PaymentChannel" } }
+        priceVersion: { type: string }
+        unavailableReason: { type: string }
+
+    OrderRequest:
+      type: object
+      required: [requestId, packId, expectedGems, expectedKopecks, priceVersion, channel]
+      properties:
+        requestId: { type: string }
+        packId: { type: string }
+        expectedGems: { type: integer }
+        expectedKopecks: { type: integer }
+        priceVersion: { type: string }
+        channel: { type: string }
+
+    PaymentOrder:
+      type: object
+      required: [id, packId, gems, kopecks, status, fulfillmentStatus, test]
+      properties:
+        id: { type: string }
+        packId: { type: string }
+        gems: { type: integer }
+        kopecks: { type: integer }
+        status: { type: string }
+        fulfillmentStatus: { type: string }
+        test: { type: boolean }
+        checkoutUrl: { type: string }
+
+    DailyActivityStep:
+      type: object
+      required: [days, gems, claimed]
+      properties:
+        days: { type: integer }
+        gems: { type: integer }
+        claimed: { type: boolean }
+
+    DailyActivity:
+      type: object
+      required: [seasonId, activeDays, milestones, grantedToday]
+      properties:
+        seasonId: { type: integer }
+        activeDays: { type: integer }
+        milestones: { type: array, items: { $ref: "#/components/schemas/DailyActivityStep" } }
+        grantedToday: { type: boolean }
+
+    EventMilestone:
+      type: object
+      required: [id, threshold, reward, eligible, claimed]
+      properties:
+        id: { type: string }
+        threshold: { type: integer }
+        reward: { $ref: "#/components/schemas/CompetitionReward" }
+        eligible: { type: boolean }
+        claimed: { type: boolean }
+
+    PastResult:
+      type: object
+      required:
+        [
+          seasonId,
+          leagueTitle,
+          coins,
+          gems,
+          claimedAt,
+          baseEligible,
+          placementEnabled,
+          placementEligible,
+          placementCoins,
+          placementGems,
+          rewardItems,
+          itemId,
+        ]
+      properties:
+        seasonId: { type: integer }
+        leagueTitle: { type: string }
+        coins: { type: integer }
+        gems: { type: integer }
+        claimedAt: { type: [string, "null"] }
+        baseEligible: { type: boolean }
+        placementEnabled: { type: boolean }
+        placementEligible: { type: boolean }
+        placementCoins: { type: integer }
+        placementGems: { type: integer }
+        rewardItems: { type: array, items: { type: string } }
+        itemId: { type: [string, "null"] }
+
+    PastTrack:
+      type: object
+      required: [seasonId, number, rp, track]
+      properties:
+        seasonId: { type: integer }
+        number: { type: integer }
+        rp: { type: integer }
+        track: { type: array, items: { $ref: "#/components/schemas/TrackStepView" } }
+
+    ChestOdds:
+      type: object
+      required: [weight, coins, gems]
+      properties:
+        weight: { type: integer }
+        coins: { type: integer }
+        gems: { type: integer }
+        itemKey: { type: string }
+        xp: { type: integer }
+
+    RewardPlacement:
+      type: object
+      required: [purpose, enabled, dailyCap, remaining, resetAt, configVersion]
+      properties:
+        purpose: { $ref: "#/components/schemas/AdPurpose" }
+        enabled: { type: boolean }
+        dailyCap: { type: integer }
+        remaining: { type: integer }
+        resetAt: { type: string }
+        configVersion: { type: string }
+        odds: { type: array, items: { $ref: "#/components/schemas/ChestOdds" } }
+
+    AdPlacements:
+      type: object
+      required: [placements, serverTime]
+      properties:
+        placements: { type: array, items: { $ref: "#/components/schemas/RewardPlacement" } }
+        serverTime: { type: string }
+
+    MonthlyStatus:
+      type: object
+      required: [enabled]
+      properties:
+        enabled: { type: boolean }
+        unavailableReason: { type: string }
+
+    AdPurpose:
+      {
+        type: string,
+        enum:
+          [reward_chest, pvp_win_double, pvp_loss_restore, daily_extra_moves, campaign_extra_moves],
+      }
+
     Platform:
       type: string
       enum: [ios, android]
@@ -2539,6 +2910,8 @@ components:
         xp: { type: integer }
         streak: { type: integer }
         streakGems: { type: integer }
+        gems: { type: integer }
+        activity: { $ref: "#/components/schemas/DailyActivity" }
         secrets: { $ref: "#/components/schemas/Secrets" }
         wallet: { $ref: "#/components/schemas/BackendWallet" }
 
@@ -2620,6 +2993,7 @@ components:
       required: [day, streak, rewards]
       properties:
         day: { $ref: "#/components/schemas/DailyDay" }
+        activity: { $ref: "#/components/schemas/DailyActivity" }
         streak: { $ref: "#/components/schemas/StreakView" }
         rewards: { $ref: "#/components/schemas/DailyRewards" }
 
@@ -2799,6 +3173,7 @@ components:
         render: { type: string, enum: [colors, textures, lottie] }
         textures: { $ref: "#/components/schemas/ShopTexturePaths" }
         animation: { type: string }
+        animationIdle: { type: string }
         animationVertical: { type: string }
         loop: { type: boolean }
         layerColors:
@@ -2812,6 +3187,7 @@ components:
             style: { $ref: "#/components/schemas/ShopPalette" }
             textures: { $ref: "#/components/schemas/ShopTexturePaths" }
             animation: { type: string }
+            animationIdle: { type: string }
             animationVertical: { type: string }
             layerColors:
               type: object
@@ -3022,6 +3398,9 @@ components:
             progress: { $ref: "#/components/schemas/EventProgress" }
             joined: { type: boolean }
             prizeClaimed: { type: boolean }
+            code: { type: string, description: Optional until archived events include a code }
+            milestones: { type: array, items: { $ref: "#/components/schemas/EventMilestone" } }
+            claimUntil: { type: string }
 
     EventAttempt:
       type: object
@@ -3211,7 +3590,9 @@ components:
       required: [id, purpose, adUnitId, expiresAt, status]
       properties:
         id: { type: string, format: uuid }
-        purpose: { type: string, const: reward_chest }
+        purpose: { $ref: "#/components/schemas/AdPurpose" }
+        odds: { type: array, items: { $ref: "#/components/schemas/ChestOdds" } }
+        targetId: { type: string }
         adUnitId: { type: string }
         customData: { type: string }
         expiresAt: { type: string, format: date-time }
@@ -3221,6 +3602,8 @@ components:
           properties:
             coins: { type: integer, minimum: 1 }
             gems: { type: integer, minimum: 1 }
+            moves: { type: integer }
+            trophies: { type: integer }
 
     CampaignStats:
       type: object
@@ -3681,6 +4064,12 @@ components:
           enum: [targets, final, equal, timeouts, surrender, norm, abandoned, max_turns, cancelled]
         trophies: { type: integer }
         trophyNow: { type: integer }
+        matchCoins: { type: integer }
+        divisionCoins: { type: integer }
+        divisionGems: { type: integer }
+        dailyMatchIndex: { type: integer }
+        payoutPercent: { type: integer }
+        nextResetAt: { type: string }
         league: { $ref: "#/components/schemas/LeagueStep" }
         next: { $ref: "#/components/schemas/LeagueStep" }
         coins: { type: integer }

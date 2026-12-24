@@ -1,7 +1,14 @@
-import { useIsFocused, useLocalSearchParams } from "expo-router";
-import { useEffect, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { router, useIsFocused, useLocalSearchParams } from "expo-router";
+import { useEffect, useState, useRef } from "react";
 
-import { offerKeyOf, useRandomDropQuery, useAvatarShopQuery, useShopQuery } from "@entities/item";
+import {
+  itemKeys,
+  offerKeyOf,
+  useRandomDropQuery,
+  useAvatarShopQuery,
+  useShopQuery,
+} from "@entities/item";
 import type { Currency, ShopOffer, Slot } from "@entities/item";
 import { useIsOnline } from "@shared/api";
 import { shopCardsOf, shopFiltersOf, visibleTabsOf } from "@widgets/shop-grid";
@@ -41,7 +48,6 @@ export const useShopScreen = () => {
   const [isOwnedHidden, setIsOwnedHidden] = useState(false);
   const [selected, setSelected] = useState<ShopOffer | null>(null);
   const [shortage, setShortage] = useState<Shortage | null>(null);
-  const [isEarnOpen, setIsEarnOpen] = useState(false);
   const tabs = shop === undefined ? [] : visibleTabsOf(shop);
   const tab = chosenTab !== null && tabs.includes(chosenTab) ? chosenTab : (tabs[0] ?? null);
   const candidate = drop.data?.item;
@@ -61,6 +67,25 @@ export const useShopScreen = () => {
   const isAvatarFilter = tab === "profile" && slot === "avatar";
   const { data: avatarShop } = useAvatarShopQuery(isAvatarFilter);
   const currentCatalog = isAvatarFilter ? (avatarShop ?? shop) : shop;
+  const client = useQueryClient();
+  const refreshed = useRef(new Set<string>());
+  useEffect(() => {
+    if (!focused || !isOnline) return;
+    const deadlines = new Set<string>();
+    for (const catalog of [shop, avatarShop]) {
+      if (!catalog) continue;
+      for (const item of allItemsOf(catalog)) {
+        if (item.limitedDrop && item.availableTo && Date.parse(item.availableTo) <= now)
+          deadlines.add(item.availableTo);
+      }
+    }
+    if (candidate?.availableTo && Date.parse(candidate.availableTo) <= dropNow)
+      deadlines.add(candidate.availableTo);
+    if (![...deadlines].some((end) => !refreshed.current.has(end))) return;
+    deadlines.forEach((end) => refreshed.current.add(end));
+    void client.invalidateQueries({ queryKey: itemKeys.shop() });
+    void client.invalidateQueries({ queryKey: itemKeys.drop() });
+  }, [client, focused, isOnline, shop, avatarShop, candidate, now, dropNow]);
   const fromBanner =
     selected?.kind === "item" && selected.item === candidate && drop.dataUpdatedAt >= dataUpdatedAt;
   const offer =
@@ -129,16 +154,15 @@ export const useShopScreen = () => {
     offerNow: fromBanner ? dropNow : now,
     items: shop === undefined ? [] : allItemsOf(shop),
     shortage,
-    isEarnOpen: isEarnOpen || shortage !== null,
+    isEarnOpen: shortage !== null,
     handleOfferPress: setSelected,
     handleDropOpen: () => {
       if (featured) setSelected({ kind: "item", item: featured });
     },
     handlePreviewClose: () => setSelected(null),
     handleShortOf: (amount: number, currency: Currency) => setShortage({ amount, currency }),
-    handleWalletPress: () => setIsEarnOpen(true),
+    handleWalletPress: () => router.push("/wallet"),
     handleEarnClose: () => {
-      setIsEarnOpen(false);
       setShortage(null);
     },
   };

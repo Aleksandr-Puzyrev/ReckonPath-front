@@ -18,7 +18,8 @@ import EmeraldIcon from "@assets/icons/play/emerald.svg";
 import ChevronRightIcon from "@assets/icons/levels/chevron-right.svg";
 import VideoIcon from "@assets/icons/play/video.svg";
 
-import { rewardChestOptions } from "../api/reward-chest-mutation";
+import { placementKey, rewardChestOptions, usePlacement } from "../api/reward-chest-mutation";
+import type { RewardAttempt } from "../api/reward-chest-mutation";
 
 const PRIZES = [
   { currency: "coins", count: 50, chance: 60 },
@@ -33,13 +34,28 @@ const RewardChest = () => {
   const [isOpen, setOpen] = useState(false);
   const [usedDay, setUsedDay] = useState<string | null>(null);
   const today = dayKeyOf(useServerMinute());
-  const isUsed = usedDay === today;
+  const placement = usePlacement("reward_chest");
+  const [review, setReview] = useState<RewardAttempt["odds"]>();
+  const odds = review ?? placement.data?.odds;
+  const prizes =
+    odds?.map((entry) => ({
+      currency: entry.coins > 0 ? ("coins" as const) : ("gems" as const),
+      count: entry.coins || entry.gems,
+      chance: entry.weight,
+    })) ?? PRIZES;
+  const isUsed = usedDay === today || placement.data?.remaining === 0;
   const isOnline = useIsOnline();
   const client = useQueryClient();
   const claim = useMutation({
-    ...rewardChestOptions(),
+    ...rewardChestOptions(odds),
     onSuccess: async (attempt) => {
+      if ("review" in attempt) {
+        setReview(attempt.odds);
+        return;
+      }
       if (attempt.status !== "granted") return;
+      setReview(undefined);
+      void client.invalidateQueries({ queryKey: placementKey });
       setUsedDay(today);
       await refreshWallet(client);
     },
@@ -48,10 +64,19 @@ const RewardChest = () => {
     },
   });
   const status = claim.data?.status;
-  const pendingId = status === "pending" ? (claim.data?.id ?? null) : null;
+  const pendingId =
+    status === "pending" && claim.data && !("review" in claim.data)
+      ? (claim.data?.id ?? null)
+      : null;
   const reward = isUsed && status === "granted" ? claim.data?.reward : undefined;
   const isConfigured = rewardAttemptAdsProvider !== null;
-  const canWatch = isConfigured && isOnline && !isUsed;
+  const canWatch =
+    isConfigured &&
+    isOnline &&
+    !isUsed &&
+    !placement.isLoading &&
+    placement.data?.enabled !== false &&
+    (!odds || odds.every((o) => !o.itemKey && !o.xp && (o.coins > 0 || o.gems > 0)));
   const coinIconSize = theme.sizes.icon.m;
   const formatChance = (chance: number) =>
     new Intl.NumberFormat(i18n.language, { style: "percent" }).format(chance / 100);
@@ -65,6 +90,7 @@ const RewardChest = () => {
         : t(errorMessageKey(error));
   const dismiss = () => setOpen(false);
 
+  if (placement.data?.enabled === false) return null;
   return (
     <>
       <Pressable style={styles.card} accessibilityRole="button" onPress={() => setOpen(true)}>
@@ -83,7 +109,7 @@ const RewardChest = () => {
           color={theme.colors.text.secondary}
         />
       </Pressable>
-      <Sheet isOpen={isOpen} onDismiss={dismiss} isDismissible={!claim.isPending}>
+      <Sheet isOpen={isOpen} onDismiss={dismiss} isDismissible={!claim.isPending} isFullWindow>
         <Text variant="title.l" accessibilityRole="header">
           {t("ads.chest.title")}
         </Text>
@@ -91,7 +117,7 @@ const RewardChest = () => {
           {t("ads.chest.prizes")}
         </Text>
         <View style={styles.prizes}>
-          {PRIZES.map(({ currency, count, chance }) => {
+          {prizes.map(({ currency, count, chance }) => {
             const Icon = currency === "coins" ? CoinIcon : EmeraldIcon;
             return (
               <View key={`${currency}-${count}`} style={styles.prize}>
@@ -114,6 +140,7 @@ const RewardChest = () => {
             );
           })}
         </View>
+        {review ? <Text variant="body.s">{t("economy.oddsChanged")}</Text> : null}
         {reward?.coins !== undefined ? (
           <Text variant="body.m">{t("ads.chest.coinsWon", { count: reward.coins })}</Text>
         ) : null}

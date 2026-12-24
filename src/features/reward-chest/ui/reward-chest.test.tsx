@@ -3,8 +3,10 @@ import { http, HttpResponse } from "msw/http";
 import type { ReactNode } from "react";
 
 import { i18n } from "@shared/i18n";
-import { mockServer, mockUrl } from "@shared/test-utils/api-mock";
+import { doneMatchMock, setMockMatch, mockServer, mockUrl } from "@shared/test-utils/api-mock";
 import { createQueryWrapper } from "@shared/test-utils/query-wrapper";
+
+import { watchReward } from "../api/reward-chest-mutation";
 
 import RewardChest from "./reward-chest";
 
@@ -54,4 +56,46 @@ test("passes server custom data to the ad and displays only the verified reward"
     expect.objectContaining({ unitId: "test-unit", customData: "opaque" }),
   );
   expect(screen.getByRole("button", { name: "Смотреть рекламу" })).toBeDisabled();
+});
+
+test.each([
+  "campaign_extra_moves",
+  "daily_extra_moves",
+  "pvp_win_double",
+  "pvp_loss_restore",
+] as const)("binds %s to the verified game", async (purpose) => {
+  const attempt = { purpose, targetId: "game", id: "verified", status: "granted" };
+  let body: unknown;
+  mockServer.use(
+    http.post(mockUrl("/ads/reward-attempts"), async ({ request }) => {
+      body = await request.json();
+      return HttpResponse.json({
+        ...attempt,
+        status: "pending",
+        customData: "token",
+        adUnitId: "unit",
+      });
+    }),
+    http.get(mockUrl("/ads/reward-attempts/verified"), () => HttpResponse.json(attempt)),
+  );
+  await expect(watchReward(purpose, "game")).resolves.toMatchObject(attempt);
+  expect(body).toMatchObject({ purpose, targetId: "game" });
+  await expect(watchReward(purpose, "other", "verified")).rejects.toThrow();
+});
+
+test("restores only the target loss after three distinct losses and consumes the group", async () => {
+  const base = doneMatchMock();
+  if (!base.result) throw new Error("Missing match result");
+  const loss = { ...base.result, outcome: "loss" as const, trophies: -12 };
+  const finish = (id: string) => setMockMatch({ ...base, id, result: loss });
+  finish("one");
+  finish("two");
+  await expect(watchReward("pvp_loss_restore", "two")).rejects.toMatchObject({ status: 409 });
+  finish("three");
+  await expect(watchReward("pvp_loss_restore", "three")).resolves.toMatchObject({
+    status: "granted",
+    reward: { trophies: 12 },
+  });
+  finish("four");
+  await expect(watchReward("pvp_loss_restore", "four")).rejects.toMatchObject({ status: 409 });
 });

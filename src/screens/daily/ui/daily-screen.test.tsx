@@ -128,9 +128,21 @@ describe("DailyScreen", () => {
     expect(screen.queryByTestId("board-area")).toBeNull();
   });
 
+  test("shows seasonal rewards and keeps the streak without legacy bonuses", async () => {
+    useAccountStore.getState().markSignedIn();
+    unlockDaily();
+    serveStreak({ current: 4, best: 9, broken: undefined, restorable: false });
+    await renderScreen();
+    expect(await screen.findByText("Активность в сезоне")).toBeOnTheScreen();
+    expect(screen.getByText("25 дн. · +8 изумр.")).toBeOnTheScreen();
+    expect(await screen.findByLabelText("4 дня подряд")).toBeOnTheScreen();
+    expect(screen.queryByText("15")).toBeNull();
+  });
+
   test("shows the streak with the server's milestones and the won days only", async () => {
     useAccountStore.getState().markSignedIn();
     unlockDaily();
+    serveDay({});
     serveStreak({ current: 4, best: 9, broken: undefined, restorable: false });
     mockServer.use(
       http.get(mockUrl("/daily/history"), () =>

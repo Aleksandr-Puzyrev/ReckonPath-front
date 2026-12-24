@@ -24,7 +24,7 @@ const PauseSheet = ({ isOpen, onResume, onRestart, onRules, onExit }: IPauseShee
   const { toggleVolume } = useSettingsStore.getState();
 
   return (
-    <Sheet isOpen={isOpen} onDismiss={onResume}>
+    <Sheet isOpen={isOpen} onDismiss={onResume} isFullWindow>
       <View style={styles.head}>
         <Text variant="display.m" accessibilityRole="header">
           {t("play.pause.title")}

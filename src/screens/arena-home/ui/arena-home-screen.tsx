@@ -1,4 +1,3 @@
-import { router } from "expo-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ScrollView, View } from "react-native";
@@ -10,7 +9,6 @@ import { Toast } from "@shared/ui/toast";
 import type { ToastMessage } from "@shared/ui/toast";
 import { stepLabelOf } from "@widgets/arena-hero";
 import { BoardMapPreview } from "@widgets/board";
-import { EarnSheet } from "@widgets/earn-sheet";
 import { MapSwitchSheet } from "@widgets/my-arena-map";
 import { TopBar } from "@widgets/top-bar";
 
@@ -56,16 +54,6 @@ const ArenaHomeScreen = () => {
           onDismiss={home.handleSwitchClose}
         />
       )}
-      <EarnSheet
-        isOpen={home.isEarnOpen}
-        shortBy={null}
-        onDaily={() => {
-          home.handleEarnClose();
-          router.push("/daily");
-        }}
-        onMessage={(messageKey) => showToast(t(messageKey))}
-        onClose={home.handleEarnClose}
-      />
       {home.seasonResult === null || arena?.season === undefined ? null : (
         <SeasonSummary
           result={home.seasonResult}

@@ -1,4 +1,4 @@
-import { generateDaily, moveLimitOf } from "@reckon-path/engine";
+import { canContinue, generateDaily, moveLimitOf } from "@reckon-path/engine";
 import type { LevelInput } from "@reckon-path/engine";
 
 import type { components } from "../generated/schema";
@@ -18,6 +18,7 @@ export interface MockDailyGame {
   date: string;
   attempt: number;
   taps: number[];
+  continuedAt?: number;
   status: DailyGame["status"];
   result: DailyGameResult | null;
 }
@@ -52,8 +53,7 @@ const EMPTY_STATE: MockDailyState = {
 const DAY_MS = 86_400_000;
 const DAY_KEY_LENGTH = 10;
 const NO_LIMIT = 0;
-export const DAILY_REWARDS = { coins: 30, coinsPerStar: 10, xp: 15, topSize: 10, topGems: 10 };
-const STREAK_GEMS: Record<number, number> = { 3: 5, 7: 15, 14: 30, 30: 60 };
+export const DAILY_REWARDS = { coins: 20, coinsPerStar: 5, xp: 15, topSize: 10, topGems: 10 };
 export const RESTORE_COST = 30;
 const RESTORE_DAYS = 7;
 const TOP_NAMES = ["Nova", "Kira", "Бриз", "Орион", "Milo", "Эхо", "Вега", "Лоцман"];
@@ -114,10 +114,30 @@ export const createMockDailyGame = (date: string, attempt: number) => {
 };
 
 export const replayMockDaily = (game: MockDailyGame) =>
-  replayMockGame(
-    mockDailyLevel(game.date),
-    game.taps.map((tap) => ({ tap })),
-  );
+  replayMockGame(mockDailyLevel(game.date), [
+    ...game.taps.slice(0, game.continuedAt ?? game.taps.length).map((tap) => ({ tap })),
+    ...(game.continuedAt === undefined
+      ? []
+      : [
+          { continue: true as const },
+          ...game.taps.slice(game.continuedAt).map((tap) => ({ tap })),
+        ]),
+  ]);
+
+export const grantDailyMoves = (id: string) => {
+  const game = findMockDailyGame(id);
+  if (
+    !game ||
+    game.date !== mockToday() ||
+    game.status !== "lost" ||
+    game.continuedAt !== undefined ||
+    lastMockDailyGame(game.date)?.id !== id ||
+    !canContinue(replayMockDaily(game))
+  )
+    return false;
+  saveMockDailyGame({ ...game, status: "play", continuedAt: game.taps.length });
+  return true;
+};
 
 export const mockDailyGameView = (game: MockDailyGame): DailyGame => {
   const level = mockDailyLevel(game.date);
@@ -164,11 +184,7 @@ export const mockStreakView = (): StreakView => {
     ...(isBroken && !restorable && restoredAt !== null
       ? { restoreAt: new Date(restoredAt + RESTORE_DAYS * DAY_MS).toISOString() }
       : {}),
-    milestones: Object.entries(STREAK_GEMS).map(([days, gems]) => ({
-      days: Number(days),
-      gems,
-      reached: live >= Number(days),
-    })),
+    milestones: [],
   };
 };
 
@@ -187,17 +203,39 @@ const extendStreak = (date: string) => {
   return next;
 };
 
+const ACTIVITY = [
+  { days: 3, gems: 2 },
+  { days: 7, gems: 4 },
+  { days: 14, gems: 6 },
+  { days: 25, gems: 8 },
+];
+const mockSeasonId = (date: string) => Math.floor(Date.parse(date) / (30 * DAY_MS));
+export const mockActivity = (date: string) => {
+  const seasonId = mockSeasonId(date);
+  const activeDays = Object.keys(state.results).filter(
+    (day) => mockSeasonId(day) === seasonId,
+  ).length;
+  return {
+    seasonId,
+    activeDays,
+    grantedToday: !!state.results[date],
+    milestones: ACTIVITY.map((step) => ({ ...step, claimed: activeDays >= step.days })),
+  };
+};
+
 export const recordMockDailyWin = (game: MockDailyGame, stars: number, moves: number) => {
   save({ results: { ...state.results, [game.date]: { stars, moves, attempts: game.attempt } } });
   const streak = extendStreak(game.date);
-  const streakGems = STREAK_GEMS[streak] ?? 0;
+  const activity = mockActivity(game.date);
+  const gems = 1 + (ACTIVITY.find((step) => step.days === activity.activeDays)?.gems ?? 0);
   return {
     stars,
     moves,
     coins: DAILY_REWARDS.coins + DAILY_REWARDS.coinsPerStar * stars,
     xp: DAILY_REWARDS.xp,
     streak,
-    ...(streakGems > 0 ? { streakGems } : {}),
+    gems,
+    activity,
     secrets: secretsOf(mockDailyLevel(game.date)),
   };
 };

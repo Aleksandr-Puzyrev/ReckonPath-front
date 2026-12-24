@@ -72,7 +72,7 @@ const ResultMaps = ({
           </Text>
         </Pressable>
       </View>
-      <Sheet isOpen={zoomed !== null} onDismiss={() => onZoom(null)}>
+      <Sheet isOpen={zoomed !== null} onDismiss={() => onZoom(null)} isFullWindow>
         <View style={styles.zoom}>
           {zoomed === "mine" && myLevel !== null ? (
             <BoardMapPreview level={myLevel} taps={myTaps} size={zoomSize} />

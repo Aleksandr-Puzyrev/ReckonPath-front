@@ -145,9 +145,14 @@ describe("ShopScreen", () => {
     mockServer.use(http.get(mockUrl("/shop/limited-drop/random"), random));
     await renderShop();
     expect(await screen.findByText("Таймер")).toBeOnTheScreen();
+    await act(async () => jest.advanceTimersByTimeAsync(2000));
+    expect(random).toHaveBeenCalledTimes(1);
+    random.mockImplementation(() =>
+      HttpResponse.json({ serverTime: "2030-01-01T00:00:05Z", item: null }),
+    );
     await act(async () => jest.advanceTimersByTimeAsync(5000));
     expect(screen.queryByText("Таймер")).toBeNull();
-    expect(random).toHaveBeenCalledTimes(1);
+    expect(random).toHaveBeenCalledTimes(2);
   });
 
   test("shows the hero, the limited drop with its timer and the first tab", async () => {

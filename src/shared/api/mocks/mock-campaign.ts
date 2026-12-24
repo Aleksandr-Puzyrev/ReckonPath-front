@@ -35,7 +35,8 @@ const EMPTY_STATE: MockCampaignState = {
   paidWorlds: [],
   nextId: 1,
 };
-export const LEVEL_REWARDS = [20, 30, 50] as const;
+export const levelRewards = (level: number) =>
+  level <= 24 ? [8, 16, 24] : level <= 61 ? [10, 20, 28] : [12, 22, 32];
 const FULL_STARS = 3;
 const DAILY_UNLOCK_LEVEL = 6;
 const ARENA_UNLOCK_LEVEL = 12;
@@ -114,7 +115,7 @@ export const mockLevelView = (level: MockCampaignLevel, locale: MockLocale): Cam
     state: stateOf(level.number),
     stars: progress?.stars ?? 0,
     ...(progress === undefined ? {} : { bestMoves: progress.bestMoves }),
-    rewards: [...LEVEL_REWARDS],
+    rewards: levelRewards(level.number),
     coinsEarned: state.earned[level.number] ?? 0,
   };
 };

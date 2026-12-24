@@ -69,7 +69,8 @@ describe("ArenaResultScreen", () => {
     expect(screen.getByText("кубков")).toBeOnTheScreen();
     expect(screen.getByText("+10 RP")).toBeOnTheScreen();
     expect(screen.getByText("+10 XP")).toBeOnTheScreen();
-    expect(screen.getByText("+40")).toBeOnTheScreen();
+    expect(screen.getByText("+64")).toBeOnTheScreen();
+    expect(screen.getByText(/Матч №1 за день/)).toBeOnTheScreen();
     expect(screen.getByText("Карта Kira")).toBeOnTheScreen();
   });
 

@@ -6,6 +6,7 @@ import { useUnistyles } from "react-native-unistyles";
 
 import {
   AnimationPreview,
+  BombPreview,
   OfferPreview,
   ProfilePortrait,
   amountOf,
@@ -82,16 +83,33 @@ const PreviewDetails = ({ offer, items, renderBoard, now }: IPreviewDetails) => 
         </Text>
       )}
       <View style={styles.visual}>
-        {view.slot === "avatar" && view.profileTextures !== undefined ? (
+        {(view.slot === "avatar" || view.slot === "frame") && view.profileTextures !== undefined ? (
           <>
             <ProfilePortrait
               name={view.name}
-              avatar={view.profileTextures}
-              frame={items.find((item) => item.slot === "frame" && item.equipped)?.profileTextures}
+              avatar={
+                view.slot === "avatar"
+                  ? view.profileTextures
+                  : items.find((item) => item.slot === "avatar" && item.equipped)?.profileTextures
+              }
+              frame={
+                view.slot === "frame"
+                  ? view.profileTextures
+                  : items.find((item) => item.slot === "frame" && item.equipped)?.profileTextures
+              }
               radius={appTheme.radius.xl}
               size={appTheme.sizes.shop.previewVisual}
               themeMode={theme}
               animate
+            />
+            <ThemeSwitch theme={theme} onChange={setTheme} />
+          </>
+        ) : view.slot === "bomb" && limited && offer.kind === "item" ? (
+          <>
+            <BombPreview
+              key={offer.item.id}
+              skin={offer.item.skin?.[theme]}
+              fallback={<View style={styles.placeholder}>{still}</View>}
             />
             <ThemeSwitch theme={theme} onChange={setTheme} />
           </>

@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { ScrollView, View } from "react-native";
 
 import { levelOfBoard, tapIdxOfBoard } from "@entities/match";
+import { TargetReward } from "@features/reward-chest";
 import { BlockPlayerDialog } from "@features/block-player";
 import { Button } from "@shared/ui/button";
 import { Screen } from "@shared/ui/screen";
@@ -111,12 +112,25 @@ const ArenaResultScreen = () => {
             {t("result.pvp.friendly")}
           </Text>
         ) : (
-          <ResultStanding result={result} note={isMap ? t("async.half") : null} />
+          <ResultStanding
+            result={result}
+            note={isMap && !result.dailyMatchIndex ? t("async.half") : null}
+          />
         )}
         {!isFriendly && rival.bot === true ? (
           <Text variant="caption" style={[styles.secondary, styles.centered]}>
             {t("match.botTrophies")}
           </Text>
+        ) : null}
+        {!isFriendly && !isMap && result.outcome === "win" && result.trophies > 0 ? (
+          <TargetReward purpose="pvp_win_double" id={match.id} />
+        ) : null}
+        {!isFriendly &&
+        !isMap &&
+        result.outcome === "loss" &&
+        result.trophies < 0 &&
+        !["surrender", "timeouts", "abandoned"].includes(result.reason) ? (
+          <TargetReward purpose="pvp_loss_restore" id={match.id} />
         ) : null}
         <View style={styles.spacer} />
         {isFriendly ? null : (

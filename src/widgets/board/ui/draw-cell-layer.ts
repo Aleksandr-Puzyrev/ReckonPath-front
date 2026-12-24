@@ -46,6 +46,7 @@ const FLAG_POLE = 2;
 const FLAG_PENNANT = { width: 0.62, height: 0.52 };
 const FLAG_LEFT_SHARE = 1 / 3;
 const DIRECTION_ANGLE = { N: 0, E: 90, S: 180, W: 270 } as const;
+const COMPARE_TINT_ALPHA = 0.7;
 const COMPARE_BAR = { width: 0.42, height: 0.08, gap: 0.08 };
 const MINE_CORE = { cx: 12, cy: 12, r: 6.6 };
 const MINE_SHINE = { cx: 9.8, cy: 9.6, r: 1.9, alpha: 0.5 };
@@ -211,21 +212,12 @@ const drawAnswer = (
   }
 
   if (content.type === "hotcold") {
-    const size = cell * ARROW_SHARE;
     if (content.cmp === "warmer" || content.cmp === "colder") {
       const tone = visual.isStale ? scene.skin.muted : elements.compare[content.cmp];
-      canvas.save();
-      if (content.cmp === "colder") canvas.rotate(DIRECTION_ANGLE.S, cx, cy);
-      drawIcon(
-        canvas,
-        scene.paths.arrow,
-        scene.paths.box,
-        cx - size / 2,
-        cy - size / 2,
-        size,
-        solidPaint(tone, alpha),
+      canvas.drawRRect(
+        roundRect(x, y, cell, cell, radius),
+        solidPaint(tone, COMPARE_TINT_ALPHA * alpha),
       );
-      canvas.restore();
       return;
     }
     const barWidth = cell * COMPARE_BAR.width;
@@ -296,6 +288,7 @@ const drawRevealed = (
     return;
   }
   if (content.type === "bomb") {
+    if (scene.skin.dropMotion?.bomb) return;
     canvas.drawRRect(
       roundRect(x, y, cell, cell, radius),
       radialGradient(cx, cy, cell / 2, elements.burn),
@@ -305,7 +298,11 @@ const drawRevealed = (
     return;
   }
 
-  if (scene.kinds[idx] === "open" && !(visual.isBeacon && scene.skin.dropMotion?.beacon)) {
+  if (
+    scene.kinds[idx] === "open" &&
+    !(visual.isBuoy && scene.skin.dropMotion?.buoy) &&
+    !(visual.isBeacon && scene.skin.dropMotion?.beacon)
+  ) {
     canvas.drawRRect(roundRect(x, y, cell, cell, radius), solidPaint(scene.skin.revealedTint));
     drawTexture(canvas, scene.textures?.open, { x, y, width: cell, height: cell }, radius);
   }
@@ -339,7 +336,7 @@ const drawRevealed = (
         solidPaint(elements.beaconTower),
       );
   }
-  if (visual.isBuoy) {
+  if (visual.isBuoy && !scene.skin.dropMotion?.buoy) {
     const r = cell * BUOY_SHARE;
     drawBuoy(canvas, scene, x + BADGE_INSET + r, y + BADGE_INSET + r, r, 1);
   }
@@ -372,11 +369,11 @@ const drawCell = (
   if (content.type === "hidden") {
     if (content.hasFlag) drawFlag(canvas, scene, cx, cy);
     if (content.ghost === "target") drawPin(canvas, scene, cx, cy, GHOST_ALPHA);
-    if (content.ghost === "bomb") {
+    if (content.ghost === "bomb" && !(scene.skin.dropMotion && scene.skin.bombIdle)) {
       const size = cell * MINE_SHARE;
       drawMine(canvas, scene, cx - size / 2, cy - size / 2, size, elements.mineBadge, GHOST_ALPHA);
     }
-    if (content.ghost === "buoy")
+    if (content.ghost === "buoy" && !scene.skin.dropMotion?.buoy)
       drawBuoy(canvas, scene, cx, cy, cell * BUOY_GHOST_SHARE, GHOST_ALPHA);
     if (idx === fx.pressedCell)
       canvas.drawRRect(roundRect(x, y, cell, cell, radius), solidPaint(scene.skin.pressedTint));

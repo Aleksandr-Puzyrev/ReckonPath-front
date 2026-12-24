@@ -66,15 +66,29 @@ const ProfilePortrait = ({
         style={styles.texture}
       />
     );
+  const border = frameUrl !== undefined && (
+    <Image
+      source={frameUrl}
+      testID="profile-frame-texture"
+      recyclingKey={frameUrl}
+      cachePolicy="disk"
+      contentFit="contain"
+      style={styles.texture}
+    />
+  );
   const content = (
     <View style={[styles.avatar, { borderRadius: maskUrl === undefined ? radius : 0 }]}>
-      <Gradient name="primary" radius={maskUrl === undefined ? radius : 0} />
-      <Text
-        variant={side < appTheme.sizes.avatar.profile ? "title.m" : "display.m"}
-        style={styles.letter}
-      >
-        {name.slice(0, 1).toUpperCase()}
-      </Text>
+      {!poster && !animation && !customArt ? (
+        <>
+          <Gradient name="primary" radius={maskUrl === undefined ? radius : 0} />
+          <Text
+            variant={side < appTheme.sizes.avatar.profile ? "title.m" : "display.m"}
+            style={styles.letter}
+          >
+            {name.slice(0, 1).toUpperCase()}
+          </Text>
+        </>
+      ) : null}
       {customArt !== null ? (
         <View style={styles.texture} testID="profile-avatar-custom-colors">
           <SvgXml xml={customArt} width="100%" height="100%" fallback={poster ?? <View />} />
@@ -119,15 +133,17 @@ const ProfilePortrait = ({
           {content}
         </MaskedView>
       )}
-      {frameUrl !== undefined && (
-        <Image
-          source={frameUrl}
-          testID="profile-frame-texture"
-          recyclingKey={frameUrl}
-          cachePolicy="disk"
-          contentFit="contain"
-          style={styles.texture}
-        />
+      {animate && frame?.animation && !reduceMotion ? (
+        <View style={styles.texture}>
+          <AnimationPreview
+            animation={frame.animation[theme]}
+            loop={frame.animation.loop}
+            fallback={border}
+            fill
+          />
+        </View>
+      ) : (
+        border
       )}
     </View>
   );

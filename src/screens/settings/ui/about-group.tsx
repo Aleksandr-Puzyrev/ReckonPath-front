@@ -46,8 +46,13 @@ const AboutGroup = ({ versionLabel, playerId, onCopyId, onRate }: IAboutGroup) =
           label={t("settings.playerId")}
           onPress={onCopyId}
           accessory={
-            <View style={styles.valueRow}>
-              <Text variant="button.s" style={styles.idText} numberOfLines={1}>
+            <View style={styles.idRow}>
+              <Text
+                variant="button.s"
+                style={styles.idText}
+                numberOfLines={1}
+                ellipsizeMode="middle"
+              >
                 {playerId}
               </Text>
               <CopyIcon

@@ -31,6 +31,11 @@ describe("arena boards", () => {
     expect(built.rows).toBe(6);
   });
 
+  test("keeps the buoy and its answer for the arena board", () => {
+    const revealed = [{ row: 0, col: 1, kind: "buoy" as const, value: 3, epoch: 0 }];
+    expect(tapsOfBoard({ ...board(), revealed })[0]).toMatchObject({ buoy: true, value: 3 });
+  });
+
   test("turns the revealed cells into taps on the board", () => {
     expect(tapsOfBoard(board())).toEqual([
       { cell: 1, outcome: "pelang", value: 3, bombNear: true },

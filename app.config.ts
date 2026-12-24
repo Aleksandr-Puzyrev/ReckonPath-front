@@ -23,6 +23,8 @@ const withVariantIdentifiers = (config: ConfigContext["config"]): ConfigContext[
   if (!suffix) return config;
   return {
     ...config,
+    // Variants installed side by side must not share a scheme, or a link opens a random one (варианты, установленные рядом, не должны делить схему, иначе ссылку откроет случайный).
+    scheme: `${config.scheme}${suffix}`,
     ios: { ...config.ios, bundleIdentifier: `${config.ios?.bundleIdentifier}${suffix}` },
     android: { ...config.android, package: `${config.android?.package}${suffix}` },
   };

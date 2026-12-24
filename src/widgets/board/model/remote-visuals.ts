@@ -9,6 +9,7 @@ export interface RemoteTap {
   outcome: "pelang" | "target" | "bomb";
   value: number | null;
   bombNear: boolean;
+  buoy?: boolean;
 }
 
 interface RemoteOptions {
@@ -54,7 +55,7 @@ export const remoteVisualsOf = (
       isLast: idx === lastCell,
       hasBombNear: entry?.tap.bombNear ?? false,
       isBeacon: false,
-      isBuoy: false,
+      isBuoy: entry?.tap.buoy === true,
     };
   });
 };

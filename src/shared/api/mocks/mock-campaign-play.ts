@@ -12,7 +12,7 @@ import {
 } from "./mock-campaign-game";
 import type { MockGame } from "./mock-campaign-game";
 import {
-  LEVEL_REWARDS,
+  levelRewards,
   activeMockGame,
   findMockLevel,
   isMockLevelUnlocked,
@@ -36,8 +36,8 @@ const HTTP_NOT_FOUND = 404;
 const HTTP_CONFLICT = 409;
 const HTTP_UNPROCESSABLE = 422;
 const XP_FIRST = 10;
-const WORLD_GEMS = 10;
-const WORLD_PERFECT_GEMS = 25;
+const WORLD_GEMS = 3;
+const WORLD_PERFECT_GEMS = 5;
 const FULL_STARS = 3;
 
 const fail = (error: string, status: number, details?: Record<string, unknown>) => ({
@@ -113,7 +113,10 @@ const recordWin = (level: MockCampaignLevel, stars: number, moves: number): Camp
     },
   });
   const already = earned[level.number] ?? 0;
-  const forStars = Math.max(0, (LEVEL_REWARDS[stars - 1] ?? 0) - already);
+  const forStars =
+    stars <= (previous?.stars ?? 0)
+      ? 0
+      : Math.max(0, (levelRewards(level.number)[stars - 1] ?? 0) - already);
   creditCoins(forStars);
   updateMockCampaign({ earned: { ...earned, [level.number]: already + forStars } });
   const xp = previous === undefined ? XP_FIRST : 0;
@@ -171,7 +174,11 @@ export const tapMockGame = (
   return { data: { cell, game: view } };
 };
 
-export const continueMockGame = (id: string, seq: number): MockReply<CampaignGame> => {
+export const continueMockGame = (
+  id: string,
+  seq: number,
+  rewarded = false,
+): MockReply<CampaignGame> => {
   const loaded = loadGame(id);
   if (loaded === null) return fail("game_not_found", HTTP_NOT_FOUND);
   const { game, level } = loaded;
@@ -180,7 +187,7 @@ export const continueMockGame = (id: string, seq: number): MockReply<CampaignGam
   if (seq !== tapsOf(game.actions)) {
     return fail("stale_game", HTTP_CONFLICT, mockGameView(game, level.level));
   }
-  if (!chargeEmeralds(CONTINUE_COST)) {
+  if (!rewarded && !chargeEmeralds(CONTINUE_COST)) {
     return fail("not_enough_gems", HTTP_CONFLICT, {
       need: CONTINUE_COST - mockWallet().emeralds,
       currency: "gems",

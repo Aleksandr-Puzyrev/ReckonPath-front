@@ -41,6 +41,7 @@ const PlayerBar = ({
       <TimerRing share={timerShare} color={color}>
         <View style={styles.avatar}>
           <ProfilePortrait
+            animate
             name={nickname}
             avatar={profileTexturesOf(look.avatar)}
             frame={profileTexturesOf(look.frame)}

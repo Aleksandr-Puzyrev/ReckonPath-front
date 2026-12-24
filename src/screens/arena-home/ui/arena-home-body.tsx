@@ -17,6 +17,7 @@ import { SeasonTrack } from "@widgets/season-track";
 
 import type { useArenaHome } from "../model/use-arena-home";
 
+import PastSeasons from "./past-seasons";
 import ArenaHomeStatus from "./arena-home-status";
 import { styles } from "./arena-home-styles";
 import ArenaLocked from "./arena-locked";
@@ -101,6 +102,7 @@ const ArenaHomeBody = ({ home, renderMap, onMessage }: IArenaHomeBody) => {
           onClaim={home.handleClaim}
         />
       )}
+      {arena.season ? <PastSeasons online={home.isOnline} /> : null}
       <ArenaLeaders
         isOnline={home.isOnline}
         onOpenAll={() => router.push("/leaderboards")}

@@ -1,5 +1,7 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { TargetReward } from "@features/reward-chest";
 import { useCampaignQuery } from "@entities/level";
 import type { CampaignGame, CampaignLevel } from "@entities/level";
 import { CampaignContinueOptions } from "@features/continue-game";
@@ -28,6 +30,7 @@ const CampaignPlay = ({ level, game, isResuming, onRestart }: ICampaignPlay) => 
   const { t } = useTranslation();
   const play = useCampaignPlay({ level, game, isResuming, onRestart });
   const { view, guides, overlay, flags } = play;
+  const [adBusy, setAdBusy] = useState(false);
   const { result } = game;
   const { data: overview } = useCampaignQuery();
   const world = overview?.worlds.find(({ levels }) =>
@@ -91,6 +94,17 @@ const CampaignPlay = ({ level, game, isResuming, onRestart }: ICampaignPlay) => 
         continueOptions={
           result?.canContinue === true ? (
             <CampaignContinueOptions
+              adBusy={adBusy}
+              renderAd={(disabled) => (
+                <TargetReward
+                  key={game.id}
+                  purpose="campaign_extra_moves"
+                  id={game.id}
+                  disabled={disabled}
+                  onBusy={setAdBusy}
+                  onContinued={play.handleContinued}
+                />
+              )}
               game={game}
               onContinued={play.handleContinued}
               onShortOfEmeralds={play.handleShortOfEmeralds}

@@ -79,7 +79,7 @@ const ProductCard = ({ card, now, board, onPress }: IProductCard) => {
             preview={view.preview}
             previewDark={card.kind === "item" ? card.item.previewDark : undefined}
             profileTextures={view.profileTextures}
-            preferPreview={view.slot === "avatar"}
+            preferPreview={!!limited || view.slot === "avatar"}
             rarity={view.rarity}
             slot={view.slot}
             onError={showCatalogueArt ? () => setFailedPreview(view.preview) : undefined}

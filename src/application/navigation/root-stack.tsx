@@ -2,7 +2,7 @@ import { Stack } from "expo-router";
 import { useEffect, useState } from "react";
 
 import { SoftUpdateSheet } from "@screens/system";
-import { useLocaleSync } from "@features/change-language";
+import { useLocaleSync, useLocalizedRefetch } from "@features/change-language";
 import { useCountrySync } from "@features/sync-country";
 import { useIsConsentRequired } from "@features/manage-consents";
 import { useInterstitialStore } from "@entities/ad";
@@ -40,6 +40,7 @@ const RootStack = () => {
   useSystemSignalRefetch();
   useGuestCacheCleanup();
   useLocaleSync();
+  useLocalizedRefetch();
   useCountrySync();
   const { state } = useSystemState();
   const isMaintenanceDismissed = useSystemNoticeStore((notices) => notices.isMaintenanceDismissed);
@@ -80,6 +81,7 @@ const RootStack = () => {
         <Stack.Protected guard={isSignedIn}>
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="daily" />
+          <Stack.Screen name="wallet" />
           <Stack.Screen name="events/index" />
           <Stack.Screen name="events/[code]/index" />
           <Stack.Screen name="events/[code]/attempt/[id]" />

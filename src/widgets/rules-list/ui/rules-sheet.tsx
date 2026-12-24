@@ -33,7 +33,7 @@ const RulesSheet = ({
   const iconSize = theme.sizes.icon.m;
 
   return (
-    <Sheet isOpen={isOpen} onDismiss={onClose}>
+    <Sheet isOpen={isOpen} onDismiss={onClose} isFullWindow>
       <Text variant="display.m">{t("play.pause.rules")}</Text>
       <Text variant="body.s" style={styles.hint}>
         {t("rules.listHint")}

@@ -1,3 +1,4 @@
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -5,7 +6,7 @@ import { ScrollView, View } from "react-native";
 
 import { useServerMinute } from "@entities/app-config";
 import { isEventCode, useCompetitionAvailable, useEvents } from "@entities/competition";
-import { useIsOnline } from "@shared/api";
+import { apiClient, readData, useIsOnline } from "@shared/api";
 import { formatDateTime } from "@shared/lib";
 import { Button } from "@shared/ui/button";
 import { Screen } from "@shared/ui/screen";
@@ -30,7 +31,31 @@ const EventsScreen = () => {
   const now = useServerMinute();
   const isOnline = useIsOnline();
   const events = useEvents();
-  const rows = events.data?.pages.flat() ?? [];
+  const past = useQuery({
+    queryKey: ["events", "claimable"],
+    queryFn: async () => readData(await apiClient.GET("/me/events/claimable")),
+    enabled: available,
+    retry: false,
+  });
+  const current = events.data?.pages.flat() ?? [];
+  const client = useQueryClient();
+  const previous = (past.data ?? [])
+    .filter(
+      (e) =>
+        e.status === "finished" &&
+        !current.some((c) => c.id === e.id) &&
+        (!e.claimUntil || Date.parse(e.claimUntil) > now),
+    )
+    .map((event) => {
+      const key = client
+        .getQueriesData<{ id: string }>({
+          queryKey: ["event"],
+          predicate: (q) => q.queryKey.length === 2,
+        })
+        .find(([, detail]) => detail?.id === event.id)?.[0][1];
+      return { ...event, code: event.code ?? (typeof key === "string" ? key : "") };
+    });
+  const rows = [...current, ...previous];
   const next = rows.find((event) => event.status === "scheduled");
 
   return (
@@ -78,7 +103,8 @@ const EventsScreen = () => {
             {rows.map((event) => (
               <EventHero key={event.id} event={event} now={now} progress={event.progress} compact>
                 <Button
-                  label={t("competition.details")}
+                  isDisabled={!event.code}
+                  label={event.code ? t("competition.details") : t("competition.code")}
                   accessibilityLabel={t("competition.openEvent", { title: event.title })}
                   onPress={() => openEvent(event.code)}
                 />

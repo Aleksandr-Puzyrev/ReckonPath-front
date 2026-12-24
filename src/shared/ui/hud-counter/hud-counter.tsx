@@ -58,12 +58,12 @@ const HudCounter = ({ label, value, tone = "normal", icon, accessibilityLabel }:
     >
       <View style={styles.labelRow}>
         {icon}
-        <Text variant="eyebrow" style={styles.label} numberOfLines={1}>
+        <Text variant="eyebrow" style={styles.label} numberOfLines={1} adjustsFontSizeToFit>
           {label}
         </Text>
       </View>
       <Animated.View style={pulseStyle}>
-        <Text variant="number.counter" style={styles.value} numberOfLines={1}>
+        <Text variant="number.counter" style={styles.value} numberOfLines={1} adjustsFontSizeToFit>
           {value}
         </Text>
       </Animated.View>

@@ -22,7 +22,6 @@ export const useArenaHome = (onError: (messageKey: ErrorMessageKey) => void) => 
   const isOnline = useIsOnline();
   const now = useServerMinute();
   const [isSwitchOpen, setIsSwitchOpen] = useState(false);
-  const [isEarnOpen, setIsEarnOpen] = useState(false);
   const { claim, pendingStep } = useClaimSeasonStep(onError);
   const { activate, isPending: isActivating } = useActivateArenaMap({
     onActivated: () => setIsSwitchOpen(false),
@@ -86,7 +85,6 @@ export const useArenaHome = (onError: (messageKey: ErrorMessageKey) => void) => 
     pendingStep,
     isSwitchOpen,
     isActivating,
-    isEarnOpen,
     canFight: isOnline && systemState.kind !== "maintenance" && !find.isPending,
     find,
     handleRetry: () => void arena.refetch(),
@@ -98,7 +96,6 @@ export const useArenaHome = (onError: (messageKey: ErrorMessageKey) => void) => 
       setIsSwitchOpen(false);
       router.push({ pathname: "/arena/map/[id]", params: { id: mapId } });
     },
-    handleWalletPress: () => setIsEarnOpen(true),
-    handleEarnClose: () => setIsEarnOpen(false),
+    handleWalletPress: () => router.push("/wallet"),
   };
 };

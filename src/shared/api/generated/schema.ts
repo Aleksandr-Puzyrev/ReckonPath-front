@@ -4,6 +4,230 @@
  */
 
 export interface paths {
+  "/wallet/exchanges": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["listExchanges"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/wallet/exchanges/{exchangeId}/buy": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations["buyExchange"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/commerce/catalog": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["getCommerceCatalog"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/commerce/orders": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations["createPaymentOrder"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/commerce/orders/{id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["getPaymentOrder"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/commerce/orders/{id}/verify": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations["verifyPaymentOrder"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/me/monthly-card": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["getMonthlyCard"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/ads/placements": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["getAdPlacements"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/me/events/claimable": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["getClaimableEvents"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/events/{code}/milestones/{milestone}/claim": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations["claimEventMilestone"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/arena/seasons/results": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["listSeasonResults"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/arena/seasons/{season}/track": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["getPastTrack"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/arena/seasons/{season}/track/{step}/claim": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations["claimPastStep"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/arena/seasons/{season}/result/claim": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations["claimPastResult"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/bootstrap": {
     parameters: {
       query?: never;
@@ -1972,6 +2196,130 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
   schemas: {
+    Exchange: {
+      id: string;
+      gems: number;
+      coins: number;
+    };
+    Exchanges: {
+      priceVersion: string;
+      exchanges: components["schemas"]["Exchange"][];
+    };
+    ExchangeRequest: {
+      requestId: string;
+      expectedGems: number;
+      expectedCoins: number;
+      priceVersion: string;
+    };
+    ExchangeReceipt: {
+      operationId: string;
+      economyVersion: string;
+      wallet: components["schemas"]["BackendWallet"];
+    };
+    GemPack: {
+      id: string;
+      gems: number;
+      kopecks: number;
+    };
+    PaymentChannel: {
+      id: string;
+      currency: string;
+      test: boolean;
+      available: boolean;
+    };
+    CommerceCatalog: {
+      offers: components["schemas"]["GemPack"][];
+      channels: components["schemas"]["PaymentChannel"][];
+      priceVersion?: string;
+      unavailableReason?: string;
+    };
+    OrderRequest: {
+      requestId: string;
+      packId: string;
+      expectedGems: number;
+      expectedKopecks: number;
+      priceVersion: string;
+      channel: string;
+    };
+    PaymentOrder: {
+      id: string;
+      packId: string;
+      gems: number;
+      kopecks: number;
+      status: string;
+      fulfillmentStatus: string;
+      test: boolean;
+      checkoutUrl?: string;
+    };
+    DailyActivityStep: {
+      days: number;
+      gems: number;
+      claimed: boolean;
+    };
+    DailyActivity: {
+      seasonId: number;
+      activeDays: number;
+      milestones: components["schemas"]["DailyActivityStep"][];
+      grantedToday: boolean;
+    };
+    EventMilestone: {
+      id: string;
+      threshold: number;
+      reward: components["schemas"]["CompetitionReward"];
+      eligible: boolean;
+      claimed: boolean;
+    };
+    PastResult: {
+      seasonId: number;
+      leagueTitle: string;
+      coins: number;
+      gems: number;
+      claimedAt: string | null;
+      baseEligible: boolean;
+      placementEnabled: boolean;
+      placementEligible: boolean;
+      placementCoins: number;
+      placementGems: number;
+      rewardItems: string[];
+      itemId: string | null;
+    };
+    PastTrack: {
+      seasonId: number;
+      number: number;
+      rp: number;
+      track: components["schemas"]["TrackStepView"][];
+    };
+    ChestOdds: {
+      weight: number;
+      coins: number;
+      gems: number;
+      itemKey?: string;
+      xp?: number;
+    };
+    RewardPlacement: {
+      purpose: components["schemas"]["AdPurpose"];
+      enabled: boolean;
+      dailyCap: number;
+      remaining: number;
+      resetAt: string;
+      configVersion: string;
+      odds?: components["schemas"]["ChestOdds"][];
+    };
+    AdPlacements: {
+      placements: components["schemas"]["RewardPlacement"][];
+      serverTime: string;
+    };
+    MonthlyStatus: {
+      enabled: boolean;
+      unavailableReason?: string;
+    };
+    /** @enum {string} */
+    AdPurpose:
+      | "reward_chest"
+      | "pvp_win_double"
+      | "pvp_loss_restore"
+      | "daily_extra_moves"
+      | "campaign_extra_moves";
     /** @enum {string} */
     Platform: "ios" | "android";
     ErrorEnvelope: {
@@ -2336,6 +2684,8 @@ export interface components {
       xp: number;
       streak?: number;
       streakGems?: number;
+      gems?: number;
+      activity?: components["schemas"]["DailyActivity"];
       secrets?: components["schemas"]["Secrets"];
       wallet?: components["schemas"]["BackendWallet"];
     };
@@ -2401,6 +2751,7 @@ export interface components {
     };
     DailyOverview: {
       day: components["schemas"]["DailyDay"];
+      activity?: components["schemas"]["DailyActivity"];
       streak: components["schemas"]["StreakView"];
       rewards: components["schemas"]["DailyRewards"];
     };
@@ -2538,6 +2889,7 @@ export interface components {
       render?: "colors" | "textures" | "lottie";
       textures?: components["schemas"]["ShopTexturePaths"];
       animation?: string;
+      animationIdle?: string;
       animationVertical?: string;
       loop?: boolean;
       layerColors?: {
@@ -2549,6 +2901,7 @@ export interface components {
         style?: components["schemas"]["ShopPalette"];
         textures?: components["schemas"]["ShopTexturePaths"];
         animation?: string;
+        animationIdle?: string;
         animationVertical?: string;
         layerColors?: {
           [key: string]: string;
@@ -2689,6 +3042,10 @@ export interface components {
       progress?: components["schemas"]["EventProgress"];
       joined?: boolean;
       prizeClaimed?: boolean;
+      /** @description Optional until archived events include a code */
+      code?: string;
+      milestones?: components["schemas"]["EventMilestone"][];
+      claimUntil?: string;
     };
     EventAttempt: {
       id: string;
@@ -2817,8 +3174,9 @@ export interface components {
     RewardAttempt: {
       /** Format: uuid */
       id: string;
-      /** @constant */
-      purpose: "reward_chest";
+      purpose: components["schemas"]["AdPurpose"];
+      odds?: components["schemas"]["ChestOdds"][];
+      targetId?: string;
       adUnitId: string;
       customData?: string;
       /** Format: date-time */
@@ -2828,6 +3186,8 @@ export interface components {
       reward?: {
         coins?: number;
         gems?: number;
+        moves?: number;
+        trophies?: number;
       };
     };
     CampaignStats: {
@@ -3135,6 +3495,12 @@ export interface components {
         | "cancelled";
       trophies: number;
       trophyNow: number;
+      matchCoins?: number;
+      divisionCoins?: number;
+      divisionGems?: number;
+      dailyMatchIndex?: number;
+      payoutPercent?: number;
+      nextResetAt?: string;
       league: components["schemas"]["LeagueStep"];
       next?: components["schemas"]["LeagueStep"];
       coins: number;
@@ -3556,6 +3922,322 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+  listExchanges: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Success */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Exchanges"];
+        };
+      };
+      default: components["responses"]["Error"];
+    };
+  };
+  buyExchange: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        exchangeId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ExchangeRequest"];
+      };
+    };
+    responses: {
+      /** @description Success */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ExchangeReceipt"];
+        };
+      };
+      default: components["responses"]["Error"];
+    };
+  };
+  getCommerceCatalog: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Success */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["CommerceCatalog"];
+        };
+      };
+      default: components["responses"]["Error"];
+    };
+  };
+  createPaymentOrder: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["OrderRequest"];
+      };
+    };
+    responses: {
+      /** @description Success */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["PaymentOrder"];
+        };
+      };
+      default: components["responses"]["Error"];
+    };
+  };
+  getPaymentOrder: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Success */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["PaymentOrder"];
+        };
+      };
+      default: components["responses"]["Error"];
+    };
+  };
+  verifyPaymentOrder: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Success */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["PaymentOrder"];
+        };
+      };
+      default: components["responses"]["Error"];
+    };
+  };
+  getMonthlyCard: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Success */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["MonthlyStatus"];
+        };
+      };
+      default: components["responses"]["Error"];
+    };
+  };
+  getAdPlacements: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Success */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["AdPlacements"];
+        };
+      };
+      default: components["responses"]["Error"];
+    };
+  };
+  getClaimableEvents: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Success */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["PlayerCompetitiveEvent"][];
+        };
+      };
+      default: components["responses"]["Error"];
+    };
+  };
+  claimEventMilestone: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        code: string;
+        milestone: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Success */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      default: components["responses"]["Error"];
+    };
+  };
+  listSeasonResults: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Success */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["PastResult"][];
+        };
+      };
+      default: components["responses"]["Error"];
+    };
+  };
+  getPastTrack: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        season: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Success */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["PastTrack"];
+        };
+      };
+      default: components["responses"]["Error"];
+    };
+  };
+  claimPastStep: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        season: number;
+        step: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Success */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["SeasonClaim"];
+        };
+      };
+      default: components["responses"]["Error"];
+    };
+  };
+  claimPastResult: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        season: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Success */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["SeasonClaim"];
+        };
+      };
+      default: components["responses"]["Error"];
+    };
+  };
   getBootstrap: {
     parameters: {
       query?: never;
@@ -4631,10 +5313,10 @@ export interface operations {
     requestBody: {
       content: {
         "application/json": {
-          /** @constant */
-          purpose: "reward_chest";
+          purpose: components["schemas"]["AdPurpose"];
           /** @enum {string} */
           platform: "android" | "ios";
+          targetId?: string;
         };
       };
     };
@@ -6761,6 +7443,15 @@ export const pathsArenaQueuePostRequestBodyContentApplicationJsonModeValues: Rea
 export const pathsMeNicknameCheckGetResponses200ContentApplicationJsonReasonValues: ReadonlyArray<
   FlattenedDeepRequired<paths>["/me/nickname/check"]["get"]["responses"]["200"]["content"]["application/json"]["reason"]
 > = ["invalid", "taken", "forbidden"];
+export const adPurposeValues: ReadonlyArray<
+  FlattenedDeepRequired<components>["schemas"]["AdPurpose"]
+> = [
+  "reward_chest",
+  "pvp_win_double",
+  "pvp_loss_restore",
+  "daily_extra_moves",
+  "campaign_extra_moves",
+];
 export const platformValues: ReadonlyArray<
   FlattenedDeepRequired<components>["schemas"]["Platform"]
 > = ["ios", "android"];

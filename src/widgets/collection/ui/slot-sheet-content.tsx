@@ -8,6 +8,7 @@ import { useEquipItem } from "@features/equip-item";
 import { AvatarColorEditor } from "@features/customize-avatar";
 import {
   AnimationPreview,
+  BombPreview,
   OfferPreview,
   ProfilePortrait,
   isBoardSlot,
@@ -93,10 +94,10 @@ const SlotSheetContent = ({
       <Text variant="title.l" accessibilityRole="header">
         {t(`profile.slots.${slot}`)}
       </Text>
-      {isBoardSlot(slot) ? (
+      {isBoardSlot(slot) && !((slot === "bomb" || slot === "buoy") && animation) ? (
         <View style={styles.visual}>{renderBoard(equipped?.item ?? null)}</View>
       ) : null}
-      {slot === "avatar" || (slot === "frame" && animation === undefined) ? (
+      {slot === "avatar" || slot === "frame" ? (
         <View style={styles.visual}>
           <ProfilePortrait
             name={profileName}
@@ -108,6 +109,24 @@ const SlotSheetContent = ({
             animate
           />
         </View>
+      ) : slot === "bomb" && equipped && animation ? (
+        <View style={styles.visual}>
+          <BombPreview
+            key={equipped.itemId}
+            skin={equipped.item.skin?.[animationTheme]}
+            fallback={
+              <View style={styles.animationPlaceholder}>
+                <OfferPreview
+                  preview={
+                    equipped.item.skin?.[animationTheme]?.textures?.bomb ?? equipped.item.preview
+                  }
+                  rarity={equipped.item.rarity}
+                  slot={slot}
+                />
+              </View>
+            }
+          />
+        </View>
       ) : equipped !== null && animation !== undefined ? (
         <View style={styles.visual}>
           <AnimationPreview
@@ -117,7 +136,9 @@ const SlotSheetContent = ({
             fallback={
               <View style={styles.animationPlaceholder}>
                 <OfferPreview
-                  preview={equipped.item.preview}
+                  preview={
+                    equipped.item.skin?.[animationTheme]?.textures?.buoy ?? equipped.item.preview
+                  }
                   rarity={equipped.item.rarity}
                   slot={slot}
                 />

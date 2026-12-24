@@ -21,15 +21,42 @@ const HTTP_CONFLICT = 409;
 const tapSchema = z.object({ row: z.number().int(), col: z.number().int(), seq: z.number().int() });
 
 let match: MatchView | null = null;
+const losses = new Map<string, number>();
+const windowMs = 24 * 60 * 60 * 1000;
+const recordLoss = (game: MatchView | null) => {
+  if (
+    game &&
+    !game.friendly &&
+    game.kind !== "map" &&
+    game.result?.outcome === "loss" &&
+    game.result.trophies < 0 &&
+    !["surrender", "timeouts", "abandoned"].includes(game.result.reason) &&
+    !losses.has(game.id)
+  )
+    losses.set(game.id, Date.now());
+};
+export const canRestoreLoss = (id: string) => {
+  const available = [...losses].filter(([, at]) => at >= Date.now() - windowMs);
+  return available.length >= 3 && available.at(-1)?.[0] === id;
+};
+export const consumeLosses = (id: string) => {
+  if (!canRestoreLoss(id)) return false;
+  const previous = [...losses].filter(([, at]) => at >= Date.now() - windowMs).slice(0, 2);
+  for (const [key] of previous) losses.delete(key);
+  losses.delete(id);
+  return true;
+};
 let joinedAt: number | null = null;
 
 export const resetMockMatch = () => {
+  losses.clear();
   match = null;
   joinedAt = null;
 };
 
 export const setMockMatch = (next: MatchView | null) => {
   match = next;
+  recordLoss(match);
 };
 
 export const currentMockMatch = () => match;
@@ -56,6 +83,7 @@ const queueState = () => {
 const update = (change: (current: MatchView) => Partial<MatchView>) => {
   if (match === null) return errorResponse("match_not_found", HTTP_NOT_FOUND);
   match = { ...match, ...change(match), seq: match.seq + 1, serverTime: new Date().toISOString() };
+  recordLoss(match);
   return HttpResponse.json(match);
 };
 
@@ -72,6 +100,7 @@ export const matchHandlers = [
   http.post(mockUrl("/arena/map-match"), () => {
     joinedAt = null;
     match = mapMatchMock();
+    recordLoss(match);
     return HttpResponse.json(match);
   }),
   http.get(mockUrl("/arena/matches/current"), () =>

@@ -99,6 +99,7 @@ const LevelHero = ({ level, world, board, active, renderPreview, onPlay }: ILeve
             label={t(active === null ? "home.play" : "home.continue").toLocaleUpperCase()}
             variant="primary"
             size="l"
+            isSingleLine
             onPress={onPlay}
           />
         </View>

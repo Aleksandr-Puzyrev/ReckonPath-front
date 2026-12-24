@@ -20,6 +20,7 @@ interface IButton {
   isLoading?: boolean;
   onDisabledPress?: () => void;
   isLabelDanger?: boolean;
+  isSingleLine?: boolean;
   caption?: string;
   icon?: ReactNode;
   accessibilityLabel?: string;
@@ -38,6 +39,7 @@ const Button = ({
   isLoading = false,
   onDisabledPress,
   isLabelDanger = false,
+  isSingleLine = false,
   caption,
   icon,
   accessibilityLabel,
@@ -77,10 +79,15 @@ const Button = ({
       style={({ pressed }) => [styles.button, pressed && !isDisabled && styles.pressed]}
     >
       {hasGradient ? <Gradient name="primary" radius={theme.radius.l} /> : null}
-      <View style={[styles.content, isLoading && styles.hidden]}>
+      <View style={[styles.content, icon === undefined && styles.wide, isLoading && styles.hidden]}>
         {icon}
-        <View>
-          <Text variant={TEXT_VARIANT[size]} style={styles.label}>
+        <View style={icon === undefined && styles.grow}>
+          <Text
+            variant={TEXT_VARIANT[size]}
+            style={styles.label}
+            numberOfLines={isSingleLine ? 1 : undefined}
+            adjustsFontSizeToFit={isSingleLine}
+          >
             {label}
           </Text>
           {caption === undefined ? null : (
