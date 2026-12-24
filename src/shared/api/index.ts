@@ -21,6 +21,7 @@ export { onSystemSignal } from "./system-signals";
 export { serverClockOffset, subscribeServerClock } from "./server-clock";
 export { useIsOnline } from "./use-is-online";
 export { openPrivacyPolicy } from "./open-privacy-policy";
+export { openTermsOfUse } from "./open-terms-of-use";
 export type { SystemSignal } from "./system-signals";
 export { retryDelay, shouldRetry } from "./retry-policy";
 export {

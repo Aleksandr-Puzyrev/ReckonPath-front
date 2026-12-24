@@ -25,9 +25,10 @@ const CARD_BORDER = 1;
 
 interface IMatchDetailsBody {
   match: MatchView;
+  finishedAt: string | null;
 }
 
-const MatchDetailsBody = ({ match }: IMatchDetailsBody) => {
+const MatchDetailsBody = ({ match, finishedAt }: IMatchDetailsBody) => {
   const { t, i18n } = useTranslation();
   const { theme } = useUnistyles();
   const { width } = useWindowDimensions();
@@ -71,12 +72,13 @@ const MatchDetailsBody = ({ match }: IMatchDetailsBody) => {
           )}
           <Text variant="caption" style={styles.secondary}>
             {[
-              t("arena.details.meta", {
-                date: formatDateTime(match.serverTime, i18n.language),
-                size: `${format.rows}×${format.cols}`,
-              }),
+              // The match view has no end time, only the history row does (у матча нет времени окончания, оно есть только в строке истории).
+              finishedAt === null ? null : formatDateTime(finishedAt, i18n.language),
+              `${format.rows}×${format.cols}`,
               format.leagueTitle.toUpperCase(),
-            ].join(" · ")}
+            ]
+              .filter((part) => part !== null)
+              .join(" · ")}
           </Text>
         </View>
         <Text variant="number.counter">

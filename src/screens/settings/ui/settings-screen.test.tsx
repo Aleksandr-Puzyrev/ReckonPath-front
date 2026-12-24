@@ -46,7 +46,7 @@ const PLAYER_ID = "0192a000-0000-7000-8000-000000004821";
 
 const renderSettings = async () => {
   await render(<SettingsScreen />, { wrapper: createQueryWrapper() });
-  await screen.findByText(PLAYER_ID);
+  await screen.findByText("0192a000…004821");
 };
 
 describe("SettingsScreen", () => {
@@ -252,6 +252,16 @@ describe("SettingsScreen", () => {
 
     expect(WebBrowser.openBrowserAsync).toHaveBeenCalledWith(
       expect.stringContaining("/document?type=privacy_policy"),
+    );
+  });
+
+  test("opens the terms of use from the privacy group (decision 0122 #4)", async () => {
+    await renderSettings();
+
+    await fireEvent.press(screen.getByTestId("settings-terms-of-use"));
+
+    expect(WebBrowser.openBrowserAsync).toHaveBeenCalledWith(
+      expect.stringContaining("/document?type=terms_of_use"),
     );
   });
 

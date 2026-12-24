@@ -45,7 +45,7 @@ const DailyPlay = ({ game, place, onRestart }: IDailyPlay) => {
           play.isTapFailed ? (
             <RetryBar isPending={play.isTapPending} onRetry={play.handleRetryTap} />
           ) : (
-            <DailyAttempt attempt={game.attempt} />
+            <DailyAttempt attempt={game.attempt} isPractice={game.practice === true} />
           )
         }
         onPause={play.handlePause}

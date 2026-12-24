@@ -79,4 +79,14 @@ describe("ConsentsScreen", () => {
       expect.stringContaining("/document?type=privacy_policy"),
     );
   });
+
+  test("opens the terms of use (decision 0122 #4)", async () => {
+    await renderConsents();
+
+    await fireEvent.press(screen.getByTestId("consents-terms"));
+
+    expect(WebBrowser.openBrowserAsync).toHaveBeenCalledWith(
+      expect.stringContaining("/document?type=terms_of_use"),
+    );
+  });
 });

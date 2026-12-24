@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react-native";
 import { http, HttpResponse } from "msw/http";
+import { Keyboard } from "react-native";
 
 import { i18n } from "@shared/i18n";
 import { mockServer, mockUrl } from "@shared/test-utils/api-mock";
@@ -49,6 +50,18 @@ describe("competitive events", () => {
       pathname: "/events/[code]",
       params: { code: "ABCDEF23" },
     });
+  });
+
+  test("hides the keyboard before opening the found event (REL-35)", async () => {
+    const dismiss = jest.spyOn(Keyboard, "dismiss");
+    mockServer.use(http.get(mockUrl("/events"), () => HttpResponse.json([])));
+    await render(<EventsScreen />, { wrapper: createQueryWrapper() });
+
+    await fireEvent.changeText(screen.getByLabelText("Event code"), "ABCDEF23");
+    await fireEvent.press(screen.getByRole("button", { name: "Find event" }));
+
+    expect(dismiss).toHaveBeenCalled();
+    dismiss.mockRestore();
   });
 
   test("claims the prize on the finished event page for a player in a prize place", async () => {

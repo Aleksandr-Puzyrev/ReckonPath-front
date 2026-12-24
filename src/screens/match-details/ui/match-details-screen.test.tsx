@@ -2,13 +2,14 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react-nativ
 import { http, HttpResponse } from "msw/http";
 
 import { i18n } from "@shared/i18n";
+import { formatDateTime } from "@shared/lib";
 import { doneMatchMock, mockServer, mockUrl } from "@shared/test-utils/api-mock";
 import { createQueryWrapper } from "@shared/test-utils/query-wrapper";
 
 import MatchDetailsScreen from "./match-details-screen";
 
 const mockRouter = { back: jest.fn(), push: jest.fn() };
-const mockParams = { id: "m1" };
+const mockParams: { id: string; finishedAt?: string } = { id: "m1" };
 
 jest.mock("expo-router", () => ({
   get router() {
@@ -36,6 +37,26 @@ describe("MatchDetailsScreen", () => {
   afterEach(async () => {
     await cleanup();
     mockServer.reset();
+    delete mockParams.finishedAt;
+  });
+
+  test("dates the match by its end from the history, not by the request (REL-37)", async () => {
+    mockParams.finishedAt = "2026-12-01T10:05:00Z";
+    serve({ ...doneMatchMock({ id: "m1" }), serverTime: "2026-12-24T16:15:00Z" });
+    await render(<MatchDetailsScreen />, { wrapper: createQueryWrapper() });
+
+    expect(
+      await screen.findByText(new RegExp(formatDateTime("2026-12-01T10:05:00Z", "ru"))),
+    ).toBeOnTheScreen();
+    expect(screen.queryByText(new RegExp(formatDateTime("2026-12-24T16:15:00Z", "ru")))).toBeNull();
+  });
+
+  test("shows no date when the match is opened without its end time (REL-37)", async () => {
+    serve({ ...doneMatchMock({ id: "m1" }), serverTime: "2026-12-24T16:15:00Z" });
+    await render(<MatchDetailsScreen />, { wrapper: createQueryWrapper() });
+
+    await screen.findByText("Матч с Kira");
+    expect(screen.queryByText(new RegExp(formatDateTime("2026-12-24T16:15:00Z", "ru")))).toBeNull();
   });
 
   test("shows the result, the moves and both maps from GET /arena/matches/{id}", async () => {

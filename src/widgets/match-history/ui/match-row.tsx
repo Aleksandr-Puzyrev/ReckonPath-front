@@ -13,7 +13,7 @@ import { styles } from "./match-history-styles";
 
 interface IMatchRow {
   match: HistoryItem;
-  onOpen: (matchId: string) => void;
+  onOpen: (match: HistoryItem) => void;
 }
 
 const toneOf = (delta: number) => {
@@ -33,7 +33,7 @@ const MatchRow = ({ match, onOpen }: IMatchRow) => {
       testID={`match-row-${match.matchId}`}
       accessibilityRole="button"
       accessibilityLabel={`${match.rival.name}, ${line}, ${delta}`}
-      onPress={() => onOpen(match.matchId)}
+      onPress={() => onOpen(match)}
       style={styles.row}
     >
       <View style={styles.avatar}>

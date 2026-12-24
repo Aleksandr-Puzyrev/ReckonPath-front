@@ -55,7 +55,5 @@ export const requestOAuthCode = async (provider: Provider): Promise<Code | null>
   return {
     code: result.params.code,
     codeVerifier: request.codeVerifier,
-    redirectUri,
-    state: result.params.state,
   };
 };

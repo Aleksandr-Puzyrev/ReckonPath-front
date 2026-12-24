@@ -2,7 +2,7 @@ import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { useUnistyles } from "react-native-unistyles";
 
-import { openPrivacyPolicy } from "@shared/api";
+import { openPrivacyPolicy, openTermsOfUse } from "@shared/api";
 import { SettingsRow } from "@shared/ui/settings-row";
 
 import PolicyIcon from "@assets/icons/settings/policy.svg";
@@ -23,6 +23,13 @@ const PrivacyGroup = () => {
         label={t("settings.privacyPolicy")}
         isFirst
         onPress={openPrivacyPolicy}
+      />
+      <SettingsRow
+        testID="settings-terms-of-use"
+        Icon={PolicyIcon}
+        iconColor={theme.colors.rarity.common}
+        label={t("settings.termsOfUse")}
+        onPress={openTermsOfUse}
       />
       <SettingsRow
         testID="settings-blocked-players"

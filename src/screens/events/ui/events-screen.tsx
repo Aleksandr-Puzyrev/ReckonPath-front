@@ -2,7 +2,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ScrollView, View } from "react-native";
+import { Keyboard, ScrollView, View } from "react-native";
 
 import { useServerMinute } from "@entities/app-config";
 import { isEventCode, useCompetitionAvailable, useEvents } from "@entities/competition";
@@ -21,7 +21,11 @@ import EventHero from "./event-hero";
 import EventQueryState from "./event-query-state";
 import { styles } from "./event-styles";
 
-const openEvent = (code: string) => router.push({ pathname: "/events/[code]", params: { code } });
+// The code field keeps the keyboard open above the pushed event card otherwise (иначе клавиатура поля кода остаётся открытой поверх карточки события).
+const openEvent = (code: string) => {
+  Keyboard.dismiss();
+  router.push({ pathname: "/events/[code]", params: { code } });
+};
 
 const EventsScreen = () => {
   const { t, i18n } = useTranslation();

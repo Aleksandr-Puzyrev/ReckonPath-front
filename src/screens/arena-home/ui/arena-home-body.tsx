@@ -111,7 +111,9 @@ const ArenaHomeBody = ({ home, renderMap, onMessage }: IArenaHomeBody) => {
       {arena.history.length === 0 ? null : (
         <MatchHistory
           matches={arena.history}
-          onOpen={(id) => router.push({ pathname: "/arena/history/[id]", params: { id } })}
+          onOpen={({ matchId, finishedAt }) =>
+            router.push({ pathname: "/arena/history/[id]", params: { id: matchId, finishedAt } })
+          }
         />
       )}
     </>

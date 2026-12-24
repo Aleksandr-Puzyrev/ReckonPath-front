@@ -4,7 +4,7 @@ import { ScrollView, View } from "react-native";
 
 import { useAcceptConsents } from "@features/manage-consents";
 import { useSignOut } from "@features/sign-out";
-import { openPrivacyPolicy } from "@shared/api";
+import { openPrivacyPolicy, openTermsOfUse } from "@shared/api";
 import type { ErrorMessageKey } from "@shared/api";
 import { Button } from "@shared/ui/button";
 import { Screen } from "@shared/ui/screen";
@@ -41,6 +41,15 @@ const ConsentsScreen = () => {
             onPress={openPrivacyPolicy}
           >
             {t("settings.privacyPolicy")}
+          </Text>
+          <Text
+            testID="consents-terms"
+            variant="title.s"
+            accessibilityRole="link"
+            style={styles.link}
+            onPress={openTermsOfUse}
+          >
+            {t("settings.termsOfUse")}
           </Text>
         </View>
         <View style={styles.actions}>

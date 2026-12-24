@@ -13,6 +13,9 @@ const withIosFirebase = (config: ExportedConfig): ExportedConfig => {
   return { ...next, mods: { ...next.mods, android: android ?? {} } };
 };
 
+// Store and TestFlight profiles carry the production push environment; only the dev client uses the sandbox (профили магазина и TestFlight несут production-окружение push, песочница — только у dev-клиента).
+const APS_ENVIRONMENT = process.env.APP_VARIANT === "development" ? "development" : "production";
+
 const VARIANT_SUFFIXES: Record<string, string> = {
   development: ".dev",
   preview: ".preview",
@@ -60,7 +63,7 @@ const configureApp = ({ config: baseConfig }: ConfigContext) => {
           ios: {
             ...config.ios,
             googleServicesFile: iosGoogleServicesFile,
-            entitlements: { "aps-environment": "development", ...config.ios?.entitlements },
+            entitlements: { "aps-environment": APS_ENVIRONMENT, ...config.ios?.entitlements },
           },
         }
       : {}),

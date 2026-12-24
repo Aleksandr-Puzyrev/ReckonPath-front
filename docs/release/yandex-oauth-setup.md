@@ -1,51 +1,58 @@
 # Вход через Яндекс: что сделать владельцу
 
-24.12.2026 · [Аудит](audit.md) REL-19 · [Реестр расхождений](../backend-discrepancies.md) R1-2 · Решения [0053](../decisions/0053-account-features-plan.md) #3, [0120](../decisions/0120-release-audit-r1-answers.md) #3
+24.12.2026 · [Аудит](audit.md) REL-19, REL-26 · Решения [0121](../decisions/0121-release-audit-config-and-oauth.md) #1, #6
 
-Вход и привязка через Яндекс сейчас не работают ни в одной сборке. Причин три: приложение в кабинете Яндекса не настроено на новые адреса возврата, Яндекс выключен на хостинге, клиент и бэкенд расходятся в полях запроса. Шаги 1–3 ваши, шаг 4 — общее решение.
+Клиент готов: открывает страницу Яндекса в системном браузере, получает код по адресу возврата своей сборки и отправляет на сервер только `code` и `codeVerifier` (PKCE). Сервер сам обменивает код на токен и берёт у Яндекса ID, имя и e-mail. Осталось три шага: приложение в Яндексе, переменные клиента, включение на сервере. На iOS Яндекс оставляем без Sign in with Apple (0121 #6); если ревью Apple отклонит по правилу 4.8, скроем его на iOS.
 
-## 1. Кабинет Яндекса (oauth.yandex.ru)
+## Шаг 1. Приложение в Яндекс ID
 
-В приложении Яндекс ID добавьте три адреса возврата (Redirect URI):
+1. Откройте https://oauth.yandex.ru/client/new/id/ под аккаунтом Яндекса, которым будете владеть приложением.
+2. Во всплывающем окне выберите **«Для авторизации пользователей»** (тип потом не меняется).
+3. Заполните «Название вашего сервиса» — `Reckon Path`, иконку (до 1 МБ, подойдёт `assets/images/icon.png`) и «Контактную почту». Нажмите «Продолжить».
+4. Платформы: отметьте **«Веб-сервисы»** — только у неё есть поле Redirect URI, а приложение входит через браузер. «iOS-приложение» и «Android-приложение» нужны для LoginSDK Яндекса, мы его не используем — не отмечайте.
+5. В «Redirect URI» добавьте три адреса, каждый отдельной строкой:
 
-| Сборка | Адрес возврата |
-| --- | --- |
-| production | `reckonpath://oauth/yandex` |
-| dev | `reckonpath.dev://oauth/yandex` |
-| preview | `reckonpath.preview://oauth/yandex` |
+   | Сборка | Redirect URI |
+   | --- | --- |
+   | dev | `reckonpath.dev://oauth/yandex` |
+   | preview | `reckonpath.preview://oauth/yandex` |
+   | production | `reckonpath://oauth/yandex` |
 
-Яндекс вернёт игрока в приложение только по адресу из этого списка. Если кабинет не примет адрес с такой схемой, сообщите: схему подберём заново.
+   Адрес должен совпадать полностью — схема и путь. **Если форма не примет адрес не на https**, остановитесь и напишите мне: тогда понадобится https-страница, которая перебросит в приложение, это отдельная работа.
 
-Из кабинета понадобятся ClientID (для клиента и бэкенда) и Client secret (только для бэкенда).
+6. Права доступа: **«Доступ к логину, имени и фамилии, полу»** и **«Доступ к адресу электронной почты»**. Больше ничего не нужно.
+7. Сохраните. На странице приложения (https://oauth.yandex.ru — нажмите на его название) появятся **ClientID** и **Client secret**.
 
-## 2. Клиент
+## Шаг 2. Клиент
 
-`EXPO_PUBLIC_YANDEX_CLIENT_ID` — один ClientID для всех сборок. `EXPO_PUBLIC_YANDEX_REDIRECT_URI` — адрес своей сборки из таблицы выше.
+ClientID публичный, секрет клиенту не нужен.
 
-| Где | Что задать |
-| --- | --- |
-| `.env.local` (локальная dev-сборка) | ClientID и `reckonpath.dev://oauth/yandex` |
-| EAS, окружение development | ClientID и `reckonpath.dev://oauth/yandex` |
-| EAS, окружение preview | ClientID и `reckonpath.preview://oauth/yandex` |
-| EAS, окружение production | ClientID и `reckonpath://oauth/yandex` |
+| Где | `EXPO_PUBLIC_YANDEX_CLIENT_ID` | `EXPO_PUBLIC_YANDEX_REDIRECT_URI` |
+| --- | --- | --- |
+| `.env.local` у вас на Mac (dev) | ClientID | `reckonpath.dev://oauth/yandex` |
+| EAS, окружение `development` | ClientID | `reckonpath.dev://oauth/yandex` |
+| EAS, окружение `preview` | ClientID | `reckonpath.preview://oauth/yandex` |
+| EAS, окружение `production` | ClientID | `reckonpath://oauth/yandex` |
 
-Значения `EXPO_PUBLIC_*` попадают в сборку при упаковке JS. Для dev достаточно перезапустить Metro, preview и production нужно пересобрать. Пока ClientID пуст, кнопки Яндекса в приложении нет.
+В EAS — https://expo.dev → проект ReckonPath → Environment variables, видимость «Plain text» (переменные `EXPO_PUBLIC_*` всё равно попадают в приложение). Или командой, по одной на окружение и переменную:
 
-## 3. Бэкенд на хостинге
+```bash
+npx eas-cli@latest env:create --environment preview --name EXPO_PUBLIC_YANDEX_CLIENT_ID --value <ClientID> --visibility plaintext
+```
 
-Хостинг 24.12 ответил `404 provider_not_supported`: Яндекс там выключен. В окружении сервера нужны `YANDEX_ENABLED=true`, `YANDEX_CLIENT_ID` и `YANDEX_CLIENT_SECRET` (в production — `YANDEX_CLIENT_SECRET_FILE`), затем перезапуск. Адрес возврата бэкенду задавать не нужно: он его не проверяет.
+После правки `.env.local` перезапустите Metro (`npm start`), после EAS пересоберите preview и production. Пока ClientID пуст, кнопки Яндекса в приложении нет.
 
-## 4. Решение: лишние поля в запросе (R1-2)
+## Шаг 3. Сервер
 
-Клиент отправляет в `POST /auth/oauth/yandex` и `POST /me/identities/yandex` поля `redirect_uri` и `state`. Бэкенд принимает только `code` и `code_verifier` и отвечает `422 validation_failed` «Такого поля нет». Так любой вход через Яндекс упадёт даже после шагов 1–3.
+Передать бэкендеру. Секрет — только в серверную конфигурацию, не в чат и не в git.
 
-Варианты:
+- `YANDEX_ENABLED=true`
+- `YANDEX_CLIENT_ID=<ClientID>`
+- `YANDEX_CLIENT_SECRET=<Client secret>` на dev; в production — файлом через `YANDEX_CLIENT_SECRET_FILE`
+- перезапуск API
 
-- **А (предлагаю).** Клиент перестаёт отправлять `redirectUri` и `state`. `state` уже сверяется на устройстве, а для обмена кода Яндексу адрес возврата не нужен. Правка небольшая, в клиенте и `contracts/openapi.yaml`.
-- **Б.** Бэкенд принимает эти поля и игнорирует их.
+Сейчас `path-dev` отвечает `404 provider_not_supported` — так будет, пока провайдер выключен. Разбор запроса менять не нужно: клиент уже не шлёт `redirect_uri` и `state` (0121 #1).
 
-Скажите, какой вариант выбрать, когда вернёмся ко входу через Яндекс.
+## Шаг 4. Проверка
 
-## Проверка после настройки
-
-На dev и preview: «Войти через Яндекс» → подтверждение на странице Яндекса → возврат в ту же сборку → вход выполнен. Затем привязка Яндекса в профиле аккаунта с паролем.
+Скажите, когда шаги 1–3 сделаны. Проверю на dev-сборках обеих платформ: «Войти через Яндекс» → страница Яндекса → возврат в ту же сборку → вход; затем привязка и отвязка Яндекса в аккаунте с паролем.

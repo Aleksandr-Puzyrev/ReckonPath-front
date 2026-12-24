@@ -17,7 +17,7 @@ import MatchDetailsStatus from "./match-details-status";
 const MatchDetailsScreen = () => {
   const { t } = useTranslation();
   const { theme } = useUnistyles();
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, finishedAt } = useLocalSearchParams<{ id: string; finishedAt?: string }>();
   const { data, isPending, refetch } = useMatchDetailsQuery(id);
   const iconSize = theme.sizes.iconButton.icon;
 
@@ -39,7 +39,7 @@ const MatchDetailsScreen = () => {
         {data === undefined ? (
           <MatchDetailsStatus isPending={isPending} onRetry={() => void refetch()} />
         ) : (
-          <MatchDetailsBody key={data.id} match={data} />
+          <MatchDetailsBody key={data.id} match={data} finishedAt={finishedAt ?? null} />
         )}
       </ScrollView>
     </Screen>

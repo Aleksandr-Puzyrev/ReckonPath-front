@@ -304,7 +304,7 @@ describe("ArenaHomeScreen", () => {
     await fireEvent.press(screen.getByTestId("match-row-match-2"));
     expect(mockRouter.push).toHaveBeenCalledWith({
       pathname: "/arena/history/[id]",
-      params: { id: "match-2" },
+      params: { id: "match-2", finishedAt: expect.any(String) },
     });
   });
 

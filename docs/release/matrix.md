@@ -24,7 +24,7 @@
 | [`account/password`](../../src/app/account/password.tsx) | [account](../../src/screens/account) | — | — |
 | [`account/sign-in`](../../src/app/account/sign-in.tsx) | [account](../../src/screens/account) | — | 23.12 ✅ вход по e-mail на тестовом аккаунте, после выхода — REL-16 |
 | [`account/sign-up`](../../src/app/account/sign-up.tsx) | [account](../../src/screens/account) | — | — |
-| [`arena/history/[id]`](../../src/app/arena/history/%5Bid%5D.tsx) | [match-details](../../src/screens/match-details) | — | — |
+| [`arena/history/[id]`](../../src/app/arena/history/%5Bid%5D.tsx) | [match-details](../../src/screens/match-details) | — | 24.12 ✅ preview, повтор и лог; дата — REL-37 [R1 №3](audit.md#прогон-r1-3--android-debug-сценарии-матрицы-24122026) |
 | [`arena/map/[id]`](../../src/app/arena/map/%5Bid%5D.tsx) | [arena-map](../../src/screens/arena-map) | — | — |
 | [`arena/match/[id]`](../../src/app/arena/match/%5Bid%5D.tsx) | [arena-match](../../src/screens/arena-match) | — | — |
 | [`arena/onboarding`](../../src/app/arena/onboarding.tsx) | [arena-onboarding](../../src/screens/arena-onboarding) | — | — |
@@ -34,19 +34,19 @@
 | [`editor/[id]`](../../src/app/editor/%5Bid%5D.tsx) | [level-editor](../../src/screens/level-editor) | — | — |
 | [`editor/index`](../../src/app/editor/index.tsx) | [my-levels](../../src/screens/my-levels) | — | — |
 | [`editor/tryout`](../../src/app/editor/tryout.tsx) | [level-tryout](../../src/screens/level-tryout) | — | — |
-| [`event-preview/[code]`](../../src/app/event-preview/%5Bcode%5D.tsx) | [events](../../src/screens/events) | — | — |
+| [`event-preview/[code]`](../../src/app/event-preview/%5Bcode%5D.tsx) | [events](../../src/screens/events) | — | 24.12 ✅ по ссылке preview, призы и «назад» [R1 №3](audit.md#прогон-r1-3--android-debug-сценарии-матрицы-24122026) |
 | [`events/[code]/attempt/[id]`](../../src/app/events/%5Bcode%5D/attempt/%5Bid%5D.tsx) | [events](../../src/screens/events) | — | — |
 | [`events/[code]/index`](../../src/app/events/%5Bcode%5D/index.tsx) | [events](../../src/screens/events) | — | 23.12 ✅ без вступления [R1 №1](audit.md#прогон-r1-1--android-debug-хостинг-23122026), REL-13 |
 | [`events/index`](../../src/app/events/index.tsx) | [events](../../src/screens/events) | 23.12 ✅ [iOS R1 №1](audit.md#прогон-r1-1--ios-debug-хостинг-23122026) | 23.12 ✅ [R1 №1](audit.md#прогон-r1-1--android-debug-хостинг-23122026), REL-13 |
-| [`friends`](../../src/app/friends.tsx) | [friends](../../src/screens/friends) | — | — |
-| [`leaderboards`](../../src/app/leaderboards.tsx) | [leaderboards](../../src/screens/leaderboards) | — | — |
+| [`friends`](../../src/app/friends.tsx) | [friends](../../src/screens/friends) | — | 24.12 ✅ preview, список и поиск [R1 №3](audit.md#прогон-r1-3--android-debug-сценарии-матрицы-24122026) |
+| [`leaderboards`](../../src/app/leaderboards.tsx) | [leaderboards](../../src/screens/leaderboards) | — | 24.12 ✅ preview, неделя, сезон, дейли [R1 №3](audit.md#прогон-r1-3--android-debug-сценарии-матрицы-24122026) |
 | [`onboarding/language`](../../src/app/onboarding/language.tsx) | [language](../../src/screens/language) | — | — |
 | [`play/[mode]/[id]`](../../src/app/play/%5Bmode%5D/%5Bid%5D.tsx) | [play](../../src/screens/play) | — | — |
 | [`play/code`](../../src/app/play/code.tsx) | [level-tryout](../../src/screens/level-tryout) | — | — |
 | [`play/index`](../../src/app/play/index.tsx) | [play-code](../../src/screens/play-code) | — | — |
-| [`profile/achievements`](../../src/app/profile/achievements.tsx) | [achievements](../../src/screens/achievements) | — | — |
+| [`profile/achievements`](../../src/app/profile/achievements.tsx) | [achievements](../../src/screens/achievements) | — | 24.12 ✅ preview, только просмотр [R1 №3](audit.md#прогон-r1-3--android-debug-сценарии-матрицы-24122026) |
 | [`profile/nickname`](../../src/app/profile/nickname.tsx) | [profile](../../src/screens/profile) | — | — |
-| [`profile/statistics`](../../src/app/profile/statistics.tsx) | [profile-statistics](../../src/screens/profile-statistics) | — | — |
+| [`profile/statistics`](../../src/app/profile/statistics.tsx) | [profile-statistics](../../src/screens/profile-statistics) | — | 24.12 ✅ preview, три вкладки [R1 №3](audit.md#прогон-r1-3--android-debug-сценарии-матрицы-24122026) |
 | [`settings/blocked-players`](../../src/app/settings/blocked-players.tsx) | [blocked-players](../../src/screens/blocked-players) | — | — |
 | [`settings/deletion`](../../src/app/settings/deletion.tsx) | [settings](../../src/screens/settings) | — | — |
 | [`settings/devices`](../../src/app/settings/devices.tsx) | [devices](../../src/screens/devices) | — | — |
@@ -56,7 +56,7 @@
 | [`system/banned`](../../src/app/system/banned.tsx) | [system](../../src/screens/system) | — | — |
 | [`system/maintenance`](../../src/app/system/maintenance.tsx) | [system](../../src/screens/system) | — | — |
 | [`system/update`](../../src/app/system/update.tsx) | [system](../../src/screens/system) | — | — |
-| [`user/[id]`](../../src/app/user/%5Bid%5D.tsx) | [player-profile](../../src/screens/player-profile) | — | — |
+| [`user/[id]`](../../src/app/user/%5Bid%5D.tsx) | [player-profile](../../src/screens/player-profile) | — | 24.12 ✅ preview, профиль друга [R1 №3](audit.md#прогон-r1-3--android-debug-сценарии-матрицы-24122026) |
 | [`wallet`](../../src/app/wallet.tsx) | [wallet](../../src/screens/wallet) | 23.12 ✅ с главной, арены, витрины [iOS R1 №1](audit.md#прогон-r1-1--ios-debug-хостинг-23122026). Ссылка reckonpath.dev://wallet ✅, холодный старт и «назад» ✅ (REL-14, REL-18) | 23.12 ✅ с главной, арены, витрины, офлайн, светлая тема, шрифт 1.3 [R1 №1](audit.md#прогон-r1-1--android-debug-хостинг-23122026). Лист нехватки → кошелёк ✅ и обмен ✅ на тестовом аккаунте, REL-11, REL-17 |
 
 ## Сценарии
@@ -125,9 +125,9 @@
 | DLY-01 | Открыть дейли | — | 23.12 ✅ тот же уровень, что на Android [iOS R1 №1](audit.md#прогон-r1-1--ios-debug-хостинг-23122026) | 23.12 ✅ «Лесной берег» 7×7 [R1 №1](audit.md#прогон-r1-1--android-debug-хостинг-23122026) |
 | DLY-02 | Дождаться 03:00 | [day-key](../../src/entities/daily/model/day-key.test.ts), [daily-card](../../src/widgets/daily-card/ui/daily-card.test.tsx) | — | — |
 | DLY-03 | Закончить в 00:03 | — | — | — |
-| DLY-04 | «Сыграть ещё» → победа за меньшее число ходов | — | — | — |
+| DLY-04 | «Сыграть ещё» → победа за меньшее число ходов | — | — | 24.12 ✅ переигровка без награды и топа, зачёт 2 хода сохранён [R1 №3](audit.md#прогон-r1-3--android-debug-сценарии-матрицы-24122026); подпись — REL-32 |
 | DLY-05 | «Заново» | — | — | — |
-| DLY-06 | Итог | — | — | — |
+| DLY-06 | Итог | — | — | 24.12 ⏸ рекламное продолжение скрыто (0061 #4); обычный итог ✅ «Place 1 of 1» [R1 №3](audit.md#прогон-r1-3--android-debug-сценарии-матрицы-24122026) |
 | DLY-07 | Синхронизация | — | — | — |
 | DLY-08 | Синхронизация | — | — | — |
 | DLY-09 | «Восстановить за рекламу» | [restore-offer](../../src/features/restore-streak/model/restore-offer.test.ts), [use-restore-streak](../../src/features/restore-streak/model/use-restore-streak.test.tsx), [daily-screen](../../src/screens/daily/ui/daily-screen.test.tsx) | — | — |
@@ -136,7 +136,7 @@
 | DLY-12 | Победа в дейли | — | — | — |
 | DLY-13 | Завтра открыть офлайн (переопределения загружены сегодня) | — | — | — |
 | DLY-14 | — | — | — | — |
-| DLY-15 | Открыть | [day-leaderboard](../../src/widgets/day-leaderboard/ui/day-leaderboard.test.tsx) | — | 23.12 ⚠️ частично: поле не раскрыто, «Your rank — after your attempt», топа и медианы не видно — проверить на дне с результатами [R1 №1](audit.md#прогон-r1-1--android-debug-хостинг-23122026) |
+| DLY-15 | Открыть | [day-leaderboard](../../src/widgets/day-leaderboard/ui/day-leaderboard.test.tsx) | — | 23.12 ⚠️ частично: поле не раскрыто, «Your rank — after your attempt», топа и медианы не видно — проверить на дне с результатами [R1 №1](audit.md#прогон-r1-1--android-debug-хостинг-23122026); 24.12 ✅ до попытки без спойлеров, после — своя строка с временем [R1 №3](audit.md#прогон-r1-3--android-debug-сценарии-матрицы-24122026) |
 
 ### PVP
 
@@ -178,7 +178,7 @@
 
 | ID | Действие | Тесты с ID | iOS | Android |
 | --- | --- | --- | --- | --- |
-| ARN-01 | Открыть Арену | [arena-unlock](../../src/features/arena-access/model/arena-unlock.test.ts) | — | — |
+| ARN-01 | Открыть Арену | [arena-unlock](../../src/features/arena-access/model/arena-unlock.test.ts) | — | 24.12 ✅ preview, главная арены [R1 №3](audit.md#прогон-r1-3--android-debug-сценарии-матрицы-24122026) |
 | ARN-02 | «В бой» | [account-store](../../src/entities/session/model/account-store.test.ts) | — | — |
 | ARN-03 | «В бой» | — | — | — |
 | ARN-04 | «В бой» со старой картой | — | — | — |
@@ -238,7 +238,7 @@
 | ID | Действие | Тесты с ID | iOS | Android |
 | --- | --- | --- | --- | --- |
 | FRN-01 | «Добавить друга» | — | — | — |
-| FRN-02 | Поиск по нику «kir» | [add-friend-sheet](../../src/widgets/add-friend-sheet/ui/add-friend-sheet.test.tsx) | — | — |
+| FRN-02 | Поиск по нику «kir» | [add-friend-sheet](../../src/widgets/add-friend-sheet/ui/add-friend-sheet.test.tsx) | — | 24.12 ✅ «tes» → test2 «Friends», test3 «Add» [R1 №3](audit.md#прогон-r1-3--android-debug-сценарии-матрицы-24122026) |
 | FRN-03 | B отправляет заявку A | [add-friend-sheet](../../src/widgets/add-friend-sheet/ui/add-friend-sheet.test.tsx) | — | — |
 | FRN-04 | Принять ещё одну заявку | [friends-screen](../../src/screens/friends/ui/friends-screen.test.tsx), [add-friend-sheet](../../src/widgets/add-friend-sheet/ui/add-friend-sheet.test.tsx) | — | — |
 | FRN-05 | Установка → онбординг → привязка | — | — | — |

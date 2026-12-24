@@ -10,6 +10,8 @@ import PlayerIdIcon from "@assets/icons/settings/player-id.svg";
 import VersionIcon from "@assets/icons/settings/version.svg";
 import StarIcon from "@assets/icons/play/star.svg";
 
+import { shortenPlayerId } from "../model/shorten-player-id";
+
 import SettingsGroup from "./settings-group";
 import { styles } from "./settings-styles";
 
@@ -47,13 +49,8 @@ const AboutGroup = ({ versionLabel, playerId, onCopyId, onRate }: IAboutGroup) =
           onPress={onCopyId}
           accessory={
             <View style={styles.idRow}>
-              <Text
-                variant="button.s"
-                style={styles.idText}
-                numberOfLines={1}
-                ellipsizeMode="middle"
-              >
-                {playerId}
+              <Text variant="button.s" style={styles.idText} numberOfLines={1}>
+                {shortenPlayerId(playerId)}
               </Text>
               <CopyIcon
                 width={theme.sizes.icon.s}

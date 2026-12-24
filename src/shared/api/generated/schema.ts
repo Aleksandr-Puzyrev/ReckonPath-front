@@ -2516,8 +2516,6 @@ export interface components {
     OAuthCode: {
       code: string;
       codeVerifier: string;
-      redirectUri?: string;
-      state?: string;
     };
     OAuthPassword: {
       password?: string;

@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "ReckonPath",
+    "name": "Reckon Path",
     "slug": "ReckonPath",
     "version": "1.0.0",
     "platforms": ["ios", "android"],
@@ -10,6 +10,9 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "bundleIdentifier": "com.reckonpath.app",
+      "config": {
+        "usesNonExemptEncryption": false
+      },
       "infoPlist": {
         "CFBundleAllowMixedLocalizations": true
       }
@@ -21,6 +24,7 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
+      "blockedPermissions": ["com.google.android.gms.permission.AD_ID"],
       "package": "com.reckonpath.app"
     },
     "plugins": [

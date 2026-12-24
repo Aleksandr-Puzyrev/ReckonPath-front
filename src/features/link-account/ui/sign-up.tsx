@@ -4,7 +4,7 @@ import { Trans, useTranslation } from "react-i18next";
 import { View } from "react-native";
 
 import { NICKNAME_MAX_LENGTH } from "@entities/wallet";
-import { openPrivacyPolicy } from "@shared/api";
+import { openPrivacyPolicy, openTermsOfUse } from "@shared/api";
 import type { ErrorMessageKey } from "@shared/api";
 import { Button } from "@shared/ui/button";
 import { Checkbox } from "@shared/ui/checkbox";
@@ -133,6 +133,15 @@ const SignUp = ({ onBack, onCodeSent, onSignIn, onSignedIn, onError }: ISignUp) 
             <Trans
               i18nKey="account.signUp.consentLinked"
               components={{
+                terms: (
+                  <Text
+                    testID="sign-up-terms"
+                    variant="body.m"
+                    accessibilityRole="link"
+                    style={styles.link}
+                    onPress={openTermsOfUse}
+                  />
+                ),
                 privacy: (
                   <Text
                     testID="sign-up-privacy"

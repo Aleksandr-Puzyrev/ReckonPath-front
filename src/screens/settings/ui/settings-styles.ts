@@ -74,8 +74,6 @@ export const styles = StyleSheet.create((theme, runtime) => ({
   idText: {
     flexShrink: 1,
     color: theme.colors.accent.cyan,
-    // Android shortens text without its tracking and cuts the last glyph (Android сокращает текст без учёта трекинга и срезает последний знак).
-    letterSpacing: 0,
   },
   footer: {
     alignItems: "center",

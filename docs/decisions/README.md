@@ -126,6 +126,8 @@ Agents record every answer to a clarifying question here (see the `clarify-task`
 | 0118 | [0118-hot-cold-cell-tints.md](0118-hot-cold-cell-tints.md) | Цветовая подсветка без стрелок в режиме «Горячо-холодно». |
 | 0119 | [0119-economy-v2.md](0119-economy-v2.md) | Wallet, server rewards and an incremental rollout of Economy V2. |
 | 0120 | [0120-release-audit-r1-answers.md](0120-release-audit-r1-answers.md) | Серверные тексты на RU/EN; якорь вкладок для возврата после ссылки; своя схема ссылок у dev и preview. |
+| 0121 | [0121-release-audit-config-and-oauth.md](0121-release-audit-config-and-oauth.md) | OAuth-запрос без `redirectUri` и `state`; «Reckon Path», только iPhone, без `AD_ID` до рекламы, шифрование освобождено. |
+| 0122 | [0122-release-audit-owner-answers.md](0122-release-audit-owner-answers.md) | Обязательный вход с заметками для ревью; монеты и изумруды за место в лиге сразу; кубки за рекламу закрытого сезона — в новом; отдельные условия использования; текст переигровки дейли; детали матча без даты вне истории; 10 с запаса на покупку; ревизию сборки в API не просим. |
 
 ## Template
 

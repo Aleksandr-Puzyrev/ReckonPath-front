@@ -9,7 +9,7 @@ import MatchRow from "./match-row";
 
 interface IMatchHistory {
   matches: readonly HistoryItem[];
-  onOpen: (matchId: string) => void;
+  onOpen: (match: HistoryItem) => void;
 }
 
 const MatchHistory = ({ matches, onOpen }: IMatchHistory) => {

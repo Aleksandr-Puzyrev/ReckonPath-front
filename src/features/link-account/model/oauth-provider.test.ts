@@ -17,7 +17,7 @@ jest.mock("expo-auth-session", () => ({
 describe("requestOAuthCode", () => {
   beforeEach(() => mockPrompt.mockReset());
 
-  test("returns the authorization code, verifier, and state", async () => {
+  test("returns only the authorization code and verifier the backend accepts (R1-2)", async () => {
     mockPrompt.mockResolvedValue({
       type: "success",
       params: { code: "provider-code", state: "request-state" },
@@ -26,8 +26,6 @@ describe("requestOAuthCode", () => {
     expect(await requestOAuthCode("yandex")).toEqual({
       code: "provider-code",
       codeVerifier: "verifier-from-request",
-      redirectUri: "reckonpath://oauth/yandex",
-      state: "request-state",
     });
   });
 

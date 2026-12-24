@@ -99,4 +99,15 @@ describe("SignUp", () => {
     );
     expect(screen.getByTestId("sign-up-consent")).not.toBeChecked();
   });
+
+  test("opens the terms of use from the consent without ticking it (decision 0122 #4)", async () => {
+    await renderSignUp(callbacks());
+
+    await fireEvent.press(screen.getByTestId("sign-up-terms"));
+
+    expect(WebBrowser.openBrowserAsync).toHaveBeenCalledWith(
+      expect.stringContaining("/document?type=terms_of_use"),
+    );
+    expect(screen.getByTestId("sign-up-consent")).not.toBeChecked();
+  });
 });
