@@ -828,8 +828,8 @@
         "good": "Good",
         "strong": "Strong"
       },
-      "consent": "I accept the terms and privacy policy and I’m 12 or older",
-      "consentLinked": "I accept the <terms>terms</terms> and <privacy>privacy policy</privacy> and I’m 12 or older",
+      "consent": "I accept the terms and privacy policy and I’m 13 or older",
+      "consentLinked": "I accept the <terms>terms</terms> and <privacy>privacy policy</privacy> and I’m 13 or older",
       "submit": "Create account",
       "submitting": "Creating…",
       "hasAccount": "Have an account?",
