@@ -8,6 +8,12 @@
     "icon": "./assets/images/icon.png",
     "scheme": "reckonpath",
     "userInterfaceStyle": "automatic",
+    "runtimeVersion": {
+      "policy": "fingerprint"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/5b931bdd-cd34-4bf8-841b-2bc3c1d3b433"
+    },
     "ios": {
       "bundleIdentifier": "com.reckonpath.app",
       "config": {

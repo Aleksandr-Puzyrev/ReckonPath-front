@@ -1,0 +1,4 @@
+# An Android build strips the package attribute from this file, so a built and a clean checkout would get different runtime versions (сборка Android убирает из этого файла атрибут package, и у собранной и чистой копии разошлись бы версии).
+node_modules/@react-native-masked-view/masked-view/android/src/main/AndroidManifest.xml
+# Git settings do not change the native build (настройки Git не меняют нативную сборку).
+.gitignore

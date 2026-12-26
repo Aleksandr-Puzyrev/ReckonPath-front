@@ -131,6 +131,8 @@ Agents record every answer to a clarifying question here (see the `clarify-task`
 | 0123 | [0123-maestro-e2e.md](0123-maestro-e2e.md) | Сквозные тесты Maestro на моках dev-сборки: 10 сценариев, локальный запуск только на Android (iOS — вручную), `testID`, очистка состояния. |
 | 0124 | [0124-narrow-screen-layout.md](0124-narrow-screen-layout.md) | 360 pt и шрифт 130 %: переносы вместо обрезки, шапка без названия при нехватке места, фон навигации, формы числа целей в редакторе. |
 | 0125 | [0125-store-screenshots.md](0125-store-screenshots.md) | Скриншоты магазинов: шесть сюжетов RU и EN с подписями, тёмная тема, размеры и источники кадров, баннер Google Play. |
+| 0126 | [0126-sentry-deferred.md](0126-sentry-deferred.md) | Sentry подключаем перед открытым релизом; закрытая бета его не ждёт. |
+| 0127 | [0127-ota-updates.md](0127-ota-updates.md) | `expo-updates` до беты: каналы `staging` и `production`, политика `fingerprint`, применение со следующего запуска. |
 
 ## Template
 

@@ -52,7 +52,7 @@ Run lint, typecheck, format check, and tests before declaring any task done. The
   * Day to day, with the dev build already installed: `npm start` (= `APP_VARIANT=development expo start --dev-client`), then `i` / `a`; live reload works as usual. `npm run ios` / `npm run android` (= `APP_VARIANT=development expo run:*`) build and install the dev build — needed once and after native changes.
   * App identifiers (decision 0078): `com.reckonpath.app`, with `.dev` for `APP_VARIANT=development` and `.preview` for `APP_VARIANT=preview`. Each variant has its own link scheme (decision 0120 #3): `reckonpath`, `reckonpath.dev`, `reckonpath.preview`. Switching the variant over existing `ios/` / `android/` needs `APP_VARIANT=<variant> npx expo prebuild --clean` first. Expo Go fails with «NitroModules could not be found».
   * Agents verify screens on a **Debug** build. Release builds launch: the iOS preview Release on the simulator and the Android preview release APK started without a crash on 23.12.2026 (`docs/release/audit.md` REL-18). Build a Release variant in a separate copy of the project with a clean prebuild (decision 0114), so the dev `ios/` / `android/` stay untouched.
-  * Android builds need NDK 27.1.12297006 installed in the Android SDK.
+  * Android builds need NDK 27.1.12297006 installed in the Android SDK. A clean local Release build runs out of Metaspace with the default Gradle memory: pass `"-Dorg.gradle.jvmargs=-Xmx3g -XX:MaxMetaspaceSize=1g"` to `./gradlew`.
 * The app entry is `index.ts` (not `expo-router/entry`): it configures Unistyles before any route loads.
 
 ## Running against the local backend
@@ -66,4 +66,4 @@ The backend (`../reckon-path-backend`, read-only for agents) runs locally at `ht
 
 ## Building with EAS
 
-EAS builds, signs, submits, and ships OTA updates (`eas build`, `eas submit`, `eas update`). Run it as `npx eas-cli@latest <command>`. Profiles and channels are defined in spec Part 8 §12.1. Docs: https://docs.expo.dev/eas/index.md
+EAS builds, signs, submits, and ships OTA updates (`eas build`, `eas submit`, `eas update`). Run it as `npx eas-cli@latest <command>`. Profiles and channels are defined in spec Part 8 §12.1. OTA updates: `docs/release/ota-updates.md`; publish only when the developer asks. Docs: https://docs.expo.dev/eas/index.md
