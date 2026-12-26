@@ -6,7 +6,7 @@ import { View } from "react-native";
 import { arenaKeys } from "@entities/arena";
 import { itemKeys } from "@entities/item";
 import { refreshWallet } from "@entities/wallet";
-import { apiClient, readData, readEmpty } from "@shared/api";
+import { apiClient, isApiError, readData, readEmpty } from "@shared/api";
 import { Button } from "@shared/ui/button";
 import { Text } from "@shared/ui/text";
 import { SeasonTrack } from "@widgets/season-track";
@@ -14,6 +14,9 @@ import { SeasonTrack } from "@widgets/season-track";
 import { styles } from "./arena-home-styles";
 
 const archiveKey = ["season-history"] as const;
+// A server without the season archive answers 404 (сервер без архива сезонов отвечает 404).
+const HTTP_NOT_FOUND = 404;
+
 const PastSeasons = ({ online }: { online: boolean }) => {
   const { t } = useTranslation();
   const client = useQueryClient();
@@ -56,6 +59,22 @@ const PastSeasons = ({ online }: { online: boolean }) => {
         ),
       ]),
   });
+  if (results.isError && results.data === undefined) {
+    if (isApiError(results.error) && results.error.status === HTTP_NOT_FOUND) return null;
+    return (
+      <View style={styles.fight}>
+        <Text variant="title.m">{t("economy.archive")}</Text>
+        <Text variant="body.m">{t("errors.generic")}</Text>
+        <Button
+          testID="past-seasons-retry"
+          label={t("common.retry")}
+          isDisabled={!online}
+          isLoading={results.isFetching}
+          onPress={() => void results.refetch()}
+        />
+      </View>
+    );
+  }
   if (!results.data?.length) return null;
   return (
     <View style={styles.fight}>

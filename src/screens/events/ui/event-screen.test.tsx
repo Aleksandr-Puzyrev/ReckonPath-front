@@ -64,6 +64,40 @@ describe("competitive events", () => {
     dismiss.mockRestore();
   });
 
+  test("offers a retry when the finished events fail to load (REL-06)", async () => {
+    mockServer.use(
+      http.get(mockUrl("/events"), () => HttpResponse.json([])),
+      http.get(mockUrl("/me/events/claimable"), () => new HttpResponse(null, { status: 500 }), {
+        once: true,
+      }),
+      http.get(mockUrl("/me/events/claimable"), () =>
+        HttpResponse.json([{ ...finishedEvent, code: "ABCDEF23" }]),
+      ),
+    );
+    await render(<EventsScreen />, { wrapper: createQueryWrapper() });
+
+    await fireEvent.press(await screen.findByRole("button", { name: "Try again" }));
+
+    expect(await screen.findByText("Autumn Storm")).toBeOnTheScreen();
+    expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
+  });
+
+  test("hides the finished events when the server does not have them (REL-06)", async () => {
+    const onRequest = jest.fn();
+    mockServer.use(
+      http.get(mockUrl("/events"), () => HttpResponse.json([])),
+      http.get(mockUrl("/me/events/claimable"), () => {
+        onRequest();
+        return new HttpResponse(null, { status: 404 });
+      }),
+    );
+    await render(<EventsScreen />, { wrapper: createQueryWrapper() });
+    await waitFor(() => expect(onRequest).toHaveBeenCalled());
+    await screen.findByText("The next event is coming soon.");
+
+    expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
+  });
+
   test("claims the prize on the finished event page for a player in a prize place", async () => {
     const onClaim = jest.fn();
     mockServer.use(

@@ -6,7 +6,7 @@ import { Keyboard, ScrollView, View } from "react-native";
 
 import { useServerMinute } from "@entities/app-config";
 import { isEventCode, useCompetitionAvailable, useEvents } from "@entities/competition";
-import { apiClient, readData, useIsOnline } from "@shared/api";
+import { apiClient, isApiError, readData, useIsOnline } from "@shared/api";
 import { formatDateTime } from "@shared/lib";
 import { Button } from "@shared/ui/button";
 import { Screen } from "@shared/ui/screen";
@@ -20,6 +20,9 @@ import EventHeader from "./event-header";
 import EventHero from "./event-hero";
 import EventQueryState from "./event-query-state";
 import { styles } from "./event-styles";
+
+// A server without the finished events answers 404 (сервер без завершённых событий отвечает 404).
+const HTTP_NOT_FOUND = 404;
 
 // The code field keeps the keyboard open above the pushed event card otherwise (иначе клавиатура поля кода остаётся открытой поверх карточки события).
 const openEvent = (code: string) => {
@@ -41,6 +44,7 @@ const EventsScreen = () => {
     enabled: available,
     retry: false,
   });
+  const isPastMissing = isApiError(past.error) && past.error.status === HTTP_NOT_FOUND;
   const current = events.data?.pages.flat() ?? [];
   const client = useQueryClient();
   const previous = (past.data ?? [])
@@ -114,6 +118,14 @@ const EventsScreen = () => {
                 />
               </EventHero>
             ))}
+            {events.isSuccess && past.isError && !isPastMissing && (
+              <EventQueryState
+                isLoading={false}
+                error={past.error}
+                isOnline={isOnline}
+                onRetry={() => void past.refetch()}
+              />
+            )}
             {events.hasNextPage && (
               <Button
                 label={t("competition.more")}

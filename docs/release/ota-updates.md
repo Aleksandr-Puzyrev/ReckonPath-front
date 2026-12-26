@@ -41,7 +41,16 @@ npx eas-cli@latest update:edit
 APP_VARIANT=preview npx expo-updates runtimeversion:resolve --platform ios
 ```
 
-При локальной повторной сборке Android Gradle может оставить в APK старый отпечаток. Перед проверкой обновлений собирать начисто.
+Отпечаток внутри локального APK может быть неверным, и тогда обновления на такую сборку не придут. Повторная сборка Gradle иногда оставляет старое значение. 26.12 неверным он вышел и при чистой сборке: `21c2…` вместо `a9f1…`. Тот же шаг, запущенный отдельно после сборки, дал правильное значение. Точная причина не найдена; похоже, шаг прочитал файлы, которые параллельная сборка меняла в этот момент.
+
+Поэтому перед раздачей APK сверять два значения. Обе команды запускать в папке сборки, вторую — с `APP_VARIANT=preview` и путём к файлу Firebase:
+
+```bash
+unzip -p android/app/build/outputs/apk/release/app-release.apk assets/fingerprint
+npx expo-updates runtimeversion:resolve --platform android
+```
+
+Если они разошлись, удалить `android/app/build/generated/assets/createReleaseUpdatesResources`, запустить `./gradlew :app:createReleaseUpdatesResources`, затем `./gradlew :app:assembleRelease` и сверить снова.
 
 ## Как откатить
 

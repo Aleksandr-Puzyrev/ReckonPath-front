@@ -317,6 +317,37 @@ describe("ArenaHomeScreen", () => {
     expect(mockRouter.push).toHaveBeenCalledWith("/leaderboards");
   });
 
+  test("offers a retry when the past seasons fail to load (REL-06)", async () => {
+    let requests = 0;
+    mockServer.use(
+      http.get(mockUrl("/arena/seasons/results"), () => {
+        requests += 1;
+        return requests === 1 ? new HttpResponse(null, { status: 500 }) : HttpResponse.json([]);
+      }),
+    );
+    await renderOpenArena();
+
+    await fireEvent.press(await screen.findByTestId("past-seasons-retry"));
+
+    await waitFor(() => expect(screen.queryByTestId("past-seasons-retry")).toBeNull());
+    expect(requests).toBe(2);
+    expect(screen.getByText("Сигнал против сигнала.")).toBeOnTheScreen();
+  });
+
+  test("hides the past seasons when the server does not have them (REL-06)", async () => {
+    const onRequest = jest.fn();
+    mockServer.use(
+      http.get(mockUrl("/arena/seasons/results"), () => {
+        onRequest();
+        return new HttpResponse(null, { status: 404 });
+      }),
+    );
+    await renderOpenArena();
+    await waitFor(() => expect(onRequest).toHaveBeenCalled());
+
+    expect(screen.queryByTestId("past-seasons-retry")).toBeNull();
+  });
+
   test("keeps the cached arena offline and disables the fight", async () => {
     await renderOpenArena();
 
