@@ -12,8 +12,16 @@ export const styles = StyleSheet.create((theme) => ({
     height: theme.sizes.topBar.emblem,
     borderRadius: theme.radius.s,
   },
-  brand: {
+  brandSlot: {
     flex: 1,
+    overflow: "hidden",
+  },
+  // Wider than any brand, so the text reports its natural width even in a narrow slot (шире любого названия, поэтому текст сообщает свою естественную ширину даже в узком месте).
+  brandRuler: {
+    width: theme.sizes.topBar.brandRuler,
+  },
+  brand: {
+    alignSelf: "flex-start",
   },
   accent: {
     color: theme.colors.accent.cyan,

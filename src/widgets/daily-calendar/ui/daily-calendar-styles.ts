@@ -14,6 +14,9 @@ export const styles = StyleSheet.create((theme) => ({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
+    flexWrap: "wrap",
+    columnGap: theme.space[4],
+    rowGap: theme.space[2],
   },
   legend: {
     flexDirection: "row",

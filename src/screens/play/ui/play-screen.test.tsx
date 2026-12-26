@@ -1,6 +1,8 @@
 import { act, fireEvent, render, screen } from "@testing-library/react-native";
 import { http, HttpResponse } from "msw/http";
 import type { ReactNode } from "react";
+import { AppState, BackHandler } from "react-native";
+import type * as ReactNative from "react-native";
 
 import { useAccountStore } from "@entities/session";
 import { offerLinkAfterLevel } from "@features/link-account";
@@ -13,6 +15,8 @@ import { i18n } from "@shared/i18n";
 import { bootstrapMock, mockServer, mockUrl } from "@shared/test-utils/api-mock";
 import { createQueryWrapper } from "@shared/test-utils/query-wrapper";
 
+import { useFakeFocus as mockUseFakeFocus } from "../test-utils/fake-focus";
+
 import PlayScreen from "./play-screen";
 
 const mockParams: { mode: string; id: string; resume?: string } = { mode: "campaign", id: "1" };
@@ -20,14 +24,17 @@ const mockRouter = { back: jest.fn(), replace: jest.fn(), canGoBack: () => true 
 
 jest.mock("expo-router", () => ({
   useLocalSearchParams: () => mockParams,
+  useIsFocused: () => mockUseFakeFocus((state) => state.isFocused),
   get router() {
     return mockRouter;
   },
 }));
 jest.mock("@shared/haptics", () => ({ haptic: jest.fn() }));
 jest.mock("@shared/ui/sheet", () => ({
-  Sheet: ({ isOpen, children }: { isOpen: boolean; children: ReactNode }) =>
-    isOpen ? children : null,
+  Sheet: ({ isOpen, children }: { isOpen: boolean; children: ReactNode }) => {
+    const { View } = jest.requireActual<typeof ReactNative>("react-native");
+    return <View testID="sheet">{isOpen ? children : null}</View>;
+  },
 }));
 jest.mock("@reckon-path/content", () => ({
   ...jest.requireActual("@reckon-path/content"),
@@ -63,6 +70,9 @@ const renderScreen = async () => {
   return view;
 };
 
+const setFocused = (isFocused: boolean) =>
+  act(async () => mockUseFakeFocus.setState({ isFocused }));
+
 const settle = () => act(async () => jest.advanceTimersByTime(1000));
 
 const loseByMoves = async () => {
@@ -83,6 +93,7 @@ describe("PlayScreen in the campaign", () => {
   });
 
   beforeEach(() => {
+    mockUseFakeFocus.setState({ isFocused: true });
     jest.useFakeTimers();
     mockParams.mode = "campaign";
     mockParams.id = "1";
@@ -447,5 +458,35 @@ describe("PlayScreen in the campaign", () => {
     expect(screen.getByText("партия сохранится")).toBeOnTheScreen();
     await fireEvent.press(screen.getByText("ПРОДОЛЖИТЬ"));
     expect(screen.queryByText("партия сохранится")).toBeNull();
+  });
+
+  test("hides the pause menu under another screen and shows it again on return", async () => {
+    const subscribe = jest.spyOn(AppState, "addEventListener");
+    await renderScreen();
+    await act(async () => {
+      for (const [event, listener] of subscribe.mock.calls)
+        if (event === "change") listener("background");
+    });
+    expect(screen.getByText("партия сохранится")).toBeOnTheScreen();
+
+    await setFocused(false);
+    // A sheet closed before it has opened never opens again, so it must be unmounted (лист, закрытый до открытия, больше не откроется, поэтому его надо размонтировать).
+    expect(screen.queryAllByTestId("sheet")).toHaveLength(0);
+
+    await setFocused(true);
+    expect(screen.getByText("партия сохранится")).toBeOnTheScreen();
+  });
+
+  test("leaves the Back button to the screen above the level", async () => {
+    const handlers = new Set<Parameters<typeof BackHandler.addEventListener>[1]>();
+    jest.spyOn(BackHandler, "addEventListener").mockImplementation((_event, handler) => {
+      handlers.add(handler);
+      return { remove: () => handlers.delete(handler) };
+    });
+    await renderScreen();
+    expect(handlers.size).toBe(1);
+
+    await setFocused(false);
+    expect(handlers.size).toBe(0);
   });
 });

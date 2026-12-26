@@ -58,7 +58,7 @@ const FriendRow = ({
           <Text variant="title.s" numberOfLines={1}>
             {friend.name}
           </Text>
-          <Text variant="body.s" style={styles.meta} numberOfLines={1}>
+          <Text variant="body.s" style={styles.meta}>
             {meta}
           </Text>
         </View>

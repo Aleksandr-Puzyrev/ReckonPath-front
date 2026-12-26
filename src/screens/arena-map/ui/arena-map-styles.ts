@@ -126,10 +126,11 @@ export const styles = StyleSheet.create((theme, runtime) => ({
   },
   footer: {
     flexDirection: "row",
+    flexWrap: "wrap",
     gap: theme.space[2],
   },
-  footerMain: {
-    flex: 1,
+  footerAction: {
+    flexGrow: 1,
   },
   skeleton: {
     margin: theme.space[5],

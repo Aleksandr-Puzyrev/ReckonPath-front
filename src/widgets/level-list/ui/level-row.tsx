@@ -90,11 +90,11 @@ const LevelRow = ({ item, onPress }: ILevelRow) => {
           ) : null}
         </View>
         <View style={styles.texts}>
-          <Text variant="title.s" numberOfLines={1}>
+          <Text variant="title.s" numberOfLines={2}>
             {title}
           </Text>
           {isLockedUntitled ? null : (
-            <Text variant="caption" style={styles.description} numberOfLines={1}>
+            <Text variant="caption" style={styles.description}>
               {subtitle}
             </Text>
           )}

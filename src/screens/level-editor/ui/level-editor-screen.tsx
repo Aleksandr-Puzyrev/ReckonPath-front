@@ -140,15 +140,17 @@ const LevelEditorScreen = () => {
         </View>
       </ScrollView>
       <View style={styles.footer}>
-        <Button
-          testID="editor-check"
-          label={t("map.check")}
-          variant="secondary"
-          size="l"
-          isDisabled={!editor.canCheck}
-          isLoading={editor.isChecking}
-          onPress={editor.handleCheck}
-        />
+        <View style={styles.action}>
+          <Button
+            testID="editor-check"
+            label={t("map.check")}
+            variant="secondary"
+            size="l"
+            isDisabled={!editor.canCheck}
+            isLoading={editor.isChecking}
+            onPress={editor.handleCheck}
+          />
+        </View>
         <View style={styles.action}>
           <Button
             testID="editor-save"

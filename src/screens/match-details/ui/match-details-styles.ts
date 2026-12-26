@@ -72,6 +72,10 @@ export const styles = StyleSheet.create((theme, runtime) => ({
     borderColor: theme.colors.border.default,
     backgroundColor: theme.colors.bg.surface,
   },
+  mapCaption: {
+    textAlign: "center",
+    color: theme.colors.text.secondary,
+  },
   replay: {
     padding: theme.space[4],
     backgroundColor: theme.colors.bg.surface,

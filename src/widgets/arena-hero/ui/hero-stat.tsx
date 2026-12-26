@@ -14,7 +14,7 @@ interface IHeroStat {
 
 const HeroStat = ({ label, value }: IHeroStat) => (
   <View style={styles.stat}>
-    <Text variant="eyebrow" style={styles.dim} numberOfLines={1}>
+    <Text variant="eyebrow" style={styles.dim} numberOfLines={1} adjustsFontSizeToFit>
       {label}
     </Text>
     <Text

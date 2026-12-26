@@ -9,7 +9,7 @@ export const styles = StyleSheet.create((theme) => ({
     backgroundColor: theme.colors.bg.sunken,
   },
   stat: {
-    flex: 1,
+    flexGrow: 1,
     paddingHorizontal: theme.space[4],
     gap: theme.space[2],
   },

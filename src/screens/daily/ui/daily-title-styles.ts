@@ -8,7 +8,8 @@ export const styles = StyleSheet.create((theme) => ({
     flexDirection: "row",
     alignItems: "baseline",
     justifyContent: "space-between",
-    gap: theme.space[4],
+    flexWrap: "wrap",
+    columnGap: theme.space[4],
   },
   countdown: {
     color: theme.colors.text.secondary,

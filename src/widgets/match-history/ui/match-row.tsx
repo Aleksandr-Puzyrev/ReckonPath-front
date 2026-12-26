@@ -55,7 +55,7 @@ const MatchRow = ({ match, onOpen }: IMatchRow) => {
             </View>
           ) : null}
         </View>
-        <Text variant="body.s" style={styles.secondary} numberOfLines={1}>
+        <Text variant="body.s" style={styles.secondary}>
           {line}
         </Text>
       </View>

@@ -1,9 +1,10 @@
 import { act, screen } from "@testing-library/react-native";
-import { Slot } from "expo-router";
+import { Slot, useTheme } from "expo-router";
 import { renderRouter } from "expo-router/testing-library";
 import { http, HttpResponse } from "msw/http";
 import type { ReactNode } from "react";
 import { Text } from "react-native";
+import { UnistylesRuntime } from "react-native-unistyles";
 
 import { useBanStore, useSystemNoticeStore } from "@entities/app-config";
 import { useInterstitialStore } from "@entities/ad";
@@ -47,6 +48,8 @@ const serveMaintenance = () =>
 const FORCED = { forceUpdate: true };
 const SOFT = { showModal: true, currentVersion: "99.0.0" };
 
+const NavigationBackground = () => <Text>{String(useTheme().colors.background)}</Text>;
+
 const renderApp = (options: Parameters<typeof renderRouter>[1] = {}) => {
   const QueryWrapper = createQueryWrapper();
   return renderRouter(
@@ -61,7 +64,7 @@ const renderApp = (options: Parameters<typeof renderRouter>[1] = {}) => {
       "play/[mode]/[id]": () => <Text>play</Text>,
       "account/sign-in": () => <Text>sign-in</Text>,
       "account/sign-up": () => <Text>sign-up</Text>,
-      daily: () => <Text>daily</Text>,
+      daily: NavigationBackground,
       "system/update": () => <Text>update</Text>,
       "system/maintenance": () => <Text>maintenance</Text>,
       "system/banned": () => <Text>banned</Text>,
@@ -90,6 +93,13 @@ describe("RootStack", () => {
 
     expect(await screen.findByText("sign-in")).toBeOnTheScreen();
     expect(screen.queryByText("home")).not.toBeOnTheScreen();
+  });
+
+  test("paints the navigation with the theme background instead of the default white (REL-38)", async () => {
+    await renderApp({ initialUrl: "/daily" });
+
+    const background = UnistylesRuntime.getTheme().colors.bg.base;
+    expect(await screen.findByText(background)).toBeOnTheScreen();
   });
 
   test("does not track the first launch for disabled advertising", async () => {

@@ -107,7 +107,7 @@ describe("ArenaMapScreen", () => {
     await renderEditor();
 
     expect(screen.getByText("Карта 1")).toBeOnTheScreen();
-    expect(status()).toHaveTextContent("Нужно 1 цели");
+    expect(status()).toHaveTextContent("Нужна 1 цель");
     expect(screen.getByText("СОХРАНИТЬ ЧЕРНОВИК")).toBeOnTheScreen();
   });
 

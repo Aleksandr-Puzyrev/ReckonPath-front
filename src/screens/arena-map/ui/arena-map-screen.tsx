@@ -88,7 +88,7 @@ const ArenaMapScreen = () => {
               .filter((part) => part !== "")
               .join(" · ")}
           />
-          <Text variant="caption" style={[styles.secondary, styles.hint]} numberOfLines={1}>
+          <Text variant="caption" style={[styles.secondary, styles.hint]}>
             {t(`map.hints.${editor.tool}`)}
           </Text>
           <Text

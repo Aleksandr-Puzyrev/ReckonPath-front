@@ -76,7 +76,7 @@ const QuickLinks = ({ arena, drop, onArena, onShop }: IQuickLinks) => {
         </Text>
         {drop === null ? null : (
           <>
-            <Text variant="title.s" numberOfLines={1}>
+            <Text variant="title.s" numberOfLines={2}>
               {drop.title}
             </Text>
             <View style={styles.timer} testID="home-drop">

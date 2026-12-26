@@ -96,10 +96,10 @@ const ProductCard = ({ card, now, board, onPress }: IProductCard) => {
         )}
       </View>
       {limited ? <Text variant="eyebrow">{t("shop.drop.label")}</Text> : null}
-      <Text variant="title.s" numberOfLines={1}>
+      <Text variant="title.s" numberOfLines={2}>
         {view.name}
       </Text>
-      <Text variant="caption" style={styles.type} numberOfLines={1}>
+      <Text variant="caption" style={styles.type}>
         {typeLine}
       </Text>
       <View style={styles.bottom}>

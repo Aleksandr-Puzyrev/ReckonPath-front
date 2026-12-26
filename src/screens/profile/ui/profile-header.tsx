@@ -117,7 +117,7 @@ const ProfileHeader = ({
             </Pressable>
           )}
           {summary === null ? null : (
-            <Text variant="body.s" style={styles.dim} numberOfLines={1}>
+            <Text variant="body.s" style={styles.dim}>
               {summary}
             </Text>
           )}

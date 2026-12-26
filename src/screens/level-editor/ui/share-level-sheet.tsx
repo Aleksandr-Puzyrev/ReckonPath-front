@@ -58,12 +58,14 @@ const ShareLevelSheet = ({ isOpen, level, onToast, onClose }: IShareLevelSheet) 
           {code}
         </Text>
         <View style={styles.actions}>
-          <Button
-            testID="share-copy"
-            label={t("code.share.copy")}
-            size="l"
-            onPress={() => void copy()}
-          />
+          <View style={styles.action}>
+            <Button
+              testID="share-copy"
+              label={t("code.share.copy")}
+              size="l"
+              onPress={() => void copy()}
+            />
+          </View>
           <View style={styles.action}>
             <Button
               testID="share-link"

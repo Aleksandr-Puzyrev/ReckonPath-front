@@ -1247,7 +1247,10 @@
     "validBot_other": "Карта в порядке · Бот решает за ~{{count}} хода",
     "err": {
       "isolated": "Клетки {{cells}} отрезаны заборами или скалами",
-      "targets": "Нужно {{count}} цели",
+      "targets_one": "Нужна {{count}} цель",
+      "targets_few": "Нужно {{count}} цели",
+      "targets_many": "Нужно {{count}} целей",
+      "targets_other": "Нужно {{count}} цели",
       "limit": "Лимит: {{max}}",
       "bridge": "Мост ставится на ручей"
     },

@@ -25,11 +25,12 @@ export const styles = StyleSheet.create((theme, runtime) => ({
   },
   scopeRow: {
     flexDirection: "row",
+    flexWrap: "wrap",
     alignItems: "center",
     gap: theme.space[3],
   },
   timer: {
-    flex: 1,
+    flexGrow: 1,
     textAlign: "right",
     color: theme.colors.text.secondary,
   },

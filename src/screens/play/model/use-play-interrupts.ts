@@ -1,3 +1,4 @@
+import { useIsFocused } from "expo-router";
 import { useEffect } from "react";
 import { AppState, BackHandler } from "react-native";
 
@@ -23,6 +24,8 @@ export const usePlayInterrupts = ({
   setOverlay,
   setPending,
 }: PlayInterrupts) => {
+  const isFocused = useIsFocused();
+
   useEffect(() => {
     if (pending === null) return;
     const timer = setTimeout(() => {
@@ -41,6 +44,7 @@ export const usePlayInterrupts = ({
   }, [isPlaying, setOverlay]);
 
   useEffect(() => {
+    if (!isFocused) return;
     const subscription = BackHandler.addEventListener("hardwareBackPress", () => {
       setOverlay((current) => {
         if (current === "none" && isPlaying()) return "pause";
@@ -50,5 +54,5 @@ export const usePlayInterrupts = ({
       return true;
     });
     return () => subscription.remove();
-  }, [isPlaying, setOverlay]);
+  }, [isFocused, isPlaying, setOverlay]);
 };

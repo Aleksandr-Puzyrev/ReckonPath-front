@@ -23,11 +23,12 @@ export const styles = StyleSheet.create((theme) => ({
   },
   actions: {
     flexDirection: "row",
+    flexWrap: "wrap",
     gap: theme.space[2],
     marginTop: theme.space[2],
   },
   action: {
-    flex: 1,
+    flexGrow: 1,
   },
   row: {
     flexDirection: "row",

@@ -126,7 +126,7 @@ describe("LevelEditorScreen", () => {
   test("asks for a target and keeps saving and the tryout off until the level is valid", async () => {
     await renderEditor();
 
-    expect(screen.getByTestId("editor-status")).toHaveTextContent("Нужно 1 цели");
+    expect(screen.getByTestId("editor-status")).toHaveTextContent("Нужна 1 цель");
     expect(screen.getByTestId("editor-save")).toBeDisabled();
     expect(screen.getByTestId("editor-tryout")).toBeDisabled();
   });

@@ -128,6 +128,7 @@ Agents record every answer to a clarifying question here (see the `clarify-task`
 | 0120 | [0120-release-audit-r1-answers.md](0120-release-audit-r1-answers.md) | Серверные тексты на RU/EN; якорь вкладок для возврата после ссылки; своя схема ссылок у dev и preview. |
 | 0121 | [0121-release-audit-config-and-oauth.md](0121-release-audit-config-and-oauth.md) | OAuth-запрос без `redirectUri` и `state`; «Reckon Path», только iPhone, без `AD_ID` до рекламы, шифрование освобождено. |
 | 0122 | [0122-release-audit-owner-answers.md](0122-release-audit-owner-answers.md) | Обязательный вход с заметками для ревью; монеты и изумруды за место в лиге сразу; кубки за рекламу закрытого сезона — в новом; отдельные условия использования; текст переигровки дейли; детали матча без даты вне истории; 10 с запаса на покупку; ревизию сборки в API не просим. |
+| 0124 | [0124-narrow-screen-layout.md](0124-narrow-screen-layout.md) | 360 pt и шрифт 130 %: переносы вместо обрезки, шапка без названия при нехватке места, фон навигации, формы числа целей в редакторе. |
 
 ## Template
 

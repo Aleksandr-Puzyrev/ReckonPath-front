@@ -47,6 +47,22 @@ describe("TopBar", () => {
     expect(screen.getByText("SIGNAL HUNT")).toBeOnTheScreen();
   });
 
+  test.each([
+    { slot: 90, brand: 120, opacity: 0 },
+    { slot: 150, brand: 120, opacity: 1 },
+  ])(
+    "shows the brand of $brand pt in $slot pt with opacity $opacity (REL-41)",
+    async ({ slot, brand, opacity }) => {
+      await renderBar(jest.fn());
+      const layout = (width: number) => ({ nativeEvent: { layout: { width } } });
+
+      await fireEvent(screen.getByTestId("brand-slot"), "layout", layout(slot));
+      await fireEvent(screen.getByTestId("brand-text"), "layout", layout(brand));
+
+      expect(screen.getByTestId("brand-text")).toHaveStyle({ opacity });
+    },
+  );
+
   test("shows the balance from the wallet (LVL-26, decision 0055 #1)", async () => {
     await renderBar(jest.fn());
 

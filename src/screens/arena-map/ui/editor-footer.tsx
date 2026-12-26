@@ -28,15 +28,17 @@ const EditorFooter = ({
 
   return (
     <View style={styles.footer}>
-      <Button
-        testID="editor-check-button"
-        label={t("map.check")}
-        variant="secondary"
-        isDisabled={!isValid}
-        isLoading={isChecking}
-        onPress={onCheck}
-      />
-      <View style={styles.footerMain}>
+      <View style={styles.footerAction}>
+        <Button
+          testID="editor-check-button"
+          label={t("map.check")}
+          variant="secondary"
+          isDisabled={!isValid}
+          isLoading={isChecking}
+          onPress={onCheck}
+        />
+      </View>
+      <View style={styles.footerAction}>
         <Button
           testID="editor-save-big"
           label={(isValid ? t("map.saveMap") : t("map.saveDraft")).toLocaleUpperCase()}

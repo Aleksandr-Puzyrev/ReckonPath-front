@@ -1,5 +1,6 @@
-import { Stack } from "expo-router";
+import { DefaultTheme, Stack, ThemeProvider } from "expo-router";
 import { useEffect, useState } from "react";
+import { useUnistyles } from "react-native-unistyles";
 
 import { SoftUpdateSheet } from "@screens/system";
 import { useLocaleSync, useLocalizedRefetch } from "@features/change-language";
@@ -42,6 +43,7 @@ const RootStack = () => {
   useLocaleSync();
   useLocalizedRefetch();
   useCountrySync();
+  const { theme } = useUnistyles();
   const { state } = useSystemState();
   const isMaintenanceDismissed = useSystemNoticeStore((notices) => notices.isMaintenanceDismissed);
   const softUpdateDismissedAt = useSystemNoticeStore((notices) => notices.softUpdateDismissedAt);
@@ -69,8 +71,14 @@ const RootStack = () => {
     hasLogin && !isUpdateRequired && !isMaintenance && !isBanned && !isConsentRequired;
   useAppAudio(isSignedIn);
 
+  // The native stack paints its containers with this background, and a fading tab shows it (нативный стек красит этим фоном свои контейнеры, и он виден под проявляющейся вкладкой).
+  const navigationTheme = {
+    ...DefaultTheme,
+    colors: { ...DefaultTheme.colors, background: theme.colors.bg.base },
+  };
+
   return (
-    <>
+    <ThemeProvider value={navigationTheme}>
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Protected
           guard={isLanguageNeeded && !isUpdateRequired && !isMaintenance && !isBanned}
@@ -191,7 +199,7 @@ const RootStack = () => {
       ) : null}
       <AdsConsentHost />
       <SplashGate />
-    </>
+    </ThemeProvider>
   );
 };
 

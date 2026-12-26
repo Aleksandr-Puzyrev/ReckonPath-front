@@ -47,7 +47,7 @@ const WorldHeader = ({ item }: IWorldHeader) => {
         >
           {name}
         </Text>
-        <Text variant="caption" style={styles.subtitle} numberOfLines={1}>
+        <Text variant="caption" style={styles.subtitle}>
           {subtitle}
         </Text>
       </View>

@@ -1,3 +1,4 @@
+import { useIsFocused } from "expo-router";
 import { useTranslation } from "react-i18next";
 
 import { TargetReward } from "@features/reward-chest";
@@ -29,6 +30,7 @@ const DailyPlay = ({ game, place, onRestart }: IDailyPlay) => {
   const { t, i18n } = useTranslation();
   const play = useDailyPlay({ game, onRestart });
   const { view, guides, overlay } = play;
+  const isFocused = useIsFocused();
 
   return (
     <Screen style={styles.screen}>
@@ -57,58 +59,63 @@ const DailyPlay = ({ game, place, onRestart }: IDailyPlay) => {
         onCellLongPress={play.handleCellLongPress}
         onToggleFlagMode={play.handleToggleFlagMode}
       />
-      <PauseSheet
-        isOpen={overlay === "pause"}
-        onResume={play.handleResume}
-        onRestart={play.handleRestartRequest}
-        onRules={play.handleRules}
-        onExit={play.handleExit}
-      />
-      {game.result === undefined || game.status !== "won" ? null : (
-        <DailyResultSheet
-          isOpen={overlay === "win"}
-          result={game.result}
-          limit={view.moveLimit}
-          place={place}
-          isPractice={game.practice === true}
-          onHome={play.handleHome}
-        />
-      )}
-      <LoseSheet
-        isOpen={overlay === "lose"}
-        isBombLoss={play.isBombLoss}
-        found={view.foundCount}
-        total={view.targetCount}
-        continueOptions={
-          rewardAttemptAdsProvider &&
-          overlay === "lose" &&
-          !game.practice &&
-          !play.isBombLoss &&
-          game.limit > 0 &&
-          game.moves >= game.limit ? (
-            <TargetReward
-              key={game.id}
-              purpose="daily_extra_moves"
-              id={game.id}
-              onContinued={play.handleContinued}
+      {/* Sheets and dialogs are drawn above every screen, so a covered level removes them; a sheet that is only closed before it has opened never opens again (шторки и диалоги рисуются поверх всех экранов, поэтому закрытый другим экраном уровень их убирает; лист, который лишь закрыли до открытия, больше не откроется). */}
+      {isFocused ? (
+        <>
+          <PauseSheet
+            isOpen={overlay === "pause"}
+            onResume={play.handleResume}
+            onRestart={play.handleRestartRequest}
+            onRules={play.handleRules}
+            onExit={play.handleExit}
+          />
+          {game.result === undefined || game.status !== "won" ? null : (
+            <DailyResultSheet
+              isOpen={overlay === "win"}
+              result={game.result}
+              limit={view.moveLimit}
+              place={place}
+              isPractice={game.practice === true}
+              onHome={play.handleHome}
             />
-          ) : null
-        }
-        onRestart={play.handleRestart}
-        onDecline={play.handleExit}
-        onExit={play.handleExit}
-      />
-      <Dialog
-        isOpen={overlay === "restartConfirm"}
-        title={t("play.restartConfirm")}
-        onCancel={play.handleResume}
-        actions={[
-          { label: t("common.cancel"), variant: "secondary", onPress: play.handleResume },
-          { label: t("play.restartAction"), variant: "danger", onPress: play.handleRestart },
-        ]}
-      />
+          )}
+          <LoseSheet
+            isOpen={overlay === "lose"}
+            isBombLoss={play.isBombLoss}
+            found={view.foundCount}
+            total={view.targetCount}
+            continueOptions={
+              rewardAttemptAdsProvider &&
+              overlay === "lose" &&
+              !game.practice &&
+              !play.isBombLoss &&
+              game.limit > 0 &&
+              game.moves >= game.limit ? (
+                <TargetReward
+                  key={game.id}
+                  purpose="daily_extra_moves"
+                  id={game.id}
+                  onContinued={play.handleContinued}
+                />
+              ) : null
+            }
+            onRestart={play.handleRestart}
+            onDecline={play.handleExit}
+            onExit={play.handleExit}
+          />
+          <Dialog
+            isOpen={overlay === "restartConfirm"}
+            title={t("play.restartConfirm")}
+            onCancel={play.handleResume}
+            actions={[
+              { label: t("common.cancel"), variant: "secondary", onPress: play.handleResume },
+              { label: t("play.restartAction"), variant: "danger", onPress: play.handleRestart },
+            ]}
+          />
+          <PlayGuides fog={view.rules.fog} guides={guides} />
+        </>
+      ) : null}
       <Toast message={play.toast} onHide={play.handleToastHide} />
-      <PlayGuides fog={view.rules.fog} guides={guides} />
     </Screen>
   );
 };

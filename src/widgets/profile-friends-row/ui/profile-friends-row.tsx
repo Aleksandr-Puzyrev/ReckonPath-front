@@ -34,7 +34,7 @@ const ProfileFriendsRow = ({ counts, friends, onPress }: IProfileFriendsRow) => 
       onPress={onPress}
       style={({ pressed }) => [styles.row, pressed && styles.pressed]}
     >
-      <Text variant="title.s" style={styles.label} numberOfLines={1}>
+      <Text variant="title.s" style={styles.label}>
         {label}
       </Text>
       <View style={styles.avatars}>

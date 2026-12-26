@@ -16,7 +16,7 @@ const RarityTag = ({ rarity, label }: IRarityTag) => {
 
   return (
     <View style={styles.tag}>
-      <Text variant="caption" style={styles.label} numberOfLines={1}>
+      <Text variant="caption" style={styles.label} numberOfLines={1} adjustsFontSizeToFit>
         {label}
       </Text>
     </View>

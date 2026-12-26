@@ -1,4 +1,5 @@
 import { Image } from "expo-image";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, View } from "react-native";
 import { useUnistyles } from "react-native-unistyles";
@@ -24,20 +25,34 @@ const TopBar = ({ onWalletPress }: ITopBar) => {
   const { data: wallet } = useWalletQuery();
   const hasLogin = useAccountStore((state) => state.hasLogin);
   const iconSize = theme.sizes.icon.m;
+  const [slotWidth, setSlotWidth] = useState(0);
+  const [brandWidth, setBrandWidth] = useState(0);
 
   return (
     <View style={styles.bar}>
       <Image source={emblem} style={styles.emblem} accessibilityLabel={t("brand.emblem")} />
-      <View style={styles.brand}>
-        <Text variant="title.s" numberOfLines={1}>
-          {t("brand.first")}
-          <Text variant="title.s" style={styles.accent}>
-            {t("brand.second")}
-          </Text>
-        </Text>
-        <Text variant="eyebrow" style={styles.tagline}>
-          {t("brand.tagline")}
-        </Text>
+      <View
+        testID="brand-slot"
+        style={styles.brandSlot}
+        onLayout={({ nativeEvent }) => setSlotWidth(nativeEvent.layout.width)}
+      >
+        <View style={styles.brandRuler}>
+          <View
+            testID="brand-text"
+            style={[styles.brand, { opacity: brandWidth > slotWidth ? 0 : 1 }]}
+            onLayout={({ nativeEvent }) => setBrandWidth(nativeEvent.layout.width)}
+          >
+            <Text variant="title.s">
+              {t("brand.first")}
+              <Text variant="title.s" style={styles.accent}>
+                {t("brand.second")}
+              </Text>
+            </Text>
+            <Text variant="eyebrow" style={styles.tagline}>
+              {t("brand.tagline")}
+            </Text>
+          </View>
+        </View>
       </View>
       {wallet === undefined || !hasLogin ? null : (
         <>

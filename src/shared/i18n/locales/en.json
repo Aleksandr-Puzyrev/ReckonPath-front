@@ -1176,7 +1176,8 @@
     "validBot_other": "Map is valid · Bot solves in ~{{count}} moves",
     "err": {
       "isolated": "Tiles {{cells}} are cut off by fences or rocks",
-      "targets": "You need {{count}} signals",
+      "targets_one": "You need {{count}} signal",
+      "targets_other": "You need {{count}} signals",
       "limit": "Limit: {{max}}",
       "bridge": "Bridges go on streams"
     },

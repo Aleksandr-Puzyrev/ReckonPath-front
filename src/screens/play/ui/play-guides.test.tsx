@@ -16,6 +16,7 @@ const mockRouter = { back: jest.fn(), replace: jest.fn(), push: jest.fn(), canGo
 
 jest.mock("expo-router", () => ({
   useLocalSearchParams: () => mockParams,
+  useIsFocused: () => true,
   get router() {
     return mockRouter;
   },

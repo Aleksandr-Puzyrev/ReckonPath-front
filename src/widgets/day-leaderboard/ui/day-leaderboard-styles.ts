@@ -1,6 +1,6 @@
 import { StyleSheet } from "react-native-unistyles";
 
-export const styles = StyleSheet.create((theme) => ({
+export const styles = StyleSheet.create((theme, runtime) => ({
   card: {
     padding: theme.space[5],
     gap: theme.space[3],
@@ -12,14 +12,17 @@ export const styles = StyleSheet.create((theme) => ({
   },
   head: {
     flexDirection: "row",
+    flexWrap: "wrap",
     alignItems: "center",
     gap: theme.space[4],
   },
   title: {
     flexShrink: 1,
   },
+  // The tabs share the width equally and would break a word, so they ask for room for the longest label (вкладки делят ширину поровну и порвали бы слово, поэтому просят место под самую длинную подпись).
   scope: {
-    flex: 1,
+    flexGrow: 1,
+    flexBasis: theme.sizes.daily.scopeMinWidth * runtime.fontScale,
   },
   footer: {
     flexDirection: "row",

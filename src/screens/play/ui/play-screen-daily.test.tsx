@@ -16,6 +16,8 @@ import {
 } from "@shared/test-utils/api-mock";
 import { createQueryWrapper } from "@shared/test-utils/query-wrapper";
 
+import { useFakeFocus as mockUseFakeFocus } from "../test-utils/fake-focus";
+
 import PlayScreen from "./play-screen";
 
 const DAY = "2026-09-28";
@@ -24,6 +26,7 @@ const mockRouter = { back: jest.fn(), replace: jest.fn(), canGoBack: () => true 
 
 jest.mock("expo-router", () => ({
   useLocalSearchParams: () => mockParams,
+  useIsFocused: () => mockUseFakeFocus((state) => state.isFocused),
   get router() {
     return mockRouter;
   },
@@ -86,6 +89,7 @@ describe("PlayScreen in the daily", () => {
   beforeAll(() => i18n.changeLanguage("ru"));
 
   beforeEach(() => {
+    mockUseFakeFocus.setState({ isFocused: true });
     jest.useFakeTimers({ now: Date.UTC(2026, 8, 28, 12) });
     mockParams.id = `d-${DAY}`;
     mockRouter.replace.mockClear();
@@ -274,5 +278,14 @@ describe("PlayScreen in the daily", () => {
     await renderScreen();
 
     expect(screen.getByText("Уровень не найден")).toBeOnTheScreen();
+  });
+
+  test("hides the pause menu while another screen covers the daily", async () => {
+    await renderScreen();
+    await fireEvent.press(screen.getByTestId("pause"));
+    expect(screen.getByText("партия сохранится")).toBeOnTheScreen();
+
+    await act(async () => mockUseFakeFocus.setState({ isFocused: false }));
+    expect(screen.queryByText("партия сохранится")).toBeNull();
   });
 });

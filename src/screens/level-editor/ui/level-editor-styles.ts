@@ -63,13 +63,15 @@ export const styles = StyleSheet.create((theme, runtime) => ({
   },
   actions: {
     flexDirection: "row",
+    flexWrap: "wrap",
     gap: theme.space[2],
   },
   action: {
-    flex: 1,
+    flexGrow: 1,
   },
   footer: {
     flexDirection: "row",
+    flexWrap: "wrap",
     gap: theme.space[2],
     paddingHorizontal: theme.space[5],
     paddingTop: theme.space[2],

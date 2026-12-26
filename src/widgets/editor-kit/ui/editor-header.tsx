@@ -53,7 +53,7 @@ const EditorHeader = ({
       />
       {onRename === undefined ? (
         <View style={styles.name}>
-          <Text variant="title.m" numberOfLines={1} accessibilityRole="header">
+          <Text variant="title.m" numberOfLines={2} accessibilityRole="header">
             {name}
           </Text>
         </View>
@@ -65,7 +65,7 @@ const EditorHeader = ({
           onPress={onRename}
           style={styles.name}
         >
-          <Text variant="title.m" numberOfLines={1}>
+          <Text variant="title.m" numberOfLines={2}>
             {name}
           </Text>
         </Pressable>

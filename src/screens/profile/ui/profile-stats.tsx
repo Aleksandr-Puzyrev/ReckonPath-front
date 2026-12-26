@@ -56,7 +56,7 @@ const ProfileStats = () => {
             accessible
             accessibilityLabel={`${t(`profile.stats.${key}`)}: ${value}`}
           >
-            <Text variant="caption" style={styles.section} numberOfLines={1}>
+            <Text variant="caption" style={styles.section}>
               {t(`profile.stats.${key}`)}
             </Text>
             <Text variant="number.counter" numberOfLines={1} adjustsFontSizeToFit>

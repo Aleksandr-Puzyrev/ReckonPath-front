@@ -94,7 +94,7 @@ const MatchDetailsBody = ({ match, finishedAt }: IMatchDetailsBody) => {
               taps={tapsOfLog(shown, "rival", myMap.cols)}
               size={size}
             />
-            <Text variant="caption" style={styles.secondary} numberOfLines={1}>
+            <Text variant="caption" style={[styles.mapCaption, { width: size }]}>
               {t("arena.details.myMap", { name })}
             </Text>
           </View>
@@ -107,7 +107,7 @@ const MatchDetailsBody = ({ match, finishedAt }: IMatchDetailsBody) => {
               taps={tapsOfLog(shown, "me", rivalMap.cols)}
               size={size}
             />
-            <Text variant="caption" style={styles.secondary} numberOfLines={1}>
+            <Text variant="caption" style={[styles.mapCaption, { width: size }]}>
               {t("arena.details.theirMap", { name })}
             </Text>
           </View>
