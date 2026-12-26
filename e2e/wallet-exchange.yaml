@@ -1,0 +1,18 @@
+# WLT: exchange 10 emeralds for 200 coins after a confirmation.
+appId: com.reckonpath.app.dev
+tags:
+  - wallet
+---
+- runFlow: subflows/launch.yaml
+- runFlow: subflows/sign-in.yaml
+- runFlow: subflows/skip-tutorial.yaml
+- runFlow: subflows/to-tabs.yaml
+- openLink: reckonpath.dev://wallet
+- extendedWaitUntil:
+    visible: { id: "exchange_10" }
+    timeout: 15000
+- tapOn: { id: "exchange_10" }
+- tapOn: { id: "confirm-operation" }
+- extendedWaitUntil:
+    visible: "Exchange complete|Обмен выполнен"
+    timeout: 15000

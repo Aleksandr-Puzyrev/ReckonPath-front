@@ -52,3 +52,7 @@ backend-levels.json
 google-services.json
 
 GoogleService-Info.plist
+
+# Maestro e2e artefacts
+e2e/.output/
+e2e/.metro.log

@@ -88,6 +88,7 @@ const Board = ({
 
   const content = (
     <View
+      testID="board"
       style={[
         styles.board,
         { width: geometry.width, height: geometry.height, borderRadius: geometry.frameRadius },

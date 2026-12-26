@@ -1,0 +1,21 @@
+# NAV: links open screens above the tabs, and Back returns to the tabs (REL-14, decision 0120 #2).
+appId: com.reckonpath.app.dev
+tags:
+  - navigation
+---
+- runFlow: subflows/launch.yaml
+- runFlow: subflows/sign-in.yaml
+- runFlow: subflows/skip-tutorial.yaml
+- runFlow: subflows/to-tabs.yaml
+- openLink: reckonpath.dev://wallet
+- extendedWaitUntil:
+    visible: { id: "exchange_10" }
+    timeout: 15000
+- pressKey: back
+- assertVisible: { id: "tab-index" }
+- openLink: reckonpath.dev://settings
+- extendedWaitUntil:
+    visible: { id: "settings-sound" }
+    timeout: 15000
+- pressKey: back
+- assertVisible: { id: "tab-index" }

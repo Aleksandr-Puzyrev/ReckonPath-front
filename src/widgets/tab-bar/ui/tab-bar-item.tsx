@@ -37,6 +37,7 @@ const TabBarItem = ({
 
   return (
     <Pressable
+      testID={`tab-${item.routeName}`}
       accessibilityRole="tab"
       accessibilityLabel={accessibilityLabel}
       accessibilityState={{ selected: isActive }}

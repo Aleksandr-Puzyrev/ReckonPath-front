@@ -18,7 +18,7 @@ Source: spec Part 8 §12.3, Part 1 §12.3, Part 11 (scenarios and edge cases).
 | Jest + `jest-expo` | Unit and integration tests (engine and app) |
 | `@testing-library/react-native` | Components and hooks |
 | `msw` | API mocking at the network level |
-| Maestro | E2E flows on iOS and Android |
+| Maestro | E2E flows on Android only; iOS is checked by hand (`docs/decisions/0123-maestro-e2e.md` #5) |
 | Storybook (on-device) | Component catalogue and screenshot comparison |
 
 Jest and RNTL are configured (`jest.config.js`): project `app` (`jest-expo`, tests under `src/`) and project `engine` (Node environment, tests under `packages/engine/`). `npm test` runs both with `--passWithNoTests --coverage`; the engine line-coverage threshold (≥ 95%, `packages/engine/src`) is enforced in `jest.config.js`. The `app` project loads `react-native-unistyles/mocks` and the theme configuration (`src/shared/theme/unistyles.ts`) in `setupFiles`, and maps `*.svg` to `jest/svg-mock.js`. Tests that check texts set the language explicitly (`i18n.changeLanguage`). msw, Maestro, and Storybook are installed by the first task that needs them.

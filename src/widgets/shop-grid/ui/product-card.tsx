@@ -68,6 +68,7 @@ const ProductCard = ({ card, now, board, onPress }: IProductCard) => {
 
   return (
     <Pressable
+      testID={`product-${card.kind === "item" ? card.item.id : card.bundle.id}`}
       accessibilityRole="button"
       accessibilityLabel={label}
       onPress={() => onPress(card)}

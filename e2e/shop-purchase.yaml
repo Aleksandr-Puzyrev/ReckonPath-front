@@ -1,0 +1,23 @@
+# SHP: buy «night» in the exclusive tab for emeralds and equip it from the success screen.
+appId: com.reckonpath.app.dev
+tags:
+  - shop
+---
+- runFlow: subflows/launch.yaml
+- runFlow: subflows/sign-in.yaml
+- runFlow: subflows/skip-tutorial.yaml
+- runFlow: subflows/to-tabs.yaml
+- tapOn: { id: "tab-shop" }
+- scrollUntilVisible:
+    element: { id: "product-night" }
+    direction: DOWN
+- tapOn: { id: "product-night" }
+- tapOn: { id: "preview-buy" }
+- extendedWaitUntil:
+    visible: { id: "purchase-confirm" }
+    timeout: 15000
+- tapOn: { id: "purchase-confirm" }
+- extendedWaitUntil:
+    visible: { id: "success-equip" }
+    timeout: 15000
+- tapOn: { id: "success-equip" }

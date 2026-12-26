@@ -13,7 +13,7 @@ const secureStore = jest.requireMock<{ __reset: () => void }>("expo-secure-store
 const EMAIL = "seeker@reckon.app";
 const RESEND_AFTER_S = 60;
 
-const callbacks = () => ({ onBack: jest.fn(), onConfirmed: jest.fn(), onError: jest.fn() });
+const callbacks = () => ({ onBack: jest.fn(), onError: jest.fn() });
 
 const renderCode = async (handlers: ReturnType<typeof callbacks>) => {
   await render(<EmailCode email={EMAIL} resendAfter={RESEND_AFTER_S} {...handlers} />, {
@@ -48,23 +48,20 @@ describe("EmailCode", () => {
   });
 
   test("opens the new account with the right code", async () => {
-    const handlers = callbacks();
-    await renderCode(handlers);
+    await renderCode(callbacks());
 
     await enter(MOCK_CODE);
 
-    expect(handlers.onConfirmed).toHaveBeenCalled();
     expect(useAccountStore.getState()).toMatchObject({ hasLogin: true, linkedNotice: 1 });
   });
 
   test("shows a wrong code under the field", async () => {
-    const handlers = callbacks();
-    await renderCode(handlers);
+    await renderCode(callbacks());
 
     await enter("000000");
 
     expect(await screen.findByText("Неверный код")).toBeOnTheScreen();
-    expect(handlers.onConfirmed).not.toHaveBeenCalled();
+    expect(useAccountStore.getState().hasLogin).toBe(false);
   });
 
   test("lets the code be sent again after the countdown", async () => {

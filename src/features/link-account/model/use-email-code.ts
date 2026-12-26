@@ -14,27 +14,17 @@ const CODE_ERRORS: readonly unknown[] = ["invalid_code", "too_many_attempts"];
 interface EmailCodeOptions {
   email: string;
   resendAfter: number;
-  onConfirmed: () => void;
   onCodeError: (messageKey: ErrorMessageKey) => void;
   onError: (messageKey: ErrorMessageKey) => void;
 }
 
-export const useEmailCode = ({
-  email,
-  resendAfter,
-  onConfirmed,
-  onCodeError,
-  onError,
-}: EmailCodeOptions) => {
+export const useEmailCode = ({ email, resendAfter, onCodeError, onError }: EmailCodeOptions) => {
   const queryClient = useQueryClient();
   const countdown = useResendCountdown(resendAfter);
 
   const verify = useMutation({
     ...verifyEmailMutationOptions(),
-    onSuccess: async () => {
-      await queryClient.invalidateQueries();
-      onConfirmed();
-    },
+    onSuccess: () => queryClient.invalidateQueries(),
     onError: (error) => {
       const report = isApiError(error) && CODE_ERRORS.includes(error.code) ? onCodeError : onError;
       report(errorMessageKey(error));

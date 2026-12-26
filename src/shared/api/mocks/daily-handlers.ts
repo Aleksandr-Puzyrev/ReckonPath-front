@@ -72,7 +72,7 @@ export const dailyHandlers = [
   }),
   http.post(mockUrl("/daily/play"), async ({ request }) => {
     const body = await readBody(request);
-    return reply(playMockDaily(body.restart === true));
+    return reply(playMockDaily(body.restart === true, body.replay === true));
   }),
   http.get<{ id: string }>(mockUrl("/daily/games/:id"), ({ params }) =>
     reply(getMockDailyGame(params.id)),

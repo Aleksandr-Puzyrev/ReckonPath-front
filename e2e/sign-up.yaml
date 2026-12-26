@@ -1,0 +1,23 @@
+# ACC: a new player signs up with e-mail (mock code «123456») and lands in the level 1 tutorial.
+appId: com.reckonpath.app.dev
+tags:
+  - account
+---
+- runFlow: subflows/launch.yaml
+- tapOn: "Sign up|Зарегистрироваться"
+- tapOn: { id: "sign-up-nickname" }
+- inputText: "Seeker_7"
+- tapOn: { id: "sign-up-email" }
+- inputText: "new-player@example.com"
+- tapOn: { id: "sign-up-password" }
+- inputText: "Passw0rd1"
+- hideKeyboard
+# The row holds the terms links, so the checkbox itself is tapped (в строке ссылки на условия, поэтому нажимается сам флажок).
+- tapOn: { id: "sign-up-consent", point: "5%,30%" }
+- tapOn: { id: "sign-up-submit" }
+- tapOn: { id: "email-code" }
+- inputText: "123456"
+- tapOn: { id: "email-code-submit" }
+- extendedWaitUntil:
+    visible: "Skip|Пропустить"
+    timeout: 90000

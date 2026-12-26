@@ -1,0 +1,8 @@
+# Leaves the running level through the pause sheet, so the tabs are on screen (выход из уровня через паузу, чтобы были видны вкладки).
+appId: com.reckonpath.app.dev
+---
+- tapOn: { id: "pause" }
+- tapOn: "(?i)back to levels|выйти к уровням"
+- extendedWaitUntil:
+    visible: { id: "tab-levels" }
+    timeout: 15000

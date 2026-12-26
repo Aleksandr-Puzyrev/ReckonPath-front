@@ -1,0 +1,18 @@
+# Rule cards for new elements open before some levels and cover the board; close them first.
+appId: com.reckonpath.app.dev
+---
+- waitForAnimationToEnd:
+    timeout: 5000
+- repeat:
+    times: 3
+    commands:
+      - runFlow:
+          when:
+            visible: "(?i)got it|понятно"
+          commands:
+            - tapOn: "(?i)got it|понятно"
+            - waitForAnimationToEnd:
+                timeout: 3000
+- extendedWaitUntil:
+    visible: { id: "board" }
+    timeout: 15000

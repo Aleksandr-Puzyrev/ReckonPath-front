@@ -1,0 +1,12 @@
+# Mocks accept any e-mail and password except «000000».
+appId: com.reckonpath.app.dev
+---
+- tapOn:
+    id: "sign-in-email"
+- inputText: "e2e@example.com"
+- tapOn:
+    id: "sign-in-password"
+- inputText: "Passw0rd1"
+- hideKeyboard
+- tapOn:
+    id: "sign-in-submit"

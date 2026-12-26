@@ -1,0 +1,23 @@
+# ACC, REL-16: signing out shows the sign-in screen with no dead Back arrow.
+appId: com.reckonpath.app.dev
+tags:
+  - account
+---
+- runFlow: subflows/launch.yaml
+- runFlow: subflows/sign-in.yaml
+- runFlow: subflows/skip-tutorial.yaml
+- runFlow: subflows/to-tabs.yaml
+- openLink: reckonpath.dev://settings
+- scrollUntilVisible:
+    element: { id: "settings-sign-out" }
+    direction: DOWN
+- tapOn: { id: "settings-sign-out" }
+- runFlow:
+    when:
+      visible: "(?i)sign out|выйти"
+    commands:
+      - tapOn: "(?i)^sign out$|^выйти$"
+- extendedWaitUntil:
+    visible: { id: "sign-in-email" }
+    timeout: 15000
+- assertNotVisible: "(?i)back|назад"

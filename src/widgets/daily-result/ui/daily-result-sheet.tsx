@@ -76,7 +76,7 @@ const DailyResultSheet = ({
           xp={result.xp}
         />
       )}
-      <Button label={t("daily.result.home")} onPress={onHome} size="l" />
+      <Button testID="daily-result-home" label={t("daily.result.home")} onPress={onHome} size="l" />
     </Sheet>
   );
 };

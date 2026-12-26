@@ -1,0 +1,29 @@
+# Wins levels 1–6 straight after sign-in, so the daily unlocks (дейли открывается после шестого уровня).
+appId: com.reckonpath.app.dev
+---
+- runFlow: skip-tutorial.yaml
+- tapOn: { id: "board", point: "62%,37%" }
+- extendedWaitUntil: { visible: { id: "win-next" }, timeout: 15000 }
+- tapOn: { id: "win-next" }
+- runFlow: dismiss-rule-cards.yaml
+- tapOn: { id: "board", point: "87%,62%" }
+- extendedWaitUntil: { visible: { id: "win-next" }, timeout: 15000 }
+- tapOn: { id: "win-next" }
+- runFlow: dismiss-rule-cards.yaml
+- tapOn: { id: "board", point: "30%,70%" }
+- extendedWaitUntil: { visible: { id: "win-next" }, timeout: 15000 }
+- tapOn: { id: "win-next" }
+- runFlow: dismiss-rule-cards.yaml
+- tapOn: { id: "board", point: "62%,62%" }
+- extendedWaitUntil: { visible: { id: "win-next" }, timeout: 15000 }
+- tapOn: { id: "win-next" }
+- runFlow: dismiss-rule-cards.yaml
+- tapOn: { id: "board", point: "70%,30%" }
+- extendedWaitUntil: { visible: { id: "win-next" }, timeout: 15000 }
+- tapOn: { id: "win-next" }
+- runFlow: dismiss-rule-cards.yaml
+- tapOn: { id: "board", point: "30%,70%" }
+- extendedWaitUntil:
+    visible: { id: "win-exit" }
+    timeout: 15000
+- tapOn: { id: "win-exit" }

@@ -1,0 +1,16 @@
+# Maestro workspace: every flow in e2e/ except the subflows (decision 0123).
+flows:
+  - "*"
+executionOrder:
+  continueOnFailure: true
+  flowsOrder:
+    - sign-up
+    - level-win
+    - level-lose-continue-gems
+    - level-lose-continue-ad
+    - daily
+    - shop-purchase
+    - wallet-exchange
+    - deep-links
+    - language-switch
+    - sign-out

@@ -21,13 +21,12 @@ interface IEmailCode {
   email: string;
   resendAfter: number;
   onBack: () => void;
-  onConfirmed: () => void;
   onError: (messageKey: ErrorMessageKey) => void;
 }
 
 const DEFAULTS: EmailCodeSchema = { code: "" };
 
-const EmailCode = ({ email, resendAfter, onBack, onConfirmed, onError }: IEmailCode) => {
+const EmailCode = ({ email, resendAfter, onBack, onError }: IEmailCode) => {
   const { t } = useTranslation();
   const { control, handleSubmit, setError } = useForm<EmailCodeSchema>({
     resolver: zodResolver(emailCodeSchema),
@@ -36,7 +35,6 @@ const EmailCode = ({ email, resendAfter, onBack, onConfirmed, onError }: IEmailC
   const emailCode = useEmailCode({
     email,
     resendAfter,
-    onConfirmed,
     onCodeError: (messageKey) => setError("code", { message: messageKey }),
     onError,
   });

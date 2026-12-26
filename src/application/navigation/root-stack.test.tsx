@@ -1,15 +1,17 @@
-import { act, screen } from "@testing-library/react-native";
-import { Slot, useTheme } from "expo-router";
+import { act, fireEvent, screen, waitFor } from "@testing-library/react-native";
+import { router, Slot, useTheme } from "expo-router";
 import { renderRouter } from "expo-router/testing-library";
 import { http, HttpResponse } from "msw/http";
 import type { ReactNode } from "react";
 import { Text } from "react-native";
 import { UnistylesRuntime } from "react-native-unistyles";
 
+import { EmailCodeScreen } from "@screens/account";
 import { useBanStore, useSystemNoticeStore } from "@entities/app-config";
 import { useInterstitialStore } from "@entities/ad";
-import { apiSession, useAccountStore } from "@entities/session";
+import { apiSession, useAccountStore, useSessionStore } from "@entities/session";
 import { apiClient, setApiSession } from "@shared/api";
+import { MOCK_CODE } from "@shared/api/mocks/auth-handlers";
 import { i18n } from "@shared/i18n";
 import { ACCOUNT_SESSION } from "@shared/test-utils/account-session";
 import {
@@ -64,6 +66,7 @@ const renderApp = (options: Parameters<typeof renderRouter>[1] = {}) => {
       "play/[mode]/[id]": () => <Text>play</Text>,
       "account/sign-in": () => <Text>sign-in</Text>,
       "account/sign-up": () => <Text>sign-up</Text>,
+      "account/code": EmailCodeScreen,
       daily: NavigationBackground,
       "system/update": () => <Text>update</Text>,
       "system/maintenance": () => <Text>maintenance</Text>,
@@ -93,6 +96,25 @@ describe("RootStack", () => {
 
     expect(await screen.findByText("sign-in")).toBeOnTheScreen();
     expect(screen.queryByText("home")).not.toBeOnTheScreen();
+  });
+
+  test("opens the app after the e-mail code without an unhandled navigation action", async () => {
+    useAccountStore.getState().reset();
+    await renderApp();
+    await screen.findByText("sign-in");
+    await act(async () =>
+      router.push({
+        pathname: "/account/code",
+        params: { email: "seeker@reckon.app", resendAfter: "60" },
+      }),
+    );
+
+    await fireEvent.changeText(screen.getByTestId("email-code"), MOCK_CODE);
+    await act(async () => fireEvent.press(screen.getByTestId("email-code-submit")));
+
+    expect(await screen.findByText("home")).toBeOnTheScreen();
+    await waitFor(() => expect(screen.queryByTestId("email-code")).toBeNull());
+    useSessionStore.getState().reset();
   });
 
   test("paints the navigation with the theme background instead of the default white (REL-38)", async () => {

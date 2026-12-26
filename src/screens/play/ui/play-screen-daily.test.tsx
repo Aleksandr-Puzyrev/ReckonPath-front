@@ -21,7 +21,10 @@ import { useFakeFocus as mockUseFakeFocus } from "../test-utils/fake-focus";
 import PlayScreen from "./play-screen";
 
 const DAY = "2026-09-28";
-const mockParams = { mode: "daily", id: `d-${DAY}` };
+const mockParams: { mode: string; id: string; replay?: string } = {
+  mode: "daily",
+  id: `d-${DAY}`,
+};
 const mockRouter = { back: jest.fn(), replace: jest.fn(), canGoBack: () => true };
 
 jest.mock("expo-router", () => ({
@@ -92,6 +95,7 @@ describe("PlayScreen in the daily", () => {
     mockUseFakeFocus.setState({ isFocused: true });
     jest.useFakeTimers({ now: Date.UTC(2026, 8, 28, 12) });
     mockParams.id = `d-${DAY}`;
+    delete mockParams.replay;
     mockRouter.replace.mockClear();
     passMockLevels(6);
     setMockDailyLevel(LEVEL);
@@ -232,6 +236,21 @@ describe("PlayScreen in the daily", () => {
     await renderScreen();
 
     expect(screen.getByText("Пеленг дня пройден")).toBeOnTheScreen();
+  });
+
+  test("replays a won day as practice without the place or rewards (decision 0122)", async () => {
+    await renderScreen();
+    await tap(TARGET);
+    await settle();
+    mockParams.replay = "1";
+    await renderScreen();
+    await tap(TARGET);
+    await settle();
+    await flushRequests();
+
+    expect(screen.getAllByText("Переигровка — без награды и лидерборда").length).toBeGreaterThan(0);
+    expect(screen.queryByText("Место 1 из 9")).toBeNull();
+    expect(screen.queryByText("+35")).toBeNull();
   });
 
   test("ends another day's daily with a way to today's (decision 0061 #11)", async () => {

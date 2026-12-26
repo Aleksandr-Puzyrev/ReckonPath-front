@@ -44,10 +44,12 @@ const LoseSheet = ({
         </Text>
       </View>
       {continueOptions}
-      <Button label={t("play.pause.restart")} onPress={onRestart} />
+      <Button testID="lose-restart" label={t("play.pause.restart")} onPress={onRestart} />
       <View style={canContinue ? styles.links : styles.single}>
-        <ResultLink label={t("play.pause.exit")} onPress={onExit} />
-        {canContinue ? <ResultLink label={t("result.lose.decline")} onPress={onDecline} /> : null}
+        <ResultLink testID="lose-exit" label={t("play.pause.exit")} onPress={onExit} />
+        {canContinue ? (
+          <ResultLink testID="lose-decline" label={t("result.lose.decline")} onPress={onDecline} />
+        ) : null}
       </View>
     </Sheet>
   );

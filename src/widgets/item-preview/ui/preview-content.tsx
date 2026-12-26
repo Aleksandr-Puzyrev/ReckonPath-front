@@ -133,7 +133,12 @@ const PreviewContent = ({
             variant: "secondary",
             onPress: purchase.handleCancelConfirm,
           },
-          { label: t("shop.confirm.buy"), variant: "primary", onPress: purchase.handleConfirm },
+          {
+            testID: "purchase-confirm",
+            label: t("shop.confirm.buy"),
+            variant: "primary",
+            onPress: purchase.handleConfirm,
+          },
         ]}
       />
       <Dialog

@@ -1,0 +1,13 @@
+# A new player lands in the level 1 tutorial; skipping it opens the levels list, and level 1 then plays without guidance (новый игрок попадает в обучение уровня 1; пропуск ведёт в список уровней, и уровень 1 играется без подсказок).
+appId: com.reckonpath.app.dev
+---
+- extendedWaitUntil:
+    visible: "Skip|Пропустить"
+    timeout: 90000
+- tapOn: "Skip|Пропустить"
+- tapOn:
+    id: "level-1"
+- extendedWaitUntil:
+    visible:
+      id: "board"
+    timeout: 15000

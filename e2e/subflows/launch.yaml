@@ -1,0 +1,40 @@
+# Fresh app on the mock Metro: clean data, wait for the dev client launcher, open the bundle by the app's own scheme, close the dev menu intro.
+appId: com.reckonpath.app.dev
+---
+# A long emulator run can raise the system «isn't responding» dialog over the app (долгий прогон на эмуляторе может вызвать системное окно «не отвечает» поверх приложения).
+- runFlow:
+    when:
+      visible: "isn't responding|не отвечает"
+    commands:
+      - tapOn: "Wait|Подождать"
+- launchApp:
+    clearState: true
+# The launcher drops a link that arrives before it is ready (лаунчер теряет ссылку, пришедшую до его готовности).
+- repeat:
+    while:
+      notVisible: "Development servers|DEVELOPMENT SERVERS"
+    times: 24
+    commands:
+      - runFlow:
+          when:
+            visible: "isn't responding|не отвечает"
+          commands:
+            - tapOn: "Wait|Подождать"
+      - waitForAnimationToEnd:
+          timeout: 5000
+- assertVisible: "Development servers|DEVELOPMENT SERVERS"
+- openLink: reckonpath.dev://expo-development-client/?url=http%3A%2F%2F127.0.0.1%3A${METRO_PORT}
+- extendedWaitUntil:
+    visible: "Continue"
+    timeout: 180000
+- tapOn: "Continue"
+# The dev menu stays open over the app (меню разработчика остаётся поверх приложения).
+- runFlow:
+    when:
+      visible: "Reload"
+    commands:
+      - pressKey: back
+- extendedWaitUntil:
+    visible:
+      id: "sign-in-email"
+    timeout: 120000

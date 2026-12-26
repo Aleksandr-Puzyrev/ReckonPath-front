@@ -32,7 +32,6 @@ const EmailCodeScreen = () => {
           email={email}
           resendAfter={Number(resendAfter)}
           onBack={() => router.back()}
-          onConfirmed={() => router.dismissAll()}
           onError={showError}
         />
       </KeyboardAwareScrollView>

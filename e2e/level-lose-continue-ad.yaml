@@ -1,0 +1,25 @@
+# LVL: level 2 runs out of 6 moves, the player continues for a (mock) rewarded ad and wins on D3.
+appId: com.reckonpath.app.dev
+tags:
+  - campaign
+  - ads
+---
+- runFlow: subflows/launch.yaml
+- runFlow: subflows/sign-in.yaml
+- runFlow: subflows/skip-tutorial.yaml
+- tapOn: { id: "board", point: "62%,37%" }
+- extendedWaitUntil: { visible: { id: "win-next" }, timeout: 15000 }
+- tapOn: { id: "win-next" }
+- runFlow: subflows/dismiss-rule-cards.yaml
+- runFlow: subflows/miss-six-moves.yaml
+- extendedWaitUntil:
+    visible: { id: "campaign_extra_moves" }
+    timeout: 15000
+- tapOn: { id: "campaign_extra_moves" }
+- extendedWaitUntil:
+    notVisible: { id: "campaign_extra_moves" }
+    timeout: 60000
+- tapOn: { id: "board", point: "87%,62%" }
+- extendedWaitUntil:
+    visible: { id: "win-exit" }
+    timeout: 15000

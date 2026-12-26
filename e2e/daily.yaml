@@ -1,0 +1,31 @@
+# DLY: after level 6 the daily opens; the e2e daily board (4×4, target D4) is won, then replayed without reward.
+appId: com.reckonpath.app.dev
+tags:
+  - daily
+---
+- runFlow: subflows/launch.yaml
+- runFlow: subflows/sign-in.yaml
+- runFlow: subflows/win-levels-1-6.yaml
+- tapOn: { id: "tab-index" }
+- runFlow: subflows/dismiss-home-tour.yaml
+- tapOn: { id: "daily-card" }
+- tapOn: { id: "daily-play" }
+- extendedWaitUntil:
+    visible: { id: "board" }
+    timeout: 15000
+- tapOn: { id: "board", point: "87%,87%" }
+- extendedWaitUntil:
+    visible: { id: "daily-result-home" }
+    timeout: 15000
+- tapOn: { id: "daily-result-home" }
+- tapOn: { id: "daily-card" }
+- assertVisible: { id: "daily-won" }
+- tapOn: { id: "daily-replay" }
+- extendedWaitUntil:
+    visible: { id: "board" }
+    timeout: 15000
+- tapOn: { id: "board", point: "87%,87%" }
+- extendedWaitUntil:
+    visible: { id: "daily-result-home" }
+    timeout: 15000
+- assertVisible: "Replay — no reward and no leaderboard|Переигровка — без награды и лидерборда"

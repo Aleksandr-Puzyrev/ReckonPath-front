@@ -1,0 +1,9 @@
+# Spends the 6 moves of level 2 on the top row and A2, B2, away from the target D3.
+appId: com.reckonpath.app.dev
+---
+- tapOn: { id: "board", point: "12%,12%" }
+- tapOn: { id: "board", point: "37%,12%" }
+- tapOn: { id: "board", point: "62%,12%" }
+- tapOn: { id: "board", point: "87%,12%" }
+- tapOn: { id: "board", point: "12%,37%" }
+- tapOn: { id: "board", point: "37%,37%" }

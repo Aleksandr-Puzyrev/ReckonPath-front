@@ -21,6 +21,7 @@ export interface MockDailyGame {
   continuedAt?: number;
   status: DailyGame["status"];
   result: DailyGameResult | null;
+  practice?: true;
 }
 
 interface MockDailyResult {
@@ -61,7 +62,22 @@ const TOP_MOVES = [3, 3, 4, 4, 5, 5, 6, 6];
 const FULL_STARS = 3;
 
 let state = loadMockState<MockDailyState>(STATE_NAME, EMPTY_STATE);
-let levelOverride: LevelInput | null = null;
+// Maestro needs a known daily board; its env file sets this flag (Maestro нужен известный уровень дня; его env-файл включает этот флаг).
+const E2E_DAILY_LEVEL: LevelInput = {
+  v: 2,
+  id: "d-e2e",
+  rows: 4,
+  cols: 4,
+  targets: [[3, 3]],
+  probeMode: "distance",
+  moveLimit: 4,
+  stars: [2, 3],
+};
+
+const initialLevelOverride = () =>
+  process.env.EXPO_PUBLIC_MOCK_DAILY_LEVEL === "e2e" ? E2E_DAILY_LEVEL : null;
+
+let levelOverride: LevelInput | null = initialLevelOverride();
 
 const save = (next: Partial<MockDailyState>) => {
   state = { ...state, ...next };
@@ -87,7 +103,7 @@ export const setMockStreak = (streak: MockStreak) => save({ streak });
 
 export const resetMockDaily = () => {
   state = EMPTY_STATE;
-  levelOverride = null;
+  levelOverride = initialLevelOverride();
   clearMockState(STATE_NAME);
 };
 
@@ -99,7 +115,9 @@ export const lastMockDailyGame = (date: string) =>
 export const saveMockDailyGame = (game: MockDailyGame) =>
   save({ games: [...state.games.filter(({ id }) => id !== game.id), game] });
 
-export const createMockDailyGame = (date: string, attempt: number) => {
+export const hasMockDailyWin = (date: string) => state.results[date] !== undefined;
+
+export const createMockDailyGame = (date: string, attempt: number, isPractice: boolean) => {
   const game: MockDailyGame = {
     id: `daily-${state.nextId}`,
     date,
@@ -107,6 +125,7 @@ export const createMockDailyGame = (date: string, attempt: number) => {
     taps: [],
     status: "play",
     result: null,
+    ...(isPractice ? { practice: true as const } : {}),
   };
   save({ nextId: state.nextId + 1 });
   saveMockDailyGame(game);
@@ -160,6 +179,7 @@ export const mockDailyGameView = (game: MockDailyGame): DailyGame => {
     epoch: played.epoch,
     cells: [...played.revealed].map(([idx, reveal]) => cellViewOf(played, idx, reveal)),
     ...(result === null ? {} : { result }),
+    ...(game.practice ? { practice: true } : {}),
   };
 };
 
@@ -222,6 +242,15 @@ export const mockActivity = (date: string) => {
     milestones: ACTIVITY.map((step) => ({ ...step, claimed: activeDays >= step.days })),
   };
 };
+
+// A practice win records nothing and pays nothing, like the backend (тренировочная победа ничего не записывает и не платит, как у бэкенда).
+export const practiceMockDailyWin = (game: MockDailyGame, stars: number, moves: number) => ({
+  stars,
+  moves,
+  coins: 0,
+  xp: 0,
+  secrets: secretsOf(mockDailyLevel(game.date)),
+});
 
 export const recordMockDailyWin = (game: MockDailyGame, stars: number, moves: number) => {
   save({ results: { ...state.results, [game.date]: { stars, moves, attempts: game.attempt } } });

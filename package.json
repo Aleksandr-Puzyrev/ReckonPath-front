@@ -106,7 +106,8 @@
     "content:fix": "CONTENT_WRITE=1 jest --selectProjects content",
     "api:generate": "openapi-typescript contracts/openapi.yaml --enum-values -o src/shared/api/generated/schema.ts && prettier --write src/shared/api/generated/schema.ts",
     "api:check": "npm run api:generate && git diff --exit-code -- src/shared/api/generated",
-    "content:export-backend": "node scripts/export-levels-for-backend.mjs"
+    "content:export-backend": "node scripts/export-levels-for-backend.mjs",
+    "e2e:android": "scripts/e2e.sh"
   },
   "private": true,
   "lint-staged": {

@@ -1,0 +1,16 @@
+# The home tour (current level → all levels) covers the daily card the first time the tab opens.
+appId: com.reckonpath.app.dev
+---
+- waitForAnimationToEnd
+- runFlow:
+    when:
+      visible: "Next|Дальше"
+    commands:
+      - tapOn: "Next|Дальше"
+      - waitForAnimationToEnd
+- runFlow:
+    when:
+      visible: "(?i)got it|понятно"
+    commands:
+      - tapOn: "(?i)got it|понятно"
+      - waitForAnimationToEnd

@@ -11,6 +11,8 @@ const path = require('path');
 const { spawnSync } = require('child_process');
 
 const GIT_COMMIT_PATTERN = /(^|[;&|]|\s)git\s+commit\b/;
+// The test output exceeds the 1 MB default, and spawnSync then kills the command (вывод тестов больше 1 МБ по умолчанию, и spawnSync тогда убивает команду).
+const MAX_OUTPUT_BYTES = 64 * 1024 * 1024;
 
 function allow() {
   process.exit(0);
@@ -82,7 +84,7 @@ function main() {
     : '';
 
   for (const step of steps) {
-    const result = spawnSync(useProjectNode + step.command, { cwd: root, shell: '/bin/bash', encoding: 'utf8', env: { ...process.env, CI: '1' } });
+    const result = spawnSync(useProjectNode + step.command, { cwd: root, shell: '/bin/bash', encoding: 'utf8', maxBuffer: MAX_OUTPUT_BYTES, env: { ...process.env, CI: '1' } });
     if (result.status !== 0) {
       return deny(`"${step.label}" failed — commit blocked.\n${tail(result.stdout + result.stderr, 25)}`);
     }

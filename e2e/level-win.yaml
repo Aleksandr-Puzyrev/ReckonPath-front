@@ -1,0 +1,23 @@
+# LVL: a new player wins level 1 (target C2 on a 4×4 board) and sees the result.
+appId: com.reckonpath.app.dev
+tags:
+  - campaign
+---
+- runFlow: subflows/launch.yaml
+- runFlow: subflows/sign-in.yaml
+- runFlow: subflows/skip-tutorial.yaml
+- tapOn:
+    id: "board"
+    point: "62%,37%"
+- extendedWaitUntil:
+    visible:
+      id: "win-next"
+    timeout: 15000
+- assertVisible:
+    id: "win-again"
+- assertVisible:
+    id: "win-exit"
+- tapOn:
+    id: "win-exit"
+- assertVisible:
+    id: "level-2"

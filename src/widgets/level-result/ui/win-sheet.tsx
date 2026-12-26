@@ -78,11 +78,12 @@ const WinSheet = ({
       ) : null}
       <View style={styles.actions}>
         <View style={styles.again}>
-          <Button label={t("result.win.again")} onPress={onAgain} size="l" />
+          <Button testID="win-again" label={t("result.win.again")} onPress={onAgain} size="l" />
         </View>
         {result.nextLevel === undefined ? null : (
           <View style={styles.next}>
             <Button
+              testID="win-next"
               label={t("result.win.next").toLocaleUpperCase(i18n.language)}
               onPress={onNext}
               variant="primary"
@@ -92,7 +93,7 @@ const WinSheet = ({
         )}
       </View>
       <View style={styles.link}>
-        <ResultLink label={t("play.pause.exit")} onPress={onExit} />
+        <ResultLink testID="win-exit" label={t("play.pause.exit")} onPress={onExit} />
       </View>
     </Sheet>
   );

@@ -1,0 +1,19 @@
+# NET-12, REL-20: switching the language updates the interface and server texts without a restart.
+appId: com.reckonpath.app.dev
+tags:
+  - settings
+---
+- runFlow: subflows/launch.yaml
+- runFlow: subflows/sign-in.yaml
+- runFlow: subflows/skip-tutorial.yaml
+- runFlow: subflows/to-tabs.yaml
+- openLink: reckonpath.dev://settings
+- tapOn: "English"
+- pressKey: back
+- tapOn: { id: "tab-levels" }
+- assertVisible: ".*First signal.*"
+- openLink: reckonpath.dev://settings
+- tapOn: "Русский"
+- pressKey: back
+- tapOn: { id: "tab-levels" }
+- assertVisible: ".*Первый сигнал.*"

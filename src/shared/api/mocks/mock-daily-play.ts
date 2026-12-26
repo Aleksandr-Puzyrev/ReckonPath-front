@@ -8,10 +8,12 @@ import {
   RESTORE_COST,
   createMockDailyGame,
   findMockDailyGame,
+  hasMockDailyWin,
   lastMockDailyGame,
   mockDailyGameView,
   mockStreakView,
   mockToday,
+  practiceMockDailyWin,
   recordMockDailyWin,
   replayMockDaily,
   restoreMockStreak,
@@ -35,13 +37,20 @@ const fail = (error: string, status: number, details?: Record<string, unknown>) 
   ...(details === undefined ? {} : { details }),
 });
 
-export const playMockDaily = (isRestart: boolean): MockReply<DailyGame> => {
+// A replay after a win starts a practice game; without it a won day answers daily_done, like the backend (переигровка после победы начинает тренировку; без неё выигранный день отвечает daily_done, как у бэкенда).
+export const playMockDaily = (isRestart: boolean, isReplay: boolean): MockReply<DailyGame> => {
   const today = mockToday();
   const last = lastMockDailyGame(today);
-  if (last?.status === "won") return fail("daily_done", HTTP_CONFLICT, mockDailyGameView(last));
+  const isWon = hasMockDailyWin(today);
+  if (isReplay && !isWon) return fail("daily_not_completed", HTTP_CONFLICT);
+  if (!isReplay && isWon && last !== undefined) {
+    return fail("daily_done", HTTP_CONFLICT, mockDailyGameView(last));
+  }
   if (last?.status === "play" && !isRestart) return { data: mockDailyGameView(last) };
   if (last?.status === "play") saveMockDailyGame({ ...last, status: "abandoned" });
-  return { data: mockDailyGameView(createMockDailyGame(today, (last?.attempt ?? 0) + 1)) };
+  return {
+    data: mockDailyGameView(createMockDailyGame(today, (last?.attempt ?? 0) + 1, isReplay)),
+  };
 };
 
 export const getMockDailyGame = (id: string): MockReply<DailyGame> => {
@@ -73,13 +82,18 @@ export const tapMockDaily = (
   const tapped = { ...game, taps: [...game.taps, idx] };
   const after = replayMockDaily(tapped);
   const status: MockDailyGame["status"] = after.status === "playing" ? "play" : after.status;
-  const result =
-    status === "won" ? recordMockDailyWin(tapped, starsOfMockGame(after), after.movesUsed) : null;
-  if (result !== null) {
-    creditCoins(result.coins);
-    creditXp(result.xp);
-    creditEmeralds(result.gems);
+  const isWon = status === "won";
+  const stars = starsOfMockGame(after);
+  const reward =
+    isWon && !tapped.practice ? recordMockDailyWin(tapped, stars, after.movesUsed) : null;
+  if (reward !== null) {
+    creditCoins(reward.coins);
+    creditXp(reward.xp);
+    creditEmeralds(reward.gems);
   }
+  const practice =
+    isWon && tapped.practice ? practiceMockDailyWin(tapped, stars, after.movesUsed) : null;
+  const result = reward ?? practice;
   const next = { ...tapped, status, result };
   saveMockDailyGame(next);
   const view = mockDailyGameView(next);
