@@ -22,4 +22,7 @@ export const styles = StyleSheet.create((theme) => ({
   secondary: {
     color: theme.colors.text.secondary,
   },
+  error: {
+    color: theme.colors.status.danger,
+  },
 }));

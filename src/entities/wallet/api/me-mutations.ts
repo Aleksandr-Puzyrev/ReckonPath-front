@@ -12,7 +12,7 @@ export const deleteMeMutationOptions = () =>
     mutationKey: ["me", "delete"],
     // A finished mutation keeps its variables in the cache; the password must not stay there (завершённая мутация хранит переменные в кэше; пароль не должен там оставаться).
     gcTime: 0,
-    mutationFn: async (password: string) =>
+    mutationFn: async (password: string | undefined) =>
       readData(await apiClient.DELETE("/me", { body: { password } })),
   });
 

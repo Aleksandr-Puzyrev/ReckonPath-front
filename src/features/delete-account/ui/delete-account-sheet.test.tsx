@@ -1,10 +1,12 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react-native";
+import { HttpResponse, http } from "msw/http";
 import type { ReactNode } from "react";
 import { Text } from "react-native";
 
 import { useAccountStore } from "@entities/session";
+import { apiClient } from "@shared/api";
 import { i18n } from "@shared/i18n";
-import { mockServer } from "@shared/test-utils/api-mock";
+import { mockServer, mockUrl } from "@shared/test-utils/api-mock";
 import { createQueryWrapper } from "@shared/test-utils/query-wrapper";
 
 import DeleteAccountSheet from "./delete-account-sheet";
@@ -70,6 +72,57 @@ describe("DeleteAccountSheet", () => {
     expect(await screen.findByText("Неверный пароль")).toBeOnTheScreen();
     expect(onDeleted).not.toHaveBeenCalled();
     expect(useAccountStore.getState().hasLogin).toBe(true);
+  });
+
+  describe("without a password (decision 0129)", () => {
+    const useYandexAccount = async () => {
+      const { data: me } = await apiClient.GET("/me");
+      mockServer.use(
+        http.get(mockUrl("/me"), () => HttpResponse.json({ ...me, hasPassword: false })),
+      );
+    };
+
+    const openConfirmation = async (onDeleted = jest.fn()) => {
+      await render(sheetWith(true, onDeleted), { wrapper: createQueryWrapper() });
+      await fireEvent.press(screen.getByTestId("delete-continue"));
+      await waitFor(() => expect(screen.queryByTestId("delete-password")).toBeNull());
+    };
+
+    test("deletes the account without asking for a password (REL-44)", async () => {
+      await useYandexAccount();
+      const bodies: unknown[] = [];
+      mockServer.use(
+        http.delete(mockUrl("/me"), async ({ request }) => {
+          bodies.push(await request.json());
+          return HttpResponse.json({ purgeAfter: "2027-01-25T00:00:00Z" }, { status: 202 });
+        }),
+      );
+      const onDeleted = jest.fn();
+      await openConfirmation(onDeleted);
+
+      await fireEvent.press(screen.getByTestId("delete-forever"));
+
+      await waitFor(() => expect(onDeleted).toHaveBeenCalled());
+      expect(bodies).toEqual([{}]);
+    });
+
+    test("asks to sign in again when the sign-in is not recent (REL-44)", async () => {
+      await useYandexAccount();
+      mockServer.use(
+        http.delete(mockUrl("/me"), () =>
+          HttpResponse.json({ error: { code: "reauth_required" } }, { status: 403 }),
+        ),
+      );
+      const onDeleted = jest.fn();
+      await openConfirmation(onDeleted);
+
+      await fireEvent.press(screen.getByTestId("delete-forever"));
+
+      expect(
+        await screen.findByText("Войди заново, чтобы подтвердить изменение."),
+      ).toBeOnTheScreen();
+      expect(onDeleted).not.toHaveBeenCalled();
+    });
   });
 
   test("starts again from «Что удалится» after a deletion (design 26.3)", async () => {

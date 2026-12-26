@@ -437,7 +437,7 @@ export interface paths {
     get: operations["getMe"];
     put?: never;
     post?: never;
-    /** @description Schedules the deletion, confirmed by the password; the session stays (decision 0058 */
+    /** @description Schedules the deletion, confirmed by the password; an account without one needs a recent sign-in, otherwise reauth_required (decision 0129). The session stays (decision 0058 */
     delete: operations["deleteMe"];
     options?: never;
     head?: never;
@@ -4548,7 +4548,7 @@ export interface operations {
     requestBody: {
       content: {
         "application/json": {
-          password: string;
+          password?: string;
         };
       };
     };

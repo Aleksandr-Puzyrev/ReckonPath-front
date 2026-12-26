@@ -50,7 +50,7 @@ const patchSchema = z.object({
   avatarColors: z.unknown().optional(),
 });
 const NICKNAME_PATTERN = /^[A-Za-z0-9_]{3,16}$/;
-const deleteSchema = z.object({ password: z.string() });
+const deleteSchema = z.object({ password: z.string().optional() });
 const consentsSchema = z.object({
   consents: z.array(z.object({ type: z.enum(CONSENT_TYPES), accepted: z.boolean() })).min(1),
 });

@@ -134,6 +134,7 @@ Agents record every answer to a clarifying question here (see the `clarify-task`
 | 0126 | [0126-sentry-deferred.md](0126-sentry-deferred.md) | Sentry подключаем перед открытым релизом; закрытая бета его не ждёт. |
 | 0127 | [0127-ota-updates.md](0127-ota-updates.md) | `expo-updates` до беты: каналы `staging` и `production`, политика `fingerprint`, применение со следующего запуска. |
 | 0128 | [0128-privacy-policy-and-age.md](0128-privacy-policy-and-age.md) | Черновики политики конфиденциальности, минимальный возраст 13 лет, первые страны — Россия и СНГ, сроки хранения после удаления аккаунта. |
+| 0129 | [0129-delete-account-without-password.md](0129-delete-account-without-password.md) | Удаление аккаунта без пароля для игроков, вошедших только через Яндекс ID; `reauth_required` показывается в окне. |
 
 ## Template
 

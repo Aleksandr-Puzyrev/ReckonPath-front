@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 import { useUnistyles } from "react-native-unistyles";
 
+import { useMeQuery } from "@entities/wallet";
 import type { ErrorMessageKey } from "@shared/api";
 import { Button } from "@shared/ui/button";
 import { Sheet } from "@shared/ui/sheet";
@@ -13,6 +14,7 @@ import DeleteIcon from "@assets/icons/settings/delete.svg";
 
 import { styles } from "./delete-account-styles";
 import PasswordConfirmForm from "./password-confirm-form";
+import PasswordlessConfirmForm from "./passwordless-confirm-form";
 
 interface IDeleteAccountSheet {
   isOpen: boolean;
@@ -32,22 +34,27 @@ const DeleteAccountSheet = ({
   const { t } = useTranslation();
   const { theme } = useUnistyles();
   const icon = theme.sizes.icon.xl;
+  const { data: me } = useMeQuery();
   const [isConfirming, setIsConfirming] = useState(false);
   const handleClose = () => {
     setIsConfirming(false);
     onClose();
   };
+  const handleDeleted = () => {
+    setIsConfirming(false);
+    onDeleted();
+  };
+  const confirmForm =
+    me?.hasPassword === false ? (
+      <PasswordlessConfirmForm onDeleted={handleDeleted} />
+    ) : (
+      <PasswordConfirmForm onDeleted={handleDeleted} onError={onError} />
+    );
 
   return (
     <Sheet isOpen={isOpen} onDismiss={handleClose} isScrollable>
       {isConfirming ? (
-        <PasswordConfirmForm
-          onDeleted={() => {
-            setIsConfirming(false);
-            onDeleted();
-          }}
-          onError={onError}
-        />
+        confirmForm
       ) : (
         <View style={styles.sheet}>
           <View style={styles.badge} aria-hidden>

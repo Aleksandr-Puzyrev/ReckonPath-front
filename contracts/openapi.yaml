@@ -409,14 +409,13 @@ paths:
         default: { $ref: "#/components/responses/Error" }
     delete:
       operationId: deleteMe
-      description: Schedules the deletion, confirmed by the password; the session stays (decision 0058 #2).
+      description: Schedules the deletion, confirmed by the password; an account without one needs a recent sign-in, otherwise reauth_required (decision 0129). The session stays (decision 0058 #2).
       requestBody:
         required: true
         content:
           application/json:
             schema:
               type: object
-              required: [password]
               properties:
                 password: { type: string }
       responses:
