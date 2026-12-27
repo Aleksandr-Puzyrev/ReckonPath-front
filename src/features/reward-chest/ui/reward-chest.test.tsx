@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react-native";
 import { http, HttpResponse } from "msw/http";
 import type { ReactNode } from "react";
 
+import type * as Ads from "@shared/ads";
 import { i18n } from "@shared/i18n";
 import { doneMatchMock, setMockMatch, mockServer, mockUrl } from "@shared/test-utils/api-mock";
 import { createQueryWrapper } from "@shared/test-utils/query-wrapper";
@@ -27,7 +28,22 @@ jest.mock("@shared/ui/sheet", () => ({
     isOpen ? children : null,
 }));
 
-afterEach(() => mockServer.reset());
+afterEach(() => {
+  jest.restoreAllMocks();
+  mockServer.reset();
+});
+
+test("is hidden while no ad provider is connected", async () => {
+  jest.replaceProperty(
+    jest.requireMock<typeof Ads>("@shared/ads"),
+    "rewardAttemptAdsProvider",
+    null,
+  );
+  await i18n.changeLanguage("ru");
+  await render(<RewardChest />, { wrapper: createQueryWrapper() });
+
+  expect(screen.queryByRole("button", { name: /Сундук с наградой/u })).toBeNull();
+});
 
 test("passes server custom data to the ad and displays only the verified reward", async () => {
   await i18n.changeLanguage("ru");

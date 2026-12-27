@@ -30,7 +30,7 @@ The game, its code, graphics, sounds and name belong to us or are used with the 
 
 ## 5. Arena and training opponents
 
-In the arena you play against other players. If no opponent is found, you can play against a program. Such an opponent is always marked as a training one, and a match against it gives half the trophies.
+In the arena you play against other players. If no opponent is found, you play against a program. Such an opponent is always marked as a training one, and a match against it gives half the trophies.
 
 ## 6. Fair play
 

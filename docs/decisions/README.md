@@ -135,6 +135,7 @@ Agents record every answer to a clarifying question here (see the `clarify-task`
 | 0127 | [0127-ota-updates.md](0127-ota-updates.md) | `expo-updates` до беты: каналы `staging` и `production`, политика `fingerprint`, применение со следующего запуска. |
 | 0128 | [0128-privacy-policy-and-age.md](0128-privacy-policy-and-age.md) | Черновики политики конфиденциальности, минимальный возраст 13 лет, первые страны — Россия и СНГ, сроки хранения после удаления аккаунта. |
 | 0129 | [0129-delete-account-without-password.md](0129-delete-account-without-password.md) | Удаление аккаунта без пароля для игроков, вошедших только через Яндекс ID; `reauth_required` показывается в окне. |
+| 0130 | [0130-ads-after-first-release.md](0130-ads-after-first-release.md) | «Сундук с наградой» скрыт, пока в сборке не подключён провайдер рекламы. |
 
 ## Template
 

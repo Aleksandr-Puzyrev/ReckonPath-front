@@ -69,9 +69,7 @@ const RewardChest = () => {
       ? (claim.data?.id ?? null)
       : null;
   const reward = isUsed && status === "granted" ? claim.data?.reward : undefined;
-  const isConfigured = rewardAttemptAdsProvider !== null;
   const canWatch =
-    isConfigured &&
     isOnline &&
     !isUsed &&
     !placement.isLoading &&
@@ -90,7 +88,7 @@ const RewardChest = () => {
         : t(errorMessageKey(error));
   const dismiss = () => setOpen(false);
 
-  if (placement.data?.enabled === false) return null;
+  if (rewardAttemptAdsProvider === null || placement.data?.enabled === false) return null;
   return (
     <>
       <Pressable style={styles.card} accessibilityRole="button" onPress={() => setOpen(true)}>
@@ -150,8 +148,7 @@ const RewardChest = () => {
         {isUsed && reward === undefined ? (
           <Text variant="body.s">{t("ads.chest.used")}</Text>
         ) : null}
-        {!isConfigured ? <Text variant="body.s">{t("ads.unavailable")}</Text> : null}
-        {isConfigured && !isOnline ? <Text variant="body.s">{t("ads.offline")}</Text> : null}
+        {!isOnline ? <Text variant="body.s">{t("ads.offline")}</Text> : null}
         {pendingId !== null && error === null ? (
           <Text variant="body.s">{t("ads.rewardLater")}</Text>
         ) : null}
