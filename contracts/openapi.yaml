@@ -1649,7 +1649,7 @@ paths:
       operationId: getPlayerProfile
       description: >
         Another player's arena profile (decision 0066): trophies, league, world place, stats, head to
-        head with me (absent for myself and for a player I blocked), my relation to the player and,
+        head with me (absent for myself and when either of us blocked the other), my relation to the player and,
         for a friend only, whether he is online. Error player_not_found.
       responses:
         "200":
@@ -1665,7 +1665,7 @@ paths:
       description: >
         The arena leaderboard (decision 0066): week is the net trophy change since Monday (may be
         zero or negative), season the trophies this season. Only players with a match in the period
-        are listed; friends is my friends and me; me is absent when I have not played this period.
+        are listed; friends is my friends and me; me has rank null when I have no place this period.
         Error validation_failed.
       parameters:
         - name: period
@@ -2358,13 +2358,12 @@ components:
 
     EventMilestone:
       type: object
-      required: [id, threshold, reward, eligible, claimed]
+      required: [id, threshold, reward, status]
       properties:
         id: { type: string }
         threshold: { type: integer }
         reward: { $ref: "#/components/schemas/CompetitionReward" }
-        eligible: { type: boolean }
-        claimed: { type: boolean }
+        status: { type: string, enum: [locked, ready, claimed, expired] }
 
     PastResult:
       type: object
@@ -4501,7 +4500,7 @@ components:
 
     FriendRelation:
       type: string
-      enum: [none, friend, incoming, outgoing, blocked]
+      enum: [none, friend, incoming, outgoing, blocked, blocked_by]
 
     FoundPlayer:
       allOf:
@@ -4520,7 +4519,7 @@ components:
 
     PlayerRelation:
       type: string
-      enum: [self, friend, incoming, outgoing, blocked, none]
+      enum: [self, friend, incoming, outgoing, blocked, blocked_by, none]
 
     HeadToHead:
       type: object
@@ -4576,6 +4575,17 @@ components:
         value: { type: integer, description: Week — the net trophy change, season — the trophies }
         league: { type: string, description: The league key }
 
+    LeaderboardMe:
+      type: object
+      required: [rank, id, name, value, league]
+      properties:
+        rank: { type: [integer, "null"], description: Null without a place this period }
+        id: { type: string }
+        name: { type: string }
+        country: { type: string }
+        value: { type: integer }
+        league: { type: string }
+
     Leaderboard:
       type: object
       required: [period, scope, endsAt, items]
@@ -4587,7 +4597,7 @@ components:
         items:
           type: array
           items: { $ref: "#/components/schemas/LeaderboardRow" }
-        me: { $ref: "#/components/schemas/LeaderboardRow" }
+        me: { $ref: "#/components/schemas/LeaderboardMe" }
         around:
           type: array
           description: The places just above and below mine

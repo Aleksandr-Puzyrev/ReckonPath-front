@@ -26,8 +26,8 @@ The account is deleted 30 days after the request. You can change your mind befor
 | --- | --- |
 | E-mail, password, Yandex ID link, nickname, country | Deleted after 30 days |
 | Devices, notification tokens, sign-in sessions | Deleted after 30 days |
-| Friends, levels you created, support requests | Deleted after 30 days |
-| Progress, collection, match results, in-game currency operations | Anonymised after 30 days: they can no longer be linked to you |
+| Progress, collection, friends, levels you created, support requests | Deleted after 30 days |
+| Match results, in-game currency operations | Anonymised after 30 days: they can no longer be linked to you |
 | Reports and proof of consents | Deleted one year after the account is deleted: we need them to resolve disputes |
 | Backups | Deleted after [BACKUP RETENTION PERIOD] |
 

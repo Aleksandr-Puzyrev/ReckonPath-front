@@ -228,7 +228,7 @@ const EventDetail = ({ code }: { code: string }) => {
                       {t("economy.threshold", { value: step.threshold })}
                     </Text>
                     <CompetitionReward reward={step.reward} />
-                    {step.eligible && !expired && !step.claimed ? (
+                    {step.status === "ready" && !expired ? (
                       <Button
                         label={t("season.claim")}
                         isLoading={milestone.isPending && milestone.variables === step.id}
@@ -238,9 +238,9 @@ const EventDetail = ({ code }: { code: string }) => {
                     ) : (
                       <Text variant="caption">
                         {t(
-                          step.claimed
+                          step.status === "claimed"
                             ? "competition.claimed"
-                            : expired
+                            : expired || step.status === "expired"
                               ? "economy.expired"
                               : "economy.locked",
                         )}

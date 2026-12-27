@@ -9,6 +9,10 @@ describe("mainActionOf", () => {
     expect(mainActionOf("blocked")).toBe("unblock");
   });
 
+  test("offers nothing for a player who blocked me (REL-47)", () => {
+    expect(mainActionOf("blocked_by")).toBeNull();
+  });
+
   test("offers nothing on my own profile", () => {
     expect(mainActionOf("self")).toBeNull();
   });

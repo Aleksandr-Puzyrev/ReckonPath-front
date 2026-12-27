@@ -20,4 +20,8 @@ describe("relationActionOf (decision 0062 #11)", () => {
   test("offers nothing for a blocked player", () => {
     expect(relationActionOf("blocked")).toBe("none");
   });
+
+  test("offers nothing for a player who blocked me (REL-47)", () => {
+    expect(relationActionOf("blocked_by")).toBe("none");
+  });
 });

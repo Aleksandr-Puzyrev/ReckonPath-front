@@ -1,9 +1,11 @@
 import * as WebBrowser from "expo-web-browser";
 
+import { i18n } from "@shared/i18n";
+
 import { apiAssetUrl } from "./api-client";
 
-const TERMS_OF_USE_URL = apiAssetUrl("/document?type=terms_of_use");
-
 export const openTermsOfUse = () => {
-  void WebBrowser.openBrowserAsync(TERMS_OF_USE_URL);
+  void WebBrowser.openBrowserAsync(
+    apiAssetUrl(`/document?type=terms_of_use&lang=${i18n.language}`),
+  );
 };

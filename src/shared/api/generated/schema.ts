@@ -1649,7 +1649,7 @@ export interface paths {
       };
       cookie?: never;
     };
-    /** @description Another player's arena profile (decision 0066): trophies, league, world place, stats, head to head with me (absent for myself and for a player I blocked), my relation to the player and, for a friend only, whether he is online. Error player_not_found. */
+    /** @description Another player's arena profile (decision 0066): trophies, league, world place, stats, head to head with me (absent for myself and when either of us blocked the other), my relation to the player and, for a friend only, whether he is online. Error player_not_found. */
     get: operations["getPlayerProfile"];
     put?: never;
     post?: never;
@@ -1666,7 +1666,7 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** @description The arena leaderboard (decision 0066): week is the net trophy change since Monday (may be zero or negative), season the trophies this season. Only players with a match in the period are listed; friends is my friends and me; me is absent when I have not played this period. Error validation_failed. */
+    /** @description The arena leaderboard (decision 0066): week is the net trophy change since Monday (may be zero or negative), season the trophies this season. Only players with a match in the period are listed; friends is my friends and me; me has rank null when I have no place this period. Error validation_failed. */
     get: operations["getArenaLeaderboard"];
     put?: never;
     post?: never;
@@ -2266,8 +2266,8 @@ export interface components {
       id: string;
       threshold: number;
       reward: components["schemas"]["CompetitionReward"];
-      eligible: boolean;
-      claimed: boolean;
+      /** @enum {string} */
+      status: "locked" | "ready" | "claimed" | "expired";
     };
     PastResult: {
       seasonId: number;
@@ -3815,7 +3815,7 @@ export interface components {
       };
     };
     /** @enum {string} */
-    FriendRelation: "none" | "friend" | "incoming" | "outgoing" | "blocked";
+    FriendRelation: "none" | "friend" | "incoming" | "outgoing" | "blocked" | "blocked_by";
     FoundPlayer: components["schemas"]["FriendView"] & {
       relation: components["schemas"]["FriendRelation"];
     };
@@ -3825,7 +3825,7 @@ export interface components {
       requestId: string;
     };
     /** @enum {string} */
-    PlayerRelation: "self" | "friend" | "incoming" | "outgoing" | "blocked" | "none";
+    PlayerRelation: "self" | "friend" | "incoming" | "outgoing" | "blocked" | "blocked_by" | "none";
     HeadToHead: {
       /** @description My wins over this player */
       wins: number;
@@ -3868,6 +3868,15 @@ export interface components {
       /** @description The league key */
       league: string;
     };
+    LeaderboardMe: {
+      /** @description Null without a place this period */
+      rank: number | null;
+      id: string;
+      name: string;
+      country?: string;
+      value: number;
+      league: string;
+    };
     Leaderboard: {
       period: components["schemas"]["LeaderboardPeriod"];
       scope: components["schemas"]["LeaderboardScope"];
@@ -3879,7 +3888,7 @@ export interface components {
        */
       endsAt: string;
       items: components["schemas"]["LeaderboardRow"][];
-      me?: components["schemas"]["LeaderboardRow"];
+      me?: components["schemas"]["LeaderboardMe"];
       /** @description The places just above and below mine */
       around?: components["schemas"]["LeaderboardRow"][];
     };
@@ -7441,6 +7450,9 @@ export const pathsArenaQueuePostRequestBodyContentApplicationJsonModeValues: Rea
 export const pathsMeNicknameCheckGetResponses200ContentApplicationJsonReasonValues: ReadonlyArray<
   FlattenedDeepRequired<paths>["/me/nickname/check"]["get"]["responses"]["200"]["content"]["application/json"]["reason"]
 > = ["invalid", "taken", "forbidden"];
+export const eventMilestoneStatusValues: ReadonlyArray<
+  FlattenedDeepRequired<components>["schemas"]["EventMilestone"]["status"]
+> = ["locked", "ready", "claimed", "expired"];
 export const adPurposeValues: ReadonlyArray<
   FlattenedDeepRequired<components>["schemas"]["AdPurpose"]
 > = [
@@ -7787,13 +7799,13 @@ export const friendStatusValues: ReadonlyArray<
 > = ["online", "in_match", "offline"];
 export const friendRelationValues: ReadonlyArray<
   FlattenedDeepRequired<components>["schemas"]["FriendRelation"]
-> = ["none", "friend", "incoming", "outgoing", "blocked"];
+> = ["none", "friend", "incoming", "outgoing", "blocked", "blocked_by"];
 export const friendRequestSentStatusValues: ReadonlyArray<
   FlattenedDeepRequired<components>["schemas"]["FriendRequestSent"]["status"]
 > = ["sent", "accepted"];
 export const playerRelationValues: ReadonlyArray<
   FlattenedDeepRequired<components>["schemas"]["PlayerRelation"]
-> = ["self", "friend", "incoming", "outgoing", "blocked", "none"];
+> = ["self", "friend", "incoming", "outgoing", "blocked", "blocked_by", "none"];
 export const reportReasonValues: ReadonlyArray<
   FlattenedDeepRequired<components>["schemas"]["ReportReason"]
 > = ["cheating", "nickname", "abuse", "other"];

@@ -98,6 +98,44 @@ describe("competitive events", () => {
     expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
   });
 
+  test("shows each milestone by its status and claims a ready one (REL-45)", async () => {
+    const onClaim = jest.fn();
+    const step = (id: string, threshold: number, status: string) => ({
+      id,
+      threshold,
+      status,
+      reward: { coins: 10, gems: 0, xp: 0 },
+    });
+    mockServer.use(
+      http.get(mockUrl("/events/ABCDEF23"), () =>
+        HttpResponse.json({
+          ...finishedEvent,
+          prizes: [],
+          claimUntil: "2099-01-01T00:00:00Z",
+          milestones: [
+            step("one", 1, "claimed"),
+            step("two", 2, "ready"),
+            step("three", 3, "locked"),
+            step("four", 4, "expired"),
+          ],
+        }),
+      ),
+      http.get(mockUrl("/events/ABCDEF23/leaderboard"), () => HttpResponse.json([])),
+      http.post(mockUrl("/events/ABCDEF23/milestones/two/claim"), () => {
+        onClaim();
+        return HttpResponse.json({ operationId: "operation" });
+      }),
+    );
+    await render(<EventScreen />, { wrapper: createQueryWrapper() });
+
+    const claim = await screen.findByRole("button", { name: i18n.t("season.claim") });
+    expect(screen.getByText(i18n.t("competition.claimed"))).toBeOnTheScreen();
+    expect(screen.getByText(i18n.t("economy.locked"))).toBeOnTheScreen();
+    expect(screen.getByText(i18n.t("economy.expired"))).toBeOnTheScreen();
+    await fireEvent.press(claim);
+    await waitFor(() => expect(onClaim).toHaveBeenCalledTimes(1));
+  });
+
   test("claims the prize on the finished event page for a player in a prize place", async () => {
     const onClaim = jest.fn();
     mockServer.use(

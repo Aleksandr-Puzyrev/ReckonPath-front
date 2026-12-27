@@ -59,12 +59,12 @@ Google, Apple and Expo process data outside Russia. We record and store the data
 
 | Data | Period |
 | --- | --- |
-| Account, friends, levels you create, support requests | While the account exists and for 30 days after a deletion request |
-| Progress, collection, match results, in-game currency operations | While the account exists and for 30 days after a deletion request, then in anonymised form |
+| Account, progress, collection, friends, levels you create, support requests | While the account exists and for 30 days after a deletion request |
+| Match results, in-game currency operations | While the account exists and for 30 days after a deletion request, then in anonymised form |
 | Finished campaign games | 30 days |
 | Notifications in the feed | 90 days |
-| Sign-in sessions with the IP address | Up to 7 days after the session ends |
-| Server logs with IP addresses | Up to 14 days |
+| Sign-in sessions | Up to 7 days after the session ends |
+| IP addresses in server logs, sign-in sessions and proof of consents | Up to 14 days |
 | Reports and proof of consents | Up to 1 year after the account is deleted, to resolve disputes |
 | Backups | [BACKUP RETENTION PERIOD] |
 
@@ -74,7 +74,7 @@ When a period ends, the data is deleted or anonymised automatically.
 
 In the game: Settings → Delete account. If you do not have the game at hand, send a request on [DELETION PAGE ADDRESS] or write to [E-MAIL].
 
-You then have 30 days to change your mind: sign in and cancel the deletion. After that we erase your e-mail, sign-in data, nickname, country, friends, the levels you created and your support requests. Progress, collection, match results and records of in-game currency operations remain in anonymised form and can no longer be linked to you. Reports and proof of consents are kept for the periods in section 6.
+You then have 30 days to change your mind: sign in and cancel the deletion. After that we erase your e-mail, sign-in data, nickname, country, progress, collection, friends, the levels you created and your support requests. Match results and records of in-game currency operations remain in anonymised form and can no longer be linked to you. Reports and proof of consents are kept for the periods in section 6.
 
 ## 8. Your rights
 

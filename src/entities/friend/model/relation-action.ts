@@ -8,6 +8,7 @@ const ACTION_OF_RELATION: Record<FriendRelation, RelationAction> = {
   incoming: "accept",
   friend: "friend",
   blocked: "none",
+  blocked_by: "none",
 };
 
 export const relationActionOf = (relation: FriendRelation): RelationAction =>

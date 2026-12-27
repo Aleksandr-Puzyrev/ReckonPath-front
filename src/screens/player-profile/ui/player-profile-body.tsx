@@ -12,11 +12,11 @@ interface IPlayerProfileBody {
   screen: ReturnType<typeof usePlayerProfileScreen>;
 }
 
-// A blocked player shows no head to head: the server drops it (у заблокированного игрока нет личных встреч: сервер их не присылает).
+// After a block either way there is no head to head: the server drops it (после блокировки с любой стороны личных встреч нет: сервер их не присылает).
 const PlayerProfileBody = ({ profile, screen }: IPlayerProfileBody) => (
   <>
     <PlayerHero profile={profile} />
-    {profile.relation === "blocked" ? null : (
+    {profile.relation === "blocked" || profile.relation === "blocked_by" ? null : (
       <HeadToHeadCard profile={profile} now={screen.openedAt} />
     )}
     <PlayerStats profile={profile} />

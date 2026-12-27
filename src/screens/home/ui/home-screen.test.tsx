@@ -201,6 +201,32 @@ describe("HomeScreen", () => {
     expect(await screen.findByTestId("today-week")).toHaveTextContent("Неделя#42");
   });
 
+  test("hides the weekly rank tile while I have no place (REL-46)", async () => {
+    useRulesStore.getState().skipTutorial();
+    useRulesStore.getState().markHomeTourSeen();
+    passLevels(12);
+    const onRequest = jest.fn();
+    mockServer.use(
+      http.get(mockUrl("/arena/leaderboard"), () => {
+        onRequest();
+        return HttpResponse.json({
+          period: "week",
+          scope: "all",
+          endsAt: new Date().toISOString(),
+          items: [],
+          me: { rank: null, id: "me", name: "Me", value: 0, league: "bronze" },
+          around: [],
+        });
+      }),
+    );
+    await renderHome();
+    expect(await screen.findByTestId("today-trophies")).toBeOnTheScreen();
+    await waitFor(() => expect(onRequest).toHaveBeenCalled());
+    await act(async () => undefined);
+
+    expect(screen.queryByTestId("today-week")).toBeNull();
+  });
+
   test("shows a guest only what the device knows (decision 0051 #2)", async () => {
     useRulesStore.getState().skipTutorial();
     useRulesStore.getState().markHomeTourSeen();
