@@ -6,13 +6,14 @@ import {
 } from "@gorhom/bottom-sheet";
 import type { BottomSheetBackdropProps } from "@gorhom/bottom-sheet";
 import type { PropsWithChildren, ReactNode } from "react";
-import { useEffect, useEffectEvent, useRef } from "react";
+import { use, useEffect, useEffectEvent, useRef } from "react";
 import { BackHandler, Platform } from "react-native";
 import { FullWindowOverlay } from "react-native-screens";
 import { useUnistyles } from "react-native-unistyles";
 
 import { playSound } from "../../audio";
 
+import { ScreenFocusContext } from "./screen-focus-context";
 import { styles } from "./sheet-styles";
 
 interface ISheet {
@@ -47,7 +48,11 @@ const Sheet = ({
 }: ISheet) => {
   const ref = useRef<BottomSheetModal>(null);
   const { rt } = useUnistyles();
+  // Sheets are drawn above every screen, so a covered screen hides its own (листы рисуются поверх всех экранов, поэтому закрытый экран прячет свой).
+  const isVisible = use(ScreenFocusContext) && isOpen;
+  const isVisibleRef = useRef(isVisible);
   const isPresentedRef = useRef(false);
+  const isOpenedRef = useRef(false);
   const isClosingRef = useRef(false);
   const reopenRef = useRef(false);
 
@@ -57,21 +62,32 @@ const Sheet = ({
     playSound("ui_sheet_open");
   };
 
-  useEffect(() => {
-    // A native dismissal unmounts the portal. Wait for it before presenting the latest content.
-    if (isClosingRef.current) {
-      reopenRef.current = isOpen;
-      return;
-    }
-    if (isOpen) {
-      present();
-      return;
-    }
-    if (!isPresentedRef.current) return;
+  const close = () => {
     isClosingRef.current = true;
     ref.current?.dismiss();
     playSound("ui_sheet_close");
-  }, [isOpen]);
+  };
+
+  useEffect(() => {
+    isVisibleRef.current = isVisible;
+    // A native dismissal unmounts the portal. Wait for it before presenting the latest content.
+    if (isClosingRef.current) {
+      reopenRef.current = isVisible;
+      return;
+    }
+    if (isVisible) {
+      if (!isPresentedRef.current) present();
+      return;
+    }
+    if (isOpenedRef.current) close();
+  }, [isVisible]);
+
+  // The library loses onDismiss of a sheet dismissed while it is opening, so such a close waits for the end of the opening (библиотека теряет onDismiss листа, закрытого во время открытия, поэтому такое закрытие ждёт конца открытия).
+  const handleChange = (index: number) => {
+    if (index === HIDDEN_INDEX) return;
+    isOpenedRef.current = true;
+    if (!isVisibleRef.current && !isClosingRef.current) close();
+  };
 
   const handleBack = useEffectEvent(() => {
     if (isDismissible) onDismiss();
@@ -80,16 +96,17 @@ const Sheet = ({
 
   // Android Back closes the open sheet instead of leaving the screen (Android «Назад» закрывает открытый лист, а не уходит с экрана).
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isVisible) return;
     const subscription = BackHandler.addEventListener("hardwareBackPress", handleBack);
     return () => subscription.remove();
-  }, [isOpen]);
+  }, [isVisible]);
 
   // The library calls onDismiss for every close; only a close by the user is reported (библиотека вызывает onDismiss при любом закрытии; наружу сообщается только закрытие пользователем).
   const handleDismiss = () => {
     // A portal can finish dismissing after its screen has unmounted.
     if (!ref.current) return;
     isPresentedRef.current = false;
+    isOpenedRef.current = false;
     if (isClosingRef.current) {
       isClosingRef.current = false;
       if (reopenRef.current) {
@@ -118,6 +135,7 @@ const Sheet = ({
       containerComponent={
         isFullWindow && Platform.OS === "ios" ? FullWindowSheetContainer : undefined
       }
+      onChange={handleChange}
       onDismiss={handleDismiss}
       enablePanDownToClose={isDismissible}
       backdropComponent={renderBackdrop}

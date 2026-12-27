@@ -2,6 +2,7 @@ import { act, render, screen } from "@testing-library/react-native";
 import { BackHandler, Text } from "react-native";
 import { UnistylesRuntime } from "react-native-unistyles";
 
+import { ScreenFocusContext } from "./screen-focus-context";
 import Sheet from "./sheet";
 import type * as ModalMock from "./test-utils/bottom-sheet-mock";
 
@@ -34,6 +35,45 @@ describe("Sheet", () => {
     },
   );
 
+  test("waits for the opening to finish before closing, so it can open again (REL-49)", async () => {
+    const modal = jest.requireActual<typeof ModalMock>("./test-utils/bottom-sheet-mock");
+    modal.present.mockClear();
+    modal.dismiss.mockClear();
+    modal.present.mockImplementationOnce(() => undefined);
+    const onDismiss = jest.fn();
+    const sheet = (open: boolean) => (
+      <Sheet isOpen={open} onDismiss={onDismiss}>
+        {null}
+      </Sheet>
+    );
+    const view = await render(sheet(true));
+    await view.rerender(sheet(false));
+    expect(modal.dismiss).not.toHaveBeenCalled();
+    await act(async () => modal.finishOpening());
+    expect(modal.dismiss).toHaveBeenCalledTimes(1);
+    expect(onDismiss).not.toHaveBeenCalled();
+    await view.rerender(sheet(true));
+    expect(modal.present).toHaveBeenCalledTimes(2);
+  });
+
+  test("stays open when it is asked to close and open again while opening", async () => {
+    const modal = jest.requireActual<typeof ModalMock>("./test-utils/bottom-sheet-mock");
+    modal.present.mockClear();
+    modal.dismiss.mockClear();
+    modal.present.mockImplementationOnce(() => undefined);
+    const sheet = (open: boolean) => (
+      <Sheet isOpen={open} onDismiss={jest.fn()}>
+        {null}
+      </Sheet>
+    );
+    const view = await render(sheet(true));
+    await view.rerender(sheet(false));
+    await view.rerender(sheet(true));
+    await act(async () => modal.finishOpening());
+    expect(modal.present).toHaveBeenCalledTimes(1);
+    expect(modal.dismiss).not.toHaveBeenCalled();
+  });
+
   test("does not report a close requested by its parent", async () => {
     const onDismiss = jest.fn();
     const view = await render(
@@ -59,6 +99,58 @@ describe("Sheet", () => {
     await view.unmount();
     await act(async () => userDismiss());
     expect(onDismiss).not.toHaveBeenCalled();
+  });
+
+  describe("when another screen covers its screen", () => {
+    const modal = jest.requireActual<typeof ModalMock>("./test-utils/bottom-sheet-mock");
+    const onDismiss = jest.fn();
+    const sheet = (isFocused: boolean, isOpen = true) => (
+      <ScreenFocusContext value={isFocused}>
+        <Sheet isOpen={isOpen} onDismiss={onDismiss}>
+          {null}
+        </Sheet>
+      </ScreenFocusContext>
+    );
+
+    beforeEach(() => {
+      modal.present.mockClear();
+      modal.dismiss.mockClear();
+      onDismiss.mockClear();
+    });
+
+    test("hides without reporting a close and returns with the screen", async () => {
+      const view = await render(sheet(true));
+      await view.rerender(sheet(false));
+      expect(modal.dismiss).toHaveBeenCalledTimes(1);
+      expect(onDismiss).not.toHaveBeenCalled();
+      await view.rerender(sheet(true));
+      expect(modal.present).toHaveBeenCalledTimes(2);
+    });
+
+    test("waits for the screen when opened while covered", async () => {
+      const view = await render(sheet(false));
+      expect(modal.present).not.toHaveBeenCalled();
+      await view.rerender(sheet(true));
+      expect(modal.present).toHaveBeenCalledTimes(1);
+    });
+
+    test("stays closed when its parent closed it while covered", async () => {
+      const view = await render(sheet(true));
+      await view.rerender(sheet(false));
+      await view.rerender(sheet(false, false));
+      await view.rerender(sheet(true, false));
+      expect(modal.present).toHaveBeenCalledTimes(1);
+    });
+
+    test("leaves Android Back to the covering screen", async () => {
+      const remove = jest.fn();
+      const listen = jest.spyOn(BackHandler, "addEventListener").mockReturnValue({ remove });
+      const view = await render(sheet(true));
+      await view.rerender(sheet(false));
+      expect(remove).toHaveBeenCalledTimes(1);
+      expect(listen).toHaveBeenCalledTimes(1);
+      listen.mockRestore();
+    });
   });
 
   test("stops below the status bar when the content is tall", async () => {

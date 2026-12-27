@@ -37,6 +37,8 @@ import { useGuestCacheCleanup } from "../session/use-guest-cache-cleanup";
 import SplashGate from "../splash/splash-gate";
 import { removeRetiredStores } from "../storage/remove-retired-stores";
 
+import ScreenFocusBoundary from "./screen-focus-boundary";
+
 const RootStack = () => {
   useSystemSignalRefetch();
   useGuestCacheCleanup();
@@ -79,7 +81,10 @@ const RootStack = () => {
 
   return (
     <ThemeProvider value={navigationTheme}>
-      <Stack screenOptions={{ headerShown: false }}>
+      <Stack
+        screenOptions={{ headerShown: false }}
+        screenLayout={({ children }) => <ScreenFocusBoundary>{children}</ScreenFocusBoundary>}
+      >
         <Stack.Protected
           guard={isLanguageNeeded && !isUpdateRequired && !isMaintenance && !isBanned}
         >

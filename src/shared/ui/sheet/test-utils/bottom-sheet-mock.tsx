@@ -5,29 +5,40 @@ import type { TextInputProps } from "react-native";
 
 interface IModal {
   onDismiss: () => void;
+  onChange?: (index: number) => void;
   topInset?: number;
   children: ReactNode;
 }
 
-const lastSheet: { onDismiss: (() => void) | null; topInset?: number } = { onDismiss: null };
+const lastSheet: {
+  onDismiss: (() => void) | null;
+  onChange?: (index: number) => void;
+  topInset?: number;
+} = { onDismiss: null };
 
-export const present = jest.fn();
+export const present = jest.fn((finish: () => void) => finish());
 export const dismiss = jest.fn((finish: () => void) => finish());
 
 // Mirrors the library: dismiss() always ends in onDismiss (как в библиотеке: dismiss() всегда завершается onDismiss).
 export const BottomSheetModal = forwardRef(function MockBottomSheetModal(
-  { onDismiss, topInset, children }: IModal,
+  { onDismiss, onChange, topInset, children }: IModal,
   ref,
 ) {
   useEffect(() => {
     lastSheet.onDismiss = onDismiss;
+    lastSheet.onChange = onChange;
     lastSheet.topInset = topInset;
-  }, [onDismiss, topInset]);
-  useImperativeHandle(ref, () => ({ present, dismiss: () => dismiss(onDismiss) }));
+  }, [onDismiss, onChange, topInset]);
+  useImperativeHandle(ref, () => ({
+    present: () => present(() => onChange?.(0)),
+    dismiss: () => dismiss(onDismiss),
+  }));
   return children;
 });
 
 export const dismissByUser = () => lastSheet.onDismiss?.();
+
+export const finishOpening = () => lastSheet.onChange?.(0);
 
 export const lastTopInset = () => lastSheet.topInset;
 
