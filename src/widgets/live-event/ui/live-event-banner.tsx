@@ -45,6 +45,8 @@ const LiveEventBanner = ({ onOpen, onAll }: ILiveEventBanner) => {
 
   return (
     <Pressable
+      // Without its own key Android reuses the "all events" button and stops drawing it (без своего key Android переиспользует кнопку «Все события» и перестаёт её рисовать).
+      key="event"
       testID="home-event"
       accessibilityRole="button"
       accessibilityLabel={[t("home.event.live"), event.title, left, standing]
