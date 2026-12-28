@@ -1,12 +1,13 @@
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Modal, Pressable, View } from "react-native";
+import { Pressable, View } from "react-native";
 import { useUnistyles } from "react-native-unistyles";
 
 import type { RuleCardId } from "@entities/rules";
 import { Button } from "@shared/ui/button";
 import { IconButton } from "@shared/ui/icon-button";
+import { ModalOverlay } from "@shared/ui/modal-overlay";
 import { Text } from "@shared/ui/text";
 
 import ChevronLeftIcon from "@assets/icons/levels/chevron-left.svg";
@@ -47,7 +48,7 @@ const RuleCardModal = ({
   };
 
   return (
-    <Modal visible transparent animationType="fade" onRequestClose={onClose}>
+    <ModalOverlay isOpen onRequestClose={onClose}>
       <View style={styles.backdrop}>
         <View style={styles.card} accessibilityViewIsModal>
           <View style={styles.header}>
@@ -115,7 +116,7 @@ const RuleCardModal = ({
           />
         </View>
       </View>
-    </Modal>
+    </ModalOverlay>
   );
 };
 

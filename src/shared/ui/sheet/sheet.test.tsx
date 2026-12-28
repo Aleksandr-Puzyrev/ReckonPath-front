@@ -2,7 +2,8 @@ import { act, render, screen } from "@testing-library/react-native";
 import { BackHandler, Text } from "react-native";
 import { UnistylesRuntime } from "react-native-unistyles";
 
-import { ScreenFocusContext } from "./screen-focus-context";
+import { ScreenFocusContext } from "../screen-focus";
+
 import Sheet from "./sheet";
 import type * as ModalMock from "./test-utils/bottom-sheet-mock";
 

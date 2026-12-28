@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
-import { Modal, View } from "react-native";
+import { View } from "react-native";
 
 import { Button } from "../button";
 import type { ButtonVariant } from "../button";
+import { ModalOverlay } from "../modal-overlay";
 import { Text } from "../text";
 
 import { styles } from "./dialog-styles";
@@ -24,7 +25,7 @@ interface IDialog {
 }
 
 const Dialog = ({ isOpen, title, message, actions, onCancel, children }: IDialog) => (
-  <Modal visible={isOpen} transparent animationType="fade" onRequestClose={onCancel}>
+  <ModalOverlay isOpen={isOpen} onRequestClose={onCancel}>
     <View style={styles.backdrop}>
       <View style={styles.card} accessibilityRole="alert">
         <Text variant="title.m" style={styles.title}>
@@ -50,7 +51,7 @@ const Dialog = ({ isOpen, title, message, actions, onCancel, children }: IDialog
         </View>
       </View>
     </View>
-  </Modal>
+  </ModalOverlay>
 );
 
 export default Dialog;

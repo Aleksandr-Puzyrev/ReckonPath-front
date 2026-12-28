@@ -27,7 +27,6 @@ import RootStack from "./root-stack";
 
 jest.mock("../splash/splash-gate", () => () => null);
 jest.mock("@shared/ui/sheet", () => ({
-  ...jest.requireActual("@shared/ui/sheet"),
   Sheet: ({ isOpen, children }: { isOpen: boolean; children: ReactNode }) =>
     isOpen ? children : null,
 }));

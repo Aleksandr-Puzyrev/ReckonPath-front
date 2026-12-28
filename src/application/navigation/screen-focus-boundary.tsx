@@ -2,7 +2,7 @@ import { useIsFocused } from "expo-router";
 import type { ReactNode } from "react";
 import { use } from "react";
 
-import { ScreenFocusContext } from "@shared/ui/sheet";
+import { ScreenFocusContext } from "@shared/ui/screen-focus";
 
 interface IScreenFocusBoundary {
   children: ReactNode;

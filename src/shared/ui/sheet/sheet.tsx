@@ -12,8 +12,8 @@ import { FullWindowOverlay } from "react-native-screens";
 import { useUnistyles } from "react-native-unistyles";
 
 import { playSound } from "../../audio";
+import { ScreenFocusContext } from "../screen-focus";
 
-import { ScreenFocusContext } from "./screen-focus-context";
 import { styles } from "./sheet-styles";
 
 interface ISheet {

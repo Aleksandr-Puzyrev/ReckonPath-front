@@ -8,7 +8,7 @@ import { Text } from "react-native";
 import { useAccountStore } from "@entities/session";
 import { mockServer } from "@shared/test-utils/api-mock";
 import { createQueryWrapper } from "@shared/test-utils/query-wrapper";
-import { ScreenFocusContext } from "@shared/ui/sheet";
+import { ScreenFocusContext } from "@shared/ui/screen-focus";
 
 import RootStack from "./root-stack";
 import ScreenFocusBoundary from "./screen-focus-boundary";
