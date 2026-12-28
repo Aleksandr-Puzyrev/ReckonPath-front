@@ -1,5 +1,5 @@
-import { router, useSegments } from "expo-router";
-import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { router } from "expo-router";
+import { useEffect, useState } from "react";
 
 import { useArenaQuery } from "@entities/arena";
 import { arenaMapOf, useArenaMapsQuery } from "@entities/arena-map";
@@ -12,6 +12,8 @@ import { useClaimSeasonStep } from "@features/claim-season-step";
 import { useIsOnline } from "@shared/api";
 import type { ErrorMessageKey } from "@shared/api";
 import { useFindMatch } from "@widgets/find-match";
+
+import { useReopen } from "./use-reopen";
 
 export const useArenaHome = (onError: (messageKey: ErrorMessageKey) => void) => {
   useMatchEvents();
@@ -44,28 +46,16 @@ export const useArenaHome = (onError: (messageKey: ErrorMessageKey) => void) => 
     if (isOnboardingDue) router.push("/arena/onboarding");
   }, [isOnboardingDue]);
 
-  const [section, screen] = useSegments();
-  const isMatchOpen = section === "arena" && screen === "match";
-  const openedMatchId = useRef<string | null>(null);
+  useReopen(runningId, () => {
+    if (runningId !== null)
+      router.push({ pathname: "/arena/match/[id]", params: { id: runningId } });
+  });
 
-  // An unfinished match or a running search reopens at once, but a match screen already open is not stacked again (незаконченный матч или идущий поиск открываются сразу, но уже открытый экран матча второй раз не кладётся).
-  useEffect(() => {
-    if (runningId === null || isMatchOpen || openedMatchId.current === runningId) return;
-    openedMatchId.current = runningId;
-    router.push({ pathname: "/arena/match/[id]", params: { id: runningId } });
-  }, [runningId, isMatchOpen]);
-
-  const openSearch = useEffectEvent(() => {
+  useReopen(queue?.joinedAt ?? null, () => {
     if (queue === null) return;
     useMatchStore.getState().receiveQueue(queue);
     router.push("/arena/search");
   });
-  const joinedAt = queue?.joinedAt ?? null;
-
-  // Only a new search reopens the screen (экран открывает только новый поиск).
-  useEffect(() => {
-    if (joinedAt !== null) openSearch();
-  }, [joinedAt]);
 
   return {
     isUnlocked,

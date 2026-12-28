@@ -1,4 +1,4 @@
-import { act, cleanup, render, waitFor } from "@testing-library/react-native";
+import { act, cleanup, render, screen, waitFor } from "@testing-library/react-native";
 import { http, HttpResponse } from "msw/http";
 
 import { useMatchStore } from "@entities/match";
@@ -147,6 +147,17 @@ describe("ArenaSocketHost (decision 0062 #7)", () => {
     await pushMatch({ friendly: true, seq: 2 });
 
     await waitFor(() => expect(mockRouter.push).toHaveBeenCalledTimes(1));
+  });
+
+  test("does not open the friendly match again after another screen covered it (REL-56)", async () => {
+    mockSegments = ["arena", "match"];
+    await renderConnected();
+    await pushMatch({ friendly: true });
+
+    mockSegments = ["leaderboards"];
+    await screen.rerender(<ArenaSocketHost />);
+
+    expect(mockRouter.push).not.toHaveBeenCalled();
   });
 
   test("leaves a match of the search to the search screen", async () => {

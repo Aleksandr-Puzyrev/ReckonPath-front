@@ -30,9 +30,10 @@ const ArenaSocketHost = () => {
   useEffect(() => () => useMatchStore.getState().reset(), []);
 
   useEffect(() => {
-    if (friendlyId === null || isOnMatchScreen || openedId.current === friendlyId) return;
+    if (friendlyId === null || openedId.current === friendlyId) return;
     openedId.current = friendlyId;
-    router.push({ pathname: "/arena/match/[id]", params: { id: friendlyId } });
+    if (!isOnMatchScreen)
+      router.push({ pathname: "/arena/match/[id]", params: { id: friendlyId } });
   }, [friendlyId, isOnMatchScreen]);
 
   return null;

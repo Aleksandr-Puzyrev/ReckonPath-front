@@ -77,6 +77,7 @@ describe("ArenaHomeScreen", () => {
   beforeAll(() => i18n.changeLanguage("ru"));
 
   beforeEach(() => {
+    mockSegments = ["(tabs)", "arena"];
     mockRouter.push.mockClear();
     mockRouter.navigate.mockClear();
     useAccountStore.getState().markSignedIn();
@@ -277,7 +278,36 @@ describe("ArenaHomeScreen", () => {
       pathname: "/arena/match/[id]",
       params: { id: "m7" },
     });
-    mockSegments = ["(tabs)", "arena"];
+  });
+
+  test.each([
+    ["match", { match: { id: "m7", kind: "duel" as const, status: "play" as const } }],
+    ["search", { queue: { ...QUEUE, format: arenaHomeMock([]).league.format } }],
+  ])(
+    "does not open the running %s again after another screen covered it (REL-56)",
+    async (name, arena) => {
+      mockSegments = ["leaderboards"];
+      withArena(arena);
+      await renderOpenArena();
+      await act(async () => undefined);
+      expect(mockRouter.push).not.toHaveBeenCalled();
+
+      for (const segments of [["arena", name], ["leaderboards"], ["(tabs)", "arena"]]) {
+        mockSegments = segments;
+        await screen.rerender(<ArenaHomeScreen />);
+      }
+
+      expect(mockRouter.push).not.toHaveBeenCalled();
+    },
+  );
+
+  test("does not open a second search when the queue is read on the search screen (REL-56)", async () => {
+    mockSegments = ["arena", "search"];
+    withArena({ queue: { ...QUEUE, format: arenaHomeMock([]).league.format } });
+    await renderOpenArena();
+    await act(async () => undefined);
+
+    expect(mockRouter.push).not.toHaveBeenCalled();
   });
 
   test("reopens a running search at once", async () => {
