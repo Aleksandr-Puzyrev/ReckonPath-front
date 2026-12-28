@@ -46,6 +46,7 @@ const INVITE_LIMIT = 50;
 const HTTP_NOT_FOUND = 404;
 const HTTP_CONFLICT = 409;
 const HTTP_UNPROCESSABLE = 422;
+const LAST_SEEN_AGO_MS = 2 * 60 * 60_000;
 const CREATED_AT = "2026-11-16T10:00:00.000Z";
 
 // Friends share ids with the daily top, so its friends tab shows them (у друзей те же id, что в топе дня, поэтому вкладка друзей показывает их).
@@ -101,6 +102,9 @@ const viewOf = ({ id, name, trophies, league }: MockPlayer, status?: FriendStatu
   trophies,
   league,
   ...(status === undefined ? {} : { status }),
+  ...(status === "offline"
+    ? { lastSeenAt: new Date(Date.now() - LAST_SEEN_AGO_MS).toISOString() }
+    : {}),
 });
 
 const STATUS_ORDER: Record<FriendStatus, number> = { online: 0, in_match: 1, offline: 2 };
@@ -116,6 +120,8 @@ const friendIds = () => Object.keys(state.friends);
 const isFriend = (id: string) => state.friends[id] !== undefined;
 const pendingBetween = (from: string, to: string) =>
   state.requests.find((request) => request.from === from && request.to === to);
+
+export const mockIncomingRequestId = (from: string) => pendingBetween(from, MOCK_ME_ID)?.id;
 
 export const mockFriendIds = friendIds;
 

@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 
 import { usePlayerProfileQuery } from "@entities/player";
 import type { PlayerRef } from "@entities/player";
+import { useAnswerFriendRequest } from "@features/answer-friend-request";
 import { useArenaAccess } from "@features/arena-access";
 import { useBlockPlayer } from "@features/block-player";
 import { lockReasonOf, useChallengeFriend } from "@features/challenge-friend";
@@ -23,10 +24,9 @@ export const usePlayerProfileScreen = (onToast: (text: string) => void) => {
   const [sheet, setSheet] = useState<OpenSheet>(null);
   const [openedAt] = useState(Date.now);
   const showError = (messageKey: ErrorMessageKey) => onToast(t(messageKey));
-  const send = useSendFriendRequest({
-    onBefriended: (name) => onToast(t("friends.accepted", { name })),
-    onError: showError,
-  });
+  const showBefriended = (name: string) => onToast(t("friends.accepted", { name }));
+  const send = useSendFriendRequest({ onBefriended: showBefriended, onError: showError });
+  const answer = useAnswerFriendRequest({ onAccepted: showBefriended, onError: showError });
   const block = useBlockPlayer(onToast);
   const report = useReportPlayer(onToast);
   const remove = useRemoveFriend(showError);
@@ -55,6 +55,7 @@ export const usePlayerProfileScreen = (onToast: (text: string) => void) => {
     isDisabled:
       !isOnline ||
       send.pendingUserId !== null ||
+      answer.isPending ||
       block.isPending ||
       remove.removingId !== null ||
       challenge.isSending,
@@ -73,6 +74,9 @@ export const usePlayerProfileScreen = (onToast: (text: string) => void) => {
     handleRemove: () => choose(remove.ask),
     handleSend: () => {
       if (player !== null) send.send(player);
+    },
+    handleDecline: () => {
+      if (data?.requestId !== undefined) answer.decline({ id: data.requestId });
     },
     handleUnblock: () => {
       if (player !== null) block.unblock(player);

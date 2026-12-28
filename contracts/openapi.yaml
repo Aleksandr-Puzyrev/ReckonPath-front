@@ -4138,6 +4138,7 @@ components:
           properties:
             id: { type: string }
             status: { $ref: "#/components/schemas/ChallengeStatus" }
+            matchId: { type: string, description: The match of an accepted challenge }
         d:
           type: object
           required: [matchId]
@@ -4256,6 +4257,8 @@ components:
           items: { $ref: "#/components/schemas/TrackStepView" }
         ready: { type: integer }
         result: { $ref: "#/components/schemas/SeasonResult" }
+        seasonResetFrom:
+          { type: integer, description: Trophies above this value are halved at the season end }
 
     SeasonClaim:
       type: object
@@ -4468,6 +4471,7 @@ components:
         league: { type: string, description: Lower case, e.g. gold }
         status: { $ref: "#/components/schemas/FriendStatus" }
         since: { type: string, format: date-time }
+        lastSeenAt: { type: string, format: date-time }
 
     FriendRequestView:
       type: object
@@ -4551,6 +4555,7 @@ components:
         headToHead: { $ref: "#/components/schemas/HeadToHead" }
         relation: { $ref: "#/components/schemas/PlayerRelation" }
         online: { type: boolean, description: For a friend only }
+        requestId: { type: string, description: The pending request of an incoming relation }
 
     ReportReason:
       type: string

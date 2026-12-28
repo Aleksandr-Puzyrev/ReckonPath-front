@@ -83,6 +83,15 @@ describe("PlayerProfileScreen actions (decision 0066 #3, #6–#8, #11)", () => {
     expect(await screen.findByTestId("player-challenge")).toHaveTextContent("Вызвать на дуэль");
   });
 
+  test("declines an incoming request and offers to add the player again", async () => {
+    await renderProfile("player-4", "Timur");
+
+    await act(async () => fireEvent.press(await screen.findByTestId("player-decline")));
+
+    expect(await screen.findByTestId("player-add")).toBeOnTheScreen();
+    expect(screen.queryByTestId("player-decline")).toBeNull();
+  });
+
   test("challenges an online friend to a friendly duel (decision 0066 #12)", async () => {
     await renderProfile("mock-2", "Kira");
 

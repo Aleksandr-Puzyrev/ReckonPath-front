@@ -24,22 +24,21 @@ export const useAnswerFriendRequest = ({ onAccepted, onError }: AnswerCallbacks)
     onError: (error) => onError(errorMessageKey(error)),
   });
 
-  const answer = (request: FriendRequest, kind: FriendRequestAnswer) =>
-    mutate(
-      { answer: kind, id: request.id },
-      {
-        onSuccess: () => {
-          if (kind !== "accept") return;
-          void invalidateFriendsLeaderboard(queryClient);
-          onAccepted(request.user.name);
-        },
-      },
-    );
+  const answer = (id: string, kind: FriendRequestAnswer) => mutate({ answer: kind, id });
 
   return {
     isPending,
-    accept: (request: FriendRequest) => answer(request, "accept"),
-    decline: (request: FriendRequest) => answer(request, "decline"),
-    withdraw: (request: FriendRequest) => answer(request, "withdraw"),
+    accept: ({ id, user }: FriendRequest) =>
+      mutate(
+        { answer: "accept", id },
+        {
+          onSuccess: () => {
+            void invalidateFriendsLeaderboard(queryClient);
+            onAccepted(user.name);
+          },
+        },
+      ),
+    decline: ({ id }: Pick<FriendRequest, "id">) => answer(id, "decline"),
+    withdraw: ({ id }: Pick<FriendRequest, "id">) => answer(id, "withdraw"),
   };
 };

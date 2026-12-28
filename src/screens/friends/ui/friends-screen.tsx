@@ -100,6 +100,7 @@ const FriendsScreen = () => {
         renderItem={({ item }) => (
           <FriendsListItem
             row={item}
+            now={screen.loadedAt}
             isDisabled={screen.isDisabled}
             challengeLockReason={screen.challengeLockReason}
             removingId={screen.remove.removingId}

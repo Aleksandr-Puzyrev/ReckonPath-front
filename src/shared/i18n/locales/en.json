@@ -695,7 +695,8 @@
     "inviteAction": "Invite",
     "status": {
       "online": "Online",
-      "inMatch": "In a match"
+      "inMatch": "In a match",
+      "lastSeen": "Seen {{time}}"
     },
     "offline": "Offline",
     "offlineBar": "Offline",

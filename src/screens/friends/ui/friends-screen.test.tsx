@@ -66,7 +66,9 @@ describe("FriendsScreen (decision 0062)", () => {
       await screen.findByText(`${formatNumber(2640, "ru")} кубков · Онлайн`),
     ).toBeOnTheScreen();
     expect(screen.getByText(`${formatNumber(1450, "ru")} кубков · В матче`)).toBeOnTheScreen();
-    expect(screen.getByText(`${formatNumber(3120, "ru")} кубков · Не в сети`)).toBeOnTheScreen();
+    expect(
+      screen.getByText(`${formatNumber(3120, "ru")} кубков · В сети 2 часа назад`),
+    ).toBeOnTheScreen();
     const names = screen.getAllByTestId(/^friend-mock/).map((row) => row.props.testID);
     expect(names).toEqual(["friend-mock-2", "friend-mock-5", "friend-mock-1"]);
     expect(screen.getByText("Заявки (2)")).toBeOnTheScreen();

@@ -2,6 +2,7 @@ import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { useClockOffset } from "@entities/app-config";
 import { ADD_FRIEND_PARAM, useFriendsQuery, useRefreshFriendsOnFocus } from "@entities/friend";
 import type { Friend } from "@entities/friend";
 import { openPlayerProfile } from "@entities/player";
@@ -21,6 +22,7 @@ export const useFriendsScreen = (onToast: (text: string) => void) => {
   const { t } = useTranslation();
   const { add } = useLocalSearchParams<{ add?: string }>();
   const friends = useFriendsQuery();
+  const offset = useClockOffset();
   const isOnline = useIsOnline();
   const [tab, setTab] = useState<FriendsTab>("friends");
   // Offline the route param does not open the sheet: nothing in it works without the network (без сети параметр маршрута не открывает лист: без сети в нём ничего не работает).
@@ -42,6 +44,7 @@ export const useFriendsScreen = (onToast: (text: string) => void) => {
 
   return {
     list: friends.data,
+    loadedAt: friends.dataUpdatedAt + offset,
     rows: friends.data === undefined ? [] : friendsRowsOf(friends.data, tab),
     isPending: friends.isPending,
     error: friends.error,

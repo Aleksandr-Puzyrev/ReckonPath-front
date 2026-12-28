@@ -73,9 +73,15 @@ interface MockArenaState {
   rulesSeen: boolean;
   track: TrackStepView[];
   hasPastSeason: boolean;
+  seasonResetFrom: number;
 }
 
-const START_STATE: MockArenaState = { rulesSeen: true, track: START_TRACK, hasPastSeason: false };
+const START_STATE: MockArenaState = {
+  rulesSeen: true,
+  track: START_TRACK,
+  hasPastSeason: false,
+  seasonResetFrom: 2000,
+};
 
 let state = START_STATE;
 let bonusTrophies = 0;
@@ -102,6 +108,7 @@ export const mockSeason = (now = Date.now()): SeasonView => ({
   endsAt: new Date(now + (SEASON_DAYS - 1) * DAY_MS).toISOString(),
   rp: 60,
   peak: 120,
+  seasonResetFrom: state.seasonResetFrom,
   track: state.track,
   ready: state.track.filter(({ state: step }) => step === "ready").length,
   ...(state.hasPastSeason ? { result: PAST_SEASON } : {}),

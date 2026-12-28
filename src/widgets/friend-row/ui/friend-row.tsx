@@ -5,7 +5,7 @@ import { useUnistyles } from "react-native-unistyles";
 import { FRIEND_STATUS_TEXT_KEY, FriendAvatar, friendStatusOf } from "@entities/friend";
 import type { Friend } from "@entities/friend";
 import { PlayerLink } from "@entities/player";
-import { formatNumber } from "@shared/lib";
+import { formatNumber, formatRelativeTime } from "@shared/lib";
 import { Button } from "@shared/ui/button";
 import { IconButton } from "@shared/ui/icon-button";
 import { Text } from "@shared/ui/text";
@@ -16,6 +16,7 @@ import { styles } from "./friend-row-styles";
 
 interface IFriendRow {
   friend: Friend;
+  now: number;
   isDisabled: boolean;
   challengeLockReason: string | null;
   onChallenge: (friend: Friend) => void;
@@ -26,6 +27,7 @@ interface IFriendRow {
 // A locked or banned arena keeps «Вызвать» disabled, and a tap explains why (decision 0062 #22) (закрытая арена или бан оставляют «Вызвать» неактивной, а нажатие объясняет причину).
 const FriendRow = ({
   friend,
+  now,
   isDisabled,
   challengeLockReason,
   onChallenge,
@@ -40,7 +42,11 @@ const FriendRow = ({
       count: friend.trophies,
       value: formatNumber(friend.trophies, i18n.language),
     }),
-    t(FRIEND_STATUS_TEXT_KEY[status]),
+    status === "offline" && friend.lastSeenAt !== undefined
+      ? t("friends.status.lastSeen", {
+          time: formatRelativeTime(friend.lastSeenAt, now, i18n.language),
+        })
+      : t(FRIEND_STATUS_TEXT_KEY[status]),
   ].join(" · ");
   const iconSize = theme.sizes.iconButton.icon;
   const isChallengeDisabled = isDisabled || status === "in_match";

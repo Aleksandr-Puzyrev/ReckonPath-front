@@ -29,6 +29,7 @@ const eventSchema = z.object({
     .object({
       id: z.string(),
       status: z.enum(["pending", "accepted", "declined", "cancelled", "expired"]),
+      matchId: z.string().optional(),
     })
     .optional(),
 });

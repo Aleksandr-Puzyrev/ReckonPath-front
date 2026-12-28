@@ -17,12 +17,13 @@ import TrophyReset from "./trophy-reset";
 interface ISeasonSummary {
   result: SeasonResult;
   nextSeason: number;
+  resetFrom: number;
   onError: (messageKey: ErrorMessageKey) => void;
 }
 
 const SEASON_DIGITS = 2;
 
-const SeasonSummary = ({ result, nextSeason, onError }: ISeasonSummary) => {
+const SeasonSummary = ({ result, nextSeason, resetFrom, onError }: ISeasonSummary) => {
   const { t } = useTranslation();
   const isOnline = useIsOnline();
   const claim = useClaimSeasonSummary(onError);
@@ -62,7 +63,11 @@ const SeasonSummary = ({ result, nextSeason, onError }: ISeasonSummary) => {
           isLoading={claim.isClaiming}
           onClaim={claim.claim}
         />
-        <TrophyReset before={result.trophiesBefore} after={result.trophiesAfter} />
+        <TrophyReset
+          before={result.trophiesBefore}
+          after={result.trophiesAfter}
+          floor={resetFrom}
+        />
         <Button
           testID="summary-next"
           label={t("season.started", { n: seasonOf(nextSeason) }).toLocaleUpperCase()}

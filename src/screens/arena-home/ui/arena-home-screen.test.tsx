@@ -112,14 +112,14 @@ describe("ArenaHomeScreen", () => {
   });
 
   test("shows the past season's result and claims it (decision 0060 #16 season)", async () => {
-    setMockArena({ hasPastSeason: true });
+    setMockArena({ hasPastSeason: true, seasonResetFrom: 2500 });
     passMockLevels(12);
     await renderArena();
 
     expect(await screen.findByText("Сезон 01 завершён")).toBeOnTheScreen();
     expect(screen.getByText("Пик: GOLD I")).toBeOnTheScreen();
     expect(
-      screen.getByText("выше 2 000 → 2 000 + половина остатка · RP обнулены"),
+      screen.getByText("выше 2 500 → 2 500 + половина остатка · RP обнулены"),
     ).toBeOnTheScreen();
     await fireEvent.press(screen.getByTestId("summary-claim"));
 

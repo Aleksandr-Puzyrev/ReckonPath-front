@@ -741,7 +741,8 @@
     "inviteAction": "Пригласить",
     "status": {
       "online": "Онлайн",
-      "inMatch": "В матче"
+      "inMatch": "В матче",
+      "lastSeen": "В сети {{time}}"
     },
     "offline": "Не в сети",
     "offlineBar": "Нет сети",

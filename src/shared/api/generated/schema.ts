@@ -3562,6 +3562,8 @@ export interface components {
       challenge?: {
         id: string;
         status: components["schemas"]["ChallengeStatus"];
+        /** @description The match of an accepted challenge */
+        matchId?: string;
       };
       d?: {
         matchId: string;
@@ -3651,6 +3653,8 @@ export interface components {
       track: components["schemas"]["TrackStepView"][];
       ready: number;
       result?: components["schemas"]["SeasonResult"];
+      /** @description Trophies above this value are halved at the season end */
+      seasonResetFrom?: number;
     };
     SeasonClaim: {
       coins: number;
@@ -3796,6 +3800,8 @@ export interface components {
       status?: components["schemas"]["FriendStatus"];
       /** Format: date-time */
       since?: string;
+      /** Format: date-time */
+      lastSeenAt?: string;
     };
     FriendRequestView: {
       id: string;
@@ -3851,6 +3857,8 @@ export interface components {
       relation: components["schemas"]["PlayerRelation"];
       /** @description For a friend only */
       online?: boolean;
+      /** @description The pending request of an incoming relation */
+      requestId?: string;
     };
     /** @enum {string} */
     ReportReason: "cheating" | "nickname" | "abuse" | "other";

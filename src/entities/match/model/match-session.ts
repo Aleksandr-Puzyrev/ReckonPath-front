@@ -31,13 +31,21 @@ export const createMatchSession = (
     }
   };
 
-  const handle = ({ type, match, queue, presence, d, time }: ArenaEvent) => {
+  const handle = ({ type, match, queue, presence, challenge, d, time }: ArenaEvent) => {
     if (type === "match" && match !== undefined) store().receive(match);
     if (type === "presence" && presence !== undefined) {
       store().receivePresence(presence.matchId, presence.online);
     }
     if (type === "match.mute" && typeof d?.muted === "boolean") {
       store().receiveMute(d.matchId, d.muted, Date.parse(time));
+    }
+    // The push of the accepted match may be lost, and the notice names the match, so a missing one is read (пуш принятого матча может потеряться, а уведомление называет матч, поэтому недостающий перечитывается).
+    if (
+      type === "challenge" &&
+      challenge?.matchId !== undefined &&
+      store().view?.id !== challenge.matchId
+    ) {
+      void refresh();
     }
     if (type !== "queue" || queue === undefined) return;
     store().receiveQueue(queue.queue ?? null);

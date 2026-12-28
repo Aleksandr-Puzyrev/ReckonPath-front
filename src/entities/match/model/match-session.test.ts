@@ -73,6 +73,28 @@ describe("createMatchSession", () => {
     expect(wakes.size).toBe(0);
   });
 
+  test("reads the match of an accepted challenge unless it is already here", async () => {
+    const { source, push } = createSource();
+    const loadCurrent = jest.fn(async () => matchViewMock({ id: "m-friendly", friendly: true }));
+    const release = createMatchSession(source, loadCurrent).retain();
+    const accepted: ArenaEvent = {
+      type: "challenge",
+      time: "2026-11-02T12:00:00Z",
+      challenge: { id: "c1", status: "accepted", matchId: "m-friendly" },
+    };
+
+    push({ ...accepted, challenge: { id: "c1", status: "declined" } });
+    expect(loadCurrent).not.toHaveBeenCalled();
+
+    push(accepted);
+    await flush();
+    expect(useMatchStore.getState().view?.id).toBe("m-friendly");
+
+    push(accepted);
+    expect(loadCurrent).toHaveBeenCalledTimes(1);
+    release();
+  });
+
   test("stores pushed matches by seq", () => {
     const { source, push } = createSource();
     const release = createMatchSession(source, async () => null).retain();

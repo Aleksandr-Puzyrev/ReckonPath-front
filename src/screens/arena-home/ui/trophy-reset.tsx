@@ -3,8 +3,6 @@ import { View } from "react-native";
 import Animated, { FadeInLeft, useReducedMotion } from "react-native-reanimated";
 import { useUnistyles } from "react-native-unistyles";
 
-import { SEASON_RESET_FLOOR } from "@reckon-path/engine";
-
 import { formatNumber } from "@shared/lib";
 import { Text } from "@shared/ui/text";
 
@@ -15,9 +13,10 @@ import { styles } from "./season-summary-styles";
 interface ITrophyReset {
   before: number;
   after: number;
+  floor: number;
 }
 
-const TrophyReset = ({ before, after }: ITrophyReset) => {
+const TrophyReset = ({ before, after, floor }: ITrophyReset) => {
   const { t, i18n } = useTranslation();
   const { theme } = useUnistyles();
   const isReducedMotion = useReducedMotion();
@@ -48,7 +47,7 @@ const TrophyReset = ({ before, after }: ITrophyReset) => {
         </Animated.View>
       </View>
       <Text variant="caption" style={styles.secondary}>
-        {t("season.resetRule", { floor: format(SEASON_RESET_FLOOR) })}
+        {t("season.resetRule", { floor: format(floor) })}
       </Text>
     </View>
   );

@@ -2,6 +2,8 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ScrollView, View } from "react-native";
 
+import { SEASON_RESET_FLOOR } from "@reckon-path/engine";
+
 import { levelOfMap, NEW_MAP_ID } from "@entities/arena-map";
 import type { ArenaMap } from "@entities/arena-map";
 import { Screen } from "@shared/ui/screen";
@@ -58,6 +60,7 @@ const ArenaHomeScreen = () => {
         <SeasonSummary
           result={home.seasonResult}
           nextSeason={arena.season.number}
+          resetFrom={arena.season.seasonResetFrom ?? SEASON_RESET_FLOOR}
           onError={(messageKey) => showToast(t(messageKey))}
         />
       )}

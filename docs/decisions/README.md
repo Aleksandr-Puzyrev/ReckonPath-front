@@ -140,6 +140,7 @@ Agents record every answer to a clarifying question here (see the `clarify-task`
 | 0132 | [0132-legal-pages.md](0132-legal-pages.md) | Политика, условия и удаление аккаунта — HTML-страницы бэкенда; жалобы и согласия хранятся год; данные оператора — позже. |
 | 0133 | [0133-publish-after-ip.md](0133-publish-after-ip.md) | Публикуем от ИП; документы ждут его данных. |
 | 0134 | [0134-unknown-links.md](0134-unknown-links.md) | Ссылка на несуществующий экран открывает главный. |
+| 0135 | [0135-friends-and-season-fields.md](0135-friends-and-season-fields.md) | Время последнего входа друга, «Отклонить» в профиле, порог сброса кубков с сервера, матч по `match_id` из вызова. |
 
 ## Template
 

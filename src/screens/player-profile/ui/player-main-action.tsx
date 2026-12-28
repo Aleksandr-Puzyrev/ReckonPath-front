@@ -14,6 +14,7 @@ interface IPlayerMainAction {
   isDisabled: boolean;
   challengeLockReason: string | null;
   onSend: () => void;
+  onDecline: () => void;
   onChallenge: () => void;
   onUnblock: () => void;
 }
@@ -24,6 +25,7 @@ const PlayerMainAction = ({
   isDisabled,
   challengeLockReason,
   onSend,
+  onDecline,
   onChallenge,
   onUnblock,
 }: IPlayerMainAction) => {
@@ -93,6 +95,16 @@ const PlayerMainAction = ({
           isDisabled={isDisabled}
           onPress={onSend}
         />
+        {profile.requestId === undefined ? null : (
+          <Button
+            testID="player-decline"
+            label={t("friends.decline")}
+            variant="secondary"
+            size="l"
+            isDisabled={isDisabled}
+            onPress={onDecline}
+          />
+        )}
       </View>
     );
   }

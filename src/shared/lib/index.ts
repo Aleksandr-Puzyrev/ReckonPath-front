@@ -10,3 +10,4 @@ export { toSnakeKeys } from "./to-snake-keys";
 export { useDebouncedValue } from "./use-debounced-value";
 export { formatPercent } from "./format-percent";
 export { formatRelativeDay } from "./format-relative-day";
+export { formatRelativeTime } from "./format-relative-time";

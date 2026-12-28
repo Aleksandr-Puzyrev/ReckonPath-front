@@ -25,6 +25,7 @@ const PlayerProfileBody = ({ profile, screen }: IPlayerProfileBody) => (
       isDisabled={screen.isDisabled}
       challengeLockReason={screen.challengeLockReason}
       onSend={screen.handleSend}
+      onDecline={screen.handleDecline}
       onChallenge={screen.handleChallenge}
       onUnblock={screen.handleUnblock}
     />

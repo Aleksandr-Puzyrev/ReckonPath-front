@@ -12,6 +12,7 @@ import { styles } from "./friends-screen-styles";
 
 interface IFriendsListItem {
   row: FriendsRow;
+  now: number;
   isDisabled: boolean;
   challengeLockReason: string | null;
   removingId: string | null;
@@ -25,6 +26,7 @@ interface IFriendsListItem {
 
 const FriendsListItem = ({
   row,
+  now,
   isDisabled,
   challengeLockReason,
   removingId,
@@ -44,6 +46,7 @@ const FriendsListItem = ({
       <View style={styles.item}>
         <FriendRow
           friend={row.friend}
+          now={now}
           isDisabled={isDisabled || removingId === row.friend.id}
           challengeLockReason={challengeLockReason}
           onChallenge={handlers.onChallenge}

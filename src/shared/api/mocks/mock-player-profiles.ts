@@ -3,7 +3,13 @@ import type { components } from "../generated/schema";
 import { mockNickname } from "./me-handlers";
 import { mockHistory } from "./mock-arena";
 import type { MockReply } from "./mock-campaign-play";
-import { MOCK_ME_ID, mockFriendStatus, mockPlayerOf, mockRelationOf } from "./mock-friends";
+import {
+  MOCK_ME_ID,
+  mockFriendStatus,
+  mockIncomingRequestId,
+  mockPlayerOf,
+  mockRelationOf,
+} from "./mock-friends";
 
 type PlayerProfile = components["schemas"]["PlayerProfile"];
 type HistoryItem = components["schemas"]["HistoryItem"];
@@ -57,6 +63,7 @@ export const mockPlayerProfile = (id: string): MockReply<PlayerProfile> => {
   const relation = mockRelationOf(id);
   const meetings = mockHistory.filter(({ rival }) => rival.id === id);
   const status = mockFriendStatus(id);
+  const requestId = mockIncomingRequestId(id);
   return {
     data: {
       id,
@@ -72,6 +79,7 @@ export const mockPlayerProfile = (id: string): MockReply<PlayerProfile> => {
       look: {},
       stats: statsOf(player.trophies),
       relation,
+      ...(requestId === undefined ? {} : { requestId }),
       ...(relation === "blocked"
         ? {}
         : {
