@@ -1,7 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { router } from "expo-router";
-import { useEffect, useState } from "react";
-import { BackHandler } from "react-native";
+import { useState } from "react";
 
 import { useSeenGuides } from "@features/mark-guides-seen";
 import { arenaKeys, markRulesSeenMutationOptions, useArenaQuery } from "@entities/arena";
@@ -9,6 +8,7 @@ import { TUTORIAL_MAP_ID } from "@entities/arena-map";
 import { startTrainingMatchMutationOptions } from "@entities/match";
 import { unseenCards, useRulesStore } from "@entities/rules";
 import type { RuleCardId } from "@entities/rules";
+import { useHardwareBack } from "@shared/ui/screen-focus";
 
 import { ARENA_ELEMENT_CARDS, ARENA_INTRO_CARDS } from "./arena-intro-cards";
 
@@ -42,10 +42,7 @@ export const useArenaOnboarding = (onError: () => void) => {
   const isStarting = rulesSeen.isPending || training.isPending;
 
   // The onboarding cannot be left until the rules are seen (онбординг нельзя покинуть, пока правила не просмотрены).
-  useEffect(() => {
-    const subscription = BackHandler.addEventListener("hardwareBackPress", () => true);
-    return () => subscription.remove();
-  }, []);
+  useHardwareBack(() => true);
 
   const finish = () => {
     if (!isStarting) rulesSeen.mutate();

@@ -139,6 +139,7 @@ Agents record every answer to a clarifying question here (see the `clarify-task`
 | 0131 | [0131-store-names.md](0131-store-names.md) | Названия в App Store и Google Play: «Reckon Path: охота за сигналом» и «Reckon Path: Signal Hunt». |
 | 0132 | [0132-legal-pages.md](0132-legal-pages.md) | Политика, условия и удаление аккаунта — HTML-страницы бэкенда; жалобы и согласия хранятся год; данные оператора — позже. |
 | 0133 | [0133-publish-after-ip.md](0133-publish-after-ip.md) | Публикуем от ИП; документы ждут его данных. |
+| 0134 | [0134-unknown-links.md](0134-unknown-links.md) | Ссылка на несуществующий экран открывает главный. |
 
 ## Template
 

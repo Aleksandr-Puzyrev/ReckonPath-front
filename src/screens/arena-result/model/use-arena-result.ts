@@ -1,7 +1,6 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
-import { BackHandler } from "react-native";
 import { useTranslation } from "react-i18next";
 
 import { applyFinishedStanding, arenaKeys } from "@entities/arena";
@@ -13,6 +12,7 @@ import { useInterstitial } from "@features/show-interstitial";
 import { IS_LEGACY_ADVERTISING_ENABLED } from "@shared/config";
 import { playCurrencyReward, playSound } from "@shared/audio";
 import { haptic } from "@shared/haptics";
+import { useHardwareBack } from "@shared/ui/screen-focus";
 import { useFindMatch } from "@widgets/find-match";
 
 export type ZoomedMap = "mine" | "theirs" | null;
@@ -91,12 +91,9 @@ export const useArenaResult = (onToast: (text: string) => void) => {
     next();
   };
 
-  useEffect(() => {
-    const subscription = BackHandler.addEventListener("hardwareBackPress", () => {
-      if (!isTraining) void leaveWith(() => router.back());
-      return true;
-    });
-    return () => subscription.remove();
+  useHardwareBack(() => {
+    if (!isTraining) void leaveWith(() => router.back());
+    return true;
   });
 
   return {

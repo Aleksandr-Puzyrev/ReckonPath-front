@@ -1,7 +1,7 @@
 import { useLocalSearchParams } from "expo-router";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { BackHandler, ScrollView, View } from "react-native";
+import { ScrollView, View } from "react-native";
 import type { LayoutChangeEvent } from "react-native";
 import { useUnistyles } from "react-native-unistyles";
 
@@ -9,6 +9,7 @@ import { levelOfDraft, NEW_LEVEL_ID } from "@entities/custom-level";
 import { Button } from "@shared/ui/button";
 import { Dialog } from "@shared/ui/dialog";
 import { Screen } from "@shared/ui/screen";
+import { useHardwareBack } from "@shared/ui/screen-focus";
 import { Text } from "@shared/ui/text";
 import { Toast } from "@shared/ui/toast";
 import type { ToastMessage } from "@shared/ui/toast";
@@ -32,16 +33,12 @@ const LevelEditorScreen = () => {
   const [boardWidth, setBoardWidth] = useState(0);
   const showToast = (text: string) => setToast((current) => ({ id: (current?.id ?? 0) + 1, text }));
   const editor = useLevelEditor(id, showToast);
-  const onBack = editor.isReady ? editor.handleBack : null;
 
-  useEffect(() => {
-    if (onBack === null) return undefined;
-    const subscription = BackHandler.addEventListener("hardwareBackPress", () => {
-      onBack();
-      return true;
-    });
-    return () => subscription.remove();
-  }, [onBack]);
+  useHardwareBack(() => {
+    if (!editor.isReady) return false;
+    editor.handleBack();
+    return true;
+  });
 
   if (!editor.isReady) {
     return (

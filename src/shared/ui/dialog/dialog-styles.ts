@@ -4,6 +4,9 @@ export const styles = StyleSheet.create((theme) => ({
   backdrop: {
     flex: 1,
     backgroundColor: theme.colors.bg.overlay,
+  },
+  content: {
+    flex: 1,
     alignItems: "center",
     justifyContent: "center",
     padding: theme.space[7],

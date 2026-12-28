@@ -145,6 +145,7 @@ const RootStack = () => {
           />
           <Stack.Screen name="account/password" options={{ presentation: "modal" }} />
           <Stack.Screen name="account/email" options={{ presentation: "modal" }} />
+          <Stack.Screen name="+not-found" options={{ animation: "none" }} />
         </Stack.Protected>
         <Stack.Protected
           guard={!hasLogin && !isLanguageNeeded && !isUpdateRequired && !isMaintenance}

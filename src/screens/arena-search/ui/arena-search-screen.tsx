@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
-import { BackHandler } from "react-native";
+import { useState } from "react";
 
 import { Screen } from "@shared/ui/screen";
+import { useHardwareBack } from "@shared/ui/screen-focus";
 import { Toast } from "@shared/ui/toast";
 import type { ToastMessage } from "@shared/ui/toast";
 
@@ -14,15 +14,11 @@ const ArenaSearchScreen = () => {
   const [toast, setToast] = useState<ToastMessage | null>(null);
   const showToast = (text: string) => setToast((current) => ({ id: (current?.id ?? 0) + 1, text }));
   const search = useArenaSearch(showToast);
-  const { handleCancel } = search;
 
-  useEffect(() => {
-    const subscription = BackHandler.addEventListener("hardwareBackPress", () => {
-      handleCancel();
-      return true;
-    });
-    return () => subscription.remove();
-  }, [handleCancel]);
+  useHardwareBack(() => {
+    search.handleCancel();
+    return true;
+  });
 
   return (
     <Screen style={styles.screen}>
@@ -37,7 +33,7 @@ const ArenaSearchScreen = () => {
         canPlayMap={search.canPlayMap}
         isLeaving={search.isLeaving}
         onVsMap={search.handleVsMap}
-        onCancel={handleCancel}
+        onCancel={search.handleCancel}
       />
       <Toast message={toast} onHide={() => setToast(null)} />
     </Screen>

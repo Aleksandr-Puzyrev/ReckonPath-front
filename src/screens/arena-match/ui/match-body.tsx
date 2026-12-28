@@ -1,12 +1,12 @@
 import { router } from "expo-router";
-import { useEffect, useEffectEvent, useState } from "react";
-import { BackHandler } from "react-native";
+import { useState } from "react";
 
 import { useArenaQuery } from "@entities/arena";
 import { arenaMapOf, DRAW_MAP_ID } from "@entities/arena-map";
 import { matchPhaseOf, useServerNow } from "@entities/match";
 import type { MatchView } from "@entities/match";
 import { Screen } from "@shared/ui/screen";
+import { useHardwareBack } from "@shared/ui/screen-focus";
 
 import { useMatchActions } from "../model/use-match-actions";
 import { useMatchEffects } from "../model/use-match-effects";
@@ -36,7 +36,8 @@ const MatchBody = ({ view, onToast }: IMatchBody) => {
   const isTraining = view.kind === "training";
   useMatchEffects({ view, maxTimeouts: arena.data?.timing.maxTimeouts ?? null, onToast });
 
-  const handleBack = useEffectEvent(() => {
+  useHardwareBack(() => {
+    if (phase === "done") return false;
     if (emotes.isPickerOpen) {
       emotes.closePicker();
       return true;
@@ -44,11 +45,6 @@ const MatchBody = ({ view, onToast }: IMatchBody) => {
     setOverlay(isTraining ? "menu" : "surrender");
     return true;
   });
-  useEffect(() => {
-    if (phase === "done") return;
-    const subscription = BackHandler.addEventListener("hardwareBackPress", () => handleBack());
-    return () => subscription.remove();
-  }, [phase]);
 
   const sheets = (
     <MatchSheets
