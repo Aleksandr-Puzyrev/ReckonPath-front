@@ -1,10 +1,11 @@
 import { router } from "expo-router";
-import { useEffect, useEffectEvent, useState } from "react";
+import { use, useEffect, useEffectEvent, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import type { MatchView } from "@entities/match";
 import { bearingSound, playSound, setArenaFinalMusic } from "@shared/audio";
 import { haptic } from "@shared/haptics";
+import { ScreenFocusContext } from "@shared/ui/screen-focus";
 
 interface EffectsInput {
   view: MatchView;
@@ -15,6 +16,7 @@ interface EffectsInput {
 // The server keeps every event in the view; the screen reacts to the newest move and to the final turn once each (сервер держит всё во view; экран реагирует на новый ход и на финальный ход по одному разу).
 export const useMatchEffects = ({ view, maxTimeouts, onToast }: EffectsInput) => {
   const { t } = useTranslation();
+  const isFocused = use(ScreenFocusContext);
   const { last, final, turn, status, id } = view;
   const needsFinalMusic =
     status === "play" &&
@@ -75,7 +77,9 @@ export const useMatchEffects = ({ view, maxTimeouts, onToast }: EffectsInput) =>
     }
   }, [turn]);
 
+  // replace() swaps the top screen, so a match that ends under another screen opens its result on return (replace() меняет верхний экран, поэтому матч, закончившийся под другим экраном, открывает итог при возврате).
   useEffect(() => {
-    if (status === "done") router.replace({ pathname: "/arena/result/[id]", params: { id } });
-  }, [status, id]);
+    if (status !== "done" || !isFocused) return;
+    router.replace({ pathname: "/arena/result/[id]", params: { id } });
+  }, [status, id, isFocused]);
 };

@@ -15,6 +15,7 @@ import {
   playingMatchMock,
   setMockMatch,
 } from "@shared/test-utils/api-mock";
+import { ScreenFocusContext } from "@shared/ui/screen-focus";
 import { createQueryWrapper } from "@shared/test-utils/query-wrapper";
 import type { ArenaCommand, ArenaEvent } from "@shared/ws";
 
@@ -466,6 +467,41 @@ describe("ArenaMatchScreen", () => {
         pathname: "/arena/result/[id]",
         params: { id: "match-live" },
       });
+    });
+  });
+
+  describe("under another screen (REL-57)", () => {
+    const matchOn = (isFocused: boolean) => (
+      <ScreenFocusContext value={isFocused}>
+        <ArenaMatchScreen />
+      </ScreenFocusContext>
+    );
+
+    test("opens the result only after the return to the match", async () => {
+      const view = playingMatchMock({ seq: 5 });
+      useMatchStore.getState().receive(view);
+      const { rerender } = await render(matchOn(false), { wrapper: createQueryWrapper() });
+
+      await receive({ ...view, seq: 6, status: "done" });
+      expect(mockRouter.replace).not.toHaveBeenCalled();
+
+      await rerender(matchOn(true));
+      expect(mockRouter.replace).toHaveBeenCalledTimes(1);
+      expect(mockRouter.replace).toHaveBeenCalledWith({
+        pathname: "/arena/result/[id]",
+        params: { id: "match-live" },
+      });
+    });
+
+    test("does not load the old match over a newer one until the return", async () => {
+      setMockMatch(playingMatchMock());
+      useMatchStore.getState().receive(playingMatchMock({ id: "match-newer" }));
+      const { rerender } = await render(matchOn(false), { wrapper: createQueryWrapper() });
+      await act(() => new Promise((resolve) => setTimeout(resolve, 100)));
+      expect(useMatchStore.getState().view?.id).toBe("match-newer");
+
+      await rerender(matchOn(true));
+      await waitFor(() => expect(useMatchStore.getState().view?.id).toBe("match-live"));
     });
   });
 
