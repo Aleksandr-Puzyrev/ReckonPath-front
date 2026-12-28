@@ -47,7 +47,7 @@
 - **Firebase** — приложения `com.reckonpath.app` на iOS и Android, APNs-ключ в Firebase, Push Notifications в App ID (R3).
 - **Первая подписанная preview** через EAS для TestFlight и Play Internal — на ней проверить REL-24 (`aps-environment`) и сценарии R3.
 - **Админка бэкенда**:
-  - политику, условия и страницу удаления загружает бэкендер по [инструкции](../backend-handoff/legal-pages/README.md);
+  - черновики политики, условий и страницы удаления на `path-dev` загружены (28.12); готовые загружает бэкендер по [инструкции](../backend-handoff/legal-pages/README.md);
   - после создания карточек заполнить ссылки `app_store`, `play_market`, `ru_store` в настройках версии. До этого не включать принудительное обновление.
 - **Тексты событий в админке** — заменить «Кристаллы» на «изумруды» (REL-34), добавить EN после REL-13.
 - **Локально** — удалить неиспользуемую `EXPO_PUBLIC_WS_URL` из своего `.env.local` (REL-25).
