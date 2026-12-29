@@ -112,6 +112,17 @@ describe("the account session", () => {
     expect(await getItemAsync(REFRESH_KEY)).toBeNull();
   });
 
+  test("stays signed in when the storage rejects the new refresh token (REL-58)", async () => {
+    await signIn();
+    jest.mocked(setItemAsync).mockRejectedValueOnce(new Error("No space left on device"));
+
+    expect(await apiSession.refreshAccessToken()).toBe("a_2");
+    expect(await apiSession.refreshAccessToken()).toBe("a_3");
+
+    expect(useAccountStore.getState().hasLogin).toBe(true);
+    expect(await getItemAsync(REFRESH_KEY)).toBe("r_3");
+  });
+
   test("keeps the session on a 401 from the refresh that is not a revocation", async () => {
     await signIn();
     mockServer.use(
