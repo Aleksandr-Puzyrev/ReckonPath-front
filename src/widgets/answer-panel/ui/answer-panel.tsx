@@ -28,7 +28,7 @@ const AnswerPanel = ({ view, isFlagMode, onToggleFlagMode }: IAnswerPanel) => {
   return (
     <View style={styles.panel}>
       <View style={styles.texts} accessibilityLiveRegion="polite">
-        <Text variant="title.l" style={styles.title(tone)} numberOfLines={1}>
+        <Text variant="title.l" style={styles.title(tone)} numberOfLines={1} adjustsFontSizeToFit>
           {title}
         </Text>
         <Text variant="body.s" style={styles.subtitle}>

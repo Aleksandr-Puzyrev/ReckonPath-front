@@ -2,8 +2,11 @@ import { StyleSheet } from "react-native-unistyles";
 
 export const styles = StyleSheet.create((theme, rt) => ({
   screen: {
-    justifyContent: "center",
     paddingTop: rt.insets.top,
+  },
+  content: {
+    flexGrow: 1,
+    justifyContent: "center",
     paddingBottom: rt.insets.bottom + theme.space[7],
     paddingHorizontal: theme.space[5],
   },

@@ -66,7 +66,7 @@ const MatchDetailsBody = ({ match, finishedAt }: IMatchDetailsBody) => {
       <View style={styles.summary}>
         <View style={styles.summaryTexts}>
           {result === undefined ? null : (
-            <Text variant="title.l" style={styles.outcome} numberOfLines={1}>
+            <Text variant="title.l" style={styles.outcome} numberOfLines={1} adjustsFontSizeToFit>
               {`${t(RESULT_KEYS[result.outcome])} · ${trophyTextOf({ friendly: match.friendly, trophies: result.trophies }, t)}`}
             </Text>
           )}

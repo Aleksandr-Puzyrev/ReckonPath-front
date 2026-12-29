@@ -10,6 +10,6 @@ export const dailyUnlockOf = (overview: CampaignOverview | undefined) => ({
 });
 
 export const useDailyUnlock = () => {
-  const { data, isLoading } = useCampaignQuery();
-  return { ...dailyUnlockOf(data), isLoading };
+  const { data, isLoading, isPending } = useCampaignQuery();
+  return { ...dailyUnlockOf(data), isLoading, isPending };
 };

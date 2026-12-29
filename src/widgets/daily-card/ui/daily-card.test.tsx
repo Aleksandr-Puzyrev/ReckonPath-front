@@ -56,9 +56,19 @@ describe("DailyCard", () => {
     const onOpen = jest.fn();
     await renderCard(onOpen);
 
-    expect(screen.getByText("Откроется после уровня 6")).toBeOnTheScreen();
+    expect(await screen.findByText("Откроется после уровня 6")).toBeOnTheScreen();
     await fireEvent.press(screen.getByTestId("daily-card"));
     expect(onOpen).not.toHaveBeenCalled();
+  });
+
+  test("does not call the daily locked before the campaign answers (REL-64)", async () => {
+    unlockDaily();
+    await renderCard();
+
+    expect(screen.getByTestId("daily-card-skeleton", { includeHiddenElements: true })).toBeTruthy();
+    expect(screen.queryByText(/Откроется после уровня/)).toBeNull();
+    expect(await screen.findByText("Сегодня ещё не сыгран")).toBeOnTheScreen();
+    expect(screen.queryByTestId("daily-card-skeleton", { includeHiddenElements: true })).toBeNull();
   });
 
   test("invites to play today's bearing and counts down to 00:00 UTC", async () => {

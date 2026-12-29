@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { ScrollView } from "react-native";
 
 import { Screen } from "@shared/ui/screen";
 import { Toast } from "@shared/ui/toast";
@@ -23,22 +24,24 @@ const ArenaOnboardingScreen = () => {
 
   return (
     <Screen style={styles.screen}>
-      {format === undefined || card === undefined ? (
-        <OnboardingStatus
-          isFailed={onboarding.isFailed}
-          onRetry={onboarding.handleRetry}
-          onLeave={onboarding.handleLeave}
-        />
-      ) : (
-        <ArenaIntroCard
-          card={card}
-          index={onboarding.index}
-          format={format}
-          isStarting={onboarding.isStarting}
-          onNext={onboarding.handleNext}
-          onSkip={onboarding.handleSkip}
-        />
-      )}
+      <ScrollView contentContainerStyle={styles.content} alwaysBounceVertical={false}>
+        {format === undefined || card === undefined ? (
+          <OnboardingStatus
+            isFailed={onboarding.isFailed}
+            onRetry={onboarding.handleRetry}
+            onLeave={onboarding.handleLeave}
+          />
+        ) : (
+          <ArenaIntroCard
+            card={card}
+            index={onboarding.index}
+            format={format}
+            isStarting={onboarding.isStarting}
+            onNext={onboarding.handleNext}
+            onSkip={onboarding.handleSkip}
+          />
+        )}
+      </ScrollView>
       {elements === null ? null : (
         <RuleCardModal
           cards={elements}

@@ -42,6 +42,9 @@ export const styles = StyleSheet.create((theme) => ({
     alignItems: "center",
     gap: theme.space[3],
   },
+  league: {
+    flexShrink: 1,
+  },
   emblem: {
     width: theme.sizes.home.emblem,
     height: theme.sizes.home.emblem,

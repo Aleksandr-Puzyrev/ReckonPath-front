@@ -1,11 +1,16 @@
 import { StyleSheet } from "react-native-unistyles";
 
-export const styles = StyleSheet.create((theme) => ({
+export const styles = StyleSheet.create((theme, rt) => ({
   backdrop: {
     flex: 1,
+    paddingTop: rt.insets.top,
+    paddingBottom: rt.insets.bottom,
+    backgroundColor: theme.colors.bg.overlay,
+  },
+  content: {
+    flexGrow: 1,
     justifyContent: "center",
     padding: theme.space[5],
-    backgroundColor: theme.colors.bg.overlay,
   },
   card: {
     alignSelf: "center",

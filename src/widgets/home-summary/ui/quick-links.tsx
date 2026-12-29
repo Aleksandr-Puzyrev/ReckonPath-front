@@ -53,8 +53,10 @@ const QuickLinks = ({ arena, drop, onArena, onShop }: IQuickLinks) => {
         {league === null ? null : (
           <View style={styles.row}>
             <View style={[styles.emblem, { backgroundColor: theme.colors.league[league.tone] }]} />
-            <View>
-              <Text variant="title.s">{league.label}</Text>
+            <View style={styles.league}>
+              <Text variant="title.s" numberOfLines={1} adjustsFontSizeToFit>
+                {league.label}
+              </Text>
               <Text variant="caption" style={styles.trophies}>
                 {league.trophies}
               </Text>

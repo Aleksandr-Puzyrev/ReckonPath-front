@@ -1,5 +1,7 @@
 import { StyleSheet } from "react-native-unistyles";
 
+import { typography } from "@shared/theme";
+
 export const styles = StyleSheet.create((theme) => ({
   card: {
     flexDirection: "row",
@@ -18,6 +20,11 @@ export const styles = StyleSheet.create((theme) => ({
   text: {
     flex: 1,
     gap: theme.space[1],
+  },
+  skeleton: {
+    height: typography["title.s"].style.lineHeight,
+    borderRadius: theme.radius.s,
+    backgroundColor: theme.colors.bg.sunken,
   },
   eyebrow: {
     color: theme.colors.accent.cyan,

@@ -13,6 +13,8 @@ interface IBoardCoordinates {
   children: ReactNode;
 }
 
+// The labels live in a strip of a fixed width (подписи стоят в полосе фиксированной ширины).
+const LABEL_FONT_SCALE = 1;
 const FIRST_LETTER = "A".charCodeAt(0);
 
 const columnLabel = (col: number) => String.fromCharCode(FIRST_LETTER + col);
@@ -32,6 +34,7 @@ const BoardCoordinates = ({ geometry, children }: IBoardCoordinates) => {
           <Text
             key={col}
             variant="caption"
+            maxFontSizeMultiplier={LABEL_FONT_SCALE}
             style={[
               styles.label,
               styles.text,
@@ -56,7 +59,7 @@ const BoardCoordinates = ({ geometry, children }: IBoardCoordinates) => {
                 { top: cellOrigin(geometry, row * geometry.cols).y, height: geometry.cell },
               ]}
             >
-              <Text variant="caption" style={styles.text}>
+              <Text variant="caption" maxFontSizeMultiplier={LABEL_FONT_SCALE} style={styles.text}>
                 {String(row + 1)}
               </Text>
             </View>

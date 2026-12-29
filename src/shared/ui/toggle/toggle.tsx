@@ -3,6 +3,8 @@ import { useUnistyles } from "react-native-unistyles";
 
 import { playSound } from "../../audio";
 
+import { styles } from "./toggle-styles";
+
 interface IToggle {
   label: string;
   isOn: boolean;
@@ -19,6 +21,7 @@ const Toggle = ({ label, isOn, onToggle, testID, isDisabled = false }: IToggle) 
       testID={testID}
       accessibilityLabel={label}
       accessibilityState={{ disabled: isDisabled }}
+      style={styles.toggle}
       value={isOn}
       disabled={isDisabled}
       onValueChange={() => {

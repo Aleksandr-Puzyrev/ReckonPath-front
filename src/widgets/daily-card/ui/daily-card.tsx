@@ -19,7 +19,7 @@ interface IDailyCard {
 const DailyCard = ({ onOpen }: IDailyCard) => {
   const { t, i18n } = useTranslation();
   const { theme } = useUnistyles();
-  const { isUnlocked, unlockLevel } = useDailyUnlock();
+  const { isUnlocked, unlockLevel, isPending } = useDailyUnlock();
   const { todayKey } = useDailyToday();
   const { data: daily } = useDailyQuery();
   const hasLogin = useAccountStore((state) => state.hasLogin);
@@ -47,7 +47,11 @@ const DailyCard = ({ onOpen }: IDailyCard) => {
         <Text variant="eyebrow" style={styles.eyebrow}>
           {t("daily.cardEyebrow", { date: formatDayMonth(todayKey, i18n.language) })}
         </Text>
-        <Text variant="title.s">{statusText()}</Text>
+        {isPending ? (
+          <View style={styles.skeleton} testID="daily-card-skeleton" accessibilityElementsHidden />
+        ) : (
+          <Text variant="title.s">{statusText()}</Text>
+        )}
         {isUnlocked ? (
           <NextDailyCountdown textKey="daily.next" variant="body.s" style={styles.secondary} />
         ) : null}

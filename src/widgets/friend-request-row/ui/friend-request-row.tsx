@@ -44,7 +44,7 @@ const FriendRequestRow = (props: IFriendRequestRow) => {
     <View style={styles.row} testID={`request-${request.id}`}>
       <FriendAvatar name={request.user.name} size="match" />
       <View style={styles.texts}>
-        <Text variant="title.s" numberOfLines={1}>
+        <Text variant="title.s" numberOfLines={1} adjustsFontSizeToFit>
           {request.user.name}
         </Text>
         <Text variant="body.s" style={styles.meta}>

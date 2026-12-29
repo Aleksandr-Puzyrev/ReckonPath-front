@@ -61,7 +61,7 @@ const FriendRow = ({
       >
         <FriendAvatar name={friend.name} size="match" status={status} />
         <View style={styles.texts}>
-          <Text variant="title.s" numberOfLines={1}>
+          <Text variant="title.s" numberOfLines={1} adjustsFontSizeToFit>
             {friend.name}
           </Text>
           <Text variant="body.s" style={styles.meta}>

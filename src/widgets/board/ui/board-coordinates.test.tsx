@@ -19,4 +19,17 @@ describe("BoardCoordinates", () => {
     expect(screen.queryByText("A")).toBeNull();
     expect(screen.getByText("A", { includeHiddenElements: true })).toBeTruthy();
   });
+
+  test("keeps the labels at one size, since their strip has a fixed width (REL-63)", async () => {
+    await render(
+      <BoardCoordinates geometry={computeBoardGeometry(5, 5, BOARD_SIZE)}>{null}</BoardCoordinates>,
+    );
+
+    ["A", "1"].forEach((label) =>
+      expect(screen.getByText(label, { includeHiddenElements: true })).toHaveProp(
+        "maxFontSizeMultiplier",
+        1,
+      ),
+    );
+  });
 });
