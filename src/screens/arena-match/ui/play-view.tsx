@@ -38,7 +38,7 @@ const MAX_TURNS_KEY = "arena.maxTurns";
 const PlayView = ({ view, actions, emotes, onMenu }: IPlayView) => {
   const { t, i18n } = useTranslation();
   const { theme } = useUnistyles();
-  const [boardWidth, setBoardWidth] = useState(0);
+  const [boardSize, setBoardSize] = useState(0);
   const maxTurns = useConfigNumber(MAX_TURNS_KEY, 0);
   const game = useArenaMatch(view, actions);
   const { me, rival, format } = view;
@@ -54,7 +54,7 @@ const PlayView = ({ view, actions, emotes, onMenu }: IPlayView) => {
   const trainingHint =
     view.last?.kind === "bomb" && view.last.by === "me" ? "arenaTraining.bomb" : firstTurnHint;
   const handleLayout = ({ nativeEvent }: LayoutChangeEvent) =>
-    setBoardWidth(nativeEvent.layout.width);
+    setBoardSize(Math.min(nativeEvent.layout.width, nativeEvent.layout.height));
 
   return (
     <>
@@ -113,10 +113,10 @@ const PlayView = ({ view, actions, emotes, onMenu }: IPlayView) => {
         </Text>
       ) : null}
       <View testID="match-board-area" style={styles.boardArea} onLayout={handleLayout}>
-        {game.layout === null || boardWidth === 0 ? null : (
+        {game.layout === null || boardSize === 0 ? null : (
           <BoardRemote
             layout={game.layout}
-            size={boardWidth}
+            size={boardSize}
             fx={game.fx}
             taps={game.taps}
             flags={game.flags}

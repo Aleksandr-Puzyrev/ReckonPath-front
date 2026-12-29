@@ -27,35 +27,43 @@ const ChallengeBanner = ({ isHidden, onToast }: IChallengeBanner) => {
 
   return (
     <View style={styles.banner} testID="challenge-banner" accessibilityLiveRegion="polite">
-      <View style={styles.row}>
-        <FriendAvatar name={name} size="match" />
-        <View style={styles.texts}>
-          <Text variant="title.s" numberOfLines={1}>
-            {t("friends.challenge.incoming", { name })}
-          </Text>
-          <Text variant="body.s" style={styles.secondary} numberOfLines={1}>
-            {t("friends.challenge.incomingSub", {
-              size: `${challenge.format.rows}×${challenge.format.cols}`,
-            })}
-          </Text>
+      <View style={styles.content}>
+        <View style={styles.person}>
+          <FriendAvatar name={name} size="match" />
+          <View style={styles.texts}>
+            <Text variant="title.s" numberOfLines={2}>
+              {t("friends.challenge.incoming", { name })}
+            </Text>
+            <Text variant="body.s" style={styles.secondary}>
+              {t("friends.challenge.incomingSub", {
+                size: `${challenge.format.rows}×${challenge.format.cols}`,
+              })}
+            </Text>
+          </View>
         </View>
-        <Button
-          testID="challenge-decline"
-          label={t("friends.challenge.decline")}
-          size="s"
-          isDisabled={banner.isPending}
-          isLoading={banner.isDeclining}
-          onPress={banner.handleDecline}
-        />
-        <Button
-          testID="challenge-accept"
-          label={t("friends.challenge.accept")}
-          variant="primary"
-          size="s"
-          isDisabled={banner.isPending}
-          isLoading={banner.isAccepting}
-          onPress={banner.handleAccept}
-        />
+        <View style={styles.actions}>
+          <View style={styles.action}>
+            <Button
+              testID="challenge-decline"
+              label={t("friends.challenge.decline")}
+              size="s"
+              isDisabled={banner.isPending}
+              isLoading={banner.isDeclining}
+              onPress={banner.handleDecline}
+            />
+          </View>
+          <View style={styles.action}>
+            <Button
+              testID="challenge-accept"
+              label={t("friends.challenge.accept")}
+              variant="primary"
+              size="s"
+              isDisabled={banner.isPending}
+              isLoading={banner.isAccepting}
+              onPress={banner.handleAccept}
+            />
+          </View>
+        </View>
       </View>
       <View style={styles.track}>
         <View style={[styles.bar, { width: `${banner.share * PERCENT}%` }]} />

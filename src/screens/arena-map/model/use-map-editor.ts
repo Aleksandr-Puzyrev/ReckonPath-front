@@ -1,5 +1,5 @@
 import { router } from "expo-router";
-import { useEffect, useRef, useState } from "react";
+import { use, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useMutation } from "@tanstack/react-query";
 
@@ -33,6 +33,7 @@ import { useSeenGuides } from "@features/mark-guides-seen";
 import { useRandomArenaMap } from "@features/random-arena-map";
 import { useSaveArenaMap } from "@features/save-arena-map";
 import { errorMessageKey, useIsOnline } from "@shared/api";
+import { ScreenFocusContext } from "@shared/ui/screen-focus";
 import { stepLabelOf } from "@widgets/arena-hero";
 import { useBoardFx } from "@widgets/board";
 
@@ -60,6 +61,7 @@ export const useMapEditor = (
   const arena = useArenaQuery();
   const maps = useArenaMapsQuery();
   const isOnline = useIsOnline();
+  const isFocused = use(ScreenFocusContext);
   const fx = useBoardFx();
   const seen = useSeenGuides();
   const session = useEditorStore((state) => state.session);
@@ -85,7 +87,8 @@ export const useMapEditor = (
   const nameOf = (n: number) => t("map.defaultName", { n });
 
   useEffect(() => {
-    if (format === undefined || hasLeft || isDrawOver) return;
+    // Two open editors share one session: a covered one must not take it back (два открытых редактора делят одну сессию: перекрытый не должен отбирать её).
+    if (!isFocused || format === undefined || hasLeft || isDrawOver) return;
     if (mapId === TUTORIAL_MAP_ID) {
       const tutorial = { name: t("map.tutorial.title"), map: tutorialMapOf(format) };
       useEditorStore.getState().open(mapId, tutorial, null);
@@ -110,7 +113,7 @@ export const useMapEditor = (
 
   const leave = () => {
     setHasLeft(true);
-    useEditorStore.getState().reset();
+    useEditorStore.getState().close();
     router.back();
   };
 
@@ -118,7 +121,8 @@ export const useMapEditor = (
   useEffect(() => {
     if (!isDrawOver || hasLeft || hasClosedDrawRef.current) return;
     hasClosedDrawRef.current = true;
-    useEditorStore.getState().reset();
+    const { session: current, close } = useEditorStore.getState();
+    if (current?.mapId === DRAW_MAP_ID) close();
     router.back();
   }, [isDrawOver, hasLeft]);
 

@@ -47,7 +47,7 @@ const FriendRequestRow = (props: IFriendRequestRow) => {
         <Text variant="title.s" numberOfLines={1}>
           {request.user.name}
         </Text>
-        <Text variant="body.s" style={styles.meta} numberOfLines={1}>
+        <Text variant="body.s" style={styles.meta}>
           {meta}
         </Text>
       </View>

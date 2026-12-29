@@ -51,7 +51,7 @@ const MyMapCard = ({ map, canSwitch, renderMap, onSwitch, onEdit, onCreate }: IM
         <Text variant="eyebrow" style={styles.secondary}>
           {t("arena.myMap")}
         </Text>
-        <Text variant="title.s" numberOfLines={1}>
+        <Text variant="title.s" numberOfLines={2}>
           {t("arena.mapActive", { name: map.name })}
         </Text>
         <Text variant="body.s" style={styles.secondary}>

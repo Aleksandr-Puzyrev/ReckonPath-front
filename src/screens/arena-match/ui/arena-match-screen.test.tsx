@@ -55,7 +55,7 @@ jest.mock("@shared/ui/sheet", () => ({
     isOpen ? children : null,
 }));
 const mockFx = { detonate: jest.fn(), play: jest.fn(), tap: jest.fn(), reveal: jest.fn() };
-const mockRemote: { ownerSkins: unknown[] } = { ownerSkins: [] };
+const mockRemote: { ownerSkins: unknown[]; size: number } = { ownerSkins: [], size: 0 };
 
 jest.mock("@widgets/board", () => ({
   useBoardFx: () => mockFx,
@@ -67,13 +67,16 @@ jest.mock("@widgets/board", () => ({
     onCellPress,
     onCellLongPress,
     ownerSkins,
+    size,
   }: {
     onCellPress: (idx: number) => void;
     onCellLongPress: (idx: number) => void;
     ownerSkins: unknown[];
+    size: number;
   }) => {
     const { Pressable } = jest.requireActual("react-native");
     mockRemote.ownerSkins = ownerSkins;
+    mockRemote.size = size;
     return (
       <Pressable
         testID="cell-7"
@@ -86,12 +89,12 @@ jest.mock("@widgets/board", () => ({
 
 const receive = (view: MatchView) => act(() => useMatchStore.getState().receive(view));
 
-const renderMatch = async (view: MatchView) => {
+const renderMatch = async (view: MatchView, boardArea = { width: 320, height: 320 }) => {
   useMatchStore.getState().receive(view);
   await render(<ArenaMatchScreen />, { wrapper: createQueryWrapper() });
   const area = screen.queryByTestId("match-board-area");
   if (area !== null) {
-    await fireEvent(area, "layout", { nativeEvent: { layout: { width: 320 } } });
+    await fireEvent(area, "layout", { nativeEvent: { layout: boardArea } });
   }
 };
 
@@ -121,6 +124,12 @@ describe("ArenaMatchScreen", () => {
     useMatchStore.getState().reset();
     useSettingsStore.getState().reset();
     mockServer.reset();
+  });
+
+  test("fits the board into the height a small phone leaves (REL-60)", async () => {
+    await renderMatch(playingMatchMock(), { width: 343, height: 300 });
+
+    expect(mockRemote.size).toBe(300);
   });
 
   test("explains turn taking and disallows surrender in the mentor match", async () => {

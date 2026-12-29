@@ -15,6 +15,9 @@ const session = () => {
 const openNew = () =>
   useEditorStore.getState().open("new", { name: "Карта 1", map: emptyMap(5, 5) }, null);
 
+const openDrawing = () =>
+  useEditorStore.getState().open("draw", { name: "Карта 2", map: emptyMap(5, 5) }, null);
+
 describe("useEditorStore", () => {
   afterEach(() => useEditorStore.getState().reset());
 
@@ -77,6 +80,39 @@ describe("useEditorStore", () => {
     expect(session()).toEqual(expect.objectContaining({ mapId: "map_2", past: [] }));
   });
 
+  test("keeps the unfinished map while a match map is drawn over it (REL-62)", () => {
+    openNew();
+    useEditorStore.getState().apply(withTarget(1));
+    openDrawing();
+    expect(session().mapId).toBe("draw");
+
+    useEditorStore.getState().close();
+
+    expect(session()).toEqual(expect.objectContaining({ mapId: "new", map: withTarget(1) }));
+    useEditorStore.getState().close();
+    expect(useEditorStore.getState().session).toBeNull();
+  });
+
+  test("gives the unfinished map back when it is opened after an unfinished drawing", () => {
+    openNew();
+    useEditorStore.getState().apply(withTarget(1));
+    openDrawing();
+
+    openNew();
+
+    expect(session().map).toEqual(withTarget(1));
+    expect(useEditorStore.getState().covered).toBeNull();
+  });
+
+  test("forgets the covered map on reset", () => {
+    openNew();
+    openDrawing();
+
+    useEditorStore.getState().reset();
+
+    expect(useEditorStore.getState()).toMatchObject({ session: null, covered: null });
+  });
+
   test("tells unsaved changes and forgets them once saved", () => {
     openNew();
     expect(isSessionDirty(session())).toBe(false);
@@ -114,7 +150,8 @@ describe("useEditorStore", () => {
       future: [],
     };
 
-    expect(await migrate?.({ session: draft }, 0)).toEqual({ session: draft });
-    expect(await migrate?.({ session: { mapId: 3 } }, 0)).toEqual({ session: null });
+    expect(await migrate?.({ session: draft }, 1)).toEqual({ session: draft, covered: null });
+    expect(await migrate?.({ session: { mapId: 3 } }, 1)).toEqual({ session: null, covered: null });
+    expect(await migrate?.(null, 1)).toEqual({ session: null, covered: null });
   });
 });

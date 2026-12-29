@@ -36,7 +36,7 @@ const MapOption = ({ map, isDisabled, renderMap, onSelect }: IMapOption) => {
     >
       {renderMap(map, theme.sizes.arena.switchMap)}
       <View style={styles.texts}>
-        <Text variant="title.s" numberOfLines={1} style={map.valid ? null : styles.disabled}>
+        <Text variant="title.s" numberOfLines={2} style={map.valid ? null : styles.disabled}>
           {map.active ? t("arena.mapActive", { name: map.name }) : map.name}
         </Text>
         <Text variant="body.s" style={styles.secondary}>

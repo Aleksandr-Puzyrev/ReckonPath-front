@@ -1,6 +1,7 @@
 import { onlineManager } from "@tanstack/react-query";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react-native";
 import { http, HttpResponse } from "msw/http";
+import { createContext } from "react";
 
 import { gameLevelOfMap, useEditorStore } from "@entities/arena-map";
 import { useMatchStore } from "@entities/match";
@@ -8,17 +9,23 @@ import { apiClient } from "@shared/api";
 import { i18n } from "@shared/i18n";
 import { matchViewMock, mockServer, mockUrl } from "@shared/test-utils/api-mock";
 import { createQueryWrapper } from "@shared/test-utils/query-wrapper";
+import { ScreenFocusContext } from "@shared/ui/screen-focus";
 
 import ArenaMapScreen from "./arena-map-screen";
 
 const mockRouter = { back: jest.fn() };
-const mockParams: { id: string; matchId?: string } = { id: "new" };
+interface RouteParams {
+  id: string;
+  matchId?: string;
+}
+const mockParams: RouteParams = { id: "new" };
+const mockRouteContext = createContext(mockParams);
 
 jest.mock("expo-router", () => ({
   get router() {
     return mockRouter;
   },
-  useLocalSearchParams: () => mockParams,
+  useLocalSearchParams: () => jest.requireActual("react").use(mockRouteContext),
 }));
 jest.mock("@shared/config", () => ({
   ...jest.requireActual("@shared/config"),
@@ -89,6 +96,21 @@ const renderEditor = async (id = "new", matchId?: string) => {
 const tap = (cell: number) => fireEvent.press(screen.getByTestId(`cell-${cell}`));
 const choose = (tool: string) => fireEvent.press(screen.getByTestId(`tool-${tool}`));
 const status = () => screen.getByTestId("editor-status");
+
+const DRAW_PARAMS: RouteParams = { id: "draw", matchId: "match-live" };
+
+const EditorUnderDrawing = ({ isDrawing }: { isDrawing: boolean }) => (
+  <>
+    <ScreenFocusContext value={!isDrawing}>
+      <ArenaMapScreen />
+    </ScreenFocusContext>
+    {isDrawing && (
+      <mockRouteContext.Provider value={DRAW_PARAMS}>
+        <ArenaMapScreen />
+      </mockRouteContext.Provider>
+    )}
+  </>
+);
 
 describe("ArenaMapScreen", () => {
   beforeAll(() => i18n.changeLanguage("ru"));
@@ -396,5 +418,28 @@ describe("ArenaMapScreen", () => {
     await act(async () => useMatchStore.getState().receive(matchViewMock({ id: "match-next" })));
 
     expect(mockRouter.back).toHaveBeenCalledTimes(1);
+  });
+
+  test("keeps the unsaved map of the editor under the drawing (REL-62)", async () => {
+    const view = matchViewMock();
+    mockParams.id = "new";
+    mockParams.matchId = undefined;
+    useMatchStore.getState().receive(view);
+    await render(<EditorUnderDrawing isDrawing={false} />, { wrapper: createQueryWrapper() });
+    await screen.findByTestId("editor-status");
+    await fireEvent(screen.getByTestId("editor-board-area"), "layout", {
+      nativeEvent: { layout: { width: 320 } },
+    });
+    await tap(12);
+
+    await screen.rerender(<EditorUnderDrawing isDrawing />);
+    expect(await screen.findByTestId("prepare-timer")).toBeOnTheScreen();
+    expect(screen.getByLabelText("Цель, 0/1")).toBeOnTheScreen();
+
+    await act(async () => useMatchStore.getState().receive({ ...view, seq: 2, status: "play" }));
+    expect(mockRouter.back).toHaveBeenCalledTimes(1);
+    await screen.rerender(<EditorUnderDrawing isDrawing={false} />);
+
+    expect(await screen.findByLabelText("Цель, 1/1")).toBeOnTheScreen();
   });
 });

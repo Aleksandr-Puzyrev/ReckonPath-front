@@ -15,15 +15,25 @@ export const styles = StyleSheet.create((theme, runtime) => ({
     boxShadow: theme.elevation[2],
     overflow: "hidden",
   },
-  row: {
+  content: {
+    gap: theme.space[3],
+    padding: theme.space[3],
+  },
+  person: {
     flexDirection: "row",
     alignItems: "center",
     gap: theme.space[3],
-    padding: theme.space[3],
   },
   texts: {
     flex: 1,
     gap: theme.space[1],
+  },
+  actions: {
+    flexDirection: "row",
+    gap: theme.space[3],
+  },
+  action: {
+    flex: 1,
   },
   secondary: {
     color: theme.colors.text.secondary,

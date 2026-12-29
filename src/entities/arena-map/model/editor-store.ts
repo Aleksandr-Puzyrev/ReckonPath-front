@@ -5,9 +5,9 @@ import { persist } from "zustand/middleware";
 import { deferredJSONStorage } from "@shared/storage";
 
 import type { PvpMap } from "./arena-map-type";
-import { isMapEmpty } from "./map-edit";
+import { DRAW_MAP_ID, isMapEmpty } from "./map-edit";
 
-const STORE_VERSION = 1;
+const STORE_VERSION = 2;
 export const HISTORY_STEPS = 30;
 
 interface SavedMap {
@@ -26,6 +26,7 @@ export interface EditorSession {
 
 interface EditorState {
   session: EditorSession | null;
+  covered: EditorSession | null;
   strokeBase: PvpMap | null;
   open: (mapId: string, initial: SavedMap, saved: SavedMap | null) => void;
   apply: (map: PvpMap) => void;
@@ -36,6 +37,7 @@ interface EditorState {
   redo: () => void;
   rename: (name: string) => void;
   markSaved: (mapId: string) => void;
+  close: () => void;
   reset: () => void;
 }
 
@@ -61,6 +63,13 @@ const sessionSchema = z.object({
   future: z.array(mapSchema),
 });
 
+const persistedSchema = z
+  .object({
+    session: sessionSchema.nullable().catch(null),
+    covered: sessionSchema.nullable().catch(null),
+  })
+  .catch({ session: null, covered: null });
+
 const sameMap = (a: PvpMap, b: PvpMap) => JSON.stringify(a) === JSON.stringify(b);
 
 export const isSessionDirty = ({ name, map, saved }: EditorSession) =>
@@ -78,11 +87,22 @@ export const useEditorStore = create<EditorState>()(
 
       return {
         session: null,
+        covered: null,
         strokeBase: null,
 
         open: (mapId, initial, saved) => {
-          if (get().session?.mapId === mapId) return;
-          set({ session: { mapId, ...initial, saved, past: [], future: [] }, strokeBase: null });
+          const { session, covered } = get();
+          if (session?.mapId === mapId) return;
+          if (covered?.mapId === mapId) {
+            set({ session: covered, covered: null, strokeBase: null });
+            return;
+          }
+          set({
+            session: { mapId, ...initial, saved, past: [], future: [] },
+            // The match drawing opens over an unfinished map, which must survive it (рисование к матчу открывается поверх незаконченной карты, и она должна его пережить).
+            covered: mapId === DRAW_MAP_ID ? session : null,
+            strokeBase: null,
+          });
         },
 
         apply: (map) =>
@@ -126,7 +146,9 @@ export const useEditorStore = create<EditorState>()(
 
         markSaved: (mapId) => update(({ name, map }) => ({ mapId, saved: { name, map } })),
 
-        reset: () => set({ session: null, strokeBase: null }),
+        close: () => set(({ covered }) => ({ session: covered, covered: null, strokeBase: null })),
+
+        reset: () => set({ session: null, covered: null, strokeBase: null }),
       };
     },
     {
@@ -134,17 +156,8 @@ export const useEditorStore = create<EditorState>()(
       version: STORE_VERSION,
       // A drag is saved once it ends, not on every cell (протяжка сохраняется по её окончании, а не на каждой клетке).
       storage: deferredJSONStorage((): boolean => useEditorStore.getState().strokeBase !== null),
-      partialize: ({ session }) => ({ session }),
-      migrate: (persisted) => ({
-        session: sessionSchema
-          .nullable()
-          .catch(null)
-          .parse(
-            typeof persisted === "object" && persisted !== null && "session" in persisted
-              ? persisted.session
-              : null,
-          ),
-      }),
+      partialize: ({ session, covered }) => ({ session, covered }),
+      migrate: (persisted) => persistedSchema.parse(persisted),
     },
   ),
 );
