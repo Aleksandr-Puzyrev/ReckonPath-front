@@ -142,6 +142,7 @@ Agents record every answer to a clarifying question here (see the `clarify-task`
 | 0134 | [0134-unknown-links.md](0134-unknown-links.md) | Ссылка на несуществующий экран открывает главный. |
 | 0135 | [0135-friends-and-season-fields.md](0135-friends-and-season-fields.md) | Время последнего входа друга, «Отклонить» в профиле, порог сброса кубков с сервера, матч по `match_id` из вызова. |
 | 0136 | [0136-analytics-and-integrity-deferred.md](0136-analytics-and-integrity-deferred.md) | Аналитика, App Attest и Play Integrity — после выхода первой версии; бета и публикация их не ждут. |
+| 0137 | [0137-rewarded-ad-limits.md](0137-rewarded-ad-limits.md) | Лимиты рекламы: сундук 3 в сутки с перерывом 3 часа, победа 6, кампания 5, серия 2 за 7 дней; что изменить в клиенте при подключении рекламы. |
 
 ## Template
 
