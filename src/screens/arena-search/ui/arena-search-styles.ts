@@ -23,13 +23,16 @@ export const styles = StyleSheet.create((theme, runtime) => ({
   side: {
     width: theme.sizes.touchTarget,
   },
+  // The scroll reaches the screen edges: it would cut off the card shadow (прокрутка доходит до краёв экрана, иначе она обрежет тень карточки).
   scroll: {
     flex: 1,
+    marginHorizontal: -theme.space[4],
   },
   body: {
     alignItems: "center",
     gap: theme.space[5],
     paddingVertical: theme.space[4],
+    paddingHorizontal: theme.space[4],
   },
   texts: {
     alignSelf: "stretch",
