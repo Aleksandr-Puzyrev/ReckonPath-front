@@ -266,6 +266,13 @@ describe("ArenaMatchScreen", () => {
     expect(screen.getByText("Первым ходит: Kira")).toBeOnTheScreen();
   });
 
+  test("gives the bot label a second line", async () => {
+    const view = playingMatchMock({ seq: 5 });
+    await renderMatch({ ...view, rival: { ...view.rival, bot: true } });
+
+    expect(screen.getByText("Тренировочный соперник")).toHaveProp("numberOfLines", 2);
+  });
+
   describe("shop items (decision 0091)", () => {
     const skin = {
       key: "night",

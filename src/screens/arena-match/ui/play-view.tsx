@@ -72,7 +72,11 @@ const PlayView = ({ view, actions, emotes, onMenu }: IPlayView) => {
             title={rival.bot === true ? rival.name : `${rival.name} · ${stepLabelOf(rival.league)}`}
             status={
               <>
-                <Text variant="caption" style={styles.secondary} numberOfLines={1}>
+                <Text
+                  variant="caption"
+                  style={styles.secondary}
+                  numberOfLines={rival.bot === true || isTraining ? 2 : 1}
+                >
                   {isTraining ? t("arenaTraining.subtitle") : rivalDescription}
                 </Text>
                 <SignalDots found={rival.found} total={format.targets} />

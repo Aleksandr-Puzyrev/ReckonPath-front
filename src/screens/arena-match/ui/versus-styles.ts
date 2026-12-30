@@ -11,18 +11,24 @@ export const styles = StyleSheet.create((theme, runtime) => ({
     flex: 1,
     paddingBottom: runtime.insets.bottom + theme.space[5],
   },
+  // Halves grow from their content, so the VS circle moves away from a long text (половины растут от содержимого, поэтому круг VS отодвигается от длинного текста).
   half: {
-    flex: 1,
+    flexGrow: 1,
+    flexShrink: 1,
     alignItems: "center",
     gap: theme.space[2],
     paddingHorizontal: theme.space[5],
     variants: {
       side: {
-        opponent: { justifyContent: "flex-start", paddingTop: runtime.insets.top + theme.space[7] },
+        opponent: {
+          justifyContent: "flex-start",
+          paddingTop: runtime.insets.top + theme.space[7],
+          paddingBottom: theme.space[7],
+        },
         me: {
           justifyContent: "flex-end",
           flexDirection: "column-reverse",
-          paddingTop: theme.space[9],
+          paddingTop: theme.space[8],
         },
       },
     },

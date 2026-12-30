@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { View } from "react-native";
+import { ScrollView, View } from "react-native";
 import { useUnistyles } from "react-native-unistyles";
 
 import { levelOfMap } from "@entities/arena-map";
@@ -65,7 +65,12 @@ const SearchingView = ({
         </Text>
         <View style={styles.side} />
       </View>
-      <View style={styles.body}>
+      <ScrollView
+        testID="search-body"
+        style={styles.scroll}
+        contentContainerStyle={styles.body}
+        alwaysBounceVertical={false}
+      >
         <Radar isLocked={isLocked}>
           <PlayerTile name={nickname} side="me" size="profile" />
         </Radar>
@@ -117,7 +122,7 @@ const SearchingView = ({
             </View>
           </View>
         )}
-      </View>
+      </ScrollView>
       <View style={styles.actions}>
         {canPlayMap && !isLocked ? (
           <Button

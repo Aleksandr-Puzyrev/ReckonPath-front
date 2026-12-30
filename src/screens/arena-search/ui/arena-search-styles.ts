@@ -23,11 +23,13 @@ export const styles = StyleSheet.create((theme, runtime) => ({
   side: {
     width: theme.sizes.touchTarget,
   },
-  body: {
+  scroll: {
     flex: 1,
+  },
+  body: {
     alignItems: "center",
     gap: theme.space[5],
-    paddingTop: theme.space[4],
+    paddingVertical: theme.space[4],
   },
   texts: {
     alignSelf: "stretch",

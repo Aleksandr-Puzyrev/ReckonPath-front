@@ -33,7 +33,7 @@ const VersusHalf = ({ side, player }: IVersusHalf) => {
               {t("vs.bot")}
             </Text>
           </View>
-          <Text variant="caption" style={styles.secondary}>
+          <Text variant="caption" style={[styles.secondary, styles.name]}>
             {t("match.botTrophies")}
           </Text>
         </View>
