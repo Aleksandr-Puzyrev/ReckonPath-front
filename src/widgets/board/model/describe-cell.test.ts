@@ -56,4 +56,45 @@ describe("cellAccessibilityLabel", () => {
   test("names a flagged cell", () => {
     expect(cellAccessibilityLabel(i18n.t, makeGame(), 0, true)).toBe("Клетка A1, флажок");
   });
+
+  test("names the side of a fence from both cells it separates", () => {
+    const game = makeGame({
+      fences: [
+        [
+          [1, 1],
+          [1, 2],
+        ],
+      ],
+    });
+    expect(cellAccessibilityLabel(i18n.t, game, 5, false)).toBe("Клетка B2, закрыта, забор справа");
+    expect(cellAccessibilityLabel(i18n.t, game, 6, false)).toBe("Клетка C2, закрыта, забор слева");
+  });
+
+  test("joins the sides of several fences", async () => {
+    const game = makeGame({
+      fences: [
+        [
+          [1, 1],
+          [1, 2],
+        ],
+        [
+          [1, 1],
+          [2, 1],
+        ],
+        [
+          [0, 1],
+          [1, 1],
+        ],
+      ],
+    });
+    expect(cellAccessibilityLabel(i18n.t, game, 5, false)).toBe(
+      "Клетка B2, закрыта, забор справа, сверху и снизу",
+    );
+
+    await i18n.changeLanguage("en");
+    expect(cellAccessibilityLabel(i18n.t, game, 5, false)).toBe(
+      "Tile B2, closed, fence on the right, above and below",
+    );
+    await i18n.changeLanguage("ru");
+  });
 });

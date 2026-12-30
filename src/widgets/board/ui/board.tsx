@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { AccessibilityInfo, View } from "react-native";
+import { View } from "react-native";
 import { useSharedValue } from "react-native-reanimated";
 import { useUnistyles } from "react-native-unistyles";
 
@@ -14,6 +14,7 @@ import type { CellVisual } from "../model/cell-visuals";
 import { describeRevealedCell } from "../model/describe-cell";
 import type { BoardFx } from "../model/use-board-fx";
 import { useCoordinatesSize } from "../model/use-coordinates-size";
+import { useScreenReader } from "../model/use-screen-reader";
 
 import BoardA11yOverlay from "./board-a11y-overlay";
 import BoardCanvas from "./board-canvas";
@@ -56,20 +57,11 @@ const Board = ({
   const cells = buildCellVisuals(view, { flags, lastCell: view.lastCell, showHidden, highlight });
   const visuals = useSharedValue<CellVisual[]>(cells);
   const [tooltip, setTooltip] = useState<Tooltip | null>(null);
-  const [isScreenReader, setIsScreenReader] = useState(false);
+  const isScreenReader = useScreenReader();
 
   useEffect(() => {
     visuals.set(cells);
   }, [visuals, cells]);
-
-  useEffect(() => {
-    void AccessibilityInfo.isScreenReaderEnabled().then(setIsScreenReader);
-    const subscription = AccessibilityInfo.addEventListener(
-      "screenReaderChanged",
-      setIsScreenReader,
-    );
-    return () => subscription.remove();
-  }, []);
 
   useEffect(() => {
     if (tooltip === null) return;
@@ -109,7 +101,7 @@ const Board = ({
       )}
       {isScreenReader ? (
         <BoardA11yOverlay
-          view={view}
+          game={view}
           flags={flags}
           geometry={geometry}
           onCellPress={handleCellPress}

@@ -150,7 +150,15 @@
       "heavy": "shallows",
       "rock": "rock",
       "bearing": "bearing {{value}}",
-      "open": "open"
+      "open": "open",
+      "fence": {
+        "label": "fence {{sides}}",
+        "joined": "{{sides}} and {{last}}",
+        "E": "on the right",
+        "W": "on the left",
+        "N": "above",
+        "S": "below"
+      }
     },
     "pause": {
       "title": "Pause",

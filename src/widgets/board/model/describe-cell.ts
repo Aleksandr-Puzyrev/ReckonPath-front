@@ -1,11 +1,12 @@
 import type { TFunction } from "i18next";
 
-import type { Idx } from "@reckon-path/engine";
+import { edgeKey, gridNeighbors } from "@reckon-path/engine";
+import type { Board, Direction, Idx } from "@reckon-path/engine";
 
 import { cellLabel, isStaleIn } from "@entities/level";
 import type { PlayView } from "@entities/level";
 
-type DescribedGame = Pick<PlayView, "board" | "revealed" | "epoch">;
+export type DescribedGame = Pick<PlayView, "board" | "revealed" | "epoch">;
 
 export const describeRevealedCell = (t: TFunction, game: DescribedGame, idx: Idx) => {
   const reveal = game.revealed.get(idx);
@@ -33,6 +34,23 @@ const KIND_KEYS = {
   rock: "play.cell.rock",
 } as const;
 
+const FENCE_SIDES = ["E", "W", "N", "S"] as const satisfies readonly Direction[];
+
+const describeFences = (t: TFunction, board: Board, idx: Idx) => {
+  const fenced = gridNeighbors(board, idx)
+    .filter((neighbor) => board.fences.has(edgeKey(idx, neighbor.idx)))
+    .map(({ dir }) => dir);
+  const sides = FENCE_SIDES.filter((side) => fenced.includes(side)).map((side) =>
+    t(`play.cell.fence.${side}`),
+  );
+  const last = sides.pop();
+  if (last === undefined) return null;
+  return t("play.cell.fence.label", {
+    sides:
+      sides.length === 0 ? last : t("play.cell.fence.joined", { sides: sides.join(", "), last }),
+  });
+};
+
 export const cellAccessibilityLabel = (
   t: TFunction,
   game: DescribedGame,
@@ -47,5 +65,8 @@ export const cellAccessibilityLabel = (
   const description = describeRevealedCell(t, game, idx);
   if (description === null) parts.push(t(hasFlag ? "play.cell.flag" : "play.cell.closed"));
   else parts.push(description);
+
+  const fences = describeFences(t, game.board, idx);
+  if (fences !== null) parts.push(fences);
   return parts.join(", ");
 };

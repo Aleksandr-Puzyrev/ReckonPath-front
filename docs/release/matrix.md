@@ -89,34 +89,34 @@
 
 | ID | Действие | Тесты с ID | iOS | Android |
 | --- | --- | --- | --- | --- |
-| LVL-01 | Тап по обычной клетке | [play-screen](../../src/screens/play/ui/play-screen.test.tsx) | — | — |
-| LVL-02 | Повторный тап | [play-screen](../../src/screens/play/ui/play-screen.test.tsx) | — | — |
-| LVL-03 | Тап по скале | — | — | — |
-| LVL-04 | Тап рядом с забором | — | — | — |
-| LVL-05 | Тап | — | — | — |
-| LVL-06 | Тап по соседней клетке | — | — | — |
-| LVL-07 | Тап | — | — | — |
-| LVL-08 | Тап по бомбе | [play-screen](../../src/screens/play/ui/play-screen.test.tsx) | — | — |
-| LVL-09 | Тап по бомбе | [server-tap-events](../../src/entities/level/model/server-tap-events.test.ts), [play-screen](../../src/screens/play/ui/play-screen.test.tsx) | — | — |
-| LVL-10 | Бомба | — | — | — |
-| LVL-11 | Тап по цели | [play-screen](../../src/screens/play/ui/play-screen.test.tsx) | — | — |
-| LVL-12 | Победа за 8 / 9 / 12 потраченных ходов (с бомбой считается 2) | [play-screen](../../src/screens/play/ui/play-screen.test.tsx) | — | — |
-| LVL-13 | «+3 за рекламу» → досмотреть → победить | [play-screen](../../src/screens/play/ui/play-screen.test.tsx) | — | — |
-| LVL-14 | «+3 за рекламу» → закрыть | [watch-rewarded-ad](../../src/entities/ad/model/watch-rewarded-ad.test.ts) | — | — |
-| LVL-15 | Второе поражение | [play-screen](../../src/screens/play/ui/play-screen.test.tsx) | — | — |
-| LVL-16 | Поражение | — | — | — |
-| LVL-17 | «+3 за ◆ 15» | — | — | — |
-| LVL-18 | Пройти на 3★ | — | — | — |
-| LVL-19 | Свернуть → убить приложение → открыть | [play-screen](../../src/screens/play/ui/play-screen.test.tsx) | — | — |
-| LVL-20 | Долгий тап по клетке → тап по флажку | [play-screen](../../src/screens/play/ui/play-screen.test.tsx) | — | — |
-| LVL-21 | Тап, у клетки два соседа с одинаково меньшим пеленгом | — | — | — |
-| LVL-22 | Первый тап; затем бомба; затем тап | — | — | — |
-| LVL-23 | Тап в списке | [levels-screen](../../src/screens/levels/levels-screen.test.tsx) | — | — |
-| LVL-24 | Победа | — | — | — |
-| LVL-25 | Открыть уровень | — | — | — |
-| LVL-26 | Пройти 5 уровней → сеть | [wallet-queries](../../src/entities/wallet/api/wallet-queries.test.ts), [top-bar](../../src/widgets/top-bar/ui/top-bar.test.tsx) | — | — |
-| LVL-27 | Отправка | — | — | — |
-| LVL-28 | Главная | — | — | — |
+| LVL-01 | Тап по обычной клетке | [play-screen](../../src/screens/play/ui/play-screen.test.tsx) | — | 30.12 ✅ A1 → 4 [R1 №4](audit.md#прогон-r1-4--android-debug-сценарии-уровней-моки-30122026) |
+| LVL-02 | Повторный тап | [play-screen](../../src/screens/play/ui/play-screen.test.tsx) | — | 30.12 ✅ ход не тратится, подсказка; у края поля — REL-69, исправлено [R1 №4](audit.md#прогон-r1-4--android-debug-сценарии-уровней-моки-30122026) |
+| LVL-03 | Тап по скале | — | — | 30.12 ✅ [R1 №4](audit.md#прогон-r1-4--android-debug-сценарии-уровней-моки-30122026) |
+| LVL-04 | Тап рядом с забором | — | — | 30.12 ✅ числа с учётом забора [R1 №4](audit.md#прогон-r1-4--android-debug-сценарии-уровней-моки-30122026) |
+| LVL-05 | Тап | — | — | 30.12 ✅ ручей, мост, ×2 [R1 №4](audit.md#прогон-r1-4--android-debug-сценарии-уровней-моки-30122026) |
+| LVL-06 | Тап по соседней клетке | — | — | 30.12 ⏸ в кампании нет уровня с целью на ручье [R1 №4](audit.md#прогон-r1-4--android-debug-сценарии-уровней-моки-30122026) |
+| LVL-07 | Тап | — | — | 30.12 ✅ старые числа приглушены [R1 №4](audit.md#прогон-r1-4--android-debug-сценарии-уровней-моки-30122026) |
+| LVL-08 | Тап по бомбе | [play-screen](../../src/screens/play/ui/play-screen.test.tsx) | — | 30.12 ✅ остаток 5 → 3 [R1 №4](audit.md#прогон-r1-4--android-debug-сценарии-уровней-моки-30122026) |
+| LVL-09 | Тап по бомбе | [server-tap-events](../../src/entities/level/model/server-tap-events.test.ts), [play-screen](../../src/screens/play/ui/play-screen.test.tsx) | — | 30.12 ✅ [R1 №4](audit.md#прогон-r1-4--android-debug-сценарии-уровней-моки-30122026) |
+| LVL-10 | Бомба | — | — | 30.12 ✅ [R1 №4](audit.md#прогон-r1-4--android-debug-сценарии-уровней-моки-30122026) |
+| LVL-11 | Тап по цели | [play-screen](../../src/screens/play/ui/play-screen.test.tsx) | — | 30.12 ✅ победа последним ходом, 1★ [R1 №4](audit.md#прогон-r1-4--android-debug-сценарии-уровней-моки-30122026) |
+| LVL-12 | Победа за 8 / 9 / 12 потраченных ходов (с бомбой считается 2) | [play-screen](../../src/screens/play/ui/play-screen.test.tsx) | — | 30.12 ✅ 3★ / 2★ / 1★ [R1 №4](audit.md#прогон-r1-4--android-debug-сценарии-уровней-моки-30122026) |
+| LVL-13 | «+3 за рекламу» → досмотреть → победить | [play-screen](../../src/screens/play/ui/play-screen.test.tsx) | — | 30.12 ✅ [R1 №4](audit.md#прогон-r1-4--android-debug-сценарии-уровней-моки-30122026) |
+| LVL-14 | «+3 за рекламу» → закрыть | [watch-rewarded-ad](../../src/entities/ad/model/watch-rewarded-ad.test.ts) | — | 30.12 ⏸ учебную рекламу нельзя закрыть раньше; есть тест [R1 №4](audit.md#прогон-r1-4--android-debug-сценарии-уровней-моки-30122026) |
+| LVL-15 | Второе поражение | [play-screen](../../src/screens/play/ui/play-screen.test.tsx) | — | 30.12 ✅ второго продолжения нет [R1 №4](audit.md#прогон-r1-4--android-debug-сценарии-уровней-моки-30122026) |
+| LVL-16 | Поражение | — | — | 30.12 ✅ кнопка рекламы скрыта после двух [R1 №4](audit.md#прогон-r1-4--android-debug-сценарии-уровней-моки-30122026) |
+| LVL-17 | «+3 за ◆ 15» | — | — | 30.12 ✅ нехватка изумрудов → лист [R1 №4](audit.md#прогон-r1-4--android-debug-сценарии-уровней-моки-30122026) |
+| LVL-18 | Пройти на 3★ | — | — | 30.12 ✅ +8 за 2★ → 3★, повтор «—» [R1 №4](audit.md#прогон-r1-4--android-debug-сценарии-уровней-моки-30122026) |
+| LVL-19 | Свернуть → убить приложение → открыть | [play-screen](../../src/screens/play/ui/play-screen.test.tsx) | — | 30.12 ✅ ходы, число и флажок восстановлены [R1 №4](audit.md#прогон-r1-4--android-debug-сценарии-уровней-моки-30122026) |
+| LVL-20 | Долгий тап по клетке → тап по флажку | [play-screen](../../src/screens/play/ui/play-screen.test.tsx) | — | 30.12 ✅ [R1 №4](audit.md#прогон-r1-4--android-debug-сценарии-уровней-моки-30122026) |
+| LVL-21 | Тап, у клетки два соседа с одинаково меньшим пеленгом | — | — | 30.12 ✅ порядок сторон [R1 №4](audit.md#прогон-r1-4--android-debug-сценарии-уровней-моки-30122026) |
+| LVL-22 | Первый тап; затем бомба; затем тап | — | — | 30.12 ⏸ частично: «—», затем сравнение; уровня с бомбой в этом режиме нет [R1 №4](audit.md#прогон-r1-4--android-debug-сценарии-уровней-моки-30122026) |
+| LVL-23 | Тап в списке | [levels-screen](../../src/screens/levels/levels-screen.test.tsx) | — | 30.12 ✅ [R1 №4](audit.md#прогон-r1-4--android-debug-сценарии-уровней-моки-30122026) |
+| LVL-24 | Победа | — | — | 30.12 ✅ +3 изумруда, следующий мир открыт; тема коллекции не проверена [R1 №4](audit.md#прогон-r1-4--android-debug-сценарии-уровней-моки-30122026) |
+| LVL-25 | Открыть уровень | — | — | 30.12 ✅ один раз [R1 №4](audit.md#прогон-r1-4--android-debug-сценарии-уровней-моки-30122026) |
+| LVL-26 | Пройти 5 уровней → сеть | [wallet-queries](../../src/entities/wallet/api/wallet-queries.test.ts), [top-bar](../../src/widgets/top-bar/ui/top-bar.test.tsx) | — | 30.12 ⏸ неприменимо: офлайн-кампания отключена (0072) [R1 №4](audit.md#прогон-r1-4--android-debug-сценарии-уровней-моки-30122026) |
+| LVL-27 | Отправка | — | — | 30.12 ⏸ проверяется на сервере [R1 №4](audit.md#прогон-r1-4--android-debug-сценарии-уровней-моки-30122026) |
+| LVL-28 | Главная | — | — | 30.12 ✅ [R1 №4](audit.md#прогон-r1-4--android-debug-сценарии-уровней-моки-30122026) |
 
 ### DLY
 

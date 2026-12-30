@@ -4,16 +4,15 @@ import type { AccessibilityActionEvent } from "react-native";
 
 import type { Idx } from "@reckon-path/engine";
 
-import type { PlayView } from "@entities/level";
-
 import type { BoardGeometry } from "../model/board-geometry";
 import { cellOrigin } from "../model/board-geometry";
 import { cellAccessibilityLabel } from "../model/describe-cell";
+import type { DescribedGame } from "../model/describe-cell";
 
 import { styles } from "./board-a11y-overlay-styles";
 
 interface IBoardA11yOverlay {
-  view: PlayView;
+  game: DescribedGame;
   flags: readonly Idx[];
   geometry: BoardGeometry;
   onCellPress: (idx: Idx) => void;
@@ -23,7 +22,7 @@ interface IBoardA11yOverlay {
 const FLAG_ACTION = "flag";
 
 const BoardA11yOverlay = ({
-  view,
+  game,
   flags,
   geometry,
   onCellPress,
@@ -37,13 +36,13 @@ const BoardA11yOverlay = ({
 
   return (
     <View style={styles.overlay}>
-      {view.board.kinds.map((_, idx) => {
+      {game.board.kinds.map((_, idx) => {
         const { x, y } = cellOrigin(geometry, idx);
         return (
           <Pressable
-            key={`${view.board.cols}-${idx}`}
+            key={`${game.board.cols}-${idx}`}
             accessibilityRole="button"
-            accessibilityLabel={cellAccessibilityLabel(t, view, idx, flags.includes(idx))}
+            accessibilityLabel={cellAccessibilityLabel(t, game, idx, flags.includes(idx))}
             accessibilityActions={[
               { name: "activate", label: t("play.cell.open") },
               { name: FLAG_ACTION, label: t("play.cell.flag") },

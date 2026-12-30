@@ -97,6 +97,9 @@ export const useCommerce = (user: string, country: string | undefined) => {
   const mutation = useMutation({
     retry: false,
     mutationFn: async ({ op, open }: { op: Pending; open: boolean }) => {
+      // Checked before saving: an order that was never sent must not block the exchange (проверка до сохранения: неотправленный заказ не должен блокировать обмен).
+      if (op.coins === undefined && !op.orderId && (!channel || channel.test !== op.test))
+        throw new Error("Channel unavailable");
       save(op);
       if (op.coins !== undefined) {
         const { wallet } = await exchangeCoins(op);
@@ -104,8 +107,6 @@ export const useCommerce = (user: string, country: string | undefined) => {
         return "swapped" as const;
       }
       if (op.kopecks === undefined) throw new Error("Invalid order");
-      if (!op.orderId && (!channel || channel.test !== op.test))
-        throw new Error("Channel unavailable");
       const order = op.orderId
         ? readData(
             await apiClient.GET("/commerce/orders/{id}", { params: { path: { id: op.orderId } } }),

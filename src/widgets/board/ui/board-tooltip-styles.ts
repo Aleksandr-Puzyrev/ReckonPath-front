@@ -3,13 +3,12 @@ import { StyleSheet } from "react-native-unistyles";
 export const styles = StyleSheet.create((theme) => ({
   anchor: {
     position: "absolute",
-    width: 0,
-    alignItems: "center",
+    left: 0,
+    alignItems: "flex-start",
     paddingBottom: theme.space[3],
   },
   bubble: {
-    position: "absolute",
-    bottom: theme.space[3],
+    maxWidth: "100%",
     paddingHorizontal: theme.space[4],
     paddingVertical: theme.space[3],
     borderRadius: theme.radius.s,
