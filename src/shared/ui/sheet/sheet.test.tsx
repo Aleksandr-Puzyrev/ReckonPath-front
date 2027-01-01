@@ -1,5 +1,6 @@
-import { act, render, screen } from "@testing-library/react-native";
+import { act, fireEvent, render, screen } from "@testing-library/react-native";
 import { BackHandler, Text } from "react-native";
+import { useKeyboardState } from "react-native-keyboard-controller";
 import { UnistylesRuntime } from "react-native-unistyles";
 
 import { ScreenFocusContext } from "../screen-focus";
@@ -197,5 +198,22 @@ describe("Sheet", () => {
     );
 
     expect(screen.getByText("content")).toBeOnTheScreen();
+  });
+
+  test("leaves room to scroll when it cannot rise above the keyboard (REL-73)", async () => {
+    jest.mocked(useKeyboardState).mockReturnValue(300);
+    jest.replaceProperty(UnistylesRuntime.screen, "height", 800);
+    await render(
+      <Sheet isOpen isScrollable onDismiss={jest.fn()}>
+        <Text>content</Text>
+      </Sheet>,
+    );
+    const layoutContent = (height: number) =>
+      fireEvent(screen.getByText("content"), "layout", { nativeEvent: { layout: { height } } });
+
+    await layoutContent(200);
+    expect(screen.getByTestId("sheet-keyboard-room")).toHaveStyle({ height: 0 });
+    await layoutContent(5000);
+    expect(screen.getByTestId("sheet-keyboard-room")).toHaveStyle({ height: 300 });
   });
 });

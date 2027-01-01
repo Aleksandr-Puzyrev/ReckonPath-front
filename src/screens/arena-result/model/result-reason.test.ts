@@ -31,7 +31,7 @@ describe("resultReasonOf", () => {
 
   test("names the backend's reasons", () => {
     expect(resultReasonOf(withResult("draw", "equal"), i18n.t)).toBe(
-      "оба нашли все цели — правило равных ходов",
+      "Оба нашли все цели — правило равных ходов",
     );
     expect(resultReasonOf(withResult("loss", "timeouts"), i18n.t)).toBe("Три пропуска хода");
     expect(resultReasonOf(withResult("win", "final"), i18n.t)).toBe("Финальный ход не помог");

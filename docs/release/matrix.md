@@ -69,8 +69,8 @@
 
 | ID | Действие | Тесты с ID | iOS | Android |
 | --- | --- | --- | --- | --- |
-| ACC-01 | Запуск | [home-screen](../../src/screens/home/ui/home-screen.test.tsx) | — | — |
-| ACC-02 | Запуск | — | — | — |
+| ACC-01 | Запуск | [home-screen](../../src/screens/home/ui/home-screen.test.tsx) | — | 01.01 ✅ сначала вход (0060) [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| ACC-02 | Запуск | — | — | 01.01 ✅ немецкий язык → выбор RU/EN, запомнен [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
 | ACC-03 | Запуск → уровни 1–3 → включить сеть | — | — | — |
 | ACC-04 | «Пропустить» | [home-screen](../../src/screens/home/ui/home-screen.test.tsx), [play-guides](../../src/screens/play/ui/play-guides.test.tsx) | — | — |
 | ACC-05 | Привязать новый Apple ID | — | — | — |
@@ -78,12 +78,12 @@
 | ACC-07 | Новый телефон → вход через Apple | — | — | — |
 | ACC-08 | На A пройти ур. 20 на 3★, на B — на 1★ офлайн, затем синхронизация | — | — | — |
 | ACC-09 | На A идёт матч, на B — «В бой» | — | — | — |
-| ACC-10 | Удалить аккаунт → войти снова через 10 дней | — | — | — |
-| ACC-11 | Прошло 30 дней | — | — | — |
-| ACC-12 | Первая смена ника | [nickname-note](../../src/features/change-nickname/model/nickname-note.test.ts), [nickname-screen](../../src/screens/profile/ui/nickname-screen.test.tsx) | — | — |
-| ACC-13 | Ник из стоп-листа / 2 символа / занятый (регистр не важен) | — | — | — |
-| ACC-14 | Открыть Арену | — | — | — |
-| ACC-15 | Легитимный клиент обновляет токен старым refresh | — | — | — |
+| ACC-10 | Удалить аккаунт → войти снова через 10 дней | — | — | 01.01 ✅ удаление и отмена кнопкой; сообщение — REL-77, исправлено [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| ACC-11 | Прошло 30 дней | — | — | 01.01 ⏸ зависит от сервера [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| ACC-12 | Первая смена ника | [nickname-note](../../src/features/change-nickname/model/nickname-note.test.ts), [nickname-screen](../../src/screens/profile/ui/nickname-screen.test.tsx) | — | 01.01 ✅ бесплатно → ◆ 100 → дата; падение REL-71 исправлено [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| ACC-13 | Ник из стоп-листа / 2 символа / занятый (регистр не важен) | — | — | 01.01 ✅ 2 символа и занятый ник; стоп-лист — на сервере [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| ACC-14 | Открыть Арену | — | — | 01.01 ✅ причина и срок, остальные вкладки доступны [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| ACC-15 | Легитимный клиент обновляет токен старым refresh | — | — | 01.01 ⏸ зависит от сервера [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
 
 ### LVL
 
@@ -142,37 +142,37 @@
 
 | ID | Действие | Тесты с ID | iOS | Android |
 | --- | --- | --- | --- | --- |
-| PVP-01 | A тапает обычную клетку на карте B | — | — | — |
-| PVP-02 | A пытается тапнуть | — | — | — |
-| PVP-03 | A попадает на бомбу | — | — | — |
-| PVP-04 | B тоже подрывается первым из двух ходов | — | — | — |
-| PVP-05 | — | — | — | — |
-| PVP-06 | Третий тайм-аут | — | — | — |
-| PVP-07 | A делает ход вовремя | — | — | — |
-| PVP-08 | — | — | — | — |
-| PVP-09 | A находит вторую, у B на один ход меньше | — | — | — |
-| PVP-10 | B находит её | — | — | — |
-| PVP-11 | B не находит / попадает на бомбу / тайм-аут | — | — | — |
-| PVP-12 | — | — | — | — |
-| PVP-13 | — | — | — | — |
-| PVP-14 | — | — | — | — |
-| PVP-15 | A сдаётся | — | — | — |
-| PVP-16 | A возвращается | — | — | — |
-| PVP-17 | — | — | — | — |
-| PVP-18 | 30 с | — | — | — |
-| PVP-19 | Убить под `game` с этим матчем | — | — | — |
-| PVP-20 | A сворачивает приложение на 20 с | — | — | — |
-| PVP-21 | Android «назад» | — | — | — |
-| PVP-22 | Экран итога | [rewards-of](../../src/screens/arena-result/model/rewards-of.test.ts) | — | — |
-| PVP-23 | — | — | — | — |
-| PVP-24 | Поражение − 30 | — | — | — |
-| PVP-25 | Четвёртая победа | [rewards-of](../../src/screens/arena-result/model/rewards-of.test.ts) | — | — |
-| PVP-26 | Сезон сменился во время матча | — | — | — |
-| PVP-27 | Эмоция 2 раза за 3 с | — | — | — |
-| PVP-28 | Просмотр WS-сообщений | — | — | — |
-| PVP-29 | Ход A | — | — | — |
-| PVP-30 | Начало хода | — | — | — |
-| PVP-31 | Старт матча с ботом | — | — | — |
+| PVP-01 | A тапает обычную клетку на карте B | — | — | 01.01 ✅ [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| PVP-02 | A пытается тапнуть | — | — | 01.01 ✅ запрос не уходит [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| PVP-03 | A попадает на бомбу | — | — | 01.01 ✅ пропуск хода [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| PVP-04 | B тоже подрывается первым из двух ходов | — | — | 01.01 ✅ [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| PVP-05 | — | — | — | 01.01 ✅ «(1/3)» [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| PVP-06 | Третий тайм-аут | — | — | 01.01 ✅ поражение [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| PVP-07 | A делает ход вовремя | — | — | 01.01 ⏸ заменено 0060 #9: тайм-ауты считаются за весь матч [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| PVP-08 | — | — | — | 01.01 ⏸ зависит от сервера [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| PVP-09 | A находит вторую, у B на один ход меньше | — | — | 01.01 ✅ [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| PVP-10 | B находит её | — | — | 01.01 ✅ ничья [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| PVP-11 | B не находит / попадает на бомбу / тайм-аут | — | — | 01.01 ✅ [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| PVP-12 | — | — | — | 01.01 ✅ [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| PVP-13 | — | — | — | 01.01 ⏸ зависит от сервера [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| PVP-14 | — | — | — | 01.01 ✅ лимит ходов [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| PVP-15 | A сдаётся | — | — | 01.01 ✅ [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| PVP-16 | A возвращается | — | — | 01.01 ✅ надпись о переподключении; сдвиг поля — REL-78, исправлено [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| PVP-17 | — | — | — | 01.01 ⏸ зависит от сервера [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| PVP-18 | 30 с | — | — | 01.01 ✅ экран аннулирования [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| PVP-19 | Убить под `game` с этим матчем | — | — | 01.01 ⏸ зависит от сервера [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| PVP-20 | A сворачивает приложение на 20 с | — | — | 01.01 ✅ состояние восстановлено [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| PVP-21 | Android «назад» | — | — | 01.01 ✅ окно «Give up?», таймер идёт [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| PVP-22 | Экран итога | [rewards-of](../../src/screens/arena-result/model/rewards-of.test.ts) | — | 01.01 ✅ [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| PVP-23 | — | — | — | 01.01 ⏸ зависит от сервера [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| PVP-24 | Поражение − 30 | — | — | 01.01 ⏸ зависит от сервера [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| PVP-25 | Четвёртая победа | [rewards-of](../../src/screens/arena-result/model/rewards-of.test.ts) | — | 01.01 ✅ +3 изумруда [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| PVP-26 | Сезон сменился во время матча | — | — | 01.01 ⏸ зависит от сервера [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| PVP-27 | Эмоция 2 раза за 3 с | — | — | 01.01 ✅ отправка и приём; пауза между эмоциями — тестом [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| PVP-28 | Просмотр WS-сообщений | — | — | 01.01 ⏸ зависит от сервера [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| PVP-29 | Ход A | — | — | 01.01 ✅ значок бомбы [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| PVP-30 | Начало хода | — | — | 01.01 ⏸ частично: таймеры 5, 10 и 20 с; размеры поля зависят от сервера [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| PVP-31 | Старт матча с ботом | — | — | 01.01 ✅ [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
 
 ### ARN
 
@@ -204,19 +204,19 @@
 
 | ID | Действие | Тесты с ID | iOS | Android |
 | --- | --- | --- | --- | --- |
-| SHP-01 | Купить | [purchase-item-mutation](../../src/entities/item/api/purchase-item-mutation.test.ts), [use-purchase-item](../../src/features/purchase-item/model/use-purchase-item.test.tsx), [shop-purchase](../../src/screens/shop/ui/shop-purchase.test.tsx) | — | — |
-| SHP-02 | Купить | [purchase-item-mutation](../../src/entities/item/api/purchase-item-mutation.test.ts), [use-purchase-item](../../src/features/purchase-item/model/use-purchase-item.test.tsx), [shop-purchase](../../src/screens/shop/ui/shop-purchase.test.tsx) | — | — |
-| SHP-03 | Повтор с тем же ключом | [purchase-item-mutation](../../src/entities/item/api/purchase-item-mutation.test.ts), [use-purchase-item](../../src/features/purchase-item/model/use-purchase-item.test.tsx) | — | — |
-| SHP-04 | — | [purchase-item-mutation](../../src/entities/item/api/purchase-item-mutation.test.ts), [shop-purchase](../../src/screens/shop/ui/shop-purchase.test.tsx) | — | — |
-| SHP-05 | Купить со старым кэшем | [purchase-item-mutation](../../src/entities/item/api/purchase-item-mutation.test.ts), [use-purchase-item](../../src/features/purchase-item/model/use-purchase-item.test.tsx) | — | — |
-| SHP-06 | Запрос в 12:00:08 / 12:00:15 | [purchase-item-mutation](../../src/entities/item/api/purchase-item-mutation.test.ts), [use-purchase-item](../../src/features/purchase-item/model/use-purchase-item.test.tsx), [shop-purchase](../../src/screens/shop/ui/shop-purchase.test.tsx) | — | — |
-| SHP-07 | Два игрока покупают одновременно | [use-purchase-item](../../src/features/purchase-item/model/use-purchase-item.test.tsx), [shop-purchase](../../src/screens/shop/ui/shop-purchase.test.tsx) | — | — |
-| SHP-08 | Открыть превью | [purchase-item-mutation](../../src/entities/item/api/purchase-item-mutation.test.ts), [shop-purchase](../../src/screens/shop/ui/shop-purchase.test.tsx) | — | — |
-| SHP-09 | Открыть набор | [shop-purchase](../../src/screens/shop/ui/shop-purchase.test.tsx) | — | — |
-| SHP-10 | Экипировать → открыть уровень | [use-board-skin](../../src/widgets/board/model/use-board-skin.test.tsx) | — | — |
-| SHP-11 | Открыть уровень | [use-board-skin](../../src/widgets/board/model/use-board-skin.test.tsx) | — | — |
-| SHP-12 | Победа в PvP | — | — | — |
-| SHP-13 | Открыть витрину | — | — | — |
+| SHP-01 | Купить | [purchase-item-mutation](../../src/entities/item/api/purchase-item-mutation.test.ts), [use-purchase-item](../../src/features/purchase-item/model/use-purchase-item.test.tsx), [shop-purchase](../../src/screens/shop/ui/shop-purchase.test.tsx) | — | 01.01 ✅ 2640 → 960 [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| SHP-02 | Купить | [purchase-item-mutation](../../src/entities/item/api/purchase-item-mutation.test.ts), [use-purchase-item](../../src/features/purchase-item/model/use-purchase-item.test.tsx), [shop-purchase](../../src/screens/shop/ui/shop-purchase.test.tsx) | — | 01.01 ✅ лист нехватки [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| SHP-03 | Повтор с тем же ключом | [purchase-item-mutation](../../src/entities/item/api/purchase-item-mutation.test.ts), [use-purchase-item](../../src/features/purchase-item/model/use-purchase-item.test.tsx) | — | 01.01 ⏸ есть тесты [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| SHP-04 | — | [purchase-item-mutation](../../src/entities/item/api/purchase-item-mutation.test.ts), [shop-purchase](../../src/screens/shop/ui/shop-purchase.test.tsx) | — | 01.01 ✅ один запрос [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| SHP-05 | Купить со старым кэшем | [purchase-item-mutation](../../src/entities/item/api/purchase-item-mutation.test.ts), [use-purchase-item](../../src/features/purchase-item/model/use-purchase-item.test.tsx) | — | 01.01 ✅ без списания; сообщение под шторкой — REL-74, исправлено [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| SHP-06 | Запрос в 12:00:08 / 12:00:15 | [purchase-item-mutation](../../src/entities/item/api/purchase-item-mutation.test.ts), [use-purchase-item](../../src/features/purchase-item/model/use-purchase-item.test.tsx), [shop-purchase](../../src/screens/shop/ui/shop-purchase.test.tsx) | — | 01.01 ✅ «Offer has ended» [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| SHP-07 | Два игрока покупают одновременно | [use-purchase-item](../../src/features/purchase-item/model/use-purchase-item.test.tsx), [shop-purchase](../../src/screens/shop/ui/shop-purchase.test.tsx) | — | 01.01 ✅ «Sold out» [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| SHP-08 | Открыть превью | [purchase-item-mutation](../../src/entities/item/api/purchase-item-mutation.test.ts), [shop-purchase](../../src/screens/shop/ui/shop-purchase.test.tsx) | — | 01.01 ✅ цена не ниже 30 % [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| SHP-09 | Открыть набор | [shop-purchase](../../src/screens/shop/ui/shop-purchase.test.tsx) | — | 01.01 ✅ «Complete», надеть набор [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| SHP-10 | Экипировать → открыть уровень | [use-board-skin](../../src/widgets/board/model/use-board-skin.test.tsx) | — | 01.01 ✅ обе темы [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| SHP-11 | Открыть уровень | [use-board-skin](../../src/widgets/board/model/use-board-skin.test.tsx) | — | 01.01 ⏸ есть тест [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| SHP-12 | Победа в PvP | — | — | 01.01 ✅ скин соперника; эффекты скрыты (0022) [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
+| SHP-13 | Открыть витрину | — | — | 01.01 ⏸ зависит от сервера [R1 №5](audit.md#прогон-r1-5--android-debug-вход-арена-и-витрина-моки-01012027) |
 
 ### ADS
 

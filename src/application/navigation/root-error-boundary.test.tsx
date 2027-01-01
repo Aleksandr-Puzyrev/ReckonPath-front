@@ -11,6 +11,9 @@ import { createQueryWrapper } from "@shared/test-utils/query-wrapper";
 
 import RootErrorBoundary from "./root-error-boundary";
 
+jest.mock("@gorhom/bottom-sheet", () =>
+  jest.requireActual("@shared/ui/sheet/test-utils/bottom-sheet-mock"),
+);
 jest.mock("expo", () => ({ ...jest.requireActual("expo"), reloadAppAsync: jest.fn() }));
 jest.mock("../providers/app-providers", () => ({
   __esModule: true,

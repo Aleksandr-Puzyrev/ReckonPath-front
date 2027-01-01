@@ -79,9 +79,13 @@ const Button = ({
       style={({ pressed }) => [styles.button, pressed && !isDisabled && styles.pressed]}
     >
       {hasGradient ? <Gradient name="primary" radius={theme.radius.l} /> : null}
-      <View style={[styles.content, icon === undefined && styles.wide, isLoading && styles.hidden]}>
+      {/* Android crashes when a loading switch flattens these wrappers and moves the label (Android падает, когда переход в загрузку схлопывает эти обёртки и переносит подпись). */}
+      <View
+        collapsable={false}
+        style={[styles.content, icon === undefined && styles.wide, isLoading && styles.hidden]}
+      >
         {icon}
-        <View style={icon === undefined && styles.grow}>
+        <View collapsable={false} style={icon === undefined && styles.grow}>
           <Text
             variant={TEXT_VARIANT[size]}
             style={styles.label}

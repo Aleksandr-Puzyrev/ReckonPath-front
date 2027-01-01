@@ -144,6 +144,7 @@ Agents record every answer to a clarifying question here (see the `clarify-task`
 | 0136 | [0136-analytics-and-integrity-deferred.md](0136-analytics-and-integrity-deferred.md) | Аналитика, App Attest и Play Integrity — после выхода первой версии; бета и публикация их не ждут. |
 | 0137 | [0137-rewarded-ad-limits.md](0137-rewarded-ad-limits.md) | Лимиты рекламы: сундук 3 в сутки с перерывом 3 часа, победа 6, кампания 5, серия 2 за 7 дней; что изменить в клиенте при подключении рекламы. |
 | 0138 | [0138-fence-announcement.md](0138-fence-announcement.md) | Озвучка заборов для скринридера: стороны, порядок, английские тексты. |
+| 0139 | [0139-deletion-cancelled-text.md](0139-deletion-cancelled-text.md) | Сообщение после отмены удаления аккаунта: «Удаление отменено» / «Account deletion cancelled». |
 
 ## Template
 

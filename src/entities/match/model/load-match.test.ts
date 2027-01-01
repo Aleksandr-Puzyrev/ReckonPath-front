@@ -39,4 +39,12 @@ describe("loadMatch", () => {
     expect(byId).toHaveBeenCalledWith("m1");
     expect(useMatchStore.getState().view?.status).toBe("done");
   });
+
+  test("tells whether the match was loaded (REL-75)", async () => {
+    current.mockResolvedValueOnce(matchViewMock({ id: "m1" }));
+    expect(await loadMatch("m1")).toBe(true);
+
+    current.mockRejectedValueOnce(new Error("offline"));
+    expect(await loadMatch("m1")).toBe(false);
+  });
 });

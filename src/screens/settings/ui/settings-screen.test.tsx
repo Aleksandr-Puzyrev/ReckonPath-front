@@ -18,6 +18,9 @@ const mockClipboard = { setStringAsync: jest.fn(async (_text: string) => true) }
 
 const mockParams: { changed?: string; at?: string } = {};
 
+jest.mock("@gorhom/bottom-sheet", () =>
+  jest.requireActual("@shared/ui/sheet/test-utils/bottom-sheet-mock"),
+);
 jest.mock("expo-router", () => ({
   get router() {
     return mockRouter;
@@ -152,6 +155,17 @@ describe("SettingsScreen", () => {
     await renderSettings();
 
     expect(screen.getByText("E-mail изменён")).toBeOnTheScreen();
+    delete mockParams.changed;
+    delete mockParams.at;
+  });
+
+  test("tells that the account deletion is cancelled (ACC-10, REL-77)", async () => {
+    mockParams.changed = "deletion";
+    mockParams.at = "1730000000000";
+
+    await renderSettings();
+
+    expect(screen.getByText("Удаление отменено")).toBeOnTheScreen();
     delete mockParams.changed;
     delete mockParams.at;
   });

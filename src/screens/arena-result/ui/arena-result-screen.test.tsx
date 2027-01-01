@@ -167,10 +167,13 @@ describe("ArenaResultScreen", () => {
           coins: 300,
           gems: 20,
         },
+        trophyNow: 205,
+        next: { league: "bronze", title: "Bronze", division: "I", min: 400 },
       },
     });
     await renderResult();
 
+    expect(screen.getByText("205 кубков. До BRONZE I — 195.")).toBeOnTheScreen();
     expect(screen.getByText("Новый дивизион")).toBeOnTheScreen();
     expect(screen.getByText("BRONZE II")).toBeOnTheScreen();
     await fireEvent.press(screen.getByTestId("league-next"));

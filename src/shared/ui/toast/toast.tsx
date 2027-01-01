@@ -1,15 +1,11 @@
-import { useEffect, useEffectEvent } from "react";
-import Animated, { FadeInDown, FadeOut } from "react-native-reanimated";
+import { use, useEffect, useEffectEvent } from "react";
 import { useUnistyles } from "react-native-unistyles";
 
-import { Text } from "../text";
+import { ScreenFocusContext } from "../screen-focus";
 
-import { styles } from "./toast-styles";
-
-export interface ToastMessage {
-  id: number;
-  text: string;
-}
+import ToastBubble from "./toast-bubble";
+import { useToastLayerStore } from "./toast-layer-store";
+import type { ToastMessage } from "./toast-message-type";
 
 interface IToast {
   message: ToastMessage | null;
@@ -18,6 +14,8 @@ interface IToast {
 
 const Toast = ({ message, onHide }: IToast) => {
   const { theme } = useUnistyles();
+  const isFocused = use(ScreenFocusContext);
+  const hasSheet = useToastLayerStore(({ sheets }) => sheets.length > 0);
   const hide = useEffectEvent(onHide);
 
   useEffect(() => {
@@ -26,23 +24,17 @@ const Toast = ({ message, onHide }: IToast) => {
     return () => clearTimeout(timer);
   }, [message, theme.motion.toast.duration]);
 
-  if (message === null) return null;
+  useEffect(() => {
+    if (message === null || !isFocused) return;
+    const layer = useToastLayerStore.getState();
+    layer.show(message);
+    return () => layer.hide(message);
+  }, [message, isFocused]);
 
-  return (
-    <Animated.View
-      key={message.id}
-      entering={FadeInDown.duration(theme.motion.duration.base)}
-      exiting={FadeOut.duration(theme.motion.duration.fast)}
-      style={styles.toast}
-      pointerEvents="none"
-      accessibilityLiveRegion="polite"
-      accessibilityRole="alert"
-    >
-      <Text variant="body.s" style={styles.text} numberOfLines={2}>
-        {message.text}
-      </Text>
-    </Animated.View>
-  );
+  // An open sheet covers the screen, so it shows the message itself (открытый лист закрывает экран, поэтому показывает сообщение сам).
+  if (message === null || (hasSheet && isFocused)) return null;
+
+  return <ToastBubble key={message.id} text={message.text} />;
 };
 
 export default Toast;

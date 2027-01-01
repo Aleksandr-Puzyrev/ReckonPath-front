@@ -45,7 +45,7 @@ const LeagueMoment = ({ promotion, result, onNext }: ILeagueMoment) => {
             {t("league.toNext", {
               count: trophyNow,
               trophies: formatNumber(trophyNow, i18n.language),
-              next: next.title,
+              next: stepLabelOf(next),
               left: formatNumber(Math.max(0, next.min - trophyNow), i18n.language),
             })}
           </Text>

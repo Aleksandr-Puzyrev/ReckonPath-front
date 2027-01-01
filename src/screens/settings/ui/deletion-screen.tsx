@@ -25,7 +25,11 @@ const DeletionScreen = () => {
   const { data: me } = useMeQuery();
   const [toast, setToast] = useState<ToastMessage | null>(null);
   const account = useRestoreAccount(
-    () => router.back(),
+    () =>
+      router.dismissTo({
+        pathname: "/settings",
+        params: { changed: "deletion", at: String(Date.now()) },
+      }),
     (messageKey) => setToast((current) => ({ id: (current?.id ?? 0) + 1, text: t(messageKey) })),
   );
   const { theme } = useUnistyles();

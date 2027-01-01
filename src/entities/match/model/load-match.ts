@@ -7,7 +7,9 @@ export const loadMatch = async (id: string) => {
   try {
     const current = await loadCurrentMatch();
     useMatchStore.getState().receive(current?.id === id ? current : await fetchMatch(id));
+    return true;
   } catch {
     // TODO: report failed match loads to Sentry once it is set up
+    return false;
   }
 };

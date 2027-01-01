@@ -1,9 +1,4 @@
-import {
-  BottomSheetBackdrop,
-  BottomSheetModal,
-  BottomSheetScrollView,
-  BottomSheetView,
-} from "@gorhom/bottom-sheet";
+import { BottomSheetBackdrop, BottomSheetModal, BottomSheetView } from "@gorhom/bottom-sheet";
 import type { BottomSheetBackdropProps } from "@gorhom/bottom-sheet";
 import type { PropsWithChildren, ReactNode } from "react";
 import { use, useEffect, useEffectEvent, useRef } from "react";
@@ -13,7 +8,9 @@ import { useUnistyles } from "react-native-unistyles";
 
 import { playSound } from "../../audio";
 import { ScreenFocusContext } from "../screen-focus";
+import { SheetToast } from "../toast";
 
+import SheetScroll from "./sheet-scroll";
 import { styles } from "./sheet-styles";
 
 interface ISheet {
@@ -35,7 +32,6 @@ const FullWindowSheetContainer = ({ children }: PropsWithChildren) => (
 const SCROLLABLE_KEYBOARD = {
   keyboardBehavior: "interactive",
   keyboardBlurBehavior: "restore",
-  android_keyboardInputMode: "adjustResize",
 } as const;
 
 const Sheet = ({
@@ -144,14 +140,15 @@ const Sheet = ({
       {...(isScrollable ? SCROLLABLE_KEYBOARD : {})}
     >
       {isScrollable ? (
-        <BottomSheetScrollView
-          contentContainerStyle={styles.content}
-          keyboardShouldPersistTaps="handled"
-        >
+        <SheetScroll>
           {children}
-        </BottomSheetScrollView>
+          {isVisible ? <SheetToast /> : null}
+        </SheetScroll>
       ) : (
-        <BottomSheetView style={styles.content}>{children}</BottomSheetView>
+        <BottomSheetView style={styles.content}>
+          {children}
+          {isVisible ? <SheetToast /> : null}
+        </BottomSheetView>
       )}
     </BottomSheetModal>
   );

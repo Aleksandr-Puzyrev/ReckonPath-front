@@ -29,6 +29,7 @@ const CHANGE_NOTICES = {
   password: "account.change.passwordDone",
   email: "account.change.emailDone",
   devices: "devices.signedOutAll",
+  deletion: "settings.delete.cancelled",
 } as const;
 
 const isChangeNotice = (changed: string): changed is keyof typeof CHANGE_NOTICES =>

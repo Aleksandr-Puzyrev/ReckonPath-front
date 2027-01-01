@@ -8,6 +8,8 @@ export const styles = StyleSheet.create((theme) => ({
     justifyContent: "center",
     alignItems: "center",
     overflow: "hidden",
+    // Android clips the whole content when a variant change drops the width instead of zeroing it (Android обрезает всё содержимое, когда смена вида убирает толщину рамки, а не обнуляет её).
+    borderWidth: 0,
     variants: {
       size: {
         l: { minHeight: theme.sizes.button.l },

@@ -215,7 +215,7 @@
         "targets_one": "All signals found in {{count}} move",
         "targets_other": "All signals found in {{count}} moves",
         "surrender": "Opponent gave up",
-        "draw": "both found all targets — equal-turns rule",
+        "draw": "Both found all targets — equal-turns rule",
         "timeouts": "Three missed turns",
         "maxTurns": "Turn limit — more targets wins",
         "final": "The final turn fell short",
@@ -1061,6 +1061,7 @@
       "scheduledTitle": "Account will be deleted on {{date}}",
       "scheduledBody": "Sign in before then to cancel the deletion.",
       "restore": "Cancel deletion",
+      "cancelled": "Account deletion cancelled",
       "passwordLabel": "Account password",
       "passwordHint": "Enter your password to confirm"
     },

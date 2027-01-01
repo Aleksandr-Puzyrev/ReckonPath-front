@@ -11,6 +11,9 @@ import { createQueryWrapper } from "@shared/test-utils/query-wrapper";
 
 import DeleteAccountSheet from "./delete-account-sheet";
 
+jest.mock("@gorhom/bottom-sheet", () =>
+  jest.requireActual("@shared/ui/sheet/test-utils/bottom-sheet-mock"),
+);
 jest.mock("@shared/ui/sheet", () => ({
   Sheet: ({ isOpen, children }: { isOpen: boolean; children: ReactNode }) =>
     isOpen ? children : null,

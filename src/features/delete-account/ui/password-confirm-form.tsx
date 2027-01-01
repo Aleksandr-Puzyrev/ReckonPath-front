@@ -49,6 +49,7 @@ const PasswordConfirmForm = ({ onDeleted, onError }: IPasswordConfirmForm) => {
         render={({ field, fieldState }) => (
           <TextField
             testID="delete-password"
+            isInSheet
             label={t("settings.delete.passwordLabel")}
             autoComplete="current-password"
             secureToggle={{ show: t("account.showPassword"), hide: t("account.hidePassword") }}

@@ -7,7 +7,7 @@ import { createQueryWrapper } from "@shared/test-utils/query-wrapper";
 
 import DeletionScreen from "./deletion-screen";
 
-const mockRouter = { back: jest.fn() };
+const mockRouter = { dismissTo: jest.fn() };
 
 jest.mock("expo-router", () => ({
   get router() {
@@ -21,7 +21,7 @@ describe("DeletionScreen", () => {
   afterEach(async () => {
     await cleanup();
     mockServer.reset();
-    mockRouter.back.mockClear();
+    mockRouter.dismissTo.mockClear();
   });
 
   test("shows the deletion date and cancels the deletion (design 26.4, decision 0040 #15)", async () => {
@@ -32,7 +32,12 @@ describe("DeletionScreen", () => {
     expect(screen.getByText("Войди до этой даты, чтобы отменить удаление.")).toBeOnTheScreen();
     await fireEvent.press(screen.getByTestId("deletion-restore"));
 
-    await waitFor(() => expect(mockRouter.back).toHaveBeenCalled());
+    await waitFor(() =>
+      expect(mockRouter.dismissTo).toHaveBeenCalledWith({
+        pathname: "/settings",
+        params: { changed: "deletion", at: expect.any(String) },
+      }),
+    );
     expect((await apiClient.GET("/me")).data?.flags.deletionScheduledAt).toBeNull();
   });
 
@@ -41,6 +46,11 @@ describe("DeletionScreen", () => {
 
     await fireEvent.press(await screen.findByTestId("deletion-restore"));
 
-    await waitFor(() => expect(mockRouter.back).toHaveBeenCalled());
+    await waitFor(() =>
+      expect(mockRouter.dismissTo).toHaveBeenCalledWith({
+        pathname: "/settings",
+        params: { changed: "deletion", at: expect.any(String) },
+      }),
+    );
   });
 });

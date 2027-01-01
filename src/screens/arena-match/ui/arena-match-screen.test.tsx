@@ -21,7 +21,7 @@ import type { ArenaCommand, ArenaEvent } from "@shared/ws";
 
 import ArenaMatchScreen from "./arena-match-screen";
 
-const mockRouter = { back: jest.fn(), replace: jest.fn(), push: jest.fn() };
+const mockRouter = { back: jest.fn(), replace: jest.fn(), push: jest.fn(), dismissTo: jest.fn() };
 const mockParams = { id: "match-live" };
 const mockSend = jest.fn((_command: ArenaCommand) => true);
 const mockListeners = new Set<(event: ArenaEvent) => void>();
@@ -124,6 +124,37 @@ describe("ArenaMatchScreen", () => {
     useMatchStore.getState().reset();
     useSettingsStore.getState().reset();
     mockServer.reset();
+  });
+
+  describe("when the match does not load (REL-75)", () => {
+    const failOnce = () =>
+      mockServer.use(
+        http.get(mockUrl("/arena/matches/current"), () => HttpResponse.json(null, { status: 500 })),
+      );
+
+    test("offers a retry that opens the match", async () => {
+      failOnce();
+      await render(<ArenaMatchScreen />, { wrapper: createQueryWrapper() });
+      const retry = await screen.findByTestId("match-retry");
+      mockServer.use(
+        http.get(mockUrl("/arena/matches/current"), () =>
+          HttpResponse.json(playingMatchMock({ seq: 5 })),
+        ),
+      );
+
+      await fireEvent.press(retry);
+
+      expect(await screen.findByTestId("match-board-area")).toBeOnTheScreen();
+    });
+
+    test("lets the player leave to the arena", async () => {
+      failOnce();
+      await render(<ArenaMatchScreen />, { wrapper: createQueryWrapper() });
+
+      await fireEvent.press(await screen.findByTestId("match-leave"));
+
+      expect(mockRouter.dismissTo).toHaveBeenCalledWith("/arena");
+    });
   });
 
   test("fits the board into the height a small phone leaves (REL-60)", async () => {
@@ -457,11 +488,13 @@ describe("ArenaMatchScreen", () => {
     test("tells that the rival is reconnecting while the server sees them offline", async () => {
       const view = playingMatchMock({ seq: 5, rivalOnline: true });
       await renderMatch(view);
-      expect(screen.queryByTestId("rival-offline")).toBeNull();
+      expect(screen.queryByText("Соперник переподключается")).toBeNull();
 
       await receive({ ...view, seq: 6, rivalOnline: false });
 
-      expect(screen.getByText("Соперник переподключается")).toBeOnTheScreen();
+      expect(screen.getByTestId("rival-description")).toHaveTextContent(
+        "Соперник переподключается",
+      );
     });
 
     test("shows the final turn banner from the server", async () => {

@@ -28,6 +28,14 @@ describe("Button", () => {
     expect(screen.getByText("View").parent).toHaveStyle({ flexGrow: 1 });
   });
 
+  test("keeps the label wrappers native so Android does not move the label (REL-71)", async () => {
+    await render(<Button label="Save" />);
+
+    const wrapper = screen.getByText("Save").parent;
+    expect(wrapper).toHaveProp("collapsable", false);
+    expect(wrapper?.parent).toHaveProp("collapsable", false);
+  });
+
   test("reports a press when idle", async () => {
     const onPress = jest.fn();
     await render(<Button label="Сохранить" onPress={onPress} />);

@@ -43,6 +43,7 @@ const SupportForm = ({ topic, title, onSent, onError }: ISupportForm) => {
         render={({ field }) => (
           <TextField
             testID="support-message"
+            isInSheet
             label={t(SUPPORT_TEXTS[topic].field)}
             counter={`${field.value.length} / ${SUPPORT_MESSAGE_MAX}`}
             maxLength={SUPPORT_MESSAGE_MAX}

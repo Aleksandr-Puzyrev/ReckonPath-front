@@ -12,6 +12,12 @@ export const styles = StyleSheet.create((theme) => ({
   },
   title: {
     flexDirection: "row",
+    flexWrap: "wrap",
+    alignItems: "center",
+    columnGap: theme.space[2],
+  },
+  amount: {
+    flexDirection: "row",
     alignItems: "center",
     gap: theme.space[2],
   },

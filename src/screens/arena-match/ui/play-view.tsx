@@ -46,10 +46,12 @@ const PlayView = ({ view, actions, emotes, onMenu }: IPlayView) => {
   const isTraining = view.kind === "training";
   const turnMs = format.moveSeconds * MS_PER_SECOND;
   const gameMs = Date.parse(view.deadline) - Date.parse(view.startsAt ?? view.serverTime);
-  const rivalDescription =
+  const rivalLine =
     rival.bot === true
       ? t("vs.bot")
       : rivalLineOf(rival.trophies, rival.look.title?.title, i18n.language);
+  const isRivalOffline = view.rivalOnline === false;
+  const rivalDescription = isRivalOffline ? t("match.oppReconnecting") : rivalLine;
   const firstTurnHint = me.moves === 0 ? "arenaTraining.tap" : "arenaTraining.turns";
   const trainingHint =
     view.last?.kind === "bomb" && view.last.by === "me" ? "arenaTraining.bomb" : firstTurnHint;
@@ -73,9 +75,11 @@ const PlayView = ({ view, actions, emotes, onMenu }: IPlayView) => {
             status={
               <>
                 <Text
+                  testID="rival-description"
                   variant="caption"
                   style={styles.secondary}
-                  numberOfLines={rival.bot === true || isTraining ? 2 : 1}
+                  numberOfLines={rival.bot === true || isTraining || isRivalOffline ? 2 : 1}
+                  accessibilityLiveRegion="polite"
                 >
                   {isTraining ? t("arenaTraining.subtitle") : rivalDescription}
                 </Text>
@@ -106,16 +110,6 @@ const PlayView = ({ view, actions, emotes, onMenu }: IPlayView) => {
           {t(trainingHint)}
         </Text>
       )}
-      {view.rivalOnline === false ? (
-        <Text
-          variant="caption"
-          style={styles.turnLine}
-          testID="rival-offline"
-          accessibilityLiveRegion="polite"
-        >
-          {t("match.oppReconnecting")}
-        </Text>
-      ) : null}
       <View testID="match-board-area" style={styles.boardArea} onLayout={handleLayout}>
         {game.layout === null || boardSize === 0 ? null : (
           <BoardRemote

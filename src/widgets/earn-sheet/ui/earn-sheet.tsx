@@ -56,12 +56,14 @@ const EarnSheet = ({
         ) : (
           <View style={[styles.title, styles.heading]}>
             <Text variant="display.m">{t("earn.short")}</Text>
-            {currency === "emeralds" ? (
-              <EmeraldIcon width={iconSize} height={iconSize} />
-            ) : (
-              <CoinIcon width={iconSize} height={iconSize} />
-            )}
-            <Text variant="display.m">{shortBy}</Text>
+            <View style={styles.amount}>
+              {currency === "emeralds" ? (
+                <EmeraldIcon width={iconSize} height={iconSize} />
+              ) : (
+                <CoinIcon width={iconSize} height={iconSize} />
+              )}
+              <Text variant="display.m">{shortBy}</Text>
+            </View>
           </View>
         )}
         {wallet === undefined ? null : (

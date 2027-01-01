@@ -119,6 +119,11 @@ export const styles = StyleSheet.create((theme, runtime) => ({
     alignItems: "center",
     justifyContent: "center",
   },
+  loadError: {
+    flex: 1,
+    justifyContent: "center",
+    gap: theme.space[4],
+  },
   turnLine: {
     textAlign: "center",
     color: theme.colors.text.secondary,
