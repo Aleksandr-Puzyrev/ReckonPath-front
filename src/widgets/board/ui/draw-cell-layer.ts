@@ -5,6 +5,7 @@ import { cellOrigin } from "../model/board-geometry";
 import type { BoardScene } from "../model/board-scene";
 import type { CellVisual } from "../model/cell-visuals";
 
+import { drawFences } from "./draw-fences";
 import {
   diagonalGradient,
   drawTexture,
@@ -443,4 +444,6 @@ export const drawCellLayer = (
 ) => {
   "worklet";
   visuals.forEach((visual, idx) => drawCell(canvas, scene, visual, idx, fx));
+  // The error ring covers the gap with the fences that cut the cell off (рамка ошибки закрывает зазор с заборами, которые отрезали клетку).
+  if (visuals.some(({ emphasis }) => emphasis === "error")) drawFences(canvas, scene);
 };

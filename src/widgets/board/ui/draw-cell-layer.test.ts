@@ -3,7 +3,7 @@ import type { SkCanvas } from "@shopify/react-native-skia";
 import { computeBoardGeometry } from "../model/board-geometry";
 import { createBoardPaths } from "../model/board-paths";
 import { boardSkinFor } from "../model/board-skin";
-import type { CellContent } from "../model/cell-visuals";
+import type { CellContent, CellEmphasis } from "../model/cell-visuals";
 
 import { drawCellLayer } from "./draw-cell-layer";
 import { drawIcon } from "./draw-helpers";
@@ -16,6 +16,8 @@ jest.mock("./draw-helpers", () => ({
   drawTexture: jest.fn(),
   roundRect: (x: number, y: number, width: number, height: number) => ({ x, y, width, height }),
   solidPaint: (color: string) => color,
+  strokePaint: (color: string) => `stroke ${color}`,
+  glowPaint: (color: string) => `glow ${color}`,
 }));
 
 const geometry = computeBoardGeometry(5, 5, 358);
@@ -72,5 +74,33 @@ describe.each(["light", "dark"] as const)("board answers in %s mode", (theme) =>
   test("keeps the arrow for course mode", () => {
     draw({ type: "direction", dir: "E" });
     expect(drawIcon).toHaveBeenCalledTimes(1);
+  });
+
+  const FENCE = { x: 60, y: 10, width: 6, height: 40 };
+  const paintsOf = (emphasis: CellEmphasis) => {
+    const canvas = { save: jest.fn(), restore: jest.fn(), drawRRect: jest.fn() };
+    const visual = {
+      content: { type: "hidden", hasFlag: false, ghost: null } as const,
+      emphasis,
+      isStale: false,
+      isFogged: false,
+      isLast: false,
+      hasBombNear: false,
+      isBeacon: false,
+      isBuoy: false,
+    };
+    drawCellLayer(canvas as unknown as SkCanvas, { ...scene, fences: [FENCE] }, [visual], fx);
+    return canvas.drawRRect.mock.calls.map(([, paint]) => paint);
+  };
+
+  test("keeps the fences above the ring of a cut-off cell (REL-82)", () => {
+    const paints = paintsOf("error");
+
+    expect(paints[0]).toBe(`stroke ${skin.elements.mineBadge}`);
+    expect(paints.at(-1)).toBe(skin.elements.fence);
+  });
+
+  test("leaves the fences to the static layer without an error", () => {
+    expect(paintsOf("none")).toEqual([]);
   });
 });
