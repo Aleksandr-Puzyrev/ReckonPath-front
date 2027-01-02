@@ -123,19 +123,19 @@
 | ID | Действие | Тесты с ID | iOS | Android |
 | --- | --- | --- | --- | --- |
 | DLY-01 | Открыть дейли | — | 23.12 ✅ тот же уровень, что на Android [iOS R1 №1](audit.md#прогон-r1-1--ios-debug-хостинг-23122026) | 23.12 ✅ «Лесной берег» 7×7 [R1 №1](audit.md#прогон-r1-1--android-debug-хостинг-23122026) |
-| DLY-02 | Дождаться 03:00 | [day-key](../../src/entities/daily/model/day-key.test.ts), [daily-card](../../src/widgets/daily-card/ui/daily-card.test.tsx) | — | — |
-| DLY-03 | Закончить в 00:03 | — | — | — |
+| DLY-02 | Дождаться 03:00 | [day-key](../../src/entities/daily/model/day-key.test.ts), [daily-card](../../src/widgets/daily-card/ui/daily-card.test.tsx) | — | 02.01 ✅ день и таймер сменились в 00:00 UTC [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| DLY-03 | Закончить в 00:03 | — | — | 02.01 ⏸ заменено 0061 #11–12: «День закончился» [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
 | DLY-04 | «Сыграть ещё» → победа за меньшее число ходов | — | — | 24.12 ✅ переигровка без награды и топа, зачёт 2 хода сохранён [R1 №3](audit.md#прогон-r1-3--android-debug-сценарии-матрицы-24122026); подпись — REL-32 |
-| DLY-05 | «Заново» | — | — | — |
+| DLY-05 | «Заново» | — | — | 02.01 ✅ предупреждение и «Attempt 2»; поражение не пишется (0061 #1) [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
 | DLY-06 | Итог | — | — | 24.12 ⏸ рекламное продолжение скрыто (0061 #4); обычный итог ✅ «Place 1 of 1» [R1 №3](audit.md#прогон-r1-3--android-debug-сценарии-матрицы-24122026) |
-| DLY-07 | Синхронизация | — | — | — |
-| DLY-08 | Синхронизация | — | — | — |
-| DLY-09 | «Восстановить за рекламу» | [restore-offer](../../src/features/restore-streak/model/restore-offer.test.ts), [use-restore-streak](../../src/features/restore-streak/model/use-restore-streak.test.tsx), [daily-screen](../../src/screens/daily/ui/daily-screen.test.tsx) | — | — |
-| DLY-10 | Пропуск → открыть дейли | [restore-offer](../../src/features/restore-streak/model/restore-offer.test.ts), [daily-screen](../../src/screens/daily/ui/daily-screen.test.tsx) | — | — |
-| DLY-11 | Открыть дейли | [streak-summary](../../src/entities/streak/model/streak-summary.test.ts), [restore-offer](../../src/features/restore-streak/model/restore-offer.test.ts) | — | — |
-| DLY-12 | Победа в дейли | — | — | — |
-| DLY-13 | Завтра открыть офлайн (переопределения загружены сегодня) | — | — | — |
-| DLY-14 | — | — | — | — |
+| DLY-07 | Синхронизация | — | — | 02.01 ⏸ офлайн-дейли нет (0061 #1); без сети — «Нужна сеть» ✅ [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| DLY-08 | Синхронизация | — | — | 02.01 ⏸ офлайн-дейли нет (0061 #1) [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| DLY-09 | «Восстановить за рекламу» | [restore-offer](../../src/features/restore-streak/model/restore-offer.test.ts), [use-restore-streak](../../src/features/restore-streak/model/use-restore-streak.test.tsx), [daily-screen](../../src/screens/daily/ui/daily-screen.test.tsx) | — | 02.01 ✅ за 30 изумрудов: 12 → 13; за рекламу скрыто, пластыря нет (0061 #4, #7) [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| DLY-10 | Пропуск → открыть дейли | [restore-offer](../../src/features/restore-streak/model/restore-offer.test.ts), [daily-screen](../../src/screens/daily/ui/daily-screen.test.tsx) | — | 02.01 ✅ [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| DLY-11 | Открыть дейли | [streak-summary](../../src/entities/streak/model/streak-summary.test.ts), [restore-offer](../../src/features/restore-streak/model/restore-offer.test.ts) | — | 02.01 ✅ серия 0, лучшая 19 [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| DLY-12 | Победа в дейли | — | — | 02.01 ✅ серия 7; бейджа нет (0061 #10) [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| DLY-13 | Завтра открыть офлайн (переопределения загружены сегодня) | — | — | 02.01 ⏸ офлайн-дейли нет (0061 #1) [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| DLY-14 | — | — | — | 02.01 ⏸ пуши — на телефоне [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
 | DLY-15 | Открыть | [day-leaderboard](../../src/widgets/day-leaderboard/ui/day-leaderboard.test.tsx) | — | 23.12 ⚠️ частично: поле не раскрыто, «Your rank — after your attempt», топа и медианы не видно — проверить на дне с результатами [R1 №1](audit.md#прогон-r1-1--android-debug-хостинг-23122026); 24.12 ✅ до попытки без спойлеров, после — своя строка с временем [R1 №3](audit.md#прогон-r1-3--android-debug-сценарии-матрицы-24122026) |
 
 ### PVP
@@ -179,26 +179,26 @@
 | ID | Действие | Тесты с ID | iOS | Android |
 | --- | --- | --- | --- | --- |
 | ARN-01 | Открыть Арену | [arena-unlock](../../src/features/arena-access/model/arena-unlock.test.ts) | — | 24.12 ✅ preview, главная арены [R1 №3](audit.md#прогон-r1-3--android-debug-сценарии-матрицы-24122026) |
-| ARN-02 | «В бой» | [account-store](../../src/entities/session/model/account-store.test.ts) | — | — |
-| ARN-03 | «В бой» | — | — | — |
-| ARN-04 | «В бой» со старой картой | — | — | — |
-| ARN-05 | «В бой» | — | — | — |
-| ARN-06 | «В бой», ждать | — | — | — |
-| ARN-07 | «Отмена» / сворачивание | — | — | — |
-| ARN-08 | Снова в поиск, других нет | — | — | — |
-| ARN-09 | Оба в поиске | — | — | — |
-| ARN-10 | 20 матчей | — | — | — |
-| ARN-11 | «Против карты» | — | — | — |
-| ARN-12 | Решить за 9 / 11 / 13 ходов (бомба и тайм-аут = +1) | — | — | — |
-| ARN-13 | — | — | — | — |
-| ARN-14 | Поставить 5-ю бомбу на 7×7 (лимит 4) | [map-edit](../../src/entities/arena-map/model/map-edit.test.ts), [arena-map-screen](../../src/screens/arena-map/ui/arena-map-screen.test.tsx) | — | — |
-| ARN-15 | Поставить 4-ю бомбу | [map-edit](../../src/entities/arena-map/model/map-edit.test.ts) | — | — |
-| ARN-16 | Заборами отрезать угол поля | — | — | — |
-| ARN-17 | Цель на скалу / бомба на цель / мост не на ручей | [map-edit](../../src/entities/arena-map/model/map-edit.test.ts), [arena-map-screen](../../src/screens/arena-map/ui/arena-map-screen.test.tsx) | — | — |
-| ARN-18 | «Назад» | — | — | — |
-| ARN-19 | RANDOM × 20 | — | — | — |
-| ARN-20 | Сохранение / вход в очередь | — | — | — |
-| ARN-21 | «Забрать» дважды быстро | — | — | — |
+| ARN-02 | «В бой» | [account-store](../../src/entities/session/model/account-store.test.ts) | — | 02.01 ⏸ гостей нет (0060, 0072) [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| ARN-03 | «В бой» | — | — | 02.01 ⏸ карту выбирают на подготовке к матчу; арена без карты не проверена [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| ARN-04 | «В бой» со старой картой | — | — | 02.01 ✅ отказ сервера: «Fix your map before the match» [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| ARN-05 | «В бой» | — | — | 02.01 ✅ на моках; подбор по кубкам — сервер [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| ARN-06 | «В бой», ждать | — | — | 02.01 ✅ «Play vs a map» с 10 с, тренировочный соперник с 20 с [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| ARN-07 | «Отмена» / сворачивание | — | — | 02.01 ✅ «Отмена» и сворачивание (REL-80 исправлен) [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| ARN-08 | Снова в поиск, других нет | — | — | 02.01 ⏸ зависит от сервера [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| ARN-09 | Оба в поиске | — | — | 02.01 ⏸ зависит от сервера [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| ARN-10 | 20 матчей | — | — | 02.01 ⏸ зависит от сервера [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| ARN-11 | «Против карты» | — | — | 02.01 ⏸ зависит от сервера [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| ARN-12 | Решить за 9 / 11 / 13 ходов (бомба и тайм-аут = +1) | — | — | 02.01 ⏸ зависит от сервера [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| ARN-13 | — | — | — | 02.01 ⏸ зависит от сервера [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| ARN-14 | Поставить 5-ю бомбу на 7×7 (лимит 4) | [map-edit](../../src/entities/arena-map/model/map-edit.test.ts), [arena-map-screen](../../src/screens/arena-map/ui/arena-map-screen.test.tsx) | — | 02.01 ✅ «Limit: 4» (REL-79 исправлен) [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| ARN-15 | Поставить 4-ю бомбу | [map-edit](../../src/entities/arena-map/model/map-edit.test.ts) | — | 02.01 ✅ лимит 3 (REL-79 исправлен) [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| ARN-16 | Заборами отрезать угол поля | — | — | 02.01 ✅ подсветка и черновик (REL-79 исправлен) [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| ARN-17 | Цель на скалу / бомба на цель / мост не на ручей | [map-edit](../../src/entities/arena-map/model/map-edit.test.ts), [arena-map-screen](../../src/screens/arena-map/ui/arena-map-screen.test.tsx) | — | 02.01 ✅ (REL-79 исправлен) [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| ARN-18 | «Назад» | — | — | 02.01 ✅ [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| ARN-19 | RANDOM × 20 | — | — | 02.01 ⏸ случайную карту даёт сервер [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| ARN-20 | Сохранение / вход в очередь | — | — | 02.01 ⏸ зависит от сервера [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| ARN-21 | «Забрать» дважды быстро | — | — | 02.01 ✅ один запрос, награда одна [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
 
 ### SHP
 
@@ -222,47 +222,47 @@
 
 | ID | Действие | Тесты с ID | iOS | Android |
 | --- | --- | --- | --- | --- |
-| ADS-01 | Досмотреть | [ad-queries](../../src/entities/ad/api/ad-queries.test.ts), [watch-rewarded-ad](../../src/entities/ad/model/watch-rewarded-ad.test.ts) | — | — |
-| ADS-02 | — | [watch-rewarded-ad](../../src/entities/ad/model/watch-rewarded-ad.test.ts) | — | — |
-| ADS-03 | — | [ad-queries](../../src/entities/ad/api/ad-queries.test.ts) | — | — |
-| ADS-04 | Лист «Как заработать» | [ad-queries](../../src/entities/ad/api/ad-queries.test.ts), [watch-rewarded-ad](../../src/entities/ad/model/watch-rewarded-ad.test.ts) | — | — |
-| ADS-05 | Пройти 3 уровня | [interstitial-rule](../../src/entities/ad/model/interstitial-rule.test.ts), [use-interstitial](../../src/features/show-interstitial/model/use-interstitial.test.tsx) | — | — |
-| ADS-06 | 3-й завершённый уровень | [interstitial-rule](../../src/entities/ad/model/interstitial-rule.test.ts), [use-interstitial](../../src/features/show-interstitial/model/use-interstitial.test.tsx) | — | — |
-| ADS-07 | Завершить уровень | [interstitial-rule](../../src/entities/ad/model/interstitial-rule.test.ts), [use-interstitial](../../src/features/show-interstitial/model/use-interstitial.test.tsx) | — | — |
-| ADS-08 | Первая реклама | [prepare-ads-consent](../../src/entities/ad/model/prepare-ads-consent.test.ts) | — | — |
-| ADS-09 | Любая реклама | — | — | — |
-| ADS-10 | «+3 за рекламу» | [watch-rewarded-ad](../../src/entities/ad/model/watch-rewarded-ad.test.ts) | — | — |
+| ADS-01 | Досмотреть | [ad-queries](../../src/entities/ad/api/ad-queries.test.ts), [watch-rewarded-ad](../../src/entities/ad/model/watch-rewarded-ad.test.ts) | — | 02.01 ⏸ реклама не подключена [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| ADS-02 | — | [watch-rewarded-ad](../../src/entities/ad/model/watch-rewarded-ad.test.ts) | — | 02.01 ⏸ реклама не подключена [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| ADS-03 | — | [ad-queries](../../src/entities/ad/api/ad-queries.test.ts) | — | 02.01 ⏸ реклама не подключена [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| ADS-04 | Лист «Как заработать» | [ad-queries](../../src/entities/ad/api/ad-queries.test.ts), [watch-rewarded-ad](../../src/entities/ad/model/watch-rewarded-ad.test.ts) | — | 02.01 ⏸ реклама не подключена [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| ADS-05 | Пройти 3 уровня | [interstitial-rule](../../src/entities/ad/model/interstitial-rule.test.ts), [use-interstitial](../../src/features/show-interstitial/model/use-interstitial.test.tsx) | — | 02.01 ⏸ реклама не подключена [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| ADS-06 | 3-й завершённый уровень | [interstitial-rule](../../src/entities/ad/model/interstitial-rule.test.ts), [use-interstitial](../../src/features/show-interstitial/model/use-interstitial.test.tsx) | — | 02.01 ⏸ реклама не подключена [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| ADS-07 | Завершить уровень | [interstitial-rule](../../src/entities/ad/model/interstitial-rule.test.ts), [use-interstitial](../../src/features/show-interstitial/model/use-interstitial.test.tsx) | — | 02.01 ⏸ реклама не подключена [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| ADS-08 | Первая реклама | [prepare-ads-consent](../../src/entities/ad/model/prepare-ads-consent.test.ts) | — | 02.01 ⏸ реклама не подключена [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| ADS-09 | Любая реклама | — | — | 02.01 ⏸ реклама не подключена [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| ADS-10 | «+3 за рекламу» | [watch-rewarded-ad](../../src/entities/ad/model/watch-rewarded-ad.test.ts) | — | 02.01 ⏸ реклама не подключена [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
 
 ### FRN
 
 | ID | Действие | Тесты с ID | iOS | Android |
 | --- | --- | --- | --- | --- |
-| FRN-01 | «Добавить друга» | — | — | — |
+| FRN-01 | «Добавить друга» | — | — | 02.01 ⏸ гостей нет (0060, 0072) [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
 | FRN-02 | Поиск по нику «kir» | [add-friend-sheet](../../src/widgets/add-friend-sheet/ui/add-friend-sheet.test.tsx) | — | 24.12 ✅ «tes» → test2 «Friends», test3 «Add» [R1 №3](audit.md#прогон-r1-3--android-debug-сценарии-матрицы-24122026) |
-| FRN-03 | B отправляет заявку A | [add-friend-sheet](../../src/widgets/add-friend-sheet/ui/add-friend-sheet.test.tsx) | — | — |
-| FRN-04 | Принять ещё одну заявку | [friends-screen](../../src/screens/friends/ui/friends-screen.test.tsx), [add-friend-sheet](../../src/widgets/add-friend-sheet/ui/add-friend-sheet.test.tsx) | — | — |
-| FRN-05 | Установка → онбординг → привязка | — | — | — |
-| FRN-06 | Переход по ссылке | — | — | — |
-| FRN-07 | «Вызвать», друг принимает | — | — | — |
-| FRN-08 | «Вызвать» | — | — | — |
-| FRN-09 | 60 с без ответа | [friends-challenge](../../src/screens/friends/ui/friends-challenge.test.tsx) | — | — |
-| FRN-10 | Друг открывает push через 2 мин | — | — | — |
-| FRN-11 | Заблокировать друга | [friends-screen](../../src/screens/friends/ui/friends-screen.test.tsx), [player-profile-actions](../../src/screens/player-profile/ui/player-profile-actions.test.tsx) | — | — |
+| FRN-03 | B отправляет заявку A | [add-friend-sheet](../../src/widgets/add-friend-sheet/ui/add-friend-sheet.test.tsx) | — | 02.01 ✅ [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| FRN-04 | Принять ещё одну заявку | [friends-screen](../../src/screens/friends/ui/friends-screen.test.tsx), [add-friend-sheet](../../src/widgets/add-friend-sheet/ui/add-friend-sheet.test.tsx) | — | 02.01 ✅ «Friend limit reached (200)» [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| FRN-05 | Установка → онбординг → привязка | — | — | 02.01 ⏸ установка по ссылке — на телефоне [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| FRN-06 | Переход по ссылке | — | — | 02.01 ⏸ зависит от сервера [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| FRN-07 | «Вызвать», друг принимает | — | — | 02.01 ✅ входящий вызов открыл дружеский матч [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| FRN-08 | «Вызвать» | — | — | 02.01 ✅ кнопка неактивна; отказ — «can’t play right now» [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| FRN-09 | 60 с без ответа | [friends-challenge](../../src/screens/friends/ui/friends-challenge.test.tsx) | — | 02.01 ✅ «No answer from Kira» [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| FRN-10 | Друг открывает push через 2 мин | — | — | 02.01 ✅ «This challenge is no longer active» из плашки; открытие из пуша — на телефоне [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| FRN-11 | Заблокировать друга | [friends-screen](../../src/screens/friends/ui/friends-screen.test.tsx), [player-profile-actions](../../src/screens/player-profile/ui/player-profile-actions.test.tsx) | — | 02.01 ✅ дружба снята, в поиске нет [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
 
 ### NET
 
 | ID | Действие | Тесты с ID | iOS | Android |
 | --- | --- | --- | --- | --- |
-| NET-01 | Запуск | [root-stack](../../src/application/navigation/root-stack.test.tsx), [update-screen](../../src/screens/system/ui/update-screen.test.tsx) | — | — |
-| NET-02 | Запуск | [root-stack](../../src/application/navigation/root-stack.test.tsx), [system-notice-store](../../src/entities/app-config/model/system-notice-store.test.ts) | — | — |
-| NET-03 | Любой запрос | [use-system-signal-refetch](../../src/application/query/use-system-signal-refetch.test.tsx) | — | — |
-| NET-04 | Запуск | [root-stack](../../src/application/navigation/root-stack.test.tsx), [maintenance-screen](../../src/screens/system/ui/maintenance-screen.test.tsx) | — | — |
-| NET-05 | «В бой» | — | — | — |
+| NET-01 | Запуск | [root-stack](../../src/application/navigation/root-stack.test.tsx), [update-screen](../../src/screens/system/ui/update-screen.test.tsx) | — | 02.01 ✅ [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| NET-02 | Запуск | [root-stack](../../src/application/navigation/root-stack.test.tsx), [system-notice-store](../../src/entities/app-config/model/system-notice-store.test.ts) | — | 02.01 ✅ «Later» скрыл лист; сутки не ждали [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| NET-03 | Любой запрос | [use-system-signal-refetch](../../src/application/query/use-system-signal-refetch.test.tsx) | — | 02.01 ✅; во время матча не проверено [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| NET-04 | Запуск | [root-stack](../../src/application/navigation/root-stack.test.tsx), [maintenance-screen](../../src/screens/system/ui/maintenance-screen.test.tsx) | — | 02.01 ✅ экран и «Check again»; офлайн-кампания выключена [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| NET-05 | «В бой» | — | — | 02.01 ⏸ закрыто экраном техработ, плашки нет (0033 #12) [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
 | NET-06 | Открыть Витрину / Лидерборды | [shop-screen](../../src/screens/shop/ui/shop-screen.test.tsx) | — | 23.12 ✅ витрина из кэша с пометкой [R1 №1](audit.md#прогон-r1-1--android-debug-хостинг-23122026), покупка не нажималась |
-| NET-07 | Матч | — | — | — |
-| NET-08 | Дейли и матч | — | — | — |
-| NET-09 | — | [session-api](../../src/entities/session/api/session-api.test.ts) | — | — |
+| NET-07 | Матч | — | — | 02.01 ✅ задержка 1 с [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| NET-08 | Дейли и матч | — | — | 02.01 ✅ часы сервера на 2 ч впереди телефона [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
+| NET-09 | — | [session-api](../../src/entities/session/api/session-api.test.ts) | — | 02.01 ⏸ проверяется тестом [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
 | NET-10 | Перезапуск приложения | — | — | — |
-| NET-11 | Вернуться | — | — | — |
+| NET-11 | Вернуться | — | — | 02.01 ✅ уровень: «Continue or start over?»; матч — PVP-20 [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |
 | NET-12 | RU → EN | [change-language](../../src/features/change-language/model/change-language.test.ts), [settings-screen](../../src/screens/settings/ui/settings-screen.test.tsx) | 24.12 ✅ RU ↔ EN без перезапуска после REL-20; события ждут REL-13 | 24.12 ✅ после исправления REL-20: интерфейс и названия уровней без перезапуска; события ждут REL-13 [R1 №2](audit.md#прогон-r1-2--android-debug-хостинг-24122026) |
-| NET-13 | — | [system-theme](../../src/shared/theme/system-theme.test.ts) | — | — |
+| NET-13 | — | [system-theme](../../src/shared/theme/system-theme.test.ts) | — | 02.01 ✅ [R1 №6](audit.md#прогон-r1-6--android-debug-дейли-друзья-карты-и-сеть-моки-02012027) |

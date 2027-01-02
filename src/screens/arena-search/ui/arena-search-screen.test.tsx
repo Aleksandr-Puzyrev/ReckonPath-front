@@ -1,5 +1,7 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react-native";
 import { http, HttpResponse } from "msw/http";
+import { AppState } from "react-native";
+import type { AppStateStatus } from "react-native";
 
 import { useMatchStore } from "@entities/match";
 import { i18n } from "@shared/i18n";
@@ -44,12 +46,29 @@ const renderSearch = (waited: number) => {
   return render(<ArenaSearchScreen />, { wrapper: createQueryWrapper() });
 };
 
+const countLeaves = () => {
+  const onLeave = jest.fn();
+  mockServer.use(
+    http.delete(mockUrl("/arena/queue"), () => {
+      onLeave();
+      return new HttpResponse(null, { status: 204 });
+    }),
+  );
+  return onLeave;
+};
+
+const appStateSpy = jest.spyOn(AppState, "addEventListener");
+
+const emitAppState = (state: AppStateStatus) =>
+  act(async () => appStateSpy.mock.calls.forEach(([, listener]) => listener(state)));
+
 describe("ArenaSearchScreen", () => {
   beforeAll(() => i18n.changeLanguage("ru"));
 
   beforeEach(() => {
     mockRouter.replace.mockClear();
     mockRouter.back.mockClear();
+    appStateSpy.mockClear();
   });
 
   afterEach(async () => {
@@ -94,6 +113,29 @@ describe("ArenaSearchScreen", () => {
     await waitFor(() => expect(mockRouter.back).toHaveBeenCalled());
     expect(calls).toEqual(["leave"]);
     expect(useMatchStore.getState().queue).toBeNull();
+  });
+
+  test("cancels the search when the app goes to the background (REL-80)", async () => {
+    const onLeave = countLeaves();
+    await renderSearch(3);
+
+    await emitAppState("background");
+
+    await waitFor(() => expect(mockRouter.back).toHaveBeenCalledTimes(1));
+    expect(onLeave).toHaveBeenCalledTimes(1);
+    expect(useMatchStore.getState().queue).toBeNull();
+  });
+
+  test("keeps the search while the app is only inactive or a rival is already found (REL-80)", async () => {
+    const onLeave = countLeaves();
+    await renderSearch(3);
+
+    await emitAppState("inactive");
+    await act(async () => useMatchStore.getState().receiveQueue(null));
+    await emitAppState("background");
+
+    expect(onLeave).not.toHaveBeenCalled();
+    expect(mockRouter.back).not.toHaveBeenCalled();
   });
 
   test("moves on to the match once a rival is found", async () => {

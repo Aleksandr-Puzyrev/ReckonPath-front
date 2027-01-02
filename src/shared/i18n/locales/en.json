@@ -1185,6 +1185,7 @@
     "validBot_one": "Map is valid · Bot solves in ~{{count}} move",
     "validBot_other": "Map is valid · Bot solves in ~{{count}} moves",
     "err": {
+      "isolatedOne": "Tile {{cells}} is cut off by fences or rocks",
       "isolated": "Tiles {{cells}} are cut off by fences or rocks",
       "targets_one": "You need {{count}} signal",
       "targets_other": "You need {{count}} signals",

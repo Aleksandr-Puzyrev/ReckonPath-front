@@ -19,4 +19,18 @@ describe("levelStatusTextOf", () => {
   ])("agrees the number of targets %i with the noun (REL-42)", (count, text) => {
     expect(levelStatusTextOf({ kind: "targets", count }, i18n.t)).toBe(text);
   });
+
+  test("names one cut-off cell in the singular and several in the plural (REL-81)", () => {
+    const one = { kind: "isolated" as const, cells: [[6, 6]] as const };
+    const two = {
+      kind: "isolated" as const,
+      cells: [
+        [6, 5],
+        [6, 6],
+      ] as const,
+    };
+
+    expect(levelStatusTextOf(one, i18n.t)).toBe("Клетка G7 отрезана заборами или скалами");
+    expect(levelStatusTextOf(two, i18n.t)).toMatch(/^Клетки .+ отрезаны заборами или скалами$/);
+  });
 });

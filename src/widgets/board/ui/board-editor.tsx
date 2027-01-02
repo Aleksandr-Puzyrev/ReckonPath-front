@@ -61,33 +61,35 @@ const BoardEditor = ({
     visuals.set(cells);
   }, [visuals, cells]);
 
-  const visit = (x: number, y: number) => {
+  const visit = (x: number, y: number, lastKey: number, index: number) => {
     if (gesture === "cell") {
       const idx = hitTest(geometry, x, y);
-      if (idx === null || idx === last.get()) return;
+      if (idx === null || idx === lastKey) return;
       last.set(idx);
-      onStrokeCell(idx, count.get());
+      onStrokeCell(idx, index);
     } else {
       const edge = edgeHitTest(geometry, x, y);
       if (edge === null) return;
       const key = edgeKeyOf(edge, board.rows * board.cols);
-      if (key === last.get()) return;
+      if (key === lastKey) return;
       last.set(key);
-      onStrokeEdge(edge, count.get());
+      onStrokeEdge(edge, index);
     }
-    count.set(count.get() + 1);
+    count.set(index + 1);
   };
 
   const pan = Gesture.Pan()
     .runOnJS(true)
     .minDistance(0)
+    .withTestId("board-editor-pan")
     .onBegin(({ x, y }) => {
       last.set(NONE);
       count.set(0);
       onStrokeStart();
-      visit(x, y);
+      // A shared value set on the JS thread is read back only later, so the first cell gets the fresh values directly (запись в shared value читается на JS-потоке не сразу, поэтому первая клетка получает новые значения напрямую).
+      visit(x, y, NONE, 0);
     })
-    .onUpdate(({ x, y }) => visit(x, y))
+    .onUpdate(({ x, y }) => visit(x, y, last.get(), count.get()))
     .onFinalize(onStrokeEnd);
 
   return (

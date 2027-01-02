@@ -367,7 +367,7 @@ describe("ArenaMapScreen", () => {
 
     await fireEvent.press(screen.getByTestId("editor-check-button"));
 
-    await waitFor(() => expect(status()).toHaveTextContent(/отрезаны/));
+    await waitFor(() => expect(status()).toHaveTextContent(/Клетка F1 отрезана/));
   });
 
   test("draws a map for the match and sends it with source draw (decision 0060 #10)", async () => {

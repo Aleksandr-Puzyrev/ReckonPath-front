@@ -2,6 +2,7 @@ import { useMutation } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { useEffect, useEffectEvent } from "react";
 import { useTranslation } from "react-i18next";
+import { AppState } from "react-native";
 
 import { useArenaQuery } from "@entities/arena";
 import { arenaMapOf } from "@entities/arena-map";
@@ -58,6 +59,22 @@ export const useArenaSearch = (onToast: (text: string) => void) => {
     if (isLocked) askForMatch();
   }, [isLocked]);
 
+  const handleCancel = () => {
+    if (!leave.isPending) leave.mutate();
+  };
+
+  const cancelInBackground = useEffectEvent(() => {
+    if (queue !== null) handleCancel();
+  });
+
+  // The server keeps a minimised player in the queue, and a match would start without them (сервер держит свернувшего игрока в очереди, и матч начался бы без него).
+  useEffect(() => {
+    const subscription = AppState.addEventListener("change", (state) => {
+      if (state === "background") cancelInBackground();
+    });
+    return () => subscription.remove();
+  }, []);
+
   return {
     nickname: me.data?.nickname ?? "",
     queue,
@@ -68,9 +85,7 @@ export const useArenaSearch = (onToast: (text: string) => void) => {
     isBotDue,
     canPlayMap: queue !== null && now >= Date.parse(queue.mapOfferAt),
     isLeaving: leave.isPending,
-    handleCancel: () => {
-      if (!leave.isPending) leave.mutate();
-    },
+    handleCancel,
     handleVsMap: find.handleMapMatch,
   };
 };
