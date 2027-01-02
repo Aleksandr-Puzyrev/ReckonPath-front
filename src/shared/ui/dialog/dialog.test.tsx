@@ -48,6 +48,21 @@ describe.each(["ios", "android"] as const)("Dialog on %s", (os) => {
 describe("Dialog", () => {
   afterEach(() => jest.restoreAllMocks());
 
+  test.each<[string[], "row" | "column-reverse"]>([
+    [["Cancel", "Save"], "row"],
+    [["Cancel", "Don't save", "Save"], "column-reverse"],
+  ])("lays out the actions %j as %s (REL-85)", async (labels, flexDirection) => {
+    await render(
+      <Dialog
+        isOpen
+        title="Save changes?"
+        onCancel={onCancel}
+        actions={labels.map((label) => ({ label, variant: "secondary", onPress: onCancel }))}
+      />,
+    );
+    expect(screen.getByTestId("dialog-actions")).toHaveStyle({ flexDirection });
+  });
+
   test("does not use the system modal on iOS, which freezes a screen it is reopened on (REL-52)", async () => {
     jest.replaceProperty(Platform, "OS", "ios");
     await render(dialog(true));

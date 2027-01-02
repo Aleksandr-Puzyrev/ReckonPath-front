@@ -5,6 +5,7 @@ import type { BoardScene } from "../model/board-scene";
 import { drawTexture, glowPaint, roundRect, solidPaint } from "./draw-helpers";
 
 const FENCE_GLOW = 5;
+const QUARTER_TURN = 90;
 
 export const drawFences = (canvas: SkCanvas, scene: BoardScene) => {
   "worklet";
@@ -19,23 +20,27 @@ export const drawFences = (canvas: SkCanvas, scene: BoardScene) => {
         : fenceMotion?.horizontal && textures?.fence
     )
       return;
-    const texture =
-      fence.height > fence.width
-        ? (scene.textures?.fenceVertical ?? scene.textures?.fence)
-        : scene.textures?.fence;
+    const ownTexture = vertical ? scene.textures?.fenceVertical : scene.textures?.fence;
+    const texture = ownTexture ?? scene.textures?.fence;
     if (texture) {
-      const scale = Math.min(fence.width / texture.width(), fence.height / texture.height());
-      const width = texture.width() * scale,
-        height = texture.height() * scale;
-      if (
-        drawTexture(canvas, texture, {
-          x: fence.x + (fence.width - width) / 2,
-          y: fence.y + (fence.height - height) / 2,
-          width,
-          height,
-        })
-      )
-        return;
+      const isTurned = vertical && !ownTexture;
+      const length = isTurned ? fence.height : fence.width;
+      const thickness = isTurned ? fence.width : fence.height;
+      const scale = Math.min(length / texture.width(), thickness / texture.height());
+      const width = texture.width() * scale;
+      const height = texture.height() * scale;
+      const centerX = fence.x + fence.width / 2;
+      const centerY = fence.y + fence.height / 2;
+      canvas.save();
+      if (isTurned) canvas.rotate(QUARTER_TURN, centerX, centerY);
+      const isDrawn = drawTexture(canvas, texture, {
+        x: centerX - width / 2,
+        y: centerY - height / 2,
+        width,
+        height,
+      });
+      canvas.restore();
+      if (isDrawn) return;
     }
     const rect = roundRect(
       fence.x,

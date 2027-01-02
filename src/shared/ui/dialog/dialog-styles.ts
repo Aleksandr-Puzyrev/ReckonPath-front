@@ -31,6 +31,10 @@ export const styles = StyleSheet.create((theme) => ({
     flexDirection: "row",
     gap: theme.space[3],
   },
+  stackedActions: {
+    flexDirection: "column-reverse",
+    gap: theme.space[3],
+  },
   action: {
     flex: 1,
   },

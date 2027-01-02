@@ -16,6 +16,8 @@ export interface DialogAction {
   testID?: string;
 }
 
+const MAX_ACTIONS_IN_ROW = 2;
+
 interface IDialog {
   isOpen: boolean;
   title: ReactNode;
@@ -40,9 +42,15 @@ const Dialog = ({ isOpen, title, message, actions, onCancel, children }: IDialog
               </Text>
             )}
             {children}
-            <View style={styles.actions}>
+            <View
+              testID="dialog-actions"
+              style={actions.length > MAX_ACTIONS_IN_ROW ? styles.stackedActions : styles.actions}
+            >
               {actions.map((action) => (
-                <View key={action.label} style={styles.action}>
+                <View
+                  key={action.label}
+                  style={actions.length > MAX_ACTIONS_IN_ROW ? undefined : styles.action}
+                >
                   <Button
                     testID={action.testID}
                     label={action.label}
