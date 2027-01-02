@@ -60,7 +60,10 @@ const countLeaves = () => {
 const appStateSpy = jest.spyOn(AppState, "addEventListener");
 
 const emitAppState = (state: AppStateStatus) =>
-  act(async () => appStateSpy.mock.calls.forEach(([, listener]) => listener(state)));
+  act(async () => {
+    AppState.currentState = state;
+    appStateSpy.mock.calls.forEach(([, listener]) => listener(state));
+  });
 
 describe("ArenaSearchScreen", () => {
   beforeAll(() => i18n.changeLanguage("ru"));
@@ -69,6 +72,7 @@ describe("ArenaSearchScreen", () => {
     mockRouter.replace.mockClear();
     mockRouter.back.mockClear();
     appStateSpy.mockClear();
+    AppState.currentState = "active";
   });
 
   afterEach(async () => {
@@ -121,9 +125,29 @@ describe("ArenaSearchScreen", () => {
 
     await emitAppState("background");
 
-    await waitFor(() => expect(mockRouter.back).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(useMatchStore.getState().queue).toBeNull());
     expect(onLeave).toHaveBeenCalledTimes(1);
-    expect(useMatchStore.getState().queue).toBeNull();
+  });
+
+  test("closes the cancelled search only when the app is active again (REL-80)", async () => {
+    countLeaves();
+    const onCurrent = jest.fn();
+    mockServer.use(
+      http.get(mockUrl("/arena/matches/current"), () => {
+        onCurrent();
+        return new HttpResponse(null, { status: 204 });
+      }),
+    );
+    await renderSearch(3);
+
+    await emitAppState("background");
+    await waitFor(() => expect(useMatchStore.getState().queue).toBeNull());
+    expect(mockRouter.back).not.toHaveBeenCalled();
+    expect(screen.queryByText("Сигнал захвачен")).toBeNull();
+
+    await emitAppState("active");
+    expect(mockRouter.back).toHaveBeenCalledTimes(1);
+    expect(onCurrent).not.toHaveBeenCalled();
   });
 
   test("keeps the search while the app is only inactive or a rival is already found (REL-80)", async () => {

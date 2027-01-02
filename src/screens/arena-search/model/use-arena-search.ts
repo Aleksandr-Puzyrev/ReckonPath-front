@@ -34,12 +34,27 @@ export const useArenaSearch = (onToast: (text: string) => void) => {
 
   const leave = useMutation({
     ...leaveQueueMutationOptions(),
-    onSuccess: () => {
-      useMatchStore.getState().receiveQueue(null);
-      router.back();
-    },
+    onSuccess: () => useMatchStore.getState().receiveQueue(null),
     onError: (error) => onToast(t(errorMessageKey(error))),
   });
+
+  const hasLeft = leave.isSuccess;
+  const isLeaving = leave.isPending || hasLeft;
+
+  // iOS shows a black screen after a modal is closed in the background, so a minimised search closes on return (после закрытия модального экрана в фоне iOS показывает чёрный экран, поэтому свёрнутый поиск закрывается при возврате).
+  useEffect(() => {
+    if (!hasLeft) return;
+    if (AppState.currentState === "active") {
+      router.back();
+      return;
+    }
+    const subscription = AppState.addEventListener("change", (state) => {
+      if (state !== "active") return;
+      subscription.remove();
+      router.back();
+    });
+    return () => subscription.remove();
+  }, [hasLeft]);
 
   // The rival is found by a push; the screen then moves on to the match (соперник находится пушем; экран переходит к матчу).
   useEffect(() => {
@@ -52,7 +67,7 @@ export const useArenaSearch = (onToast: (text: string) => void) => {
   const askForMatch = useEffectEvent(() => void matchSession.refresh());
 
   // The server drops the queue before the match arrives, so a search without a queue has already found a rival (сервер убирает очередь раньше, чем приходит матч, поэтому поиск без очереди уже нашёл соперника).
-  const isLocked = isBotDue || (queue === null && !leave.isPending);
+  const isLocked = isBotDue || (queue === null && !isLeaving);
 
   // The bot comes by itself at botAt; a lost push is caught by reading the current match (бот приходит сам в botAt; потерянный пуш ловится чтением текущего матча).
   useEffect(() => {
@@ -60,7 +75,7 @@ export const useArenaSearch = (onToast: (text: string) => void) => {
   }, [isLocked]);
 
   const handleCancel = () => {
-    if (!leave.isPending) leave.mutate();
+    if (!isLeaving) leave.mutate();
   };
 
   const cancelInBackground = useEffectEvent(() => {
@@ -84,7 +99,7 @@ export const useArenaSearch = (onToast: (text: string) => void) => {
     isLocked,
     isBotDue,
     canPlayMap: queue !== null && now >= Date.parse(queue.mapOfferAt),
-    isLeaving: leave.isPending,
+    isLeaving,
     handleCancel,
     handleVsMap: find.handleMapMatch,
   };
